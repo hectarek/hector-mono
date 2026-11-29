@@ -109,7 +109,8 @@ The readers are friends and family of any age with no financial background. They
 - R23. Every control can be reached and used with a keyboard, and has a name a screen reader speaks. A step change moves focus to the new step's heading, and a recalculated result is announced once, politely. _gap_
 - R24. Plain words: short sentences, one idea each, every term defined at its first use, money rounded to whole dollars. _asked_
 - R25. Nothing is saved or sent. No accounts, no cookies, nothing typed is stored, and inputs never go into the link. The only tracking is page counts. The promise appears beside the first field of every calculator and in the footer. _asked_ _Changed 2026-11-29 (Hector): a calculator may offer Share, which puts its numbers into a link only when the reader taps it, so they can text a scenario. Nothing is ever stored, and the promise beside the first field says the link carries the numbers only if they share it._
-- R26. Every footer says the site is for learning, not financial advice, and every result says it's an estimate. _gap_
+- R26. Every footer says the site is for learning, not financial advice, and every result says it's an estimate. _gap_ _Changed 2026-11-29 (Hector): the disclaimer gets smaller and plainer, and links to terms of use and a privacy page (U12)._
+- R27. **Learn by doing:** on every calculator and live example, the answer and its chart stay in view while the reader changes a field, so a change shows at once (put in more, the line goes up). No result sits a long scroll away from the fields that drive it. _asked 2026-11-29_
 
 ### Success criteria
 
@@ -148,11 +149,12 @@ Considered and not built, each with what would change the call:
 ### Needs from Hector
 
 - H1. **The name, the address and the links:** the site's name, its domain (settled 2026-11-28: `finance.hectorfgonzalez.com`), and the short link names this plan proposes: `/start` and its step names, `/compound-growth`, `/mortgage`, `/rent-or-buy`, `/words`, `/resources`, and `/basics`, `/saving`, `/investing`, `/housing`, `/credit` and `/taxes`. Links can't change once they've been texted, so they need checking before the first text. _2026-11-29 (Hector): the working name and these links stand for now, and change as needed._
-- H2. **The mortgage site:** this plan assumes "the mortgage calculator website" is mortgagecalculator.org, and R12 covers what it covers. _Decided 2026-11-29: yes, and the site gets its own version of that site's main calculator, every feature but live rates. Its other calculators (refinance, extra payments, 15 against 30 years, points, affordability and the rest) can follow as pages of their own._
+- H2. **The mortgage site:** this plan assumes "the mortgage calculator website" is mortgagecalculator.org, and R12 covers what it covers. _Decided 2026-11-29: yes, and the site gets its own version of that site's main calculator, every feature but live rates. Its other calculators (refinance, extra payments, 15 against 30 years, points, affordability and the rest) can follow as pages of their own. Hector, the same day: everything on that page below its "Refinance at today's rates" pitch is skipped or an add-on; the point is fields that are easy to change and the amortization curve._
 - H3. **The look:** a round of style tiles in four directions, each built on one idea: jars and envelopes, receipt and pen, trail map, and poster. Also light only, or light and dark. This is a taste call. _Decided 2026-11-29, after four rounds: Stickers (chunky flat stickers with a cream edge on fields of colour) with hard ink shadows, light only. It's the "Personal Finance" Claude Design System, private, linked from Hector's tracker._
 - H4. **Hosting:** OK to make a Vercel project, `personal-finance`, before Batch 1's first push: Next.js preset, root `apps/personal-finance`, Skip deployment on, no variables. The domain is attached only after `main` has deployed (KTD14).
 - H5. **The talk's third example:** it uses 11% a year, above the S&P 500's long-run compound average of 10.02% with dividends (1928 to 2025, [Damodaran, NYU Stern](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html)). Keep 11%, use 10%, or show a range? Separately, the slide says $1,466,758, and the math that reproduces the other two examples exactly gives $1,466,784 (KTD8). The site shows $1,466,784 unless Hector finds the spreadsheet the slide came from.
 - H6. **Copy review before Batch 1 merges:** the walkthrough's words, each outside resource's note, and the example values in KTD15. They go out under his name. _2026-11-29: Batch 1 merged first at Hector's say; he reviews the copy on the live site._
+- H8. **What NYT's rent-or-buy calculator holds:** Hector wants the site's own version of it, since it's paywalled (U7). Claude can't read it: the permission check refuses nytimes.com and the archived copy alike. Hector sends screenshots of its fields, its result and its charts from his account, or says to build from openly published methods instead.
 - H7. **The talk's script, slide by slide:** the deck is spare, made for Hector to talk over, and the walkthrough has to stay closer to it (U10). Claude asks for what he says on each slide, and the steps are rewritten from his words.
 
 ---
@@ -202,6 +204,8 @@ Considered and not built, each with what would change the call:
   | Rent or buy: maintenance, selling cost | 1% of value a year; 6%     | _judgment_; the 2007 NYT calculator used 6% for selling                                                                                                         |
 
 - KTD16. **The look is one theme file, and fields grow through a shared size.** `packages/ui/src/styles/themes/personal-finance.css` comes from the Design System Hector picks (H3). It's one file, and the theme test finds it unaided, as in seating-chart's commit `2d50106`. Until then the app uses the default theme. The shared `Input` is 32px tall with no size variant, and `no-restyle` refuses a height class. So U3 adds a size to `packages/ui/src/components/input.tsx` for 44px fields with 16px text, and lists it in `packages/ui/AGENTS.md`'s re-apply list. _Changed 2026-11-28 (U3): the size is a typed `data-size="lg"` attribute, not a `size` prop, since `<input>` already has a numeric `size` that `InputGroupInput` passes through._ A theme or `packages/ui` change deploys every app, so it ships inside a batch. Fonts come from `next/font/google`, like the other Next apps. That means `next build` fetches them and runs outside the sandbox.
+
+- KTD17. **The answer stays beside the fields (R27).** On a phone, a calculator's headline and chart sit in a compact panel that stays in view (sticky at the top under the site header) while the fields scroll under it; from 768px, fields and chart sit side by side. The table, the parts and the explanations come after. The panel stays short enough to leave the field being edited visible above the phone keyboard. _Added 2026-11-29 (Hector); the exact layout is drawn and checked on a phone in U11._
 
 ### High-level technical design
 
@@ -463,6 +467,7 @@ apps/personal-finance/
     - Monthly against biweekly: half the monthly payment every two weeks, 26 a year, the same as a 13th monthly payment. It shows the payoff date, the interest saved and the time saved.
     - Share and print: Share puts the fields into the link only when tapped (R25, changed); opening such a link fills the fields. A print stylesheet prints the result and the schedules on white.
     - Left out: live rates, the rate and lender buttons, and the loan type (Conventional, FHA, VA, USDA) and buy-or-refinance menus. On that site those two don't change the numbers; they choose which rates and offers it shows.
+  - _Narrowed 2026-11-29 (Hector):_ the heart is fields that are easy to change and the amortization curve moving with them (R27, KTD17). The totals list stays compact; nothing from that page below its rate pitch comes across (market articles, the define and more tabs).
   - Its dollar fields follow R15 as changed: commas only as thousands separators. The fix lands in `src/finance/parse.ts`, so the growth calculator gets it too.
 - **Execution note:** write the worked examples in `docs/finance-math.md` and their tests before the math.
 - **Test scenarios:**
@@ -484,9 +489,9 @@ apps/personal-finance/
 
 ### U7. Rent or buy
 
-- **Goal:** the rent-or-buy loop and `/rent-or-buy`.
+- **Goal:** the rent-or-buy loop and `/rent-or-buy`. _Widened 2026-11-29 (Hector): the site's own version covering what NYT's paywalled calculator covers. Its contents wait on H8._
 - **Requirements:** R13 to R18, D6, D7. KTD10, KTD15.
-- **Dependencies:** U6.
+- **Dependencies:** U6, H8.
 - **Files:**
   - Create: `src/finance/rent-or-buy.ts`, `app/rent-or-buy/page.tsx`
   - Modify: `src/finance/assumptions.ts`, `docs/finance-math.md`, `src/content/pages.ts`, and a preview for `/rent-or-buy` in `public/previews/`
@@ -554,6 +559,33 @@ apps/personal-finance/
   - Each step's look (`look`) stays as it is unless a step is added.
 - **Test scenarios:** the steps' existing tests (`tests/content/steps.test.ts`) pass, and a split step's new slug has its look and a preview.
 - **Verification:** Hector reads the rewritten walkthrough on his phone.
+
+### U11. Calculators you learn by doing
+
+- **Goal:** every calculator and live example keeps its answer and chart in view while the reader changes a field (R27, KTD17).
+- **Requirements:** R27, R21, R22, R23.
+- **Dependencies:** none; U6 and U7 are built this way from the start.
+- **Files:** Modify `app/compound-growth/growth-calculator.tsx`, `app/_components/calculator/chart-and-table.tsx` and the walkthrough's growth example.
+- **Approach:** draw the compact panel at 375px first, with Hector's look, and check that the focused field stays visible above an iPhone keyboard. Then apply it to `/compound-growth`, and to `/mortgage` as it's built.
+- **Test scenarios:** a screen test that the headline and chart are rendered before the fields in the panel, and that the table still follows the chart.
+- **Verification:** at 375px and 1280px, changing the deposit moves the chart with no scrolling. Lighthouse accessibility stays 100.
+
+### U12. A plainer disclaimer, terms of use and a privacy page
+
+- **Goal:** the footer's disclaimer gets smaller and plainer, and links to `/terms` and `/privacy` (R26 as changed).
+- **Requirements:** R25, R26.
+- **Files:** Create `app/terms/page.tsx`, `app/privacy/page.tsx`. Modify `app/_components/site-footer.tsx`, `src/content/pages.ts`.
+- **Approach:** the privacy page says what the site keeps and doesn't: Vercel Web Analytics page counts (no cookies), nothing typed stored, and a shared link carrying its numbers only when the reader taps Share. The terms say it's for learning, not advice, with no warranty. Claude drafts both in plain words; they aren't legal advice, and Hector reads them before they merge.
+- **Verification:** the footer links reach both pages, and both read at 375px.
+
+### U13. Money words by topic
+
+- **Goal:** `/words` stays A to Z by default, with buttons that show one topic's words at a time.
+- **Requirements:** R19.
+- **Files:** Modify `src/content/words.ts` (each word gets its topics), `app/words/page.tsx`.
+- **Approach:** a row of topic buttons in each topic's colour, plus All. Picking one filters the list in place; every word stays reachable at `/words#slug` whatever is picked, so a tapped definition's link always lands.
+- **Test scenarios:** every word has at least one topic; picking a topic shows only its words; All shows every word A to Z; a link to `/words#slug` shows the word even after a topic was picked.
+- **Verification:** at 375px the buttons wrap and each is a 44px target.
 
 ---
 
