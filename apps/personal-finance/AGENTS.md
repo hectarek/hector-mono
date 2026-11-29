@@ -12,7 +12,7 @@ The plan of record is [docs/build-plan.md](docs/build-plan.md): requirements (R)
 
 - Next.js 16, React 19, Tailwind CSS v4, `@repo/ui`
 - Fully static: Cache Components with `ensureStatic = "navigation"` on the root layout, so the build fails if any listed page would render per request (KTD1). A path that isn't listed, such as a mistyped topic or step, still renders on request, to the not-found page: `dynamicParams` isn't available under Cache Components. `app/favicon.ico` is a file, so the browser's own `/favicon.ico` request no longer reaches `[topic]`. The portfolio has the same setup, but its components can't be copied as they are: it is the only app with `shadcn/no-arbitrary-values` off.
-- The look is **Stickers**, from the "Personal Finance" Claude Design System (private; its link is in Hector's tracker), as the theme `packages/ui/src/styles/themes/personal-finance.css` (`data-theme="personal-finance"` on `<html>`). Nunito is `--font-sans` and Baloo 2 (800) `--font-heading`. Light only: no `ThemeProvider`, and the design system has no dark theme yet.
+- The look is **Stickers**, from the "Personal Finance" Claude Design System (private; its link is in Hector's tracker), as the theme `packages/ui/src/styles/themes/personal-finance.css` (`data-theme="personal-finance"` on `<html>`). Nunito is `--font-sans` and Baloo 2 (800) `--font-heading`. Light only: no `ThemeProvider`, and no dark theme is planned (Hector, 2026-11-29).
 
 ## Architecture
 
