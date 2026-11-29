@@ -147,31 +147,30 @@ export function StepDiagram({ diagram }: { diagram: DiagramName }) {
           />
         </figure>
       );
-    case "cash-flow":
+    case "hundred-dollars":
       return (
-        <figure className="space-y-3">
-          <div className="grid grid-cols-2 gap-3">
-            <Box
-              title="Money in"
-              items={["Your pay", "What pays you"]}
-              strong
-            />
-            <Box title="Money out" items={["Bills", "What costs you"]} />
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <Box
-              title="What pays you"
-              items={["Savings", "Investments"]}
-              strong
-            />
-            <Box
-              title="What costs you"
-              items={["A car loan", "Credit card debt"]}
-            />
-          </div>
-          <figcaption className="text-base text-muted-foreground">
-            What pays you adds to money in. What costs you adds to money out.
-          </figcaption>
+        <figure>
+          <Flow
+            label="$100 at 10% a year"
+            order={["Now: $100", "After 1 year: $110", "After 2 years: ?"]}
+          />
+        </figure>
+      );
+    case "three-households":
+      return (
+        <figure className="space-y-4">
+          <Flow
+            label="Paycheck to paycheck"
+            order={["Pay", "Bills", "Nothing left"]}
+          />
+          <Flow
+            label="The middle"
+            order={["Pay", "Bills and loan payments", "A little left"]}
+          />
+          <Flow
+            label="Building wealth"
+            order={["Pay", "Assets first", "Assets pay you", "More assets"]}
+          />
         </figure>
       );
     case "where-pay-goes":

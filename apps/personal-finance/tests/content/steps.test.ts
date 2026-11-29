@@ -8,7 +8,9 @@ describe("the walkthrough's steps", () => {
   it("gives every step its own link name, never reused", () => {
     const slugs = STEPS.map((s) => s.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
-    for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    // A link that starts with a digit, "100-dollars-for-two-years", answered 404 under next
+    // start though it was prerendered with a 200 (docs/solutions, 2026-11-29).
+    for (const slug of slugs) expect(slug).toMatch(/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/);
   });
 
   it("keeps every step to a title and at most three things on screen", () => {
@@ -22,7 +24,9 @@ describe("the walkthrough's steps", () => {
   it("marks only words the glossary defines, each once per step", () => {
     for (const step of STEPS) {
       const marked = step.blocks.flatMap((block) =>
-        block.kind === "text" ? wordMarks(block.text) : [],
+        block.kind === "text" || block.kind === "reveal"
+          ? wordMarks(block.text)
+          : [],
       );
       for (const slug of marked) expect(slug in WORDS).toBe(true);
       expect(new Set(marked).size).toBe(marked.length);
