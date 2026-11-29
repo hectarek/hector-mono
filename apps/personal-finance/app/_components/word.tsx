@@ -31,16 +31,19 @@ export function Word({
           <a
             href={href}
             onClick={(event) => event.preventDefault()}
-            className="underline decoration-dotted underline-offset-4"
+            className="underline decoration-2 decoration-dotted underline-offset-4"
           />
         }
       >
         {children}
       </PopoverTrigger>
       <PopoverContent data-swipe-ignore>
-        <p className="font-semibold text-lg">{entry.word}</p>
+        <p data-type="tile-title">{entry.word}</p>
         <p className="text-lg">{entry.definition}</p>
-        <a href={href} className="text-base underline underline-offset-4">
+        <a
+          href={href}
+          className="inline-flex min-h-11 items-center font-extrabold text-base underline decoration-3 decoration-accent underline-offset-4"
+        >
           See every word
         </a>
       </PopoverContent>

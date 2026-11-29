@@ -1,4 +1,5 @@
 import { SITE_NAME } from "@/src/site";
+import type { Look } from "./look";
 import { STEPS } from "./steps";
 import { TOPICS, type TopicSlug } from "./topics";
 
@@ -16,6 +17,7 @@ type SitePage = {
   kind: PageKind;
   topic: TopicSlug | null;
   readFirst: readonly string[];
+  look: Look;
 };
 
 // Every page of the site's own, each at its own top-level link (/mortgage). Adding a page means
@@ -29,6 +31,7 @@ export const PAGES: readonly SitePage[] = [
     kind: "walkthrough",
     topic: "basics",
     readFirst: [],
+    look: { field: "ink", sticker: "flag" },
   },
   {
     slug: "compound-growth",
@@ -38,6 +41,7 @@ export const PAGES: readonly SitePage[] = [
     kind: "calculator",
     topic: "investing",
     readFirst: [],
+    look: { field: "deep", sticker: "coins" },
   },
   {
     slug: "words",
@@ -47,6 +51,7 @@ export const PAGES: readonly SitePage[] = [
     kind: "glossary",
     topic: null,
     readFirst: [],
+    look: { field: "kraft", sticker: null },
   },
   {
     slug: "resources",
@@ -56,21 +61,45 @@ export const PAGES: readonly SitePage[] = [
     kind: "resources",
     topic: null,
     readFirst: [],
+    look: { field: "kraft", sticker: null },
   },
 ];
+
+// A page by its slug, for the page's own title, line and look. A renamed slug fails the build.
+export function sitePage(slug: string): SitePage {
+  const page = PAGES.find((p) => p.slug === slug);
+  if (!page) throw new Error(`No page "${slug}" in src/content/pages.ts`);
+  return page;
+}
 
 export const HOME_LINE =
   "Money, explained in plain words, with tools to try the numbers.";
 
 // What each link preview shows: the home page, every topic and every page (KTD5).
+// The home page's look: the kraft band its title sits on, with the jar on its card.
+export const HOME_LOOK: Look = { field: "kraft", sticker: "jar" };
+
+// What each link preview shows: the home page, every topic and every page (KTD5), each on its
+// own band's colour with its sticker.
 export const PREVIEW_CARDS: readonly {
   slug: string;
   title: string;
   line: string;
+  look: Look;
 }[] = [
-  { slug: "home", title: SITE_NAME, line: HOME_LINE },
-  ...TOPICS.map((t) => ({ slug: t.slug, title: t.name, line: t.line })),
-  ...PAGES.map((p) => ({ slug: p.slug, title: p.title, line: p.summary })),
+  { slug: "home", title: SITE_NAME, line: HOME_LINE, look: HOME_LOOK },
+  ...TOPICS.map((t) => ({
+    slug: t.slug,
+    title: t.name,
+    line: t.line,
+    look: t.look,
+  })),
+  ...PAGES.map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    line: p.summary,
+    look: p.look,
+  })),
 ];
 
 // The name the tab title shows for a path, or null for the home page and unknown paths.

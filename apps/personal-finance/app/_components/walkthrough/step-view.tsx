@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Band } from "@/app/_components/band";
+import { Sticker } from "@/app/_components/sticker";
 import { TopicTile } from "@/app/_components/topic-tile";
 import { Word } from "@/app/_components/word";
 import { STEPS, textParts } from "@/src/content/steps";
@@ -61,17 +63,17 @@ function Block({ step, block }: { step: Step; block: Step["blocks"][number] }) {
       return (
         <Link
           href={`/${block.slug}`}
-          className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+          className="inline-flex min-h-11 items-center font-extrabold underline decoration-3 decoration-accent underline-offset-4"
         >
           {block.label}
         </Link>
       );
     case "topics":
       return (
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {TOPICS.map((topic) => (
+        <ul className="grid gap-3.5 sm:grid-cols-2">
+          {TOPICS.map((topic, i) => (
             <li key={topic.slug}>
-              <TopicTile topic={topic} />
+              <TopicTile topic={topic} lean={i % 2 === 0 ? "left" : "right"} />
             </li>
           ))}
         </ul>
@@ -107,36 +109,54 @@ export function StepView({ index }: { index: number }) {
 
   return (
     <StepShell previous={previous} next={next}>
-      <article className="mx-auto max-w-3xl space-y-6 px-4 py-8">
-        <div className="flex min-h-11 items-center justify-between gap-4">
-          {previous ? (
+      <article>
+        <Band
+          look={step.look}
+          seed={step.slug}
+          top={
+            <div className="flex min-h-11 items-center justify-between gap-4">
+              {previous ? (
+                <Link
+                  href={previous}
+                  className="inline-flex min-h-11 items-center font-extrabold underline decoration-3 underline-offset-4"
+                >
+                  Back
+                </Link>
+              ) : (
+                <span />
+              )}
+              <p
+                data-pill
+                className="rounded-full px-4 py-1.5 font-extrabold text-base"
+              >
+                Step {index + 1} of {STEPS.length}
+              </p>
+            </div>
+          }
+          art={
+            step.look.sticker && (
+              <Sticker name={step.look.sticker} width={92} lean="right" />
+            )
+          }
+        >
+          <h1 data-step-heading tabIndex={-1} data-type="page-title">
+            {step.title}
+          </h1>
+        </Band>
+        <div className="space-y-6 px-6 pt-2 pb-10">
+          {step.blocks.map((block) => (
+            <Block key={blockKey(block)} step={step} block={block} />
+          ))}
+          {nextStep && next && (
             <Link
-              href={previous}
-              className="inline-flex min-h-11 items-center font-semibold"
+              href={next}
+              data-raised
+              className="flex min-h-15 items-center justify-center rounded-full bg-primary px-6 text-center font-extrabold text-lg text-primary-foreground"
             >
-              Back
+              Next: {nextStep.title}
             </Link>
-          ) : (
-            <span />
           )}
-          <p className="text-base text-muted-foreground">
-            Step {index + 1} of {STEPS.length}
-          </p>
         </div>
-        <h1 data-step-heading tabIndex={-1} className="font-semibold text-3xl">
-          {step.title}
-        </h1>
-        {step.blocks.map((block) => (
-          <Block key={blockKey(block)} step={step} block={block} />
-        ))}
-        {nextStep && next && (
-          <Link
-            href={next}
-            className="flex min-h-12 items-center justify-center rounded-lg bg-primary px-4 text-center font-semibold text-primary-foreground"
-          >
-            Next: {nextStep.title}
-          </Link>
-        )}
       </article>
     </StepShell>
   );

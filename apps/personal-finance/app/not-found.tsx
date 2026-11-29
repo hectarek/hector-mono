@@ -1,21 +1,27 @@
 import Link from "next/link";
+import { Band } from "@/app/_components/band";
 import { PAGES } from "@/src/content/pages";
 import { TOPICS } from "@/src/content/topics";
 
 // A mistyped or outdated link lands here, with every page listed so the reader can find theirs (R5).
 export default function NotFound() {
   return (
-    <div className="mx-auto max-w-3xl space-y-8 px-4 py-10">
-      <header className="space-y-3">
-        <h1 className="font-semibold text-3xl">That page isn&apos;t here</h1>
-        <p className="text-muted-foreground">
+    <>
+      <Band look={{ field: "kraft", sticker: null }} seed="not-found">
+        <h1 data-type="page-title-sm" className="pt-2">
+          That page isn&apos;t here
+        </h1>
+        <p>
           The link may be mistyped, or the page may have moved. Here&apos;s
           everything on the site.
         </p>
-      </header>
-      <ul className="space-y-2">
+      </Band>
+      <ul className="px-6 pt-2 pb-10">
         <li>
-          <Link href="/" className="underline underline-offset-4">
+          <Link
+            href="/"
+            className="inline-flex min-h-11 items-center font-extrabold underline decoration-3 decoration-accent underline-offset-4"
+          >
             Home
           </Link>
         </li>
@@ -23,7 +29,7 @@ export default function NotFound() {
           <li key={page.slug}>
             <Link
               href={`/${page.slug}`}
-              className="underline underline-offset-4"
+              className="inline-flex min-h-11 items-center font-extrabold underline decoration-3 decoration-accent underline-offset-4"
             >
               {page.title}
             </Link>
@@ -33,13 +39,13 @@ export default function NotFound() {
           <li key={topic.slug}>
             <Link
               href={`/${topic.slug}`}
-              className="underline underline-offset-4"
+              className="inline-flex min-h-11 items-center font-extrabold underline decoration-3 decoration-accent underline-offset-4"
             >
               {topic.name}
             </Link>
           </li>
         ))}
       </ul>
-    </div>
+    </>
   );
 }

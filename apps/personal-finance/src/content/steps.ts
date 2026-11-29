@@ -7,6 +7,7 @@
 // renders as <Word> (R19).
 
 import type { DepositFrequency } from "@/src/finance/growth";
+import type { Look } from "./look";
 import type { WordSlug } from "./words";
 
 type Diagram =
@@ -35,12 +36,19 @@ type StepBlock =
   | { kind: "link"; slug: string; label: string }
   | { kind: "topics" };
 
-type Step = { slug: string; title: string; blocks: readonly StepBlock[] };
+// A step's look is the field and sticker of the idea it teaches.
+type Step = {
+  slug: string;
+  title: string;
+  look: Look;
+  blocks: readonly StepBlock[];
+};
 
 export const STEPS: readonly Step[] = [
   {
     slug: "why-money-matters",
     title: "Why money is worth learning",
+    look: { field: "mint", sticker: "banknote" },
     blocks: [
       {
         kind: "text",
@@ -63,6 +71,7 @@ export const STEPS: readonly Step[] = [
   {
     slug: "start-with-goals",
     title: "Money starts with goals",
+    look: { field: "ink", sticker: "flag" },
     blocks: [
       {
         kind: "text",
@@ -81,6 +90,7 @@ export const STEPS: readonly Step[] = [
   {
     slug: "where-money-goes",
     title: "Where your money goes",
+    look: { field: "sage", sticker: "card" },
     blocks: [
       {
         kind: "text",
@@ -96,6 +106,7 @@ export const STEPS: readonly Step[] = [
   {
     slug: "what-you-own-and-owe",
     title: "What you own and what you owe",
+    look: { field: "green", sticker: "key" },
     blocks: [
       {
         kind: "text",
@@ -111,6 +122,7 @@ export const STEPS: readonly Step[] = [
   {
     slug: "the-work-and-spend-loop",
     title: "The loop most people are in",
+    look: { field: "kraft", sticker: "calculator" },
     blocks: [
       { kind: "diagram", diagram: "work-and-spend-loop" },
       {
@@ -122,6 +134,7 @@ export const STEPS: readonly Step[] = [
   {
     slug: "the-lazy-way-out",
     title: "The lazy way out",
+    look: { field: "gold", sticker: "coins" },
     blocks: [
       {
         kind: "text",
@@ -136,6 +149,7 @@ export const STEPS: readonly Step[] = [
   {
     slug: "starting-at-35",
     title: "Starting at 35",
+    look: { field: "deep", sticker: "bars" },
     blocks: [
       {
         kind: "text",
@@ -155,6 +169,7 @@ export const STEPS: readonly Step[] = [
   {
     slug: "start-early-then-stop",
     title: "Start early, then stop",
+    look: { field: "gold", sticker: "jar" },
     blocks: [
       {
         kind: "text",
@@ -178,6 +193,7 @@ export const STEPS: readonly Step[] = [
   {
     slug: "a-little-every-month",
     title: "A little every month",
+    look: { field: "deep", sticker: "coins" },
     blocks: [
       {
         kind: "text",
@@ -198,6 +214,7 @@ export const STEPS: readonly Step[] = [
   {
     slug: "the-way-out",
     title: "The way out",
+    look: { field: "green", sticker: "key" },
     blocks: [
       { kind: "diagram", diagram: "money-works-loop" },
       {
@@ -209,6 +226,7 @@ export const STEPS: readonly Step[] = [
   {
     slug: "what-puts-money-in-your-pocket",
     title: "What puts money in your pocket",
+    look: { field: "deep", sticker: "bars" },
     blocks: [
       { kind: "diagram", diagram: "cash-flow" },
       {
@@ -224,6 +242,7 @@ export const STEPS: readonly Step[] = [
   {
     slug: "where-to-begin",
     title: "Sounds too easy? Start here",
+    look: { field: "ink", sticker: "flag" },
     blocks: [
       {
         kind: "list",
@@ -242,6 +261,7 @@ export const STEPS: readonly Step[] = [
   {
     slug: "know-where-it-goes",
     title: "Know where it goes",
+    look: { field: "kraft", sticker: "calculator" },
     blocks: [
       {
         kind: "text",
@@ -257,6 +277,7 @@ export const STEPS: readonly Step[] = [
   {
     slug: "pay-yourself-first",
     title: "Pay yourself first",
+    look: { field: "gold", sticker: "jar" },
     blocks: [
       { kind: "diagram", diagram: "pay-yourself-first" },
       {
@@ -268,6 +289,7 @@ export const STEPS: readonly Step[] = [
   {
     slug: "where-to-next",
     title: "Where to next",
+    look: { field: "ink", sticker: "flag" },
     blocks: [
       {
         kind: "text",

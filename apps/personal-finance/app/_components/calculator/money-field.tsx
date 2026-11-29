@@ -26,7 +26,7 @@ type MoneyFieldProps = {
   children?: ReactNode;
 };
 
-// One calculator field: its label and range together, its unit beside the input as plain text
+// One calculator field, in a sunken well (the design system's Field): its label and range together, its unit beside the input as plain text
 // (not an InputGroup addon, whose fixed height would need its own size; KTD16), and its
 // example's source and date on one line under it. A plain text field with a decimal keypad,
 // outside any form, so Enter submits nothing and nothing typed goes anywhere (KTD12).
@@ -50,16 +50,16 @@ export function MoneyField({
     .join(" ");
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 rounded-xl bg-muted px-4.5 py-4">
       <div className="flex flex-wrap items-baseline gap-x-3">
-        <label htmlFor={id} className="font-semibold">
+        <label htmlFor={id} className="font-extrabold">
           {label}
         </label>
         <span id={`${id}-range`} className="text-base text-muted-foreground">
           From {rangeText(rule.unit)}
         </span>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 font-extrabold">
         {rule.unit === "dollars" && <span>$</span>}
         <Input
           id={id}
@@ -100,7 +100,10 @@ function ExampleLine({ example, unit }: { example: Example; unit: FieldUnit }) {
       {example.source && (
         <>
           {" ("}
-          <a href={example.source.url} className="underline underline-offset-4">
+          <a
+            href={example.source.url}
+            className="underline decoration-2 decoration-accent underline-offset-4"
+          >
             {example.source.name}
           </a>
           )

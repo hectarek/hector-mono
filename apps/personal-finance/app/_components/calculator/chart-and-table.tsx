@@ -15,10 +15,11 @@ const SeriesChart = dynamic(
 type Series = {
   key: string;
   label: string;
-  // A theme token, such as "var(--primary)".
+  // A theme token, such as "var(--chart-1)": the area's fill.
   color: string;
-  // A second line is dashed, so the lines differ by more than color (R22).
-  dashed?: boolean;
+  // An ink line along the area's top, for the series the reader follows (R22: the areas differ
+  // by more than color).
+  line?: boolean;
 };
 
 type Row = {
@@ -59,32 +60,29 @@ export function ChartAndTable({
           holds nothing focusable on their own. */}
       <section
         aria-labelledby={captionId}
-        className="overflow-x-auto rounded-lg border"
+        data-raised
+        className="overflow-x-auto rounded-xl border-3 border-foreground bg-card"
       >
-        <table className="w-full text-base tabular-nums">
-          <caption id={captionId} className="px-4 py-3 text-left font-semibold">
+        <table className="w-full font-extrabold text-base tabular-nums">
+          <caption id={captionId} className="px-4 py-3 text-left">
             {caption}
           </caption>
           <thead>
-            <tr className="border-y bg-muted">
-              <th scope="col" className="px-4 py-2 text-left font-semibold">
+            <tr className="bg-foreground text-card">
+              <th scope="col" className="px-4 py-2 text-left">
                 {rowHeader}
               </th>
               {series.map((s) => (
-                <th
-                  key={s.key}
-                  scope="col"
-                  className="px-4 py-2 text-right font-semibold"
-                >
+                <th key={s.key} scope="col" className="px-4 py-2 text-right">
                   {s.label}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y">
+          <tbody>
             {rows.map((row) => (
-              <tr key={row.label}>
-                <th scope="row" className="px-4 py-2 text-left font-normal">
+              <tr key={row.label} className="even:bg-muted">
+                <th scope="row" className="px-4 py-2 text-left">
                   {row.label}
                 </th>
                 {row.values.map((value, i) => (

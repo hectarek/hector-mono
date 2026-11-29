@@ -8,13 +8,22 @@ const SETTLE_MS = 500;
 // readers see it change as they type; a screen reader hears it once, politely, after typing
 // pauses (R23, KTD12). The visible copy is hidden from screen readers, so they read the
 // announced one in its place and never hear the sentence twice.
-export function ResultSentence({ message }: { message: string }) {
+// With `shown` false the sentence is only announced: a picture with labels already says it.
+export function ResultSentence({
+  message,
+  shown = true,
+}: {
+  message: string;
+  shown?: boolean;
+}) {
   const announced = useSettled(message);
   return (
     <div>
-      <p aria-hidden="true" className="font-semibold text-xl">
-        {message}
-      </p>
+      {shown && (
+        <p aria-hidden="true" className="font-extrabold text-xl">
+          {message}
+        </p>
+      )}
       <p aria-live="polite" aria-atomic="true" className="sr-only">
         {announced}
       </p>
