@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- The site's icon: the jar on gold, Saving's field and sticker, as the browser's tab icon and
+     the phone's home screen icon (which rounds its corners itself). It's drawn at 180px and
+     zoomed to each size, so the sticker's 7px edge shrinks with it. scripts/render-previews.ts
+     fills __ZOOM__ (the size over 180) and __STICKER__, then screenshots it into app/favicon.ico
+     and app/apple-icon.png. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root {
+        --pf-cream: #fffdf8;
+        --pf-ink: #22302b;
+        --pf-black: #000000;
+        --pf-green: #1e6b57;
+        --pf-green-deep: #134537;
+        --pf-green-light: #2c8a70;
+        --pf-gold: #c99a2e;
+        --pf-gold-deep: #a67c1f;
+        --pf-gold-light: #ddb24a;
+        --pf-kraft: #e6d3a8;
+        --pf-kraft-deep: #cdb987;
+        --pf-sage: #4f6e64;
+        --pf-sage-light: #6e8f84;
+        --pf-mint: #dcebe5;
+        --pf-mint-deep: #b4d0c5;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        zoom: __ZOOM__;
+      }
+      html,
+      body {
+        width: 180px;
+        height: 180px;
+        overflow: hidden;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        background: var(--pf-gold);
+      }
+      [data-sticker] {
+        display: block;
+        filter: drop-shadow(5px 6px 0 var(--pf-ink));
+      }
+      [data-sticker="left"] > svg {
+        rotate: -6deg;
+      }
+    </style>
+  </head>
+  <body>__STICKER__</body>
+</html>
