@@ -139,11 +139,14 @@ export function GrowthCalculator() {
   return (
     <section aria-label="Try it" className="space-y-8">
       <div className="space-y-4">
-        <ResultSentence
-          message={
-            reading.ok ? describeGrowth(lastValid, result) : reading.problem
-          }
-        />
+        {/* The page's answer, raised on green. */}
+        <div data-field="green" data-raised className="rounded-xl px-5 py-4">
+          <ResultSentence
+            message={
+              reading.ok ? describeGrowth(lastValid, result) : reading.problem
+            }
+          />
+        </div>
         <OldBrowserNote />
       </div>
 
@@ -186,8 +189,8 @@ export function GrowthCalculator() {
           label="Yearly return"
           example={GROWTH_EXAMPLE.rate}
         >
-          <fieldset className="flex flex-wrap items-center gap-2">
-            <legend className="mb-2 text-base text-muted-foreground">
+          <fieldset className="flex flex-wrap items-center gap-3.5">
+            <legend className="mb-3 text-base text-muted-foreground">
               Quick picks, before inflation
             </legend>
             {QUICK_RETURNS.map((pick) => (
@@ -219,7 +222,7 @@ export function GrowthCalculator() {
           hint="Leave it empty to put money in every year."
         />
 
-        <div className="space-y-2">
+        <div className="space-y-2 rounded-xl bg-muted px-4.5 py-4">
           {/* A native button with a sibling label (Base UI's pattern for htmlFor), so the
               label is tied to a control Biome can see. The label is the 44px tap target. */}
           <div className="flex items-center gap-3">
@@ -234,7 +237,7 @@ export function GrowthCalculator() {
             />
             <label
               htmlFor="growth-todays-dollars"
-              className="flex min-h-11 items-center font-semibold"
+              className="flex min-h-11 items-center font-extrabold"
             >
               Show in today&apos;s dollars
             </label>
@@ -272,13 +275,13 @@ export function GrowthCalculator() {
           caption={`Year by year${inToday}`}
           rowHeader="Year"
           series={[
+            { key: "putIn", label: "What you put in", color: "var(--chart-2)" },
             {
-              key: "putIn",
-              label: "What you put in",
-              color: "var(--muted-foreground)",
-              dashed: true,
+              key: "total",
+              label: "What it grew to",
+              color: "var(--chart-1)",
+              line: true,
             },
-            { key: "total", label: "What it grew to", color: "var(--primary)" },
           ]}
           rows={result.byYear.map((row) => ({
             label: row.year === 0 ? "Start" : String(row.year),

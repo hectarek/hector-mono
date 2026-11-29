@@ -19,7 +19,8 @@ export function ResultBody({
 
 type Part = { label: string; amount: number };
 
-// How the total is built (R14, D7). The amounts are whole dollars that already add up to the
+// How the total is built (R14, D7), as stats: each part in a well, and the total raised on green
+// across the row (the design system's GrowthChart stats). The amounts are whole dollars that already add up to the
 // total (roundedGrowth, or allocateRounded for more parts), so the sum shown here is the total
 // the sentence states.
 export function ResultParts({
@@ -31,21 +32,26 @@ export function ResultParts({
 }) {
   const total = parts.reduce((sum, part) => sum + part.amount, 0);
   return (
-    <dl className="divide-y rounded-lg border">
+    <dl className="grid grid-cols-2 gap-3">
       {parts.map((part, index) => (
-        <div key={part.label} className="flex justify-between gap-4 px-4 py-3">
-          <dt>{part.label}</dt>
-          <dd className="text-right font-semibold tabular-nums">
+        <div
+          key={part.label}
+          className="flex flex-col justify-between gap-1 rounded-xl bg-muted px-4 pt-3 pb-2"
+        >
+          <dt className="text-base leading-snug">{part.label}</dt>
+          <dd data-type="amount-lg">
             {index > 0 && (part.amount < 0 ? "− " : "+ ")}
             {formatDollars(Math.abs(part.amount))}
           </dd>
         </div>
       ))}
-      <div className="flex justify-between gap-4 bg-muted px-4 py-3">
-        <dt className="font-semibold">{totalLabel}</dt>
-        <dd className="text-right font-semibold tabular-nums">
-          = {formatDollars(total)}
-        </dd>
+      <div
+        data-field="green"
+        data-raised
+        className="col-span-full flex flex-col gap-1 rounded-xl px-4 pt-3 pb-2"
+      >
+        <dt className="text-base leading-snug">{totalLabel}</dt>
+        <dd data-type="amount-hero">= {formatDollars(total)}</dd>
       </div>
     </dl>
   );

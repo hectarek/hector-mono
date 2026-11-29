@@ -7,10 +7,13 @@ type Resource = (typeof RESOURCES)[number];
 // Links open in the same tab, so the browser's Back button returns here (R20).
 export function ResourceItem({ resource }: { resource: Resource }) {
   return (
-    <li className="space-y-1">
-      <p className="font-semibold">
+    <li className="space-y-1 border-border border-t-3 pt-4 first:border-t-0 first:pt-0">
+      <p className="font-extrabold">
         {resource.link ? (
-          <a href={resource.link.url} className="underline underline-offset-4">
+          <a
+            href={resource.link.url}
+            className="underline decoration-3 decoration-accent underline-offset-4"
+          >
             {resource.title}
           </a>
         ) : (

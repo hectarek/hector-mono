@@ -19,13 +19,11 @@ function Box({
 }) {
   return (
     <div
-      className={
-        strong
-          ? "rounded-lg border bg-primary p-4 text-primary-foreground"
-          : "rounded-lg border bg-card p-4"
-      }
+      data-field={strong ? "green" : undefined}
+      data-raised={strong || undefined}
+      className={strong ? "rounded-xl p-4" : "rounded-xl bg-muted p-4"}
     >
-      <p className="font-semibold">{title}</p>
+      <p className="font-extrabold">{title}</p>
       {items && (
         <ul className="mt-1 list-disc pl-5 text-base">
           {items.map((item) => (
@@ -55,9 +53,9 @@ function Loop({ steps, back }: { steps: readonly string[]; back: string }) {
         {steps.map((step, index) => (
           <li
             key={step}
-            className="flex items-center gap-3 rounded-lg border bg-card p-3"
+            className="flex items-center gap-3 rounded-xl bg-muted p-3"
           >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground text-base">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary font-extrabold font-heading text-lg text-primary-foreground">
               {index + 1}
             </span>
             <span>{step}</span>
@@ -72,7 +70,7 @@ function Loop({ steps, back }: { steps: readonly string[]; back: string }) {
 function Flow({ label, order }: { label: string; order: readonly string[] }) {
   return (
     <div className="space-y-2">
-      <p className="font-semibold">{label}</p>
+      <p className="font-extrabold">{label}</p>
       <ol className="flex flex-wrap items-center gap-2">
         {order.map((part, index) => (
           <li key={part} className="flex items-center gap-2">
@@ -81,7 +79,7 @@ function Flow({ label, order }: { label: string; order: readonly string[] }) {
                 →
               </span>
             )}
-            <span className="rounded-md border bg-card px-3 py-1 text-base">
+            <span className="rounded-lg bg-muted px-3 py-1 font-semibold text-base">
               {part}
             </span>
           </li>

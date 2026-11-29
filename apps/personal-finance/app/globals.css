@@ -1,4 +1,4 @@
 @import "@repo/ui/styles/globals.css";
-
-/* The default theme until Hector picks a look from the style tiles (the plan's U8 and U9).
-   Its theme file then joins this import list, and <html> gets its data-theme. */
+/* The Stickers theme; data-theme="personal-finance" on <html> turns it on. Its own pieces
+   (fields of colour, raised pieces, stickers, display type) are data attributes it styles. */
+@import "@repo/ui/styles/themes/personal-finance.css";

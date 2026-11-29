@@ -1,0 +1,491 @@
+/* ==========================================================================
+   PERSONAL FINANCE THEME (personal-finance): Stickers
+   From the "Personal Finance" design system (Stickers; private, so its link is in Hector's
+   tracker). Chunky flat stickers with a cream edge, stuck onto big fields of colour, with hard
+   ink shadows. Hex values are the system's own (its tokens.json), kept exact.
+
+   Opt in: @import "@repo/ui/styles/themes/personal-finance.css" and
+   data-theme="personal-finance" on <html>. Fonts: Nunito as --font-sans, Baloo 2 (800) as
+   --font-heading. The site is light only and renders no ThemeProvider, so the dark blocks
+   repeat the light values for the theme test and never apply.
+
+   Like community-game-library.css, it also restyles the shared components the site uses by
+   data-slot (buttons, inputs, toggles, the switch, the popover and the chart), unlayered, so
+   their own utilities can't undo it. A Button's variant carries no data attribute, so the
+   outline one is matched by one of its classes ([class~="bg-background"]); re-check it after a
+   shadcn update of button.tsx.
+
+   Its own colours, outside the contract, are --pf-* custom properties. An app reaches them
+   only through attributes this file styles, never a class:
+   - data-field="mint|gold|deep|green|sage|kraft|ink": a field of colour, with the text colour
+     that reads on it. Inside one, --pf-tone is its confetti shade and --pf-drop the colour of
+     a hard shadow (ink, or black on ink).
+   - data-raised, data-raised="lg": the hard shadow, 4px 5px (7px 8px for a whole page). A
+     raised link or button sinks into its shadow while pressed.
+   - data-sticker="left|right": a sticker's ink drop and its 6 degree tilt.
+   - data-lean="left|right": an amount label's 2 degree tilt.
+   - data-pill: the step pill, ink (cream on an ink field).
+   - data-type="<style>": the design system's display type styles, below.
+   - data-mark="tone|shine": a confetti mark's colour.
+   ========================================================================== */
+
+[data-theme="personal-finance"] {
+  --pf-paper: #f5efe3;
+  --pf-cream: #fffdf8;
+  --pf-well: #fff8e8;
+  --pf-ink: #22302b;
+  --pf-ink-soft: #3b4a44;
+  --pf-black: #000000;
+  --pf-green: #1e6b57;
+  --pf-green-deep: #134537;
+  --pf-green-light: #2c8a70;
+  --pf-gold: #c99a2e;
+  --pf-gold-deep: #a67c1f;
+  --pf-gold-light: #ddb24a;
+  --pf-kraft: #e6d3a8;
+  --pf-kraft-deep: #cdb987;
+  --pf-sage: #4f6e64;
+  --pf-sage-light: #6e8f84;
+  --pf-mint: #dcebe5;
+  --pf-mint-deep: #b4d0c5;
+  --pf-glass: #eef5f2;
+  --pf-line: #e2d6bd;
+  --pf-drop: var(--pf-ink);
+
+  /* The contract, as the design system's building.md maps it. There is no red: a wrong value
+     is a sentence and a dashed border, so destructive is ink. */
+  --background: #f5efe3; /* paper */
+  --foreground: #22302b; /* ink */
+  --card: #fffdf8; /* cream */
+  --card-foreground: #22302b;
+  --popover: #fffdf8;
+  --popover-foreground: #22302b;
+  --primary: #1e6b57; /* green */
+  --primary-foreground: #fffdf8;
+  --secondary: #e6d3a8; /* kraft */
+  --secondary-foreground: #22302b;
+  --muted: #fff8e8; /* well */
+  --muted-foreground: #3b4a44; /* ink-soft */
+  --accent: #c99a2e; /* gold */
+  --accent-foreground: #22302b;
+  --destructive: #22302b;
+  --border: #e2d6bd; /* line */
+  --input: #22302b;
+  --ring: #22302b;
+  --chart-1: #1e6b57;
+  --chart-2: #c99a2e;
+  --chart-3: #22302b;
+  --chart-4: #6e8f84;
+  --chart-5: #e6d3a8;
+  --chart-foreground: #fffdf8;
+  --radius: 1rem;
+}
+
+[data-theme="personal-finance"].dark,
+.dark [data-theme="personal-finance"] {
+  --background: #f5efe3;
+  --foreground: #22302b;
+  --card: #fffdf8;
+  --card-foreground: #22302b;
+  --popover: #fffdf8;
+  --popover-foreground: #22302b;
+  --primary: #1e6b57;
+  --primary-foreground: #fffdf8;
+  --secondary: #e6d3a8;
+  --secondary-foreground: #22302b;
+  --muted: #fff8e8;
+  --muted-foreground: #3b4a44;
+  --accent: #c99a2e;
+  --accent-foreground: #22302b;
+  --destructive: #22302b;
+  --border: #e2d6bd;
+  --input: #22302b;
+  --ring: #22302b;
+  --chart-1: #1e6b57;
+  --chart-2: #c99a2e;
+  --chart-3: #22302b;
+  --chart-4: #6e8f84;
+  --chart-5: #e6d3a8;
+  --chart-foreground: #fffdf8;
+  --radius: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Fields of colour: data-field
+   -------------------------------------------------------------------------- */
+
+[data-theme="personal-finance"] [data-field] {
+  --pf-drop: var(--pf-ink);
+}
+[data-theme="personal-finance"] [data-field="mint"] {
+  --pf-tone: var(--pf-mint-deep);
+  background-color: var(--pf-mint);
+  color: var(--pf-ink);
+}
+[data-theme="personal-finance"] [data-field="gold"] {
+  --pf-tone: var(--pf-gold-deep);
+  background-color: var(--pf-gold);
+  color: var(--pf-ink);
+}
+[data-theme="personal-finance"] [data-field="kraft"] {
+  --pf-tone: var(--pf-kraft-deep);
+  background-color: var(--pf-kraft);
+  color: var(--pf-ink);
+}
+[data-theme="personal-finance"] [data-field="green"] {
+  --pf-tone: var(--pf-green-deep);
+  background-color: var(--pf-green);
+  color: var(--pf-cream);
+}
+[data-theme="personal-finance"] [data-field="deep"] {
+  --pf-tone: var(--pf-green);
+  background-color: var(--pf-green-deep);
+  color: var(--pf-cream);
+}
+[data-theme="personal-finance"] [data-field="sage"] {
+  --pf-tone: var(--pf-sage-light);
+  background-color: var(--pf-sage);
+  color: var(--pf-cream);
+}
+[data-theme="personal-finance"] [data-field="ink"] {
+  --pf-tone: var(--pf-sage);
+  --pf-drop: var(--pf-black);
+  background-color: var(--pf-ink);
+  color: var(--pf-cream);
+}
+
+/* Confetti on a band: marks in the field's darker tone, and cream sparkles. */
+[data-theme="personal-finance"] [data-mark="tone"] {
+  fill: var(--pf-tone, var(--pf-kraft-deep));
+}
+[data-theme="personal-finance"] [data-mark="shine"] {
+  fill: var(--pf-cream);
+  opacity: 0.6;
+}
+
+/* --------------------------------------------------------------------------
+   Raised pieces, stickers and labels
+   -------------------------------------------------------------------------- */
+
+[data-theme="personal-finance"] [data-raised] {
+  box-shadow: 4px 5px 0 var(--pf-drop);
+}
+/* An ink piece's own shadow is black: --pf-drop is set on it, so it reaches itself too. */
+[data-theme="personal-finance"] [data-raised="lg"] {
+  box-shadow: 7px 8px 0 var(--pf-drop);
+}
+[data-theme="personal-finance"] :is(a, button)[data-raised]:active {
+  translate: 4px 5px;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="personal-finance"] :is(a, button)[data-raised] {
+    transition:
+      translate 60ms ease-out,
+      box-shadow 60ms ease-out;
+  }
+}
+
+/* A sticker: the art carries its 7px cream edge; the ink drop and the tilt are here, the drop
+   on the wrapper and the tilt on the art, so the shadow always falls the same way. */
+[data-theme="personal-finance"] [data-sticker] {
+  filter: drop-shadow(5px 6px 0 var(--pf-drop));
+}
+[data-theme="personal-finance"] [data-sticker="left"] > svg {
+  rotate: -6deg;
+}
+[data-theme="personal-finance"] [data-sticker="right"] > svg {
+  rotate: 6deg;
+}
+
+[data-theme="personal-finance"] [data-lean="left"] {
+  rotate: -2deg;
+}
+[data-theme="personal-finance"] [data-lean="right"] {
+  rotate: 2deg;
+}
+
+[data-theme="personal-finance"] [data-pill] {
+  background-color: var(--pf-ink);
+  color: var(--pf-cream);
+}
+[data-theme="personal-finance"] [data-field="ink"] [data-pill] {
+  background-color: var(--pf-cream);
+  color: var(--pf-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Display type: data-type, the design system's Display group
+   -------------------------------------------------------------------------- */
+
+[data-theme="personal-finance"] [data-type] {
+  font-family: var(--font-heading, var(--font-sans, system-ui), sans-serif);
+  font-weight: 800;
+  text-wrap: balance;
+}
+[data-theme="personal-finance"] [data-type="site-title"] {
+  font-size: 2.875rem;
+  line-height: 0.95;
+}
+[data-theme="personal-finance"] [data-type="page-title"] {
+  font-size: 2.625rem;
+  line-height: 1;
+}
+[data-theme="personal-finance"] [data-type="page-title-sm"] {
+  font-size: 2.125rem;
+  line-height: 1;
+}
+[data-theme="personal-finance"] [data-type="section-title"] {
+  font-size: 1.625rem;
+  line-height: 1;
+}
+[data-theme="personal-finance"] [data-type="tile-title"] {
+  font-size: 1.4375rem;
+  line-height: 1.05;
+}
+/* Start here's name, on its ink tile. */
+[data-theme="personal-finance"] [data-type="start-title"] {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--pf-gold-light);
+}
+[data-theme="personal-finance"] [data-type="amount-hero"] {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+[data-theme="personal-finance"] [data-type="amount-lg"] {
+  font-size: 1.6875rem;
+  line-height: 1.1;
+}
+[data-theme="personal-finance"] [data-type="amount-md"] {
+  font-size: 1.3125rem;
+  line-height: 1.1;
+}
+
+/* --------------------------------------------------------------------------
+   Focus: a solid ink ring 3px out, cream on a dark field
+   -------------------------------------------------------------------------- */
+
+@layer base {
+  [data-theme="personal-finance"] :focus-visible {
+    outline: 4px solid var(--ring);
+    outline-offset: 3px;
+  }
+  [data-theme="personal-finance"]
+    :is(
+      [data-field="ink"],
+      [data-field="green"],
+      [data-field="deep"],
+      [data-field="sage"]
+    )
+    :focus-visible {
+    outline-color: var(--pf-cream);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Buttons and toggles: pills with the hard shadow, sinking in while pressed
+   -------------------------------------------------------------------------- */
+
+[data-theme="personal-finance"]
+  :is(
+    [data-slot="button"],
+    .group\/button,
+    [data-slot="toggle"],
+    [data-slot="toggle-group-item"]
+  ) {
+  min-height: 3rem;
+  padding-inline: 1.25rem;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  font-weight: 800;
+  box-shadow: 4px 5px 0 var(--pf-drop);
+}
+
+/* Outline buttons and choice toggles: cream with an ink edge. */
+[data-theme="personal-finance"]
+  :is(
+    :is([data-slot="button"], .group\/button)[class~="bg-background"],
+    [data-slot="toggle"],
+    [data-slot="toggle-group-item"]
+  ) {
+  border-color: var(--pf-ink);
+  background-color: var(--pf-cream);
+  color: var(--pf-ink);
+}
+
+/* Picked: green, sunk into its shadow. Any of them sinks while it's being pressed. */
+[data-theme="personal-finance"]
+  :is(
+    [data-slot="button"],
+    .group\/button,
+    [data-slot="toggle"],
+    [data-slot="toggle-group-item"]
+  )[aria-pressed="true"] {
+  border-color: var(--pf-ink);
+  background-color: var(--pf-green);
+  color: var(--pf-cream);
+}
+[data-theme="personal-finance"]
+  :is(
+    [data-slot="button"],
+    .group\/button,
+    [data-slot="toggle"],
+    [data-slot="toggle-group-item"]
+  ):is([aria-pressed="true"], :active) {
+  translate: 4px 5px;
+  box-shadow: none;
+}
+
+[data-theme="personal-finance"]
+  :is(
+    button:disabled,
+    [data-slot="button"][data-disabled],
+    .group\/button[data-disabled]
+  ) {
+  border-color: transparent;
+  background-color: var(--pf-kraft);
+  color: var(--pf-ink-soft);
+  opacity: 1;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="personal-finance"]
+    :is(
+      [data-slot="button"],
+      .group\/button,
+      [data-slot="toggle"],
+      [data-slot="toggle-group-item"]
+    ) {
+    transition:
+      translate 60ms ease-out,
+      box-shadow 60ms ease-out;
+  }
+}
+
+/* Choices in a group stand apart, each its own pill. */
+[data-theme="personal-finance"] [data-slot="toggle-group"] {
+  gap: 0.875rem;
+}
+
+[data-theme="personal-finance"]
+  :is(
+    [data-slot="button"],
+    .group\/button,
+    [data-slot="toggle"],
+    [data-slot="toggle-group-item"]
+  ):focus-visible {
+  outline: 4px solid var(--ring);
+  outline-offset: 3px;
+  box-shadow: 4px 5px 0 var(--pf-drop);
+}
+
+/* --------------------------------------------------------------------------
+   Fields: cream, a 3px ink edge, 48px, 18px bold text
+   -------------------------------------------------------------------------- */
+
+[data-theme="personal-finance"] [data-slot="input"] {
+  height: 3rem;
+  padding-inline: 1rem;
+  border: 3px solid var(--pf-ink);
+  border-radius: 1rem;
+  background-color: var(--pf-cream);
+  color: var(--pf-ink);
+  font-size: 1.125rem;
+  font-weight: 800;
+  box-shadow: none;
+}
+/* In use: a gold band inside the ink ring. */
+[data-theme="personal-finance"] [data-slot="input"]:focus-visible {
+  border-color: var(--pf-ink);
+  outline: 4px solid var(--ring);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--pf-gold);
+}
+/* Wrong: a dashed edge. The words that say how to fix it are the page's. */
+[data-theme="personal-finance"] [data-slot="input"][aria-invalid="true"] {
+  border-style: dashed;
+  border-color: var(--pf-ink);
+}
+
+/* --------------------------------------------------------------------------
+   The switch: an ink-edged pill, green when on
+   -------------------------------------------------------------------------- */
+
+[data-theme="personal-finance"] [data-slot="switch"] {
+  width: 3.25rem;
+  height: 2rem;
+  padding-inline: 0.1875rem;
+  border: 3px solid var(--pf-ink);
+  background-color: var(--pf-cream);
+  box-shadow: 4px 5px 0 var(--pf-drop);
+}
+[data-theme="personal-finance"] [data-slot="switch"][data-checked] {
+  background-color: var(--pf-green);
+}
+[data-theme="personal-finance"] [data-slot="switch-thumb"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: var(--pf-ink);
+}
+[data-theme="personal-finance"] [data-slot="switch-thumb"][data-checked] {
+  translate: 1.25rem 0;
+  background-color: var(--pf-cream);
+}
+
+/* --------------------------------------------------------------------------
+   A word's definition: a cream card with an ink edge, floating over the page
+   -------------------------------------------------------------------------- */
+
+[data-theme="personal-finance"] [data-slot="popover-content"] {
+  gap: 0.375rem;
+  padding: 1rem 1.125rem;
+  border: 3px solid var(--pf-ink);
+  border-radius: 1.4rem;
+  background-color: var(--pf-cream);
+  color: var(--pf-ink);
+  box-shadow: 4px 5px 0 var(--pf-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Charts: bold ink labels, line-coloured gridlines
+   -------------------------------------------------------------------------- */
+
+[data-theme="personal-finance"]
+  [data-slot="chart"]
+  .recharts-cartesian-axis-tick
+  text {
+  fill: var(--pf-ink);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+[data-theme="personal-finance"]
+  [data-slot="chart"]
+  .recharts-cartesian-grid
+  line {
+  stroke: var(--pf-line);
+  stroke-width: 2px;
+}
+[data-theme="personal-finance"] [data-slot="chart"] .recharts-legend-wrapper {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   The page: data-sheet. Cream edge to edge on a phone; from 768px a raised sheet on paper
+   -------------------------------------------------------------------------- */
+
+[data-theme="personal-finance"] [data-sheet] {
+  background-color: var(--pf-cream);
+}
+@media (width >= 48rem) {
+  [data-theme="personal-finance"] [data-sheet] {
+    margin-block: 2rem;
+    overflow: hidden;
+    border-radius: 2.5rem;
+    box-shadow: 7px 8px 0 var(--pf-ink);
+  }
+}

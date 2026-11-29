@@ -7,4 +7,4 @@ export const SITE_URL = "https://finance.hectorfgonzalez.com";
 
 // Part of every preview's file name. Raise it whenever the preview card's template or the site's
 // name changes, since some messaging apps cache a preview by its address (KTD5).
-export const PREVIEW_VERSION = 1;
+export const PREVIEW_VERSION = 2;

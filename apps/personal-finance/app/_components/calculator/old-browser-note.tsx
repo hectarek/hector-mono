@@ -14,7 +14,7 @@ export function OldBrowserNote() {
   );
   if (running) return null;
   return (
-    <p className="rounded-lg border bg-muted px-4 py-3 text-base">
+    <p data-raised className="rounded-xl bg-secondary px-4.5 py-4 text-base">
       These numbers are an example. They change as you type once the page has
       loaded, in a newer browser.
     </p>
