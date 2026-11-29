@@ -1,9 +1,9 @@
-import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Baloo_2, Nunito } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { PageTitle } from "./_components/page-title";
+import { SiteAnalytics } from "./_components/site-analytics";
 import { SiteFooter } from "./_components/site-footer";
 import { SiteHeader } from "./_components/site-header";
 
@@ -63,7 +63,7 @@ export default function RootLayout({
         </main>
         <SiteFooter />
         {/* Vercel serves the script, and turbo.json passes VERCEL_ENV to the build (KTD14). */}
-        {process.env["VERCEL_ENV"] && <Analytics />}
+        {process.env["VERCEL_ENV"] && <SiteAnalytics />}
       </body>
     </html>
   );
