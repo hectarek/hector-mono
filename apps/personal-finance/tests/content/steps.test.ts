@@ -10,7 +10,8 @@ describe("the walkthrough's steps", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
     // A link that starts with a digit, "100-dollars-for-two-years", answered 404 under next
     // start though it was prerendered with a 200 (docs/solutions, 2026-11-29).
-    for (const slug of slugs) expect(slug).toMatch(/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/);
+    for (const slug of slugs)
+      expect(slug).toMatch(/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/);
   });
 
   it("keeps every step to a title and at most three things on screen", () => {

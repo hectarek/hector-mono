@@ -22,6 +22,7 @@ import {
 } from "@/src/finance/assumptions";
 import { checkField } from "@/src/finance/parse";
 import {
+  averageMonth,
   describeBreakEven,
   describeRentOrBuy,
   rentOrBuy,
@@ -126,13 +127,10 @@ export function RentOrBuyCalculator() {
       side: stay > 20 ? ("left" as const) : ("right" as const),
     },
   ];
-  const rows = result.stays.map((each) => ({
-    label: String(each.years),
-    values: [
-      each.rent.total / (each.years * 12),
-      each.buy.total / (each.years * 12),
-    ],
-  }));
+  const rows = result.stays.map((each) => {
+    const month = averageMonth(each);
+    return { label: String(each.years), values: [month.rent, month.buy] };
+  });
 
   async function share() {
     const hash = toHash(form);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { mortgage } from "@/src/finance/mortgage";
 import {
-  costsLessFrom,
+  cheaperToBuy,
   describeBreakEven,
   describeRentOrBuy,
   type RentOrBuyInput,
@@ -137,7 +137,7 @@ describe("rent or buy, against NerdWallet's own example", () => {
 
   it("counts only the deductions above the standard one when there are no others", () => {
     expect(dollars(at(NERDWALLET, 4).buy.taxSavings)).toBe(11_558);
-    expect(rentOrBuy(NERDWALLET).buyingCostsLessFrom).toBeNull();
+    expect(rentOrBuy(NERDWALLET).buyingCostsLess).toEqual([]);
   });
 
   it("taxes the gain on the home, not the cash back", () => {
@@ -238,7 +238,30 @@ describe("rent or buy's money back", () => {
   });
 });
 
-describe("costsLessFrom", () => {
+describe("which stays buying costs less for", () => {
+  it("names a middle range when renting catches up again, and agrees with the headline", () => {
+    // From the review: a 4% loan and an 8% return. Buying costs less for stays of 7 to 20
+    // years; past 20, the tax on the gain and the return on renting's money catch up.
+    const result = rentOrBuy({
+      ...PAGE,
+      home: { ...PAGE.home, rate: 0.04 },
+      investReturn: 0.08,
+    });
+    expect(result.buyingCostsLess).toEqual([{ from: 7, to: 20 }]);
+    expect(describeRentOrBuy(result)).toStartWith("Buying costs");
+    expect(describeBreakEven(result)).toBe(
+      "Buying costs less only if you stay 7 to 20 years.",
+    );
+  });
+
+  it("says buying costs less however long you stay when it's lower at every stay", () => {
+    const result = rentOrBuy({ ...PAGE, rent: 6_000 });
+    expect(result.buyingCostsLess).toEqual([{ from: 1, to: 30 }]);
+    expect(describeBreakEven(result)).toBe(
+      "Buying costs less however long you stay.",
+    );
+  });
+
   const totals = (pairs: readonly [number, number][]) =>
     pairs.map(([rent, buy], index) => ({
       years: index + 1,
@@ -246,40 +269,70 @@ describe("costsLessFrom", () => {
       buy: { total: buy },
     }));
 
-  it("is 1 when buying costs less at every stay", () => {
-    expect(
-      costsLessFrom(
-        totals([
-          [10, 5],
-          [20, 9],
-          [30, 12],
-        ]),
-      ),
-    ).toBe(1);
+  it("lists every run, and ends with the one that lasts", () => {
+    const runs = cheaperToBuy(
+      totals([
+        [10, 9],
+        [20, 21],
+        [30, 31],
+        [40, 39],
+        [50, 45],
+      ]),
+    );
+    expect(runs).toEqual([
+      { from: 1, to: 1 },
+      { from: 4, to: 5 },
+    ]);
   });
 
-  it("is the later crossing when the totals cross twice", () => {
+  it("compares the totals in whole dollars, as the page shows them", () => {
     expect(
-      costsLessFrom(
+      cheaperToBuy(
         totals([
-          [10, 9],
-          [20, 21],
-          [30, 31],
-          [40, 39],
-          [50, 45],
+          [10.2, 9.9],
+          [20, 19],
         ]),
       ),
-    ).toBe(4);
+    ).toEqual([{ from: 2, to: 2 }]);
   });
 
-  it("is null when buying doesn't cost less at the longest stay", () => {
+  it("words each kind of run", () => {
+    const sentence = (runs: { from: number; to: number }[]) =>
+      describeBreakEven({ ...rentOrBuy(PAGE), buyingCostsLess: runs });
+    expect(sentence([])).toBe(
+      "Buying doesn't cost less for any stay up to 30 years.",
+    );
+    expect(sentence([{ from: 11, to: 30 }])).toBe(
+      "Buying costs less if you stay 11 years or longer.",
+    );
+    expect(sentence([{ from: 1, to: 5 }])).toBe(
+      "Buying costs less only if you stay 5 years or less.",
+    );
+    expect(sentence([{ from: 3, to: 3 }])).toBe(
+      "Buying costs less only if you stay exactly 3 years.",
+    );
     expect(
-      costsLessFrom(
-        totals([
-          [10, 9],
-          [20, 20],
-        ]),
-      ),
-    ).toBeNull();
+      sentence([
+        { from: 1, to: 2 },
+        { from: 6, to: 9 },
+        { from: 15, to: 30 },
+      ]),
+    ).toBe(
+      "Buying costs less if you stay 2 years or less, 6 to 9 years or 15 years or longer.",
+    );
+  });
+
+  it("says the two cost the same when their totals round to the same dollar", () => {
+    const result = rentOrBuy(PAGE);
+    const even = {
+      ...result,
+      chosen: {
+        ...result.chosen,
+        buy: { ...result.chosen.buy, total: result.chosen.rent.total + 0.2 },
+      },
+    };
+    expect(describeRentOrBuy(even)).toBe(
+      "Over 7 years, renting and buying cost about the same.",
+    );
   });
 });

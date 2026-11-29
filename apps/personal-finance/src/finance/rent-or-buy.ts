@@ -74,12 +74,15 @@ export type Stay = {
   buy: PathCost;
 };
 
+// A run of stays, in years, such as 7 to 20.
+export type StayRange = { from: number; to: number };
+
 export type RentOrBuy = {
   // Every stay from 1 to 30 years, for the chart.
   stays: Stay[];
   chosen: Stay;
-  // The shortest stay from which buying's total stays below renting's through 30 years.
-  buyingCostsLessFrom: number | null;
+  // Every run of stays for which buying's total is below renting's, shortest stays first.
+  buyingCostsLess: StayRange[];
 };
 
 const sum = (values: readonly number[]) =>
@@ -204,7 +207,7 @@ export function rentOrBuy(input: RentOrBuyInput): RentOrBuy {
 
   const chosen = stays[Math.min(Math.max(input.stay, 1), LONGEST_STAY) - 1];
   if (!chosen) throw new Error(`No stay of ${input.stay} years`);
-  return { stays, chosen, buyingCostsLessFrom: costsLessFrom(stays) };
+  return { stays, chosen, buyingCostsLess: cheaperToBuy(stays) };
 }
 
 type Totals = {
@@ -213,17 +216,18 @@ type Totals = {
   buy: { total: number };
 };
 
-// The shortest stay from which buying's total stays below renting's for every longer stay
-// listed, or null when it isn't below at the longest. When the totals cross twice, that's the
-// later crossing (KTD10, rule 5).
-export function costsLessFrom(stays: readonly Totals[]): number | null {
-  let from: number | null = null;
-  for (let index = stays.length - 1; index >= 0; index--) {
-    const stay = stays[index];
-    if (!stay || stay.buy.total >= stay.rent.total) break;
-    from = stay.years;
+// Every run of stays for which buying's total, in whole dollars as shown, is below renting's
+// (KTD10, rule 5). The totals can cross back: past the tax-free part of a home's gain, or with a
+// high return, renting can catch up again, so buying may cost less only for a middle range.
+export function cheaperToBuy(stays: readonly Totals[]): StayRange[] {
+  const runs: StayRange[] = [];
+  for (const stay of stays) {
+    if (Math.round(stay.buy.total) >= Math.round(stay.rent.total)) continue;
+    const last = runs.at(-1);
+    if (last && last.to === stay.years - 1) last.to = stay.years;
+    else runs.push({ from: stay.years, to: stay.years });
   }
-  return from;
+  return runs;
 }
 
 // The headline (R14): which path costs less over the stay, by how much, and how much a month.
@@ -237,12 +241,36 @@ export function describeRentOrBuy(result: RentOrBuy): string {
   return `${gap > 0 ? "Buying" : "Renting"} costs ${formatDollars(Math.abs(gap))} less over ${over}, about ${formatDollars(Math.abs(gap) / (chosen.years * 12))} a month.`;
 }
 
-// The stay from which buying costs less, the chart's other mark.
+// "7 to 20 years", "11 years or longer", "5 years or less", "exactly 3 years".
+function describeRange({ from, to }: StayRange): string {
+  if (to === LONGEST_STAY) return `${formatYears(from)} or longer`;
+  if (from === to) return `exactly ${formatYears(from)}`;
+  if (from === 1) return `${formatYears(to)} or less`;
+  return `${from} to ${to} years`;
+}
+
+// Which stays buying costs less for, said under the headline and announced with it.
 export function describeBreakEven(result: RentOrBuy): string {
-  const from = result.buyingCostsLessFrom;
-  if (from === null) {
+  const runs = result.buyingCostsLess;
+  if (runs.length === 0) {
     return `Buying doesn't cost less for any stay up to ${LONGEST_STAY} years.`;
   }
-  if (from === 1) return "Buying costs less however long you stay.";
-  return `Buying costs less if you stay ${from} years or longer.`;
+  const [first] = runs;
+  if (runs.length === 1 && first?.from === 1 && first.to === LONGEST_STAY) {
+    return "Buying costs less however long you stay.";
+  }
+  const parts = runs.map(describeRange);
+  const listed =
+    parts.length === 1
+      ? (parts[0] ?? "")
+      : `${parts.slice(0, -1).join(", ")} or ${parts.at(-1) ?? ""}`;
+  const only = runs.at(-1)?.to === LONGEST_STAY ? "" : "only ";
+  return `Buying costs less ${only}if you stay ${listed}.`;
+}
+
+// The average month of a stay, each path's total over its months: the chart's points and the
+// rows of its table, from one place so the two can't disagree.
+export function averageMonth(stay: Stay): { rent: number; buy: number } {
+  const months = stay.years * 12;
+  return { rent: stay.rent.total / months, buy: stay.buy.total / months };
 }

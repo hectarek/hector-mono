@@ -49,10 +49,12 @@ describe("the rent-or-buy form", () => {
     }
   });
 
-  it("takes a deposit in whole months of rent", () => {
-    expect(readForm(withText({ deposit: "1.5" }))).toEqual({
+  it("takes a deposit in months of rent, parts of a month included", () => {
+    const reading = readForm(withText({ deposit: "1.5" }));
+    expect(reading.ok && reading.input.depositMonths).toBe(1.5);
+    expect(readForm(withText({ deposit: "13" }))).toEqual({
       ok: false,
-      problem: "Enter a security deposit from 0 to 12, in whole months",
+      problem: "Enter a security deposit from 0 to 12 months",
       field: "deposit",
     });
   });

@@ -5,6 +5,7 @@ import {
   formatYears,
 } from "@/src/finance/format";
 import {
+  averageMonth,
   describeBreakEven,
   type PathCost,
   type RentOrBuy,
@@ -154,13 +155,13 @@ export function RentOrBuyResults({ result }: { result: RentOrBuy }) {
               { key: "rent", label: "Renting" },
               { key: "buy", label: "Buying" },
             ]}
-            rows={result.stays.map((stay) => ({
-              label: formatYears(stay.years),
-              values: [
-                stay.rent.total / (stay.years * 12),
-                stay.buy.total / (stay.years * 12),
-              ],
-            }))}
+            rows={result.stays.map((stay) => {
+              const month = averageMonth(stay);
+              return {
+                label: formatYears(stay.years),
+                values: [month.rent, month.buy],
+              };
+            })}
           />
         </details>
       </section>

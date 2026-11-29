@@ -137,4 +137,16 @@ describe("checkField", () => {
       problem: "Enter how many years from 0 to 80, in whole years",
     });
   });
+
+  it("takes months from 0 to 12, parts of a month included", () => {
+    const deposit: FieldRule = { unit: "months", noun: "a security deposit" };
+    expect(checkField(deposit, "1.5", PURPOSE)).toEqual({
+      ok: true,
+      value: 1.5,
+    });
+    expect(checkField(deposit, "13", PURPOSE)).toEqual({
+      ok: false,
+      problem: "Enter a security deposit from 0 to 12 months",
+    });
+  });
 });
