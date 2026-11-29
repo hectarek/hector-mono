@@ -484,8 +484,38 @@
 @media (width >= 48rem) {
   [data-theme="personal-finance"] [data-sheet] {
     margin-block: 2rem;
-    overflow: hidden;
+    /* clip, not hidden: hidden makes the sheet a scroll container, and a sticky calculator
+       panel inside it would then stick to the sheet, which never scrolls. */
+    overflow: clip;
     border-radius: 2.5rem;
     box-shadow: 7px 8px 0 var(--pf-ink);
   }
+}
+
+/* --------------------------------------------------------------------------
+   Sliders: a fat kraft track filling green, and a cream thumb with an ink edge and the hard
+   shadow. The row is 44px tall, so the whole track is easy to hit with a thumb.
+   -------------------------------------------------------------------------- */
+
+[data-theme="personal-finance"] [data-slot="slider"] {
+  padding-block: 0.875rem;
+}
+[data-theme="personal-finance"] [data-slot="slider-track"] {
+  height: 1rem;
+  border-radius: 999px;
+  background-color: var(--pf-kraft-deep);
+}
+[data-theme="personal-finance"] [data-slot="slider-range"] {
+  background-color: var(--pf-green);
+}
+[data-theme="personal-finance"] [data-slot="slider-thumb"] {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 3px solid var(--pf-ink);
+  background-color: var(--pf-cream);
+  box-shadow: 3px 4px 0 var(--pf-ink);
+}
+[data-theme="personal-finance"] [data-slot="slider-thumb"]:has(:focus-visible) {
+  outline: 4px solid var(--ring);
+  outline-offset: 3px;
 }

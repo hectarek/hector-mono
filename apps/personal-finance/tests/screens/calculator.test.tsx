@@ -150,6 +150,38 @@ describe("the growth calculator", () => {
     );
   });
 
+  it("puts the answer before the fields, so it stays in view while they change (R27)", () => {
+    render(<GrowthCalculator />);
+    const answer = liveRegion();
+    const deposit = screen.getByLabelText("Deposit");
+    // The answer comes first in the page's order, in the panel that stays in view.
+    expect(
+      answer.compareDocumentPosition(deposit) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    const panel = answer.closest(".sticky");
+    expect(panel).not.toBeNull();
+    expect(panel?.contains(deposit)).toBe(false);
+  });
+
+  it("moves the deposit with its slider, and the answer follows", async () => {
+    render(<GrowthCalculator />);
+    // Base UI keeps a thumb hidden until it has measured the track, which happy-dom never lays
+    // out, so the range input is found by its name rather than through the accessibility tree.
+    const slider = document.querySelector<HTMLInputElement>(
+      'input[type="range"][aria-label="Slide to set deposit"]',
+    );
+    if (!slider) throw new Error("No deposit slider");
+    expect(slider.getAttribute("aria-valuetext")).toBe("$200");
+    fireEvent.keyDown(slider, { key: "ArrowRight" });
+    expect((screen.getByLabelText("Deposit") as HTMLInputElement).value).toBe(
+      "225",
+    );
+    await waitFor(() =>
+      expect(liveRegion().textContent).toContain("Putting in $225 a month"),
+    );
+  });
+
   it("keeps every focus stop out of the chart", () => {
     // happy-dom lays nothing out, so recharts would measure 0 by 0 and draw nothing: give the
     // chart a phone's width.
