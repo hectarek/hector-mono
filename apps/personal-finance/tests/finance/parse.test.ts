@@ -27,6 +27,21 @@ describe("parseField", () => {
     expect(parseField(text, "percent")).toEqual({ kind: "missing" });
   });
 
+  it.each(["150,75", "1,50", "12,3456", ",500", "1,500,00"])(
+    "reads %p in a dollar or years field as a misplaced comma, not a number",
+    (text) => {
+      expect(parseField(text, "dollars")).toEqual({ kind: "misplaced-comma" });
+      expect(parseField(text, "years")).toEqual({ kind: "misplaced-comma" });
+    },
+  );
+
+  it.each([
+    ["1,500", 1500],
+    ["$1,234,567.50", 1_234_567.5],
+  ])("reads US thousands grouping %p as %p", (text, value) => {
+    expect(parseField(text, "dollars")).toEqual({ kind: "number", value });
+  });
+
   it.each(["abc", "1e3", "0x10"])("reads %p as invalid", (text) => {
     expect(parseField(text, "dollars")).toEqual({ kind: "invalid" });
     expect(parseField(text, "percent")).toEqual({ kind: "invalid" });
@@ -89,6 +104,14 @@ describe("checkField", () => {
     expect(checkField(deposit, "$100,000,001", PURPOSE)).toEqual({
       ok: false,
       problem: "Enter a deposit from $0 to $100,000,000",
+    });
+  });
+
+  it("names the fix for a comma that isn't between thousands", () => {
+    expect(checkField(deposit, "150,75", PURPOSE)).toEqual({
+      ok: false,
+      problem:
+        "Enter a deposit with commas only between thousands, and a period for cents, to see what it grows to",
     });
   });
 

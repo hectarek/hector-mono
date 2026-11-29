@@ -8,7 +8,7 @@ The math is plain TypeScript in `src/finance/`, with no React. It stays unrounde
 
 One parser serves every field. It drops dollar signs, percent signs and spaces, and then a comma means one of two things, depending on the field:
 
-- In a dollar field (and a years field), a comma separates thousands.
+- In a dollar field (and a years field), a comma separates thousands, US style: `1,500`, `$1,234,567.50`. A comma anywhere else, as in `150,75`, is a mistake the field names ("…with commas only between thousands, and a period for cents…"), never a number to guess at: read naively, `150,75` would be $15,075.
 - In a percent field, a comma is a decimal point. A phone set to a language that writes 6,5 shows only a comma on its decimal keypad, so the field never has to guess.
 
 Each row is a case in `tests/finance/parse.test.ts`:
@@ -17,6 +17,7 @@ Each row is a case in `tests/finance/parse.test.ts`:
 | ------- | -------------------- | ------------------------------------------------------ |
 | Dollars | `$350,000`           | 350000                                                 |
 | Dollars | `1,234`              | 1234                                                   |
+| Dollars | `150,75`             | a misplaced comma, with its message                    |
 | Percent | `6,5`                | 6.5                                                    |
 | Percent | `6.5%`               | 6.5                                                    |
 | Any     | (empty)              | missing, never 0                                       |
@@ -73,6 +74,44 @@ Inflation means a dollar buys less each year. "Today's dollars" shows a future a
 **Example 7: $1,000 a year for 30 years, at the start of each year, with 3% inflation.** What you put in, in today's dollars: `1,000 × (1 − 1.03^−30) / (1 − 1 / 1.03)` = **$20,188.45**, against $30,000 in dollars as they'll be.
 
 **Example 8: $100 a month for 10 years at 0%, with 3% inflation.** The total is `12,000 / 1.03^10` = **$8,929.13** in today's dollars, below the $10,376.24 put in. That's what inflation does to money that doesn't grow, and the sentence says so: "…less than the $10,376 you put in, because inflation makes each dollar buy less."
+
+## A mortgage (`mortgage.ts`)
+
+### The rule
+
+The standard monthly schedule (KTD9), worked in cents as a lender's schedule is:
+
+- The monthly principal and interest is `L × i × (1 + i)^n / ((1 + i)^n − 1)`, rounded to the cent, with `L` the loan, `i` the yearly rate over 12 and `n` the months. At 0% it's `L / n`.
+- Each month's interest is the balance times `i`, rounded to the cent. The rest of the payment pays down the loan, and the last payment pays off whatever is left.
+- PMI applies when the down payment, in whole cents, is under 20% of the price rounded to the cent. It costs its yearly rate times the original loan, over 12, a month. It's charged through the month whose payment first brings the balance to 78% of the price or below, and never past the loan's midpoint (month 180 of 360, month 90 of 180), per the [CFPB](https://www.consumerfinance.gov/ask-cfpb/how-and-when-can-i-cancel-my-private-mortgage-insurance-pmi-en-202/).
+- Tax and insurance are a year's amount over 12. HOA is monthly. With no loan (the whole price paid up front), the monthly cost is tax, insurance and HOA alone.
+- Every two weeks means half the monthly principal and interest, 26 times a year, each payment's interest at the yearly rate over 26. That's the same as one extra monthly payment a year. PMI, tax, insurance and HOA aren't part of that comparison.
+
+### Worked examples
+
+**Example 9: $300,000 at 6.5% over 30 years.** `i` = 0.065 / 12, so the payment is **$1,896.20** a month.
+
+**Example 10: $360,000 at 0% over 30 years.** `360,000 / 360` = exactly **$1,000** a month.
+
+**Example 11: when PMI ends, on a $300,000 home with PMI at 0.7%.**
+
+- 5% down at 6.5% over 30 years: the balance first reaches $234,000 (78%) with payment 135, so PMI is charged for **135 months**, 11 years and 3 months.
+- 0% down at 10% over 30 years: the balance wouldn't reach 78% until payment 198, so PMI stops at the midpoint, after **180 months**.
+- 10% down at 7% over 15 years: 78% comes with payment **38**, well before the midpoint at 90.
+
+**Example 12: where 20% falls.** On a $163,840.01 price, 20% is $32,768.002, which rounds to $32,768.00. So 20% typed as a percent needs no PMI, $32,768.00 typed in dollars needs none, and $32,767.99 does.
+
+**Example 13: the page's example.** A $350,000 home, 10% down ($35,000), at 7.21% over 30 years from January 2027, with tax at 0.9% of the price ($3,150 a year), insurance at $2,470 a year, PMI at 0.7% and closing costs at 3%.
+
+- The loan is $315,000, and its principal and interest is **$2,140.32** a month.
+- PMI is `315,000 × 0.007 / 12` = $183.75 a month, for 118 months (9 years and 10 months): $21,682.50 in all.
+- Tax is $262.50 and insurance $205.83 a month, so the first months cost **$2,792.40**, shown as $2,792. The parts are rounded by `allocateRounded`, so they add up to it.
+- The last payment is in December 2056, and the 360 months' interest comes to **$455,509.89**.
+- Over the 30 years: $315,000 + $455,509.89 interest + $21,682.50 PMI + $94,500 tax + $74,100 insurance = **$960,792.39**.
+- At closing: $35,000 down plus $10,500 in closing costs, **$45,500**.
+- Every two weeks: $1,070.16 a payment, paid off after 612 payments (23 years and 7 months) with **$115,799.38** less interest, 77 months sooner.
+
+**Example 14: the whole price up front.** A $300,000 home with $300,000 down: no loan, no principal, interest or PMI, and no payoff month. With tax at $2,700 a year, insurance at $2,470 and $100 a month HOA, the monthly cost is $530.83, shown as $531.
 
 ## Showing numbers (`format.ts`)
 
