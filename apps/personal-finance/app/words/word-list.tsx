@@ -4,7 +4,7 @@ import { ToggleGroup, ToggleGroupItem } from "@repo/ui/components/toggle-group";
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { TOPICS, type TopicSlug } from "@/src/content/topics";
-import { WORDS, type WordSlug, wordsInOrder } from "@/src/content/words";
+import { wordsInOrder } from "@/src/content/words";
 
 type Pick = TopicSlug | "all";
 
@@ -14,8 +14,6 @@ const ALL_WORDS = wordsInOrder();
 const TOPICS_WITH_WORDS = TOPICS.filter((topic) =>
   ALL_WORDS.some(({ entry }) => entry.topics.includes(topic.slug)),
 );
-
-const isWord = (slug: string): slug is WordSlug => Object.hasOwn(WORDS, slug);
 
 const isPick = (value: unknown): value is Pick =>
   value === "all" || TOPICS.some((topic) => topic.slug === value);
@@ -29,11 +27,12 @@ export function WordList() {
   useEffect(() => {
     const showLinkedWord = () => {
       const slug = decodeURIComponent(window.location.hash.slice(1));
-      if (!isWord(slug)) return;
+      const linked = ALL_WORDS.find((word) => word.slug === slug);
+      if (!linked) return;
       // The word is drawn before the scroll, since the browser's own jump found it hidden.
       flushSync(() =>
         setPicked((current) =>
-          current === "all" || WORDS[slug].topics.includes(current)
+          current === "all" || linked.entry.topics.includes(current)
             ? current
             : "all",
         ),
