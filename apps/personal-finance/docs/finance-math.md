@@ -150,12 +150,12 @@ Where this departs from NerdWallet's rules (the plan's KTD10, rule 6):
 - With other deductions at $0, this page's rule, buying's tax savings over 4 years are $11,558 instead of $26,376, and buying costs less at no stay up to 30 years.
 - At 10 years, buying's along-the-way cost is $533,781 here against NerdWallet's $529,461: 24 more months of PMI at $180, from the 78% rule. At 30 years, its money back is $1,319,972 here against $1,259,972: $60,000 less capital gains tax.
 
-**Example 16: the page's example.** The mortgage page's home (Example 13: $350,000, 10% down, 7.21% over 30 years, tax 0.9%, insurance $2,470, PMI 0.7%, no HOA, closing costs 3%) against $2,000 a month in rent, with NerdWallet's other defaults, other deductions at $0, and a 7-year stay. Worked independently of the site's code, to the cent:
+**Example 16: the page's example.** The mortgage page's home (Example 13: $350,000, 10% down, 7.21% over 30 years, tax 0.9%, insurance $2,470, PMI 0.7%, no HOA, closing costs 3%) against $2,000 a month in rent, with upkeep at 1% of the price a year (the low end of NerdWallet's rule of thumb), NerdWallet's other defaults, other deductions at $0, and a 7-year stay. Worked independently of the site's code, to the cent:
 
-- **1 year.** Renting: $2,000 up front, $24,180 along the way, $679.59 it could have earned, $2,000 back: **$24,859.59**. Buying: $45,500 up front ($35,000 down and $10,500 closing), $45,208.84 along the way (the first month is $3,767.40), $3,409.44 it could have earned, $2,125.48 tax savings (22% of $22,611.28 interest plus $3,150 tax, less $16,100), $39,192.56 back ($365,750 value, less $14,630 selling costs and $311,927.44 still owed): **$52,800.24**.
-- **7 years.** Renting **$186,277.04**, buying **$229,224.73**, in today's dollars: renting costs $42,948 less, about $511 a month.
-- **30 years.** Renting **$1,094,394.77**. Buying **$1,187,153.30**, with $98,764.03 of capital gains tax on the sale: the home is worth $1,310,861.35, so the gain over its price after selling costs is $908,426.90, and $658,426.90 of it is above the exclusion.
-- Buying costs less at no stay up to 30 years. It does from 13 years with other deductions at $16,100, and from 6 years with upkeep at 1% of the price.
+- **1 year.** Renting: $2,000 up front, $24,180 along the way, $679.59 it could have earned, $2,000 back: **$24,859.59**. Buying: $45,500 up front ($35,000 down and $10,500 closing), $38,208.84 along the way (the first month is $3,184.07), $3,243.05 it could have earned, $2,125.48 tax savings (22% of $22,611.28 interest plus $3,150 tax, less $16,100), $39,192.56 back ($365,750 value, less $14,630 selling costs and $311,927.44 still owed): **$45,633.85**.
+- **7 years.** Renting **$186,277.04**, buying **$175,512.85**, in today's dollars: buying costs $10,764 less, about $128 a month.
+- **30 years.** Renting **$1,094,394.77**. Buying **$871,379.90**, with $98,764.03 of capital gains tax on the sale: the home is worth $1,310,861.35, so the gain over its price after selling costs is $908,426.90, and $658,426.90 of it is above the exclusion.
+- Buying costs less for every stay from 6 years on. With other deductions at $16,100 it does from 4 years, and with NerdWallet's 3% upkeep at no stay up to 30 years.
 
 ## Showing numbers (`format.ts`)
 

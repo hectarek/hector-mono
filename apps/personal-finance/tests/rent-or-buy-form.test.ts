@@ -30,7 +30,7 @@ describe("the rent-or-buy form", () => {
         insuranceYearly: 2_470,
         closingRate: 0.03,
       },
-      maintenanceRate: 0.03,
+      maintenanceRate: 0.01,
       homeGrowth: 0.045,
       filing: "single",
       otherDeductions: 0,

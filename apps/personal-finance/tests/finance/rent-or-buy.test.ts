@@ -49,7 +49,8 @@ const ITEMIZING = {
   otherDeductions: STANDARD_DEDUCTION.single,
 };
 
-// Example 16: the page's example, the mortgage page's home against $2,000 a month in rent.
+// Example 16: the page's example, the mortgage page's home against $2,000 a month in rent, with
+// upkeep at 1% of the price.
 const PAGE: RentOrBuyInput = {
   ...NERDWALLET,
   rent: 2_000,
@@ -65,6 +66,7 @@ const PAGE: RentOrBuyInput = {
     pmiRate: 0.007,
     closingRate: 0.03,
   },
+  maintenanceRate: 0.01,
   stay: 7,
 };
 
@@ -156,28 +158,28 @@ describe("rent or buy, the page's example", () => {
     const one = at(PAGE, 1);
     expect(one.rent.total).toBeCloseTo(24_859.59, 2);
     expect(one.buy.upfront).toBe(45_500);
-    expect(one.buy.alongTheWay).toBeCloseTo(45_208.84, 2);
-    expect(one.buy.couldHaveEarned).toBeCloseTo(3_409.44, 2);
+    expect(one.buy.alongTheWay).toBeCloseTo(38_208.84, 2);
+    expect(one.buy.couldHaveEarned).toBeCloseTo(3_243.05, 2);
     expect(one.buy.taxSavings).toBeCloseTo(2_125.48, 2);
     expect(one.buy.back).toBeCloseTo(39_192.56, 2);
-    expect(one.buy.total).toBeCloseTo(52_800.24, 2);
+    expect(one.buy.total).toBeCloseTo(45_633.85, 2);
 
     const seven = at(PAGE, 7);
     expect(seven.rent.total).toBeCloseTo(186_277.04, 2);
-    expect(seven.buy.total).toBeCloseTo(229_224.73, 2);
+    expect(seven.buy.total).toBeCloseTo(175_512.85, 2);
 
     const thirty = at(PAGE, 30);
     expect(thirty.rent.total).toBeCloseTo(1_094_394.77, 2);
-    expect(thirty.buy.total).toBeCloseTo(1_187_153.3, 2);
+    expect(thirty.buy.total).toBeCloseTo(871_379.9, 2);
   });
 
   it("says which costs less, by how much a month, and from when buying does", () => {
     const result = rentOrBuy(PAGE);
     expect(describeRentOrBuy(result)).toBe(
-      "Renting costs $42,948 less over 7 years, about $511 a month.",
+      "Buying costs $10,764 less over 7 years, about $128 a month.",
     );
     expect(describeBreakEven(result)).toBe(
-      "Buying doesn't cost less for any stay up to 30 years.",
+      "Buying costs less if you stay 6 years or longer.",
     );
   });
 
@@ -240,12 +242,13 @@ describe("rent or buy's money back", () => {
 
 describe("which stays buying costs less for", () => {
   it("names a middle range when renting catches up again, and agrees with the headline", () => {
-    // From the review: a 4% loan and an 8% return. Buying costs less for stays of 7 to 20
+    // From the review: a 4% loan, an 8% return and 3% upkeep. Buying costs less for stays of 7 to 20
     // years; past 20, the tax on the gain and the return on renting's money catch up.
     const result = rentOrBuy({
       ...PAGE,
       home: { ...PAGE.home, rate: 0.04 },
       investReturn: 0.08,
+      maintenanceRate: 0.03,
     });
     expect(result.buyingCostsLess).toEqual([{ from: 7, to: 20 }]);
     expect(describeRentOrBuy(result)).toStartWith("Buying costs");

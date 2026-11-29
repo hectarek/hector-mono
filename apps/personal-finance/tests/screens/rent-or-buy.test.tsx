@@ -4,7 +4,7 @@ import { RentOrBuyCalculator } from "@/app/rent-or-buy/rent-or-buy-calculator";
 
 // docs/finance-math.md, Example 16.
 const EXAMPLE_SENTENCE =
-  "Renting costs $42,948 less over 7 years, about $511 a month. Buying doesn't cost less for any stay up to 30 years.";
+  "Buying costs $10,764 less over 7 years, about $128 a month. Buying costs less if you stay 6 years or longer.";
 
 function liveRegion(): HTMLElement {
   const region = document.querySelector<HTMLElement>(
@@ -30,7 +30,7 @@ describe("the rent-or-buy calculator", () => {
     expect(liveRegion().textContent).toBe(EXAMPLE_SENTENCE);
     // Each total shows twice: in its card and in the table
     expect(screen.getAllByText("$186,277")).toHaveLength(2);
-    expect(screen.getAllByText("$229,225")).toHaveLength(2);
+    expect(screen.getAllByText("$175,513")).toHaveLength(2);
     expect(assumptions().open).toBe(false);
   });
 
@@ -41,7 +41,7 @@ describe("the rent-or-buy calculator", () => {
     });
     await waitFor(() =>
       expect(liveRegion().textContent).toStartWith(
-        "Renting costs $92,758 less over 30 years",
+        "Buying costs $223,015 less over 30 years",
       ),
     );
   });
@@ -54,7 +54,7 @@ describe("the rent-or-buy calculator", () => {
     );
     await waitFor(() =>
       expect(liveRegion().textContent).toContain(
-        "Buying costs less if you stay 13 years or longer.",
+        "Buying costs less if you stay 4 years or longer.",
       ),
     );
   });

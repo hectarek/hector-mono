@@ -110,7 +110,9 @@ const nerdwallet = (value: number, note: string | null = null): Example => ({
 });
 
 // The rent-or-buy calculator's example (U7): the mortgage page's home and loan, so one house is
-// one price across the site, against $2,000 a month in rent, with the rest NerdWallet's.
+// one price across the site, against $2,000 a month in rent, with the rest NerdWallet's but
+// upkeep, which takes the low end of NerdWallet's own rule of thumb (2026-11-29): its 3% default
+// made renting cheaper at every stay.
 export const RENT_OR_BUY_EXAMPLE = {
   rent: {
     value: 2_000,
@@ -125,10 +127,13 @@ export const RENT_OR_BUY_EXAMPLE = {
   broker: nerdwallet(0),
   rentGrowth: nerdwallet(3),
   utilities: nerdwallet(100),
-  maintenance: nerdwallet(
-    3,
-    "inside the rule of thumb of 1% to 4% of the price a year",
-  ),
+  maintenance: {
+    value: 1,
+    judgment: true,
+    note: "the low end of NerdWallet's rule of thumb of 1% to 4% of the price a year",
+    source: NERDWALLET,
+    checked: "2026-11-29",
+  },
   selling: nerdwallet(4),
   homeGrowth: nerdwallet(4.5),
   bracket: nerdwallet(22),
