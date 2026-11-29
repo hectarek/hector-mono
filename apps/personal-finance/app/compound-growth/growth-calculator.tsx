@@ -306,7 +306,7 @@ export function GrowthCalculator() {
         <ResultTable
           caption={`Year by year${inToday}`}
           rowHeader="Year"
-          series={series}
+          columns={series}
           rows={rows}
         />
       </ResultBody>

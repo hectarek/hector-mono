@@ -23,6 +23,8 @@ export type Series = {
   // An ink line along the area's top, for the series the reader follows (R22: the areas differ
   // by more than color).
   line?: boolean;
+  // A dotted line with no area, for a second path to compare against the first.
+  dotted?: boolean;
 };
 
 export type Row = {
@@ -55,12 +57,13 @@ export function ResultChart({
 export function ResultTable({
   caption,
   rowHeader,
-  series,
+  columns,
   rows,
 }: {
   caption: string;
   rowHeader: string;
-  series: readonly Series[];
+  // A chart's series, or any columns of dollars, such as a payment schedule's.
+  columns: readonly { key: string; label: string }[];
   rows: readonly Row[];
 }) {
   const captionId = useId();
@@ -82,7 +85,7 @@ export function ResultTable({
             <th scope="col" className="px-4 py-2 text-left">
               {rowHeader}
             </th>
-            {series.map((s) => (
+            {columns.map((s) => (
               <th key={s.key} scope="col" className="px-4 py-2 text-right">
                 {s.label}
               </th>
@@ -96,7 +99,7 @@ export function ResultTable({
                 {row.label}
               </th>
               {row.values.map((value, i) => (
-                <td key={series[i]?.key ?? i} className="px-4 py-2 text-right">
+                <td key={columns[i]?.key ?? i} className="px-4 py-2 text-right">
                   {formatDollars(value)}
                 </td>
               ))}

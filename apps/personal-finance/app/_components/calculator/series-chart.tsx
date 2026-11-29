@@ -6,15 +6,24 @@ import {
   ChartLegend,
   ChartLegendContent,
 } from "@repo/ui/components/chart";
-import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
+import {
+  Area,
+  CartesianGrid,
+  ComposedChart,
+  Line,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { formatCompactDollars } from "@/src/finance/format";
 import { chartCeiling, chartTicks } from "@/src/lib/chart-ceiling";
 
-type ChartSeries = { key: string; line?: boolean };
+type ChartSeries = { key: string; line?: boolean; dotted?: boolean };
 
 // The areas of a ResultChart (the design system's GrowthChart), in a file of their own so
 // recharts (about 146 KB compressed) loads only once the page's fields are working. Areas overlap
-// rather than stack: list the series smallest first, and the largest is drawn first, behind.
+// rather than stack: list the series smallest first, and the largest is drawn first, behind. A
+// `dotted` series is a dotted ink line with no area, for a second path the reader compares (the
+// design system's LineChart): a mortgage's interest paid so far against what's still owed.
 // The plot sits on glass, with an ink baseline. For the eye only: hidden from screen readers,
 // with no focus stop (recharts 3.11 turns its keyboard layer on by default) and no animation,
 // since a calculator redraws on every keystroke. Points join in straight lines, unsmoothed.
@@ -43,7 +52,7 @@ export function SeriesChart({
       aria-hidden="true"
       className="aspect-auto h-44 w-full md:h-64"
     >
-      <AreaChart
+      <ComposedChart
         data={[...data]}
         accessibilityLayer={false}
         margin={{ top: 12, right: 12, bottom: 0, left: 0 }}
@@ -64,21 +73,38 @@ export function SeriesChart({
           width={56}
         />
         <ChartLegend verticalAlign="top" content={<ChartLegendContent />} />
-        {[...series].reverse().map((s) => (
-          <Area
-            key={s.key}
-            dataKey={s.key}
-            type="linear"
-            fill={`var(--color-${s.key})`}
-            fillOpacity={1}
-            stroke={s.line ? "var(--foreground)" : "none"}
-            strokeWidth={4}
-            dot={false}
-            activeDot={false}
-            isAnimationActive={false}
-          />
-        ))}
-      </AreaChart>
+        {[...series]
+          .reverse()
+          .map((s) =>
+            s.dotted ? (
+              <Line
+                key={s.key}
+                dataKey={s.key}
+                type="linear"
+                stroke={`var(--color-${s.key})`}
+                strokeWidth={4}
+                strokeDasharray="2 9"
+                strokeLinecap="round"
+                dot={false}
+                activeDot={false}
+                isAnimationActive={false}
+              />
+            ) : (
+              <Area
+                key={s.key}
+                dataKey={s.key}
+                type="linear"
+                fill={`var(--color-${s.key})`}
+                fillOpacity={1}
+                stroke={s.line ? "var(--foreground)" : "none"}
+                strokeWidth={4}
+                dot={false}
+                activeDot={false}
+                isAnimationActive={false}
+              />
+            ),
+          )}
+      </ComposedChart>
     </ChartContainer>
   );
 }

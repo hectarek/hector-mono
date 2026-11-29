@@ -43,6 +43,8 @@ export type FieldRule = {
   noun: string;
   // An optional field may be left empty.
   optional?: true;
+  // A narrower range than its unit's, such as a loan term of 1 to 40 years.
+  range?: { min: number; max: number };
 };
 
 type FieldCheck =
@@ -71,20 +73,21 @@ export function checkField(
   if (reading.kind === "invalid") {
     return { ok: false, problem: `Enter ${rule.noun} as a number ${purpose}` };
   }
-  const { min, max } = RANGES[rule.unit];
+  const { min, max } = rule.range ?? RANGES[rule.unit];
   const whole = rule.unit !== "years" || Number.isInteger(reading.value);
   if (reading.value < min || reading.value > max || !whole) {
     return {
       ok: false,
-      problem: `Enter ${rule.noun} from ${rangeText(rule.unit)}`,
+      problem: `Enter ${rule.noun} from ${rangeText(rule)}`,
     };
   }
   return { ok: true, value: reading.value };
 }
 
 // "$0 to $100,000,000", "0% to 25%", "0 to 80, in whole years".
-export function rangeText(unit: FieldUnit): string {
-  const { min, max } = RANGES[unit];
+export function rangeText(rule: FieldRule): string {
+  const { unit } = rule;
+  const { min, max } = rule.range ?? RANGES[unit];
   if (unit === "dollars")
     return `${formatDollars(min)} to ${formatDollars(max)}`;
   if (unit === "percent")

@@ -115,6 +115,22 @@ describe("checkField", () => {
     });
   });
 
+  it("holds a field to its own narrower range when it has one", () => {
+    const term: FieldRule = {
+      unit: "years",
+      noun: "a loan term",
+      range: { min: 1, max: 40 },
+    };
+    expect(checkField(term, "0", "to see your payment")).toEqual({
+      ok: false,
+      problem: "Enter a loan term from 1 to 40, in whole years",
+    });
+    expect(checkField(term, "30", "to see your payment")).toEqual({
+      ok: true,
+      value: 30,
+    });
+  });
+
   it("takes years only whole", () => {
     expect(checkField(years, "30.5", PURPOSE)).toEqual({
       ok: false,

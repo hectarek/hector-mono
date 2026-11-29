@@ -44,6 +44,16 @@ export const PAGES: readonly SitePage[] = [
     look: { field: "deep", sticker: "coins" },
   },
   {
+    slug: "mortgage",
+    title: "What a home really costs each month",
+    summary:
+      "The payment, plus the costs people miss: tax, insurance, PMI and HOA, with every year's schedule.",
+    kind: "calculator",
+    topic: "housing",
+    readFirst: [],
+    look: { field: "green", sticker: "house" },
+  },
+  {
     slug: "words",
     title: "Money words, in plain English",
     summary:

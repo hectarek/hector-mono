@@ -66,7 +66,7 @@ export function MoneyField({
           {label}
         </label>
         <span id={`${id}-range`} className="text-base text-muted-foreground">
-          From {rangeText(rule.unit)}
+          From {rangeText(rule)}
         </span>
       </div>
       <div className="flex items-center gap-2 font-extrabold">

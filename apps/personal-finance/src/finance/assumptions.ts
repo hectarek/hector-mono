@@ -63,7 +63,7 @@ export const MORTGAGE_EXAMPLE = {
   taxPercent: {
     value: 0.9,
     judgment: false,
-    note: "of the price a year, near the national average of 0.89% in 2024",
+    note: "near the national average of 0.89% of the price a year in 2024",
     source: {
       name: "NAHB",
       url: "https://eyeonhousing.org/2025/11/property-taxes-by-state-2024/",
@@ -73,14 +73,14 @@ export const MORTGAGE_EXAMPLE = {
   insurance: {
     value: 2_470,
     judgment: true,
-    note: "a year, near the national average Bankrate reported for August 2025",
+    note: "near the national average Bankrate reported for August 2025",
     source: null,
     checked: CHECKED,
   },
   pmi: {
     value: 0.7,
     judgment: true,
-    note: "of the loan a year, inside the usual range of about 0.5% to 1.5%",
+    note: "inside the usual range of about 0.5% to 1.5% of the loan a year",
     source: null,
     checked: CHECKED,
   },
@@ -88,7 +88,7 @@ export const MORTGAGE_EXAMPLE = {
   closing: {
     value: 3,
     judgment: true,
-    note: "of the price, inside the usual range of 2% to 5%",
+    note: "inside the usual range of 2% to 5% of the price",
     source: null,
     checked: CHECKED,
   },
