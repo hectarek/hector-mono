@@ -7,13 +7,26 @@ import { formatDollars } from "@/src/finance/format";
 
 // Loaded in the browser only, after the fields work: recharts draws nothing on the server
 // anyway. The placeholder holds the chart's height, so the page doesn't shift when it arrives.
+// A chart that fails to load, on a dropped connection, leaves a note in its place: the
+// sentence, the parts and the table still carry every number.
 const SeriesChart = dynamic(
-  () => import("./series-chart").then((module) => module.SeriesChart),
+  () =>
+    import("./series-chart")
+      .then((module) => module.SeriesChart)
+      .catch(() => ChartMissing),
   {
     ssr: false,
     loading: () => <div aria-hidden="true" className="h-44 md:h-64" />,
   },
 );
+
+function ChartMissing() {
+  return (
+    <p className="text-base text-muted-foreground">
+      The chart didn&apos;t load. The table below has every number.
+    </p>
+  );
+}
 
 export type Series = {
   key: string;

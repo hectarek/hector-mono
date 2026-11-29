@@ -5,6 +5,7 @@ import { PREVIEW_CARDS } from "@/src/content/pages";
 import { PREVIEW_VERSION } from "@/src/site";
 
 const PREVIEWS = join(import.meta.dir, "../public/previews");
+const DRAWN = join(import.meta.dir, "../scripts/previews-drawn.json");
 
 // A PNG's width and height sit at bytes 16 and 20 of its header.
 async function pngSize(path: string): Promise<[number, number]> {
@@ -18,6 +19,13 @@ describe("link previews", () => {
       const file = join(PREVIEWS, `${card.slug}-${PREVIEW_VERSION}.png`);
       expect(await pngSize(file)).toEqual([1200, 630]);
     }
+  });
+
+  // Fails when a title, line or look changed after its preview was drawn: run
+  // bun scripts/render-previews.ts again (AGENTS.md, "Adding a page").
+  it("was drawn from each card's current title, line and look", async () => {
+    const drawn: unknown = await Bun.file(DRAWN).json();
+    expect(drawn).toEqual(JSON.parse(JSON.stringify(PREVIEW_CARDS)));
   });
 
   it("holds no leftover previews from an earlier version or a removed page", () => {
