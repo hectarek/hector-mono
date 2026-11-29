@@ -47,6 +47,19 @@ describe("the money words page", () => {
     expect(listedWords().length).toBe(Object.keys(WORDS).length);
   });
 
+  it("counts one word as one word", () => {
+    render(<WordList />);
+    fireEvent.click(screen.getByRole("button", { name: "Taxes" }));
+    const taxes = wordsInOrder().filter(({ entry }) =>
+      entry.topics.includes("taxes"),
+    ).length;
+    expect(
+      screen.getByText(
+        `${taxes} ${taxes === 1 ? "word" : "words"} about taxes.`,
+      ),
+    ).toBeTruthy();
+  });
+
   it("goes back to every word when a link lands on one the picked topic hides", async () => {
     render(<WordList />);
     fireEvent.click(screen.getByRole("button", { name: "Investing" }));

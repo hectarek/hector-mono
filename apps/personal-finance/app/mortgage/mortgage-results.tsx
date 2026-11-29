@@ -9,41 +9,21 @@ import {
   type Mortgage,
   type MortgageInput,
 } from "@/src/finance/mortgage";
+import { MONTH_NAMES } from "./mortgage-form";
 
-const MONTH_NAMES = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-] as const;
-
-const FULL_MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-] as const;
-
+// "Jan 2027" in the schedule, "January 2027" in a sentence.
 function monthYear(date: MonthYear, full = false): string {
-  const names = full ? FULL_MONTHS : MONTH_NAMES;
-  return `${names[date.month - 1]} ${date.year}`;
+  const name = MONTH_NAMES[date.month - 1] ?? "";
+  return `${full ? name : name.slice(0, 3)} ${date.year}`;
 }
+
+// The schedule's columns, the same for every year and every month.
+const SCHEDULE_COLUMNS = [
+  { key: "principal", label: "To the loan" },
+  { key: "interest", label: "Interest" },
+  { key: "pmi", label: "PMI" },
+  { key: "balance", label: "Still owed" },
+];
 
 // Everything under the fields that explains the answer: how the month's cost is built, when PMI
 // ends, what closing takes, the totals, where every dollar goes, paying every two weeks, and the
@@ -191,12 +171,7 @@ export function MortgageResults({
           <ResultTable
             caption="Year by year"
             rowHeader="Year"
-            columns={[
-              { key: "principal", label: "To the loan" },
-              { key: "interest", label: "Interest" },
-              { key: "pmi", label: "PMI" },
-              { key: "balance", label: "Still owed" },
-            ]}
+            columns={SCHEDULE_COLUMNS}
             rows={result.years.map((year) => ({
               label: String(year.year),
               values: [year.principal, year.interest, year.pmi, year.balance],
@@ -209,12 +184,7 @@ export function MortgageResults({
             <ResultTable
               caption="Month by month"
               rowHeader="Month"
-              columns={[
-                { key: "principal", label: "To the loan" },
-                { key: "interest", label: "Interest" },
-                { key: "pmi", label: "PMI" },
-                { key: "balance", label: "Still owed" },
-              ]}
+              columns={SCHEDULE_COLUMNS}
               rows={result.months.map((month) => ({
                 label: monthYear(month.date),
                 values: [

@@ -84,7 +84,7 @@ export function WordList() {
       <p aria-live="polite" className="text-base text-muted-foreground">
         {picked === "all"
           ? `All ${shown.length} words, A to Z.`
-          : `${shown.length} words about ${topicName?.toLowerCase()}.`}
+          : `${shown.length} ${shown.length === 1 ? "word" : "words"} about ${topicName?.toLowerCase()}.`}
       </p>
 
       <dl className="space-y-4">

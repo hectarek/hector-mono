@@ -29,31 +29,15 @@ import {
   EXAMPLE_FORM,
   type FieldName,
   fromHash,
+  MONTH_NAMES,
   type MortgageForm,
   readForm,
   ruleFor,
+  START_YEARS,
   switchUnit,
   toHash,
 } from "./mortgage-form";
 import { MortgageResults } from "./mortgage-results";
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-] as const;
-
-// The years the first payment can be in. A constant list, so a prerender reads no clock.
-const START_YEARS = Array.from({ length: 21 }, (_, i) => 2025 + i);
 
 const COMMON_TERMS = [15, 30] as const;
 
@@ -88,17 +72,21 @@ export function MortgageCalculator() {
     if (reading.ok) setLastValid(reading.input);
   }, []);
 
+  const reading = readForm(form);
   const setText = (name: FieldName, text: string) =>
     change({ ...form, text: { ...form.text, [name]: text } });
+  // A field is wrong when its own check fails, or when the form names it: a down payment in
+  // dollars above the price passes its own check.
   const field = (name: FieldName) => ({
     id: `mortgage-${name}`,
     rule: ruleFor(name, form),
     value: form.text[name],
     onValueChange: (text: string) => setText(name, text),
-    invalid: !checkField(ruleFor(name, form), form.text[name], "").ok,
+    invalid:
+      !checkField(ruleFor(name, form), form.text[name], "").ok ||
+      (!reading.ok && reading.field === name),
   });
 
-  const reading = readForm(form);
   const result = mortgage(lastValid);
   const fast = biweekly(lastValid, result);
 
@@ -124,10 +112,11 @@ export function MortgageCalculator() {
     })),
   ];
 
+  // The numbers go into the share sheet or the clipboard, and into this tab's address only
+  // when neither works, so the privacy page's "gone when you close the page" stays true.
   async function share() {
     const hash = toHash(form);
     const url = `${window.location.origin}${window.location.pathname}#${hash}`;
-    window.history.replaceState(null, "", `#${hash}`);
     try {
       if (navigator.share) {
         await navigator.share({ title: document.title, url });
@@ -136,7 +125,10 @@ export function MortgageCalculator() {
       }
       await navigator.clipboard.writeText(url);
       setShared("Link copied. It holds these numbers.");
-    } catch {
+    } catch (error) {
+      // Closing the share sheet isn't a failure.
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      window.history.replaceState(null, "", `#${hash}`);
       setShared("The link is in the address bar. Copy it from there.");
     }
   }
@@ -372,7 +364,7 @@ function StartDate({
               onStartChange({ ...start, month: Number(event.target.value) })
             }
           >
-            {MONTHS.map((name, index) => (
+            {MONTH_NAMES.map((name, index) => (
               <NativeSelectOption key={name} value={String(index + 1)}>
                 {name}
               </NativeSelectOption>

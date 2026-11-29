@@ -500,6 +500,12 @@
 [data-theme="personal-finance"] [data-slot="slider"] {
   padding-block: 0.875rem;
 }
+/* Only the thumb moves the value. A swipe that starts on the track scrolls the page instead of
+   setting the value under the finger, since the fields sit in a column a phone scrolls through. */
+[data-theme="personal-finance"] [data-slot="slider"] > div {
+  pointer-events: none;
+  touch-action: pan-y;
+}
 [data-theme="personal-finance"] [data-slot="slider-track"] {
   height: 1rem;
   border-radius: 999px;
@@ -509,6 +515,8 @@
   background-color: var(--pf-green);
 }
 [data-theme="personal-finance"] [data-slot="slider-thumb"] {
+  pointer-events: auto;
+  touch-action: none;
   width: 1.75rem;
   height: 1.75rem;
   border: 3px solid var(--pf-ink);

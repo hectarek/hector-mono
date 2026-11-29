@@ -69,6 +69,38 @@ describe("the mortgage form", () => {
     });
   });
 
+  it("keeps a dollar amount that isn't a round percent when it switches to percent and back", () => {
+    const dollars = {
+      ...EXAMPLE_FORM,
+      downUnit: "dollars" as const,
+      text: { ...EXAMPLE_FORM.text, price: "425,000", down: "37,500" },
+    };
+    const percent = switchUnit(dollars, "down", "percent");
+    expect(percent.text.down).toBe("8.8235");
+    const reading = readForm(percent);
+    expect(reading.ok && Math.round(reading.input.down)).toBe(37_500);
+  });
+
+  it("refuses a home price of $0 on the price field", () => {
+    const reading = readForm({
+      ...EXAMPLE_FORM,
+      text: { ...EXAMPLE_FORM.text, price: "0" },
+    });
+    expect(reading.ok).toBe(false);
+    if (reading.ok) return;
+    expect(reading.field).toBe("price");
+  });
+
+  it("opens a shared link whose start year the Year menu doesn't list on the example's start", () => {
+    expect(fromHash("#price=300000&start=2099-01")?.start).toEqual(
+      EXAMPLE_FORM.start,
+    );
+    expect(fromHash("#price=300000&start=2030-06")?.start).toEqual({
+      month: 6,
+      year: 2030,
+    });
+  });
+
   it("ignores a hash that carries no fields", () => {
     expect(fromHash("")).toBeNull();
     expect(fromHash("#topics")).toBeNull();

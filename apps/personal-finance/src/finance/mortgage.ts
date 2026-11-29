@@ -93,7 +93,11 @@ export function needsPmi(price: number, down: number): boolean {
 }
 
 // The monthly principal and interest: L·i·(1+i)^n / ((1+i)^n − 1), or L/n at 0%.
-export function monthlyPayment(loan: number, rate: number, months: number) {
+export function monthlyPayment(
+  loan: number,
+  rate: number,
+  months: number,
+): number {
   if (loan <= 0) return 0;
   const i = rate / 12;
   if (i === 0) return toCents(loan / months);
@@ -260,7 +264,10 @@ export function formatSpan(months: number): string {
 
 // The headline sentence (R14): the home, the down payment and the rate, then the whole monthly
 // cost. With no loan, it says the monthly cost is tax, insurance and HOA.
-export function describeMortgage(input: MortgageInput, result: Mortgage) {
+export function describeMortgage(
+  input: MortgageInput,
+  result: Mortgage,
+): string {
   const monthly = formatDollars(result.monthly);
   if (result.loan === 0) {
     return `With the whole ${formatDollars(input.price)} paid up front there's no loan, so you'd pay about ${monthly} a month in tax, insurance and HOA.`;

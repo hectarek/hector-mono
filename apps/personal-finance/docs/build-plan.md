@@ -143,7 +143,6 @@ Considered and not built, each with what would change the call:
 
 - Pages of the site's own for Credit and Taxes, and more topics.
 - FHA, VA and USDA loans on `/mortgage`. FHA has its own insurance rules: 1.75% up front and about 0.5% a year under [HUD Mortgagee Letter 2023-05](https://www.hud.gov/sites/dfiles/OCHCO/documents/2023-05hsgml.pdf), which may have changed since.
-- A link that carries a calculator's inputs, so Hector can send "this house at this rate". Vercel's page counts record the full link, query included, so this needs the query stripped from analytics first (R25).
 - A preview image for each walkthrough step. Steps share the walkthrough's preview at first.
 
 ### Needs from Hector
@@ -450,7 +449,7 @@ apps/personal-finance/
 - **Requirements:** R12, R14 to R18, D6, D7. KTD9, KTD15.
 - **Dependencies:** U3.
 - **Files:**
-  - Create: `src/finance/mortgage.ts`, `app/mortgage/page.tsx`, `app/_components/calculator/payment-parts.tsx`
+  - Create: `src/finance/mortgage.ts`, `app/mortgage/page.tsx`, `app/mortgage/mortgage-form.ts`, `app/mortgage/mortgage-calculator.tsx`, `app/mortgage/mortgage-results.tsx`
   - Modify: `src/finance/assumptions.ts`, `docs/finance-math.md`, `src/content/pages.ts`, and a preview for `/mortgage` in `public/previews/`
   - Test: `tests/finance/mortgage.test.ts`
 - **Approach:**

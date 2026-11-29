@@ -30,7 +30,32 @@ export type MortgageForm = {
 
 export type FieldName = keyof MortgageForm["text"];
 
-const price: FieldRule = { unit: "dollars", noun: "a home price" };
+// A home price of $0 would leave nothing to divide by: the down payment's share and the tax
+// as a percent of the price.
+const price: FieldRule = {
+  unit: "dollars",
+  noun: "a home price",
+  range: { min: 1, max: 100_000_000 },
+};
+
+export const MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+] as const;
+
+// The years the first payment can be in: the Year menu's list, and all a shared link may name.
+// A constant list, so a prerender reads no clock.
+export const START_YEARS = Array.from({ length: 21 }, (_, i) => 2025 + i);
 
 // A field's rule, which for the down payment and the tax depends on its unit.
 export function ruleFor(name: FieldName, form: MortgageForm): FieldRule {
@@ -172,10 +197,12 @@ export function switchUnit(
   );
   if (!priceCheck.ok || !fieldCheck.ok || !priceCheck.value) return switched;
   const amount = fieldCheck.value ?? 0;
+  // A percent keeps four decimals, so it reads back as the same dollar amount: $37,500 of
+  // $425,000 is 8.8235%, where 8.82% would read back as $37,485.
   const text =
     to === "dollars"
       ? shownNumber(downFromPercent(priceCheck.value, amount))
-      : String(Math.round((amount / priceCheck.value) * 10_000) / 100);
+      : String(Math.round((amount / priceCheck.value) * 1_000_000) / 10_000);
   return { ...switched, text: { ...switched.text, [name]: text } };
 }
 
@@ -207,7 +234,11 @@ export function fromHash(hash: string): MortgageForm | null {
   const [, year, month] =
     /^(\d{4})-(\d{2})$/.exec(params.get("start") ?? "") ?? [];
   const start =
-    year && month && Number(month) >= 1 && Number(month) <= 12
+    year &&
+    month &&
+    START_YEARS.includes(Number(year)) &&
+    Number(month) >= 1 &&
+    Number(month) <= 12
       ? { month: Number(month), year: Number(year) }
       : EXAMPLE_FORM.start;
   return {

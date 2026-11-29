@@ -62,6 +62,70 @@ describe("the mortgage calculator", () => {
     expect(screen.queryByText(/PMI ends after/)).toBeNull();
   });
 
+  it("marks the down payment wrong when it's more than the price in dollars", async () => {
+    render(<MortgageCalculator />);
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "Dollars" })[0] as HTMLElement,
+    );
+    fireEvent.change(screen.getByLabelText("Down payment"), {
+      target: { value: "400,000" },
+    });
+    await waitFor(() =>
+      expect(
+        screen.getByLabelText("Down payment").getAttribute("aria-invalid"),
+      ).toBe("true"),
+    );
+  });
+
+  it("keeps the numbers out of the address while fields change, and when Share copies the link", async () => {
+    const copied: string[] = [];
+    const writeText = async (text: string) => {
+      copied.push(text);
+    };
+    Object.defineProperty(navigator, "share", {
+      value: undefined,
+      configurable: true,
+    });
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    });
+    render(<MortgageCalculator />);
+    fireEvent.change(screen.getByLabelText("Home price"), {
+      target: { value: "400,000" },
+    });
+    expect(window.location.hash).toBe("");
+    fireEvent.click(
+      screen.getByRole("button", { name: "Share these numbers" }),
+    );
+    await screen.findByText("Link copied. It holds these numbers.");
+    expect(copied[0]).toContain("#price=400%2C000");
+    expect(window.location.hash).toBe("");
+  });
+
+  it("puts the link in the address bar only when it can't be shared or copied", async () => {
+    Object.defineProperty(navigator, "share", {
+      value: undefined,
+      configurable: true,
+    });
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async () => {
+          throw new Error("denied");
+        },
+      },
+      configurable: true,
+    });
+    render(<MortgageCalculator />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Share these numbers" }),
+    );
+    await screen.findByText(
+      "The link is in the address bar. Copy it from there.",
+    );
+    expect(window.location.hash).toContain("price=350%2C000");
+  });
+
   it("fills its fields from a shared link", async () => {
     window.history.replaceState(
       null,

@@ -23,6 +23,7 @@ export default function PrivacyPage() {
           can send a scenario to someone. That happens only when you tap Share,
           and only you decide where the link goes. The numbers sit after a # in
           the link, a part your browser never sends to this site&apos;s server.
+          Like any link, it stays in the history of a browser that opens it.
         </p>
       </LegalSection>
 
