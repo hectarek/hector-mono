@@ -9,14 +9,18 @@ const SETTLE_MS = 500;
 // pauses (R23, KTD12). The visible copy is hidden from screen readers, so they read the
 // announced one in its place and never hear the sentence twice.
 // With `shown` false the sentence is only announced: a picture with labels already says it.
+// `spoken` is what's announced when it says more than the visible sentence, such as what a
+// chart's marks show.
 export function ResultSentence({
   message,
   shown = true,
+  spoken = message,
 }: {
   message: string;
   shown?: boolean;
+  spoken?: string;
 }) {
-  const announced = useSettled(message);
+  const announced = useSettled(spoken);
   return (
     <div>
       {shown && (

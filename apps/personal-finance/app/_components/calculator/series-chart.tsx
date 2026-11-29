@@ -11,6 +11,7 @@ import {
   CartesianGrid,
   ComposedChart,
   Line,
+  ReferenceLine,
   XAxis,
   YAxis,
 } from "recharts";
@@ -18,6 +19,13 @@ import { formatCompactDollars } from "@/src/finance/format";
 import { chartCeiling, chartTicks } from "@/src/lib/chart-ceiling";
 
 type ChartSeries = { key: string; line?: boolean; dotted?: boolean };
+
+export type ChartMark = {
+  at: string;
+  label: string;
+  // Which side of the line its word sits on.
+  side: "left" | "right";
+};
 
 // The areas of a ResultChart (the design system's GrowthChart), in a file of their own so
 // recharts (about 146 KB compressed) loads only once the page's fields are working. Areas overlap
@@ -31,10 +39,14 @@ export function SeriesChart({
   config,
   data,
   series,
+  marks = [],
 }: {
   config: ChartConfig;
   data: readonly Record<string, string | number>[];
   series: readonly ChartSeries[];
+  // Points on the x-axis to mark with a dashed ink line and a word, such as the stay a reader
+  // picked. The chart is for the eye only, so the sentence or table says the same.
+  marks?: readonly ChartMark[];
 }) {
   const largest = Math.max(
     0,
@@ -104,6 +116,22 @@ export function SeriesChart({
               />
             ),
           )}
+        {marks.map((mark) => (
+          <ReferenceLine
+            key={mark.label}
+            x={mark.at}
+            stroke="var(--foreground)"
+            strokeWidth={3}
+            strokeDasharray="8 6"
+            label={{
+              value: mark.label,
+              position:
+                mark.side === "right" ? "insideTopLeft" : "insideTopRight",
+              fill: "var(--foreground)",
+              fontWeight: 800,
+            }}
+          />
+        ))}
       </ComposedChart>
     </ChartContainer>
   );

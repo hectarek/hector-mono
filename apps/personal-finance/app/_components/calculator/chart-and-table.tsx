@@ -4,6 +4,7 @@ import type { ChartConfig } from "@repo/ui/components/chart";
 import dynamic from "next/dynamic";
 import { useId } from "react";
 import { formatDollars } from "@/src/finance/format";
+import type { ChartMark } from "./series-chart";
 
 // Loaded in the browser only, after the fields work: recharts draws nothing on the server
 // anyway. The placeholder holds the chart's height, so the page doesn't shift when it arrives.
@@ -51,9 +52,12 @@ export type Row = {
 export function ResultChart({
   series,
   rows,
+  marks,
 }: {
   series: readonly Series[];
   rows: readonly Row[];
+  // Rows to mark with a dashed line and a word.
+  marks?: readonly ChartMark[];
 }) {
   const config: ChartConfig = Object.fromEntries(
     series.map((s) => [s.key, { label: s.label, color: s.color }]),
@@ -62,7 +66,9 @@ export function ResultChart({
     label: row.label,
     ...Object.fromEntries(series.map((s, i) => [s.key, row.values[i] ?? 0])),
   }));
-  return <SeriesChart config={config} data={data} series={series} />;
+  return (
+    <SeriesChart config={config} data={data} series={series} marks={marks} />
+  );
 }
 
 // The numbers behind a ResultChart, after the fields. It scrolls sideways inside its own

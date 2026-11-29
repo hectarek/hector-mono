@@ -5,6 +5,7 @@ import type { Example } from "@/src/finance/assumptions";
 import {
   formatDate,
   formatDollars,
+  formatMonths,
   formatPercent,
   formatYears,
 } from "@/src/finance/format";
@@ -85,6 +86,7 @@ export function MoneyField({
         />
         {rule.unit === "percent" && <span>%</span>}
         {rule.unit === "years" && <span>years</span>}
+        {rule.unit === "months" && <span>months</span>}
       </div>
       {slider && (
         <FieldSlider
@@ -136,6 +138,7 @@ function ExampleLine({ example, unit }: { example: Example; unit: FieldUnit }) {
 function shownValue(value: number, unit: FieldUnit): string {
   if (unit === "dollars") return formatDollars(value);
   if (unit === "percent") return formatPercent(value);
+  if (unit === "months") return formatMonths(value);
   return formatYears(value);
 }
 

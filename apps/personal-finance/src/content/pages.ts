@@ -55,6 +55,16 @@ export const PAGES: readonly SitePage[] = [
     look: { field: "green", sticker: "house" },
   },
   {
+    slug: "rent-or-buy",
+    title: "Is it cheaper to rent or buy?",
+    summary:
+      "What renting and buying each cost over the years you'd stay, with the costs people miss on both sides.",
+    kind: "calculator",
+    topic: "housing",
+    readFirst: [],
+    look: { field: "gold", sticker: "key" },
+  },
+  {
     slug: "words",
     title: "Money words, in plain English",
     summary:

@@ -1,6 +1,6 @@
 import { formatDollars, formatPercent } from "./format";
 
-export type FieldUnit = "dollars" | "percent" | "years";
+export type FieldUnit = "dollars" | "percent" | "years" | "months";
 
 type Reading =
   | { kind: "missing" }
@@ -30,12 +30,15 @@ export function parseField(text: string, unit: FieldUnit): Reading {
   return { kind: "number", value: Number(plain) };
 }
 
-// The range every field of a unit takes (R15). Years are whole.
+// The range every field of a unit takes (R15). Years and months are whole.
 const RANGES: Record<FieldUnit, { min: number; max: number }> = {
   dollars: { min: 0, max: 100_000_000 },
   percent: { min: 0, max: 25 },
   years: { min: 0, max: 80 },
+  months: { min: 0, max: 12 },
 };
+
+const WHOLE: ReadonlySet<FieldUnit> = new Set(["years", "months"]);
 
 export type FieldRule = {
   unit: FieldUnit;
@@ -74,7 +77,7 @@ export function checkField(
     return { ok: false, problem: `Enter ${rule.noun} as a number ${purpose}` };
   }
   const { min, max } = rule.range ?? RANGES[rule.unit];
-  const whole = rule.unit !== "years" || Number.isInteger(reading.value);
+  const whole = !WHOLE.has(rule.unit) || Number.isInteger(reading.value);
   if (reading.value < min || reading.value > max || !whole) {
     return {
       ok: false,
@@ -84,7 +87,7 @@ export function checkField(
   return { ok: true, value: reading.value };
 }
 
-// "$0 to $100,000,000", "0% to 25%", "0 to 80, in whole years".
+// "$0 to $100,000,000", "0% to 25%", "0 to 80, in whole years", "0 to 12, in whole months".
 export function rangeText(rule: FieldRule): string {
   const { unit } = rule;
   const { min, max } = rule.range ?? RANGES[unit];
@@ -92,5 +95,5 @@ export function rangeText(rule: FieldRule): string {
     return `${formatDollars(min)} to ${formatDollars(max)}`;
   if (unit === "percent")
     return `${formatPercent(min)} to ${formatPercent(max)}`;
-  return `${min} to ${max}, in whole years`;
+  return `${min} to ${max}, in whole ${unit}`;
 }

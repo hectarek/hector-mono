@@ -9,8 +9,8 @@ type WordEntry = {
 
 // Every money word the site uses, one plain definition each (R19). A page marks a word's first
 // use with <Word slug="…">, so a slug missing here fails the typecheck. Hector reviews the
-// definitions before they ship (H6). "asset" and "liability" wait on his call about which
-// meaning the site teaches: what you own and owe, or the talk's "what puts money in your pocket".
+// definitions before they ship (H6). "asset" and "liability" follow his talk: what you own and
+// owe, and the good kind of asset puts money in your pocket.
 export const WORDS = {
   amortization: {
     word: "Amortization",
@@ -20,13 +20,32 @@ export const WORDS = {
   },
   asset: {
     word: "Asset",
-    definition: "Something you own that's worth money, like savings or a home.",
+    definition:
+      "Something you own that's worth money, like savings or stocks. The best ones put money in your pocket.",
+    topics: ["basics"],
+  },
+  "balance-sheet": {
+    word: "Balance sheet",
+    definition:
+      "A list of what you own and what you owe, at one moment. The difference is your net worth.",
     topics: ["basics"],
   },
   budget: {
     word: "Budget",
     definition:
       "A plan for where each dollar of your pay will go, made before you spend it.",
+    topics: ["basics"],
+  },
+  "capital-gains-tax": {
+    word: "Capital gains tax",
+    definition:
+      "Tax on the profit when you sell something for more than you paid, like stocks or a home. Up to $250,000 of profit on the home you live in, or $500,000 for a married couple, is usually tax-free.",
+    topics: ["taxes", "investing"],
+  },
+  "cash-flow": {
+    word: "Cash flow",
+    definition:
+      "Money moving in and out of your pocket: pay coming in, bills going out.",
     topics: ["basics"],
   },
   "closing-costs": {
@@ -81,6 +100,18 @@ export const WORDS = {
     definition: "Money coming in, like your pay.",
     topics: ["basics"],
   },
+  "income-statement": {
+    word: "Income statement",
+    definition:
+      "A list of the money that comes in over a month or a year, and the money that goes out.",
+    topics: ["basics"],
+  },
+  "index-fund": {
+    word: "Index fund",
+    definition:
+      "One investment that holds the stocks of a whole list of companies, like the S&P 500, so it rises and falls with them. It's a simple, low-cost way to start investing.",
+    topics: ["investing"],
+  },
   inflation: {
     word: "Inflation",
     definition:
@@ -95,7 +126,8 @@ export const WORDS = {
   },
   liability: {
     word: "Liability",
-    definition: "Something you owe, like a loan or credit card debt.",
+    definition:
+      "Something you owe, like a car loan or credit card debt. It takes money out of your pocket.",
     topics: ["basics", "credit"],
   },
   mortgage: {
@@ -108,6 +140,18 @@ export const WORDS = {
     word: "Net worth",
     definition: "What you own, minus what you owe.",
     topics: ["basics"],
+  },
+  "opportunity-cost": {
+    word: "Opportunity cost",
+    definition:
+      "What you give up by choosing one thing over another. Money spent on a home can't also be invested, so what it would have earned is a cost too.",
+    topics: ["investing", "housing"],
+  },
+  "passive-income": {
+    word: "Passive income",
+    definition:
+      "Money that comes in without you working for it, like interest, dividends, or rent from a place you own.",
+    topics: ["investing"],
   },
   "pay-yourself-first": {
     word: "Pay yourself first",
@@ -133,6 +177,12 @@ export const WORDS = {
       "A yearly tax on a home, set by your county or city as a percent of the home's value.",
     topics: ["housing", "taxes"],
   },
+  "rat-race": {
+    word: "Rat race",
+    definition:
+      "Working to pay for what you spend, then spending to get through the work, over and over.",
+    topics: ["basics"],
+  },
   return: {
     word: "Return",
     definition:
@@ -145,11 +195,23 @@ export const WORDS = {
       "A list of 500 large US companies. How their stocks do together is a common measure of the stock market.",
     topics: ["investing"],
   },
+  "standard-deduction": {
+    word: "Standard deduction",
+    definition:
+      "A set amount of your income that isn't taxed, if you don't list your deductions one by one. For 2026 it's $16,100, or $32,200 for a married couple filing together.",
+    topics: ["taxes"],
+  },
   stock: {
     word: "Stock",
     definition:
       "A small share of a company. If the company grows, your share can be worth more.",
     topics: ["investing"],
+  },
+  "tax-bracket": {
+    word: "Tax bracket",
+    definition:
+      "The tax rate on your last dollars of income. In the 22% bracket, a deduction saves 22 cents for each dollar.",
+    topics: ["taxes"],
   },
   "todays-dollars": {
     word: "Today's dollars",
