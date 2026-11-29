@@ -26,7 +26,9 @@ app/
   compound-growth/     the growth calculator: page.tsx and growth-calculator.tsx (client)
   mortgage/            the mortgage calculator: mortgage-form.ts (pure: rules, units, the shared link), mortgage-calculator.tsx (client), mortgage-results.tsx
   start/               the walkthrough: /start is the first step, [step]/ the rest (KTD11)
-  words/, resources/   the glossary and the outside resources
+  words/               the glossary, A to Z, with a button per topic (word-list.tsx, client); each word lists its topics in src/content/words.ts
+  resources/           the outside resources
+  terms/, privacy/     the legal pages, drawn by _components/legal-page.tsx
   _components/         page-title, site-header, site-footer, band, sticker, topic-tile, resource-item
     calculator/        the parts every calculator shares: field, headline, parts, chart and table
     walkthrough/       step-view, step-shell (keys, swipes, focus), diagrams, growth-example
