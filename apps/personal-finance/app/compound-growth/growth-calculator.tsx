@@ -12,6 +12,7 @@ import {
 } from "@/app/_components/calculator/chart-and-table";
 import { MoneyField } from "@/app/_components/calculator/money-field";
 import { OldBrowserNote } from "@/app/_components/calculator/old-browser-note";
+import { readExample } from "@/app/_components/calculator/read-example";
 import {
   ResultBody,
   ResultParts,
@@ -104,13 +105,6 @@ function earnedLabel(earned: number, today: boolean): string {
   return today ? "What it earned, after inflation" : "What it earned";
 }
 
-function exampleInput(): GrowthInput {
-  const reading = readForm(EXAMPLE_FORM);
-  if (!reading.ok)
-    throw new Error(`The example is invalid: ${reading.problem}`);
-  return reading.input;
-}
-
 // Growth over time (R11): what you put in, what it grew to, and a chart and table by year,
 // in dollars as they'll be or in today's dollars. Each valid change recomputes it; while a
 // field is invalid the last valid result stays in place, hidden, so the page keeps its shape.
@@ -118,7 +112,9 @@ function exampleInput(): GrowthInput {
 // the link (R25).
 export function GrowthCalculator() {
   const [form, setForm] = useState(EXAMPLE_FORM);
-  const [lastValid, setLastValid] = useState(exampleInput);
+  const [lastValid, setLastValid] = useState(() =>
+    readExample(readForm, EXAMPLE_FORM),
+  );
 
   const change = (next: Form) => {
     setForm(next);

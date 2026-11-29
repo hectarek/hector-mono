@@ -93,3 +93,52 @@ export const MORTGAGE_EXAMPLE = {
     checked: CHECKED,
   },
 } as const satisfies Record<string, Example | { month: number; year: number }>;
+
+const NERDWALLET = {
+  name: "NerdWallet",
+  url: "https://www.nerdwallet.com/mortgages/calculators/rent-vs-buy-calculator",
+};
+
+// NerdWallet's Rent vs. Buy Calculator's own example values, as its page set them on 2026-11-29
+// (U7, KTD15 as changed).
+const nerdwallet = (value: number, note: string | null = null): Example => ({
+  value,
+  judgment: false,
+  note,
+  source: NERDWALLET,
+  checked: "2026-11-29",
+});
+
+// The rent-or-buy calculator's example (U7): the mortgage page's home and loan, so one house is
+// one price across the site, against $2,000 a month in rent, with the rest NerdWallet's but
+// upkeep, which takes the low end of NerdWallet's own rule of thumb (2026-11-29): its 3% default
+// made renting cheaper at every stay.
+export const RENT_OR_BUY_EXAMPLE = {
+  rent: {
+    value: 2_000,
+    judgment: true,
+    note: "scaled from NerdWallet's example of $2,300 for a $400,000 home",
+    source: null,
+    checked: "2026-11-29",
+  },
+  stay: guess(7),
+  depositMonths: nerdwallet(1),
+  rentersInsurance: nerdwallet(15),
+  broker: nerdwallet(0),
+  rentGrowth: nerdwallet(3),
+  utilities: nerdwallet(100),
+  maintenance: {
+    value: 1,
+    judgment: true,
+    note: "the low end of NerdWallet's rule of thumb of 1% to 4% of the price a year",
+    source: NERDWALLET,
+    checked: "2026-11-29",
+  },
+  selling: nerdwallet(4),
+  homeGrowth: nerdwallet(4.5),
+  bracket: nerdwallet(22),
+  otherDeductions: guess(0),
+  gains: nerdwallet(15),
+  investReturn: nerdwallet(6),
+  inflation: nerdwallet(3),
+} as const satisfies Record<string, Example>;

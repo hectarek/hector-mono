@@ -113,6 +113,50 @@ The standard monthly schedule (KTD9), worked in cents as a lender's schedule is:
 
 **Example 14: the whole price up front.** A $300,000 home with $300,000 down: no loan, no principal, interest or PMI, and no payoff month. With tax at $2,700 a year, insurance at $2,470 and $100 a month HOA, the monthly cost is $530.83, shown as $531.
 
+## Rent or buy (`rent-or-buy.ts`)
+
+### The rule
+
+The page is our own version of [NerdWallet's Rent vs. Buy Calculator](https://www.nerdwallet.com/mortgages/calculators/rent-vs-buy-calculator), which Hector says works much like The New York Times' calculator. NerdWallet's rules were read off its page on 2026-11-29 and matched to the dollar: every row of its breakdown, for every stay from 1 to 30 years, with its example values (Example 15). For each stay of _N_ years, each path's cost is:
+
+- **Up front.** Renting: a security deposit (months of rent) and any broker fee (a percent of a year's rent). Buying: the down payment and closing costs.
+- **Along the way,** month by month. Renting: rent, up by the rent increase each year from year two, and renter's insurance, up with inflation. Buying: principal and interest, PMI, property tax (a percent of the price, held flat), and home insurance, HOA, extra utilities and upkeep (a percent of the price), those four up with inflation from year two.
+- **What that money could have earned.** The up-front money and each month's cost (less a twelfth of that year's tax savings) grow at the rate of return, monthly, from the month they're paid to the end of the stay: `upfront × ((1 + r/12)^(12N) − 1) + Σ cost_m × ((1 + r/12)^(12N − m) − 1)`, with month _m_ running from 1. The gain is taxed at the capital gains rate, so the sum is multiplied by `1 − gains rate`.
+- **Tax savings,** buying only, each year: the tax bracket times what listing the mortgage interest and property tax with your other deductions takes off, over the standard deduction: `bracket × (max(0, interest + tax + other − standard) − max(0, other − standard))`. The standard deduction is $16,100, or $32,200 filing jointly, for 2026 ([IRS](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill)), and it and the other deductions rise with inflation from year two.
+- **Money back at the end.** Renting: the deposit. Buying: the home's value, `price × (1 + home growth)^N`, less selling costs (a percent of that value), less what's still owed, less capital gains tax on `value − selling costs − price` above the exclusion, $250,000, or $500,000 filing jointly ([IRS Topic 701](https://www.irs.gov/taxtopics/tc701)).
+- **The total** is up front + along the way + what it could have earned − tax savings − money back, in today's dollars: divided by `(1 + inflation)^(N − 1)`, as NerdWallet does. The page shows each part as it's paid, rounded together so they add up to a total in dollars as they're paid, and then the total in today's dollars on a row of its own.
+- **Which stays buying costs less for:** every run of stays whose buying total, in whole dollars, is below renting's. The totals can cross back, past the tax-free part of the home's gain or with a high return, so the page names each run: "11 years or longer", "only 7 to 20 years". NerdWallet names the first stay where buying is lower. The headline's gap is the difference between the two totals as shown, in whole dollars, and its "a month" is that gap over the stay's months.
+
+Where this departs from NerdWallet's rules (the plan's KTD10, rule 6):
+
+1. The loan is `mortgage.ts`'s, so the same home costs the same on `/mortgage`: PMI ends when the balance reaches 78% of the price or at the loan's midpoint, checked monthly. NerdWallet charges a whole year's PMI while the balance at that year's end is over 80% of the price.
+2. Closing costs are a percent of the price, as on `/mortgage`. NerdWallet's are a percent of the loan.
+3. Tax savings count only what passes the standard deduction. NerdWallet credits every dollar of interest and property tax, as if every buyer already itemized. With other deductions at the standard deduction or more, the rule above gives NerdWallet's.
+4. Capital gains tax is on the gain. NerdWallet taxes the cash back after the loan is paid off, above the exclusion: `0.15 × (value − selling costs − balance − 250,000)`, which counts the down payment and the principal paid as gain.
+
+### Worked examples
+
+**Example 15: NerdWallet's own example.** Rent $2,300 a month, a one-month deposit, renter's insurance $15 a month, no broker fee, rent up 3% a year. A $400,000 home with 10% down at 7.36% over 30 years, closing costs of $10,800 (NerdWallet's 3% of the loan, given here as 2.7% of the price), property tax 1%, insurance $2,000 a year, no HOA, $100 a month in utilities, upkeep 3%, selling costs 4%, home growth 4.5%, PMI 0.6%. Single, 22% bracket, 15% capital gains, a 6% return, 3% inflation. NerdWallet's page showed, on 2026-11-29:
+
+| Stay     | Renting: along the way | Renting: could have earned | Renting: total | Buying: along the way | Buying: money back | Buying: total |
+| -------- | ---------------------- | -------------------------- | -------------- | --------------------- | ------------------ | ------------- |
+| 1 year   | $27,780                | $781                       | $28,561        | $51,153               | $44,691            | $54,299       |
+| 4 years  | $116,221               | $12,833                    | $118,103       | $207,403              | $113,208           | $136,992      |
+| 10 years | $318,467               | $95,245                    | $317,075       | $529,461              | $279,622           | $317,973      |
+| 30 years | $1,321,645             | $1,641,350                 | $1,257,336     | $1,754,217            | $1,259,972         | $1,204,688    |
+
+- Renting matches at every stay: none of the departures touch it.
+- With other deductions of $16,100 (the standard deduction), buying matches every row at 1 and 4 years, where PMI applies under both rules and the gain is under the exclusion, and so does the headline: "Renting costs $18,889 less over 4 years, about $394 a month. Buying costs less if you stay 11 years or longer."
+- With other deductions at $0, this page's rule, buying's tax savings over 4 years are $11,558 instead of $26,376, and buying costs less at no stay up to 30 years.
+- At 10 years, buying's along-the-way cost is $533,781 here against NerdWallet's $529,461: 24 more months of PMI at $180, from the 78% rule. At 30 years, its money back is $1,319,972 here against $1,259,972: $60,000 less capital gains tax.
+
+**Example 16: the page's example.** The mortgage page's home (Example 13: $350,000, 10% down, 7.21% over 30 years, tax 0.9%, insurance $2,470, PMI 0.7%, no HOA, closing costs 3%) against $2,000 a month in rent, with upkeep at 1% of the price a year (the low end of NerdWallet's rule of thumb), NerdWallet's other defaults, other deductions at $0, and a 7-year stay. Worked independently of the site's code, to the cent:
+
+- **1 year.** Renting: $2,000 up front, $24,180 along the way, $679.59 it could have earned, $2,000 back: **$24,859.59**. Buying: $45,500 up front ($35,000 down and $10,500 closing), $38,208.84 along the way (the first month is $3,184.07), $3,243.05 it could have earned, $2,125.48 tax savings (22% of $22,611.28 interest plus $3,150 tax, less $16,100), $39,192.56 back ($365,750 value, less $14,630 selling costs and $311,927.44 still owed): **$45,633.85**.
+- **7 years.** Renting **$186,277.04**, buying **$175,512.85**, in today's dollars: buying costs $10,764 less, about $128 a month.
+- **30 years.** Renting **$1,094,394.77**. Buying **$871,379.90**, with $98,764.03 of capital gains tax on the sale: the home is worth $1,310,861.35, so the gain over its price after selling costs is $908,426.90, and $658,426.90 of it is above the exclusion.
+- Buying costs less for every stay from 6 years on. With other deductions at $16,100 it does from 4 years, and with NerdWallet's 3% upkeep at no stay up to 30 years.
+
 ## Showing numbers (`format.ts`)
 
 Money shows in whole dollars. A shown amount is never NaN, infinity or −$0.

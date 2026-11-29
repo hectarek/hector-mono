@@ -1,3 +1,9 @@
+import {
+  type AmountUnit,
+  amountText,
+  shownNumber,
+  unitFrom,
+} from "@/app/_components/calculator/amount-unit";
 import { MORTGAGE_EXAMPLE } from "@/src/finance/assumptions";
 import {
   downFromPercent,
@@ -8,8 +14,6 @@ import { checkField, type FieldRule } from "@/src/finance/parse";
 
 // What the mortgage calculator's fields hold, how they're read, and how they go into a shared
 // link and come back out of one. Pure, so it's tested without a page (tests/finance).
-
-export type AmountUnit = "dollars" | "percent";
 
 export type MortgageForm = {
   text: {
@@ -109,8 +113,6 @@ const FIELD_ORDER: readonly FieldName[] = [
   "closing",
 ];
 
-const shownNumber = (value: number) => value.toLocaleString("en-US");
-
 // The prerendered page shows this example's result (R18, KTD12).
 export const EXAMPLE_FORM: MortgageForm = {
   text: {
@@ -196,13 +198,7 @@ export function switchUnit(
     MORTGAGE_PURPOSE,
   );
   if (!priceCheck.ok || !fieldCheck.ok || !priceCheck.value) return switched;
-  const amount = fieldCheck.value ?? 0;
-  // A percent keeps four decimals, so it reads back as the same dollar amount: $37,500 of
-  // $425,000 is 8.8235%, where 8.82% would read back as $37,485.
-  const text =
-    to === "dollars"
-      ? shownNumber(downFromPercent(priceCheck.value, amount))
-      : String(Math.round((amount / priceCheck.value) * 1_000_000) / 10_000);
+  const text = amountText(to, priceCheck.value, fieldCheck.value ?? 0);
   return { ...switched, text: { ...switched.text, [name]: text } };
 }
 
@@ -217,9 +213,6 @@ export function toHash(form: MortgageForm): string {
   });
   return params.toString();
 }
-
-const unitFrom = (value: string | null, fallback: AmountUnit): AmountUnit =>
-  value === "dollars" || value === "percent" ? value : fallback;
 
 // A form from a shared link's hash, over the example: a key it doesn't carry keeps the
 // example's value. The fields are checked as typed ones are, so a broken value shows its fix.

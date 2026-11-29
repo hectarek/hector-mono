@@ -47,6 +47,19 @@ function Block({ step, block }: { step: Step; block: Step["blocks"][number] }) {
       );
     case "diagram":
       return <StepDiagram diagram={block.diagram} />;
+    case "reveal":
+      // A native disclosure, so it opens before the page's code loads, and a swipe that starts
+      // on it doesn't change the step.
+      return (
+        <details data-swipe-ignore className="rounded-xl bg-muted px-4.5 py-2">
+          <summary className="flex min-h-11 cursor-pointer items-center font-extrabold underline decoration-3 decoration-accent underline-offset-4">
+            {block.summary}
+          </summary>
+          <div className="pb-3">
+            <Text text={block.text} />
+          </div>
+        </details>
+      );
     case "growth":
       return (
         <GrowthExample
@@ -90,6 +103,8 @@ function blockKey(block: Step["blocks"][number]): string {
       return block.items.join("|");
     case "diagram":
       return block.diagram;
+    case "reveal":
+      return block.summary;
     case "growth":
       return `growth-${block.frequency}-${block.deposit}`;
     case "link":

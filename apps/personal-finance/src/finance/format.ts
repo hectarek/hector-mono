@@ -45,6 +45,10 @@ export function formatYears(years: number): string {
   return `${years} ${years === 1 ? "year" : "years"}`;
 }
 
+export function formatMonths(months: number): string {
+  return `${months} ${months === 1 ? "month" : "months"}`;
+}
+
 // "2026-11-28" as "November 28, 2026". The date is a constant, so a prerender reads no clock.
 export function formatDate(isoDate: string): string {
   return new Intl.DateTimeFormat("en-US", {

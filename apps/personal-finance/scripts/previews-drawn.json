@@ -90,6 +90,15 @@
     }
   },
   {
+    "slug": "rent-or-buy",
+    "title": "Is it cheaper to rent or buy?",
+    "line": "What renting and buying each cost over the years you'd stay, with the costs people miss on both sides.",
+    "look": {
+      "field": "gold",
+      "sticker": "key"
+    }
+  },
+  {
     "slug": "words",
     "title": "Money words, in plain English",
     "line": "Every money word this site uses, each explained in a sentence or two.",

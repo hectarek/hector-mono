@@ -102,6 +102,17 @@ export const RESOURCES: readonly Resource[] = [
     caveat: "May ask you to subscribe.",
   },
   {
+    title: "Rent vs. Buy Calculator",
+    by: "NerdWallet",
+    note: "The calculator this site's rent-or-buy page is built on, with notes on each assumption.",
+    topics: ["housing"],
+    link: {
+      url: "https://www.nerdwallet.com/mortgages/calculators/rent-vs-buy-calculator",
+      checked: "2026-11-29",
+    },
+    caveat: "Shows offers from lenders that pay it.",
+  },
+  {
     title: "Mortgage Calculator",
     by: "mortgagecalculator.org",
     note: "Every number of a mortgage, down to a table of each month's payment.",

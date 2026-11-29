@@ -5,27 +5,25 @@ import {
   NativeSelect,
   NativeSelectOption,
 } from "@repo/ui/components/native-select";
-import { ToggleGroup, ToggleGroupItem } from "@repo/ui/components/toggle-group";
 import { type ReactNode, useEffect, useState } from "react";
 import { CalculatorLayout } from "@/app/_components/calculator/calculator-layout";
 import {
   ResultChart,
   type Series,
 } from "@/app/_components/calculator/chart-and-table";
+import {
+  ChoiceSwitch,
+  UNIT_OPTIONS,
+} from "@/app/_components/calculator/choice-switch";
 import { MoneyField } from "@/app/_components/calculator/money-field";
 import { OldBrowserNote } from "@/app/_components/calculator/old-browser-note";
+import { readExample } from "@/app/_components/calculator/read-example";
 import { ResultBody } from "@/app/_components/calculator/result-parts";
 import { ResultSentence } from "@/app/_components/calculator/result-sentence";
 import { MORTGAGE_EXAMPLE } from "@/src/finance/assumptions";
-import {
-  biweekly,
-  describeMortgage,
-  type MortgageInput,
-  mortgage,
-} from "@/src/finance/mortgage";
+import { biweekly, describeMortgage, mortgage } from "@/src/finance/mortgage";
 import { checkField } from "@/src/finance/parse";
 import {
-  type AmountUnit,
   EXAMPLE_FORM,
   type FieldName,
   fromHash,
@@ -41,20 +39,15 @@ import { MortgageResults } from "./mortgage-results";
 
 const COMMON_TERMS = [15, 30] as const;
 
-function exampleInput(): MortgageInput {
-  const reading = readForm(EXAMPLE_FORM);
-  if (!reading.ok)
-    throw new Error(`The example is invalid: ${reading.problem}`);
-  return reading.input;
-}
-
 // Our own version of mortgagecalculator.org's main calculator, every feature but live rates
 // (R12 as widened, U6). The answer and the amortization curve stay in view while the fields
 // change (R27). While a field is invalid, the last valid result stays in place, hidden, so the
 // page keeps its shape (R16, KTD12).
 export function MortgageCalculator() {
   const [form, setForm] = useState(EXAMPLE_FORM);
-  const [lastValid, setLastValid] = useState(exampleInput);
+  const [lastValid, setLastValid] = useState(() =>
+    readExample(readForm, EXAMPLE_FORM),
+  );
   const [shared, setShared] = useState("");
 
   const change = (next: MortgageForm) => {
@@ -174,10 +167,11 @@ export function MortgageCalculator() {
                 : { min: 0, max: 500_000, step: 5_000 }
             }
           >
-            <UnitSwitch
+            <ChoiceSwitch
               label="Down payment in"
-              unit={form.downUnit}
-              onUnitChange={(unit) => change(switchUnit(form, "down", unit))}
+              options={UNIT_OPTIONS}
+              value={form.downUnit}
+              onValueChange={(unit) => change(switchUnit(form, "down", unit))}
             />
           </MoneyField>
 
@@ -221,10 +215,11 @@ export function MortgageCalculator() {
               form.taxUnit === "percent" ? MORTGAGE_EXAMPLE.taxPercent : null
             }
           >
-            <UnitSwitch
+            <ChoiceSwitch
               label="Property tax in"
-              unit={form.taxUnit}
-              onUnitChange={(unit) => change(switchUnit(form, "tax", unit))}
+              options={UNIT_OPTIONS}
+              value={form.taxUnit}
+              onValueChange={(unit) => change(switchUnit(form, "tax", unit))}
             />
           </MoneyField>
 
@@ -281,36 +276,6 @@ export function MortgageCalculator() {
         <MortgageResults input={lastValid} result={result} fast={fast} />
       </ResultBody>
     </CalculatorLayout>
-  );
-}
-
-function UnitSwitch({
-  label,
-  unit,
-  onUnitChange,
-}: {
-  label: string;
-  unit: AmountUnit;
-  onUnitChange: (unit: AmountUnit) => void;
-}) {
-  return (
-    <ToggleGroup
-      aria-label={label}
-      variant="choice"
-      size="lg"
-      value={[unit]}
-      onValueChange={(values) => {
-        const picked = values[0];
-        if (picked === "dollars" || picked === "percent") onUnitChange(picked);
-      }}
-    >
-      <ToggleGroupItem value="dollars" className="min-h-11">
-        Dollars
-      </ToggleGroupItem>
-      <ToggleGroupItem value="percent" className="min-h-11">
-        Percent
-      </ToggleGroupItem>
-    </ToggleGroup>
   );
 }
 
