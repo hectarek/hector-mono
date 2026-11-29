@@ -1,4 +1,5 @@
 import { Input } from "@repo/ui/components/input";
+import { Slider } from "@repo/ui/components/slider";
 import type { ReactNode } from "react";
 import type { Example } from "@/src/finance/assumptions";
 import {
@@ -7,7 +8,12 @@ import {
   formatPercent,
   formatYears,
 } from "@/src/finance/format";
-import { type FieldRule, type FieldUnit, rangeText } from "@/src/finance/parse";
+import {
+  type FieldRule,
+  type FieldUnit,
+  parseField,
+  rangeText,
+} from "@/src/finance/parse";
 
 type MoneyFieldProps = {
   id: string;
@@ -24,6 +30,9 @@ type MoneyFieldProps = {
   hint?: ReactNode;
   // Controls that belong to the field, under it: how often a deposit goes in, quick picks.
   children?: ReactNode;
+  // A slider under the input over the values most people try, for learning by doing (R27). The
+  // field still takes anything in its range; past the slider's ends the slider rests at its end.
+  slider?: { min: number; max: number; step: number };
 };
 
 // One calculator field, in a sunken well (the design system's Field): its label and range together, its unit beside the input as plain text
@@ -40,6 +49,7 @@ export function MoneyField({
   example,
   hint,
   children,
+  slider,
 }: MoneyFieldProps) {
   const described = [
     `${id}-range`,
@@ -56,7 +66,7 @@ export function MoneyField({
           {label}
         </label>
         <span id={`${id}-range`} className="text-base text-muted-foreground">
-          From {rangeText(rule.unit)}
+          From {rangeText(rule)}
         </span>
       </div>
       <div className="flex items-center gap-2 font-extrabold">
@@ -76,6 +86,15 @@ export function MoneyField({
         {rule.unit === "percent" && <span>%</span>}
         {rule.unit === "years" && <span>years</span>}
       </div>
+      {slider && (
+        <FieldSlider
+          label={label}
+          unit={rule.unit}
+          range={slider}
+          value={value}
+          onValueChange={onValueChange}
+        />
+      )}
       {children}
       {example && (
         <p id={`${id}-example`} className="text-base text-muted-foreground">
@@ -118,4 +137,45 @@ function shownValue(value: number, unit: FieldUnit): string {
   if (unit === "dollars") return formatDollars(value);
   if (unit === "percent") return formatPercent(value);
   return formatYears(value);
+}
+
+function FieldSlider({
+  label,
+  unit,
+  range,
+  value,
+  onValueChange,
+}: {
+  label: string;
+  unit: FieldUnit;
+  range: { min: number; max: number; step: number };
+  value: string;
+  onValueChange: (text: string) => void;
+}) {
+  const reading = parseField(value, unit);
+  const at =
+    reading.kind === "number"
+      ? Math.min(Math.max(reading.value, range.min), range.max)
+      : range.min;
+  return (
+    <Slider
+      min={range.min}
+      max={range.max}
+      step={range.step}
+      // A list of one: the shared Slider draws a thumb per value, and two for a lone number.
+      value={[at]}
+      onValueChange={(next) => {
+        const picked = Array.isArray(next) ? next[0] : next;
+        if (typeof picked === "number") {
+          onValueChange(
+            unit === "dollars"
+              ? picked.toLocaleString("en-US")
+              : String(picked),
+          );
+        }
+      }}
+      getAriaLabel={() => `Slide to set ${label.toLowerCase()}`}
+      getAriaValueText={(_formatted, shown) => shownValue(shown, unit)}
+    />
+  );
 }

@@ -484,8 +484,77 @@
 @media (width >= 48rem) {
   [data-theme="personal-finance"] [data-sheet] {
     margin-block: 2rem;
-    overflow: hidden;
+    /* clip, not hidden: hidden makes the sheet a scroll container, and a sticky calculator
+       panel inside it would then stick to the sheet, which never scrolls. */
+    overflow: clip;
     border-radius: 2.5rem;
     box-shadow: 7px 8px 0 var(--pf-ink);
   }
+}
+
+/* --------------------------------------------------------------------------
+   Sliders: a fat kraft track filling green, and a cream thumb with an ink edge and the hard
+   shadow. The row is 44px tall, so the whole track is easy to hit with a thumb.
+   -------------------------------------------------------------------------- */
+
+[data-theme="personal-finance"] [data-slot="slider"] {
+  padding-block: 0.875rem;
+}
+/* Only the thumb moves the value. A swipe that starts on the track scrolls the page instead of
+   setting the value under the finger, since the fields sit in a column a phone scrolls through. */
+[data-theme="personal-finance"] [data-slot="slider"] > div {
+  pointer-events: none;
+  touch-action: pan-y;
+}
+[data-theme="personal-finance"] [data-slot="slider-track"] {
+  height: 1rem;
+  border-radius: 999px;
+  background-color: var(--pf-kraft-deep);
+}
+[data-theme="personal-finance"] [data-slot="slider-range"] {
+  background-color: var(--pf-green);
+}
+[data-theme="personal-finance"] [data-slot="slider-thumb"] {
+  pointer-events: auto;
+  touch-action: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 3px solid var(--pf-ink);
+  background-color: var(--pf-cream);
+  box-shadow: 3px 4px 0 var(--pf-ink);
+}
+[data-theme="personal-finance"] [data-slot="slider-thumb"]:has(:focus-visible) {
+  outline: 4px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* A part of a split bar that goes away, such as PMI: kraft and gold stripes (the design
+   system's SplitBar). Its legend says when it ends, so the stripes never carry that alone. */
+[data-theme="personal-finance"] [data-stripes] {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--pf-kraft) 0 5px,
+    var(--pf-gold) 5px 9px
+  );
+}
+
+/* A split bar's part takes its share of the bar from --share, the amount it stands for. */
+[data-theme="personal-finance"] [data-share] {
+  flex-grow: var(--share);
+  min-width: 1rem;
+}
+
+/* The shared select, drawn like an input: cream, a 3px ink edge, 48px, 18px bold. */
+[data-theme="personal-finance"] [data-slot="native-select"] {
+  height: 3rem;
+  padding-inline: 1rem 2.5rem;
+  border: 3px solid var(--pf-ink);
+  border-radius: 1rem;
+  background-color: var(--pf-cream);
+  color: var(--pf-ink);
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+[data-theme="personal-finance"] [data-slot="native-select-icon"] {
+  color: var(--pf-ink);
 }

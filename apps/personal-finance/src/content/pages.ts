@@ -8,7 +8,8 @@ type PageKind =
   | "explainer"
   | "calculator"
   | "glossary"
-  | "resources";
+  | "resources"
+  | "legal";
 
 type SitePage = {
   slug: string;
@@ -44,6 +45,16 @@ export const PAGES: readonly SitePage[] = [
     look: { field: "deep", sticker: "coins" },
   },
   {
+    slug: "mortgage",
+    title: "What a home really costs each month",
+    summary:
+      "The payment, plus the costs people miss: tax, insurance, PMI and HOA, with every year's schedule.",
+    kind: "calculator",
+    topic: "housing",
+    readFirst: [],
+    look: { field: "green", sticker: "house" },
+  },
+  {
     slug: "words",
     title: "Money words, in plain English",
     summary:
@@ -63,6 +74,25 @@ export const PAGES: readonly SitePage[] = [
     readFirst: [],
     look: { field: "kraft", sticker: null },
   },
+  {
+    slug: "terms",
+    title: "Terms of use",
+    summary: "What this site is, what it isn't, and the deal for using it.",
+    kind: "legal",
+    topic: null,
+    readFirst: [],
+    look: { field: "kraft", sticker: null },
+  },
+  {
+    slug: "privacy",
+    title: "Privacy",
+    summary:
+      "What this site keeps about you: page counts, and nothing you type.",
+    kind: "legal",
+    topic: null,
+    readFirst: [],
+    look: { field: "kraft", sticker: null },
+  },
 ];
 
 // A page by its slug, for the page's own title, line and look. A renamed slug fails the build.
@@ -71,6 +101,9 @@ export function sitePage(slug: string): SitePage {
   if (!page) throw new Error(`No page "${slug}" in src/content/pages.ts`);
   return page;
 }
+
+// When the terms and the privacy page last changed: a constant, so a prerender reads no clock.
+export const LEGAL_UPDATED = "2026-11-29";
 
 export const HOME_LINE =
   "Money, explained in plain words, with tools to try the numbers.";

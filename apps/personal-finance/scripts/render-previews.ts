@@ -3,7 +3,8 @@
 // app/favicon.ico and app/apple-icon.png, from docs/site-icon.html. Each sticker is the site's
 // own Sticker component rendered to markup, so the images and the pages draw the same art. A
 // next/og route would need inline styles, which the design lint bans
-// (docs/solutions/developer-experience/next-og-images-ship-as-files-made-once.md).
+// (docs/solutions/developer-experience/next-og-images-ship-as-files-made-once.md). It records
+// what each preview was drawn from in scripts/previews-drawn.json.
 //
 // From apps/personal-finance, with Google Chrome installed, outside the Claude Code sandbox
 // (Chrome can't create its profile or socket inside it, and the card loads Google Fonts):
@@ -191,6 +192,12 @@ for (const card of PREVIEW_CARDS) {
     screenshot(html, { width: 600, height: 315, scale: 2 }),
   );
 }
+// What each preview was drawn from, so tests/previews.test.ts fails when a page's title, line
+// or look changes and its preview isn't drawn again.
+writeFileSync(
+  join(APP, "scripts/previews-drawn.json"),
+  `${JSON.stringify(PREVIEW_CARDS, null, 2)}\n`,
+);
 console.log(`Rendered ${PREVIEW_CARDS.length} previews into ${OUT}`);
 
 const jar = renderToStaticMarkup(

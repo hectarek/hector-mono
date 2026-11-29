@@ -21,6 +21,12 @@ describe("the glossary", () => {
     }
   });
 
+  it("puts every word in at least one topic", () => {
+    for (const entry of Object.values(WORDS)) {
+      expect(entry.topics.length).toBeGreaterThan(0);
+    }
+  });
+
   it("lists the words alphabetically for /words", () => {
     const listed = wordsInOrder().map(({ entry }) => entry.word.toLowerCase());
     expect(listed).toEqual([...listed].sort((a, b) => a.localeCompare(b)));

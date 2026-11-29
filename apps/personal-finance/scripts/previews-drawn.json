@@ -1,0 +1,128 @@
+[
+  {
+    "slug": "home",
+    "title": "Personal Finance",
+    "line": "Money, explained in plain words, with tools to try the numbers.",
+    "look": {
+      "field": "kraft",
+      "sticker": "jar"
+    }
+  },
+  {
+    "slug": "basics",
+    "title": "Money basics",
+    "line": "What you own, what you owe, and where your money goes.",
+    "look": {
+      "field": "mint",
+      "sticker": "banknote"
+    }
+  },
+  {
+    "slug": "saving",
+    "title": "Saving",
+    "line": "Paying yourself first, and building a cushion for surprises.",
+    "look": {
+      "field": "gold",
+      "sticker": "jar"
+    }
+  },
+  {
+    "slug": "investing",
+    "title": "Investing",
+    "line": "How money grows when you put it to work and leave it alone.",
+    "look": {
+      "field": "deep",
+      "sticker": "bars"
+    }
+  },
+  {
+    "slug": "housing",
+    "title": "Housing",
+    "line": "What a home really costs, and when renting comes out ahead.",
+    "look": {
+      "field": "green",
+      "sticker": "house"
+    }
+  },
+  {
+    "slug": "credit",
+    "title": "Credit and debt",
+    "line": "Credit cards, loans, and what borrowing really costs.",
+    "look": {
+      "field": "sage",
+      "sticker": "card"
+    }
+  },
+  {
+    "slug": "taxes",
+    "title": "Taxes",
+    "line": "What comes out of your paycheck, and the forms you'll see.",
+    "look": {
+      "field": "kraft",
+      "sticker": "tax-form"
+    }
+  },
+  {
+    "slug": "start",
+    "title": "Start here",
+    "line": "A short walk through how money works, one idea at a time.",
+    "look": {
+      "field": "ink",
+      "sticker": "flag"
+    }
+  },
+  {
+    "slug": "compound-growth",
+    "title": "Watch your money grow",
+    "line": "Put in a little at a time and see what it turns into, with the math shown.",
+    "look": {
+      "field": "deep",
+      "sticker": "coins"
+    }
+  },
+  {
+    "slug": "mortgage",
+    "title": "What a home really costs each month",
+    "line": "The payment, plus the costs people miss: tax, insurance, PMI and HOA, with every year's schedule.",
+    "look": {
+      "field": "green",
+      "sticker": "house"
+    }
+  },
+  {
+    "slug": "words",
+    "title": "Money words, in plain English",
+    "line": "Every money word this site uses, each explained in a sentence or two.",
+    "look": {
+      "field": "kraft",
+      "sticker": null
+    }
+  },
+  {
+    "slug": "resources",
+    "title": "Where to learn more",
+    "line": "The free courses, calculators and books worth your time, and why each one is.",
+    "look": {
+      "field": "kraft",
+      "sticker": null
+    }
+  },
+  {
+    "slug": "terms",
+    "title": "Terms of use",
+    "line": "What this site is, what it isn't, and the deal for using it.",
+    "look": {
+      "field": "kraft",
+      "sticker": null
+    }
+  },
+  {
+    "slug": "privacy",
+    "title": "Privacy",
+    "line": "What this site keeps about you: page counts, and nothing you type.",
+    "look": {
+      "field": "kraft",
+      "sticker": null
+    }
+  }
+]

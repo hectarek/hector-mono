@@ -42,3 +42,54 @@ export const GROWTH_EXAMPLE = {
 
 // The yearly returns offered as quick picks, before inflation (R11).
 export const QUICK_RETURNS = [4, 7, 10] as const;
+
+// The mortgage calculator's example (U6): a $350,000 home with 10% down over 30 years at this
+// week's average rate. The price, down payment, term and start month are starting guesses.
+export const MORTGAGE_EXAMPLE = {
+  price: guess(350_000),
+  downPercent: guess(10),
+  rate: {
+    value: 7.21,
+    judgment: false,
+    note: "the average 30-year fixed rate for the week of November 25, 2026",
+    source: {
+      name: "Freddie Mac",
+      url: "https://www.freddiemac.com/pmms",
+    },
+    checked: "2026-11-29",
+  },
+  years: guess(30),
+  start: { month: 1, year: 2027 },
+  taxPercent: {
+    value: 0.9,
+    judgment: false,
+    note: "near the national average of 0.89% of the price a year in 2024",
+    source: {
+      name: "NAHB",
+      url: "https://eyeonhousing.org/2025/11/property-taxes-by-state-2024/",
+    },
+    checked: CHECKED,
+  },
+  insurance: {
+    value: 2_470,
+    judgment: true,
+    note: "near the national average Bankrate reported for August 2025",
+    source: null,
+    checked: CHECKED,
+  },
+  pmi: {
+    value: 0.7,
+    judgment: true,
+    note: "inside the usual range of about 0.5% to 1.5% of the loan a year",
+    source: null,
+    checked: CHECKED,
+  },
+  hoa: guess(0),
+  closing: {
+    value: 3,
+    judgment: true,
+    note: "inside the usual range of 2% to 5% of the price",
+    source: null,
+    checked: CHECKED,
+  },
+} as const satisfies Record<string, Example | { month: number; year: number }>;
