@@ -28,8 +28,9 @@ export default function TermsPage() {
         <p>
           Every calculator shows an estimate from the numbers you give it and
           the rules it states on its page. Real returns go up and down, rates
-          and fees vary by lender, and taxes and prices change. A lender&apos;s
-          Loan Estimate, a bank or a tax form has the real figures.
+          and fees vary by lender, and taxes and prices change. For your own
+          figures, go to a lender&apos;s Loan Estimate (and its Closing
+          Disclosure for the final ones), your bank, or a tax form.
         </p>
       </LegalSection>
 

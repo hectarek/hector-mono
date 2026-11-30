@@ -23,9 +23,14 @@ describe("the mortgage calculator", () => {
     expect(liveRegion().textContent).toBe(EXAMPLE_SENTENCE);
     expect(screen.getByText("= $2,792")).toBeTruthy();
     expect(
-      screen.getByText(/PMI ends after 9 years and 10 months/),
+      screen.getByText(/PMI ends on its own after 9 years and 10 months/),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(/drop it sooner, from July 2035, when you'll owe 80%/),
     ).toBeTruthy();
     expect(screen.getByText("$45,500 at closing:")).toBeTruthy();
+    // Everything you'd pay counts the cash at closing: $960,792.39 + $45,500.
+    expect(screen.getByText("$1,006,292")).toBeTruthy();
   });
 
   it("keeps the down payment's amount when it switches to dollars", () => {
@@ -59,7 +64,7 @@ describe("the mortgage calculator", () => {
     await waitFor(() =>
       expect(liveRegion().textContent).toContain("with 20% down"),
     );
-    expect(screen.queryByText(/PMI ends after/)).toBeNull();
+    expect(screen.queryByText(/PMI ends on its own/)).toBeNull();
   });
 
   it("marks the down payment wrong when it's more than the price in dollars", async () => {

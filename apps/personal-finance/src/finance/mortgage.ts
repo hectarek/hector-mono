@@ -54,6 +54,9 @@ export type Mortgage = {
   // A month's PMI while it's charged, and how many months it's charged (0 when there's none).
   pmi: number;
   pmiMonths: number;
+  // The payment that first brings the scheduled balance to 80% of the price, after which you
+  // can ask the lender to drop PMI; null when PMI ends on its own first, or there's none.
+  pmiAskAfter: number | null;
   tax: number;
   insurance: number;
   hoa: number;
@@ -121,12 +124,14 @@ export function mortgage(input: MortgageInput): Mortgage {
   const hasPmi = loan > 0 && needsPmi(input.price, input.down);
   const pmi = hasPmi ? toCents((loan * input.pmiRate) / 12) : 0;
   const pmiFloor = toCents(input.price * 0.78);
+  const pmiAskFloor = toCents(input.price * 0.8);
 
   // The schedule. PMI is charged through the month the balance first reaches 78% of the price,
-  // and never past the loan's midpoint (KTD9).
+  // and never past the loan's midpoint (KTD9). From 80% the borrower can ask to drop it.
   const months: MonthRow[] = [];
   let balance = loan;
   let pmiMonths = 0;
+  let pmiAskAfter: number | null = null;
   let pmiEnded = !hasPmi;
   for (let index = 1; index <= termMonths && balance > 0; index++) {
     const interest = toCents(balance * i);
@@ -136,6 +141,9 @@ export function mortgage(input: MortgageInput): Mortgage {
     balance = toCents(balance - principal);
     const charged = !pmiEnded && index <= termMonths / 2 ? pmi : 0;
     if (charged > 0) pmiMonths = index;
+    if (charged > 0 && pmiAskAfter === null && balance <= pmiAskFloor) {
+      pmiAskAfter = index;
+    }
     if (balance <= pmiFloor || index >= termMonths / 2) pmiEnded = true;
     months.push({
       index,
@@ -192,6 +200,9 @@ export function mortgage(input: MortgageInput): Mortgage {
     payment,
     pmi,
     pmiMonths,
+    // Asking only helps when it comes before PMI's last month.
+    pmiAskAfter:
+      pmiAskAfter !== null && pmiAskAfter < pmiMonths ? pmiAskAfter : null,
     tax,
     insurance,
     hoa,

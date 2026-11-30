@@ -16,9 +16,9 @@ export default function ResourcesPage() {
           {RESOURCES_PAGE.title}
         </h1>
         <p>
-          The free courses, calculators and books worth your time, and why each
-          one is. Links open on the other site, and your Back button brings you
-          here.
+          Free courses and calculators, a few good books, and why each is worth
+          your time. Links open on the other site, and your Back button brings
+          you here.
         </p>
       </Band>
       <div className="space-y-10 px-6 pt-2 pb-10">

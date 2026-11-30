@@ -26,7 +26,7 @@ const SCHEDULE_COLUMNS = [
 ];
 
 // Everything under the fields that explains the answer: how the month's cost is built, when PMI
-// ends, what closing takes, the totals, where every dollar goes, paying every two weeks, and the
+// ends, what closing takes, the totals, where the payments go, paying every two weeks, and the
 // schedules. The chart in the panel shows the same schedule; the tables carry its numbers (R22).
 export function MortgageResults({
   input,
@@ -46,6 +46,8 @@ export function MortgageResults({
   ].filter((part) => part.amount > 0);
   const rounded = allocateRounded(monthlyParts.map((part) => part.amount));
   const lastPmi = result.months[result.pmiMonths - 1];
+  const askPmi =
+    result.pmiAskAfter === null ? null : result.months[result.pmiAskAfter - 1];
   const downShare = Math.round((input.down / input.price) * 1000) / 10;
 
   return (
@@ -67,9 +69,17 @@ export function MortgageResults({
         )}
         {lastPmi && (
           <p>
-            PMI ends after {formatSpan(result.pmiMonths)}: the last one is in{" "}
-            {monthYear(lastPmi.date, true)}. Then the month costs{" "}
+            PMI ends on its own after {formatSpan(result.pmiMonths)}: the last
+            one is in {monthYear(lastPmi.date, true)}. Then the month costs{" "}
             {formatDollars(result.monthly - result.pmi)}.
+            {askPmi && (
+              <>
+                {" "}
+                You can ask your lender to drop it sooner, from{" "}
+                {monthYear(askPmi.date, true)}, when you&apos;ll owe 80% of the
+                price.
+              </>
+            )}
           </p>
         )}
         <p data-raised className="rounded-xl bg-secondary px-4.5 py-4">
@@ -78,8 +88,8 @@ export function MortgageResults({
           {formatDollars(result.closing.costs)} in closing costs.
         </p>
         <p className="text-base text-muted-foreground">
-          This is an estimate. A lender&apos;s Loan Estimate has the real
-          numbers.
+          This is an estimate. A lender&apos;s Loan Estimate has its figures for
+          you, and the Closing Disclosure has the final ones.
         </p>
       </section>
 
@@ -102,7 +112,7 @@ export function MortgageResults({
             value={formatDollars(result.totals.interest)}
           />
           <Stat
-            label="Each year, in all"
+            label="The first year, in all"
             value={formatDollars(result.monthly * 12)}
           />
           <Stat label="Total PMI" value={formatDollars(result.totals.pmi)} />
@@ -117,9 +127,16 @@ export function MortgageResults({
             className="col-span-full flex flex-col gap-1 rounded-xl px-4 pt-3 pb-2"
           >
             <dt className="text-base leading-snug">
-              Everything you&apos;d pay over {input.years} years
+              Everything you&apos;d pay over {input.years} years, with the cash
+              at closing
             </dt>
-            <dd data-type="amount-lg">{formatDollars(result.totals.all)}</dd>
+            <dd data-type="amount-lg">
+              {formatDollars(result.totals.all + result.closing.cash)}
+            </dd>
+            <dd className="text-base leading-snug">
+              {formatDollars(result.closing.cash)} at closing, and{" "}
+              {formatDollars(result.totals.all)} in payments.
+            </dd>
           </div>
         </dl>
         <WhereItGoes result={result} />
@@ -133,6 +150,12 @@ export function MortgageResults({
           <p>
             Paying half the monthly payment every two weeks makes 26 half
             payments a year: one extra monthly payment, without noticing it.
+          </p>
+          <p className="text-base text-muted-foreground">
+            This assumes your lender applies each half payment the day it
+            arrives. Some two-week programs charge fees and hold the halves
+            until the month&apos;s end. One extra payment a year, made yourself,
+            saves nearly as much.
           </p>
           <dl className="grid grid-cols-2 gap-3">
             <Stat
@@ -165,8 +188,9 @@ export function MortgageResults({
             The schedule
           </h2>
           <p>
-            Early on, most of each payment is interest. Each year a little more
-            goes to the loan itself.
+            Each payment covers the month&apos;s interest first, so early
+            payments go more to interest. Each year a little more goes to the
+            loan itself.
           </p>
           <ResultTable
             caption="Year by year"
@@ -213,7 +237,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-// Every dollar over the loan's life, as one bar split by where it goes (the design system's
+// Every payment over the loan's life, as one bar split by where it goes (the design system's
 // SplitBar). A part that goes away, PMI, is striped; every part has its name and amount in the
 // legend, so color never carries it alone (R22).
 function WhereItGoes({ result }: { result: Mortgage }) {
@@ -245,9 +269,7 @@ function WhereItGoes({ result }: { result: Mortgage }) {
 
   return (
     <figure className="space-y-3">
-      <figcaption className="font-extrabold">
-        Where every dollar goes
-      </figcaption>
+      <figcaption className="font-extrabold">Where the payments go</figcaption>
       <div
         aria-hidden="true"
         data-raised

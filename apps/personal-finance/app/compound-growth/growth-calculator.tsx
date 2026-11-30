@@ -33,7 +33,8 @@ import { checkField, type FieldRule } from "@/src/finance/parse";
 // The fields in the order they're shown, which is the order their messages are named in.
 const FIELDS = {
   deposit: DEPOSIT_RULE,
-  years: { unit: "years", noun: "how many years" },
+  // A term of 0 years would grow nothing, so it starts at 1, as its slider does.
+  years: { unit: "years", noun: "how many years", range: { min: 1, max: 80 } },
   rate: { unit: "percent", noun: "a yearly return" },
   start: { unit: "dollars", noun: "a starting amount" },
   depositYears: {
@@ -101,7 +102,7 @@ function readForm(form: Form): Reading {
 }
 
 function earnedLabel(earned: number, today: boolean): string {
-  if (earned < 0) return "What inflation took";
+  if (earned < 0) return "Lost to inflation, after growth";
   return today ? "What it earned, after inflation" : "What it earned";
 }
 
@@ -297,6 +298,8 @@ export function GrowthCalculator() {
           />
           <p className="text-base text-muted-foreground">
             This is an estimate. Real returns go up and down from year to year.
+            The return is a yearly rate, such as an account&apos;s APY:
+            calculators that split it into 12 monthly rates show more.
           </p>
         </div>
         <ResultTable

@@ -13,7 +13,7 @@ type Resource = {
 
 const KHAN =
   "https://www.khanacademy.org/college-careers-more/financial-literacy";
-const KHAN_CHECKED = "2026-11-28";
+const KHAN_CHECKED = "2026-11-29";
 
 function khanUnit(
   title: string,
@@ -88,7 +88,13 @@ export const RESOURCES: readonly Resource[] = [
     "Taxes and tax forms",
     "taxes-and-tax-forms",
     ["taxes"],
-    "What comes out of your pay, and the forms you'll fill in.",
+    "How income is taxed, brackets and deductions, the forms you'll get (W-2, 1099, 1098), and filing a return.",
+  ),
+  khanUnit(
+    "Employment",
+    "employment",
+    ["taxes"],
+    "Your pay and benefits, what comes out of your paycheck, and the forms you fill in when you're hired.",
   ),
   {
     title: "Is It Better to Rent or Buy?",
@@ -117,13 +123,13 @@ export const RESOURCES: readonly Resource[] = [
     by: "mortgagecalculator.org",
     note: "Every number of a mortgage, down to a table of each month's payment.",
     topics: ["housing"],
-    link: { url: "https://www.mortgagecalculator.org/", checked: "2026-11-28" },
-    caveat: null,
+    link: { url: "https://www.mortgagecalculator.org/", checked: "2026-11-29" },
+    caveat: "Shows mortgage rate ads from lenders.",
   },
   {
     title: "Loan Estimate explainer",
     by: "Consumer Financial Protection Bureau",
-    note: "Walks through the form a lender gives you, line by line. Its numbers are the real ones.",
+    note: "Walks through a sample of the form a lender gives you, section by section. Your own has the lender's figures for you, and the Closing Disclosure the final ones.",
     topics: ["housing"],
     link: {
       url: "https://www.consumerfinance.gov/owning-a-home/loan-estimate/",

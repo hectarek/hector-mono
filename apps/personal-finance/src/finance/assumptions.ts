@@ -45,6 +45,7 @@ export const QUICK_RETURNS = [4, 7, 10] as const;
 
 // The mortgage calculator's example (U6): a $350,000 home with 10% down over 30 years at this
 // week's average rate. The price, down payment, term and start month are starting guesses.
+// Freddie Mac's average is for buyers with about 20% down and good credit (the page says so).
 export const MORTGAGE_EXAMPLE = {
   price: guess(350_000),
   downPercent: guess(10),
@@ -72,25 +73,34 @@ export const MORTGAGE_EXAMPLE = {
   },
   insurance: {
     value: 2_470,
-    judgment: true,
-    note: "near the national average Bankrate reported for August 2025",
-    source: null,
-    checked: CHECKED,
+    judgment: false,
+    note: "the national average for a policy with $300,000 of coverage, reported in August 2025",
+    source: {
+      name: "Bankrate",
+      url: "https://www.bankrate.com/press-releases/national-average-cost-of-home-insurance-in-the-united-states-is-2470/",
+    },
+    checked: "2026-11-29",
   },
   pmi: {
     value: 0.7,
     judgment: true,
-    note: "inside the usual range of about 0.5% to 1.5% of the loan a year",
-    source: null,
-    checked: CHECKED,
+    note: "inside the range of $30 to $70 a month for each $100,000 borrowed, about 0.36% to 0.84% of the loan a year",
+    source: {
+      name: "Freddie Mac",
+      url: "https://myhome.freddiemac.com/buying/breaking-down-pmi",
+    },
+    checked: "2026-11-29",
   },
   hoa: guess(0),
   closing: {
     value: 3,
     judgment: true,
     note: "inside the usual range of 2% to 5% of the price",
-    source: null,
-    checked: CHECKED,
+    source: {
+      name: "Freddie Mac",
+      url: "https://myhome.freddiemac.com/blog/homebuying/what-are-closing-costs-and-how-much-will-i-pay",
+    },
+    checked: "2026-11-29",
   },
 } as const satisfies Record<string, Example | { month: number; year: number }>;
 

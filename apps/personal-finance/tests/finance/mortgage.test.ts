@@ -77,6 +77,13 @@ describe("the page's example", () => {
     expect(result.totals.pmi).toBe(21_682.5);
   });
 
+  it("lets you ask to drop PMI after payment 103, when the balance reaches 80% of the price", () => {
+    expect(result.pmiAskAfter).toBe(103);
+    expect(result.months[102]?.date).toEqual({ month: 7, year: 2035 });
+    expect(result.months[102]?.balance).toBeLessThanOrEqual(280_000);
+    expect(result.months[101]?.balance).toBeGreaterThan(280_000);
+  });
+
   it("pays off in December 2056, and its interest is the schedule's, to the cent", () => {
     expect(result.payoff).toEqual({ month: 12, year: 2056 });
     expect(result.months).toHaveLength(360);
@@ -132,7 +139,14 @@ describe("PMI", () => {
   });
 
   it("ends at the loan's midpoint when that comes first: month 180 with 0% down at 10%", () => {
-    expect(mortgage({ ...BARE, rate: 0.1 }).pmiMonths).toBe(180);
+    const late = mortgage({ ...BARE, rate: 0.1 });
+    expect(late.pmiMonths).toBe(180);
+    // 80% comes after the midpoint too, so there's nothing to ask for.
+    expect(late.pmiAskAfter).toBeNull();
+  });
+
+  it("has nothing to ask for with 20% down", () => {
+    expect(mortgage({ ...BARE, down: 60_000 }).pmiAskAfter).toBeNull();
   });
 
   it("ends by the 78% rule well before the midpoint on 15 years: month 38 with 10% down at 7%", () => {
