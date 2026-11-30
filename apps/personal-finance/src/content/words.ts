@@ -7,7 +7,7 @@ type WordEntry = {
   topics: readonly TopicSlug[];
 };
 
-// Every money word the site uses, one plain definition each (R19). A page marks a word's first
+// The money words the site uses, one plain definition each (R19). A page marks a word's first
 // use with <Word slug="…">, so a slug missing here fails the typecheck. Hector reviews the
 // definitions before they ship (H6). "asset" and "liability" follow his talk: what you own and
 // owe, and the good kind of asset puts money in your pocket.
@@ -15,7 +15,7 @@ export const WORDS = {
   amortization: {
     word: "Amortization",
     definition:
-      "How a loan gets paid down over time. Early payments go mostly to interest, and later ones go mostly to the loan itself.",
+      "How a loan gets paid down over time. Each payment covers the interest first, so early payments go more to interest (on a 30-year mortgage, mostly) and later ones more to the loan itself.",
     topics: ["housing", "credit"],
   },
   asset: {
@@ -39,7 +39,7 @@ export const WORDS = {
   "capital-gains-tax": {
     word: "Capital gains tax",
     definition:
-      "Tax on the profit when you sell something for more than you paid, like stocks or a home. Up to $250,000 of profit on the home you live in, or $500,000 for a married couple, is usually tax-free.",
+      "Tax on the profit when you sell something for more than you paid, like stocks or a home. If you've owned your home and lived in it for at least 2 of the last 5 years, up to $250,000 of profit on it is usually tax-free, or $500,000 for a married couple filing jointly.",
     topics: ["taxes", "investing"],
   },
   "cash-flow": {
@@ -92,7 +92,7 @@ export const WORDS = {
   "homeowners-insurance": {
     word: "Homeowners insurance",
     definition:
-      "Insurance that pays to repair or rebuild your home after damage like a fire or a storm. Lenders require it.",
+      "Insurance that lenders require, which pays to repair or rebuild your home after damage like a fire or a storm's wind. It usually doesn't cover floods, which need a policy of their own.",
     topics: ["housing"],
   },
   income: {
@@ -162,7 +162,7 @@ export const WORDS = {
   pmi: {
     word: "PMI",
     definition:
-      "Private mortgage insurance: a monthly charge most lenders add when your down payment is under 20% of the price. It protects the lender, and it ends once you've paid down enough of the loan.",
+      "Private mortgage insurance: a monthly charge that protects the lender on a conventional loan when your down payment is under 20% of the price (FHA loans have their own, with different rules). You can ask to drop it once you owe 80% of the home's original value, and it ends on its own at 78%, or halfway through the loan if that comes first.",
     topics: ["housing"],
   },
   principal: {
@@ -174,7 +174,7 @@ export const WORDS = {
   "property-tax": {
     word: "Property tax",
     definition:
-      "A yearly tax on a home, set by your county or city as a percent of the home's value.",
+      "A yearly tax on a home, set by local governments such as your county, city or school district. It's a percent of the home's assessed value, which can be less than what it would sell for.",
     topics: ["housing", "taxes"],
   },
   "rat-race": {
@@ -210,7 +210,7 @@ export const WORDS = {
   "tax-bracket": {
     word: "Tax bracket",
     definition:
-      "The tax rate on your last dollars of income. In the 22% bracket, a deduction saves 22 cents for each dollar.",
+      "The tax rate on your last dollars of income. In the 22% bracket, each dollar you can deduct saves 22 cents, and deductions you list one by one count only for the part above the standard deduction.",
     topics: ["taxes"],
   },
   "todays-dollars": {

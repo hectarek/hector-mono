@@ -148,7 +148,7 @@ describe("growth in today's dollars", () => {
     expect(cents(result.putIn)).toBe(10_376.24);
     expect(result.total).toBeLessThan(result.putIn);
     expect(describeGrowth(input, result)).toBe(
-      "Putting in $100 a month for 10 years at 0% a year, you'd have about $8,929 in today's dollars, at 3% inflation: less than the $10,376 you put in, because inflation makes each dollar buy less.",
+      "Putting in $100 a month for 10 years at 0% a year, you'd have about $8,929 in today's dollars, at 3% inflation: less than what you put in, $10,376 in today's dollars, because inflation makes each dollar buy less.",
     );
   });
 
@@ -192,6 +192,25 @@ describe("describeGrowth", () => {
     };
     expect(describeGrowth(input, growth(input))).toBe(
       "Starting with $5,000 and putting in $1,000 a year for 10 years, then letting it grow until year 40, at 8% a year, you'd have about $266,058.",
+    );
+  });
+
+  it("says nothing more goes in when deposits stop at once, not 'for 0 years'", () => {
+    const input: GrowthInput = {
+      ...nothing,
+      start: 10_000,
+      deposit: 200,
+      years: 30,
+      depositYears: 0,
+      rate: 0.07,
+    };
+    expect(describeGrowth(input, growth(input))).toBe(
+      "Starting with $10,000 and putting in nothing more for 30 years at 7% a year, you'd have about $76,123.",
+    );
+    expect(
+      describeGrowth({ ...input, start: 0 }, growth({ ...input, start: 0 })),
+    ).toBe(
+      "Putting in nothing for 30 years at 7% a year, you'd have about $0.",
     );
   });
 

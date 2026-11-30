@@ -128,7 +128,7 @@ describe("the growth calculator", () => {
     });
 
     expect(
-      screen.getByText("What inflation took", { selector: "dt" }),
+      screen.getByText("Lost to inflation, after growth", { selector: "dt" }),
     ).toBeTruthy();
     await waitFor(() =>
       expect(liveRegion().textContent).toContain(

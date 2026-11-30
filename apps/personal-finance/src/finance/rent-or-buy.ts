@@ -15,11 +15,13 @@ export const STANDARD_DEDUCTION: Record<FilingStatus, number> = {
   joint: 32_200,
 };
 
-// The gain on selling your main home that isn't taxed (IRC section 121).
+// The gain on selling your main home that isn't taxed (IRC section 121), once you've owned it
+// and lived in it for EXCLUSION_YEARS.
 const HOME_SALE_EXCLUSION: Record<FilingStatus, number> = {
   single: 250_000,
   joint: 500_000,
 };
+const EXCLUSION_YEARS = 2;
 
 export const LONGEST_STAY = 30;
 
@@ -174,10 +176,14 @@ export function rentOrBuy(input: RentOrBuyInput): RentOrBuy {
       stayMonths <= loan.months.length
         ? (loan.months[stayMonths - 1]?.balance ?? 0)
         : 0;
-    // Tax on the home's gain, not on the cash back (KTD10, rule 6.4).
+    // Tax on the home's gain, not on the cash back (KTD10, rule 6.4). The gain is tax-free up to
+    // the exclusion only after 2 years of owning and living there (IRS Topic 701), and a home sold
+    // within a year is a short-term gain, taxed at the bracket (Topic 409).
     const gain = value - selling - input.home.price;
-    const gainsTax =
-      input.gainsRate * Math.max(0, gain - HOME_SALE_EXCLUSION[input.filing]);
+    const exclusion =
+      years >= EXCLUSION_YEARS ? HOME_SALE_EXCLUSION[input.filing] : 0;
+    const gainsRate = years <= 1 ? input.taxBracket : input.gainsRate;
+    const gainsTax = gainsRate * Math.max(0, gain - exclusion);
     const buyBack = value - selling - balance - gainsTax;
     const buyAlong = sum(buyMonths.slice(0, stayMonths));
     const buySavings = sum(taxSavings.slice(0, years));

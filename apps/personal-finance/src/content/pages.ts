@@ -68,7 +68,7 @@ export const PAGES: readonly SitePage[] = [
     slug: "words",
     title: "Money words, in plain English",
     summary:
-      "Every money word this site uses, each explained in a sentence or two.",
+      "The money words this site uses, each explained in a sentence or two.",
     kind: "glossary",
     topic: null,
     readFirst: [],
@@ -78,7 +78,7 @@ export const PAGES: readonly SitePage[] = [
     slug: "resources",
     title: "Where to learn more",
     summary:
-      "The free courses, calculators and books worth your time, and why each one is.",
+      "Free courses and calculators, a few good books, and why each is worth your time.",
     kind: "resources",
     topic: null,
     readFirst: [],

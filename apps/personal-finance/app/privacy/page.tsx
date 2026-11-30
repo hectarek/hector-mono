@@ -38,8 +38,11 @@ export default function PrivacyPage() {
           </a>
           . It uses no cookies, and it can&apos;t tell who you are or follow you
           to other sites. Each count holds the page&apos;s address (never the
-          numbers after a #), the site you came from, a rough location such as
-          the country, and the kind of device and browser.
+          numbers after a #), the site you came from, a rough location down to
+          the city, and your device, its system and your browser, with their
+          versions. To count visitors without cookies, Vercel tells visits apart
+          for up to a day with a scrambled code made from the request, then
+          discards it.
         </p>
       </LegalSection>
 

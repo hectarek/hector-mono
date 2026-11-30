@@ -101,7 +101,7 @@ export function RentOrBuyResults({ result }: { result: RentOrBuy }) {
               values: [rent[index] ?? 0, buy[index] ?? 0],
             })),
             {
-              label: "Total, in dollars as they're paid",
+              label: "Total, before inflation is taken out",
               values: [sum(rent), sum(buy)],
             },
             {
@@ -112,8 +112,8 @@ export function RentOrBuyResults({ result }: { result: RentOrBuy }) {
         />
         <ul className="list-disc space-y-2 pl-6">
           <li>
-            <strong>Up front:</strong> the deposit for renting; the down payment
-            and closing costs for buying.
+            <strong>Up front:</strong> the deposit and any broker fee for
+            renting; the down payment and closing costs for buying.
           </li>
           <li>
             <strong>Along the way:</strong> rent and renter&apos;s insurance; or
@@ -128,9 +128,9 @@ export function RentOrBuyResults({ result }: { result: RentOrBuy }) {
             leaves after its costs, the loan and any tax on the gain.
           </li>
           <li>
-            <strong>Today&apos;s dollars:</strong> the total shrunk by inflation
-            over the stay, as NerdWallet does, so a long stay compares fairly
-            with a short one.
+            <strong>Today&apos;s dollars:</strong> the total shrunk by
+            inflation, as NerdWallet does, so renting and buying compare fairly
+            for the same stay.
           </li>
         </ul>
       </section>
@@ -140,9 +140,10 @@ export function RentOrBuyResults({ result }: { result: RentOrBuy }) {
           The longer you stay
         </h2>
         <p>
-          Buying costs a lot up front, and selling costs more. The longer you
-          stay, the more years share those costs, so the average month gets
-          cheaper.
+          Buying costs a lot up front, and more again when you sell. The longer
+          you stay, the more years share those costs, so buying&apos;s average
+          month falls over the first years. Over a long stay it can climb again,
+          as what the money could have earned keeps growing.
         </p>
         <details className="space-y-4">
           <summary className="inline-flex min-h-11 cursor-pointer items-center font-extrabold underline decoration-3 decoration-accent underline-offset-4">

@@ -233,7 +233,7 @@ export function MortgageCalculator() {
             {...field("pmi")}
             label="PMI a year, of the loan"
             example={MORTGAGE_EXAMPLE.pmi}
-            hint="Only charged with less than 20% down. Set 0 to leave it out."
+            hint="Charged on a conventional loan with less than 20% down. Set 0 to leave it out."
           />
 
           <MoneyField

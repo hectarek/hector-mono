@@ -73,16 +73,17 @@ export default function RentOrBuyPage() {
           </p>
           <p>
             Owners can deduct mortgage <Word slug="interest">interest</Word> and{" "}
-            <Word slug="property-tax">property tax</Word>, but it only saves tax
-            when their deductions add up to more than the{" "}
-            <Word slug="standard-deduction">standard deduction</Word>. Most
-            people&apos;s don&apos;t, so this counts only the part above it, at
-            your <Word slug="tax-bracket">tax bracket</Word>.
+            <Word slug="property-tax">property tax</Word>, but listing them
+            saves tax only on the part of all their deductions above the{" "}
+            <Word slug="standard-deduction">standard deduction</Word>. So this
+            counts only that part, at your{" "}
+            <Word slug="tax-bracket">tax bracket</Word>.
           </p>
           <p>
             Every total is in{" "}
-            <Word slug="todays-dollars">today&apos;s dollars</Word>, so a stay
-            of 30 years compares fairly with a stay of one.
+            <Word slug="todays-dollars">today&apos;s dollars</Word>, as
+            NerdWallet shows it, so renting and buying compare fairly for the
+            same stay.
           </p>
         </section>
 
@@ -99,8 +100,8 @@ export default function RentOrBuyPage() {
           <ul className="list-disc space-y-2 pl-6">
             <li>
               The loan works as it does on our mortgage page, so the same home
-              costs the same on both: <Word slug="pmi">PMI</Word> ends when you
-              owe 78% of the price, or halfway through the loan.
+              costs the same on both: <Word slug="pmi">PMI</Word> ends on its
+              own when you owe 78% of the price, or halfway through the loan.
             </li>
             <li>
               Closing costs are a share of the price, as on the mortgage page,
@@ -116,7 +117,10 @@ export default function RentOrBuyPage() {
               NerdWallet taxes the cash left after you sell and pay off the
               loan. The tax is owed on the gain: the sale price, less selling
               costs, less what you paid. This taxes the gain above the $250,000
-              that&apos;s usually tax-free ($500,000 for a married couple).
+              that&apos;s usually tax-free ($500,000 for a married couple filing
+              jointly) once you&apos;ve owned the home and lived in it for 2
+              years. Sold sooner, all the gain is taxed, and within a year at
+              your tax bracket.
             </li>
           </ul>
         </section>
@@ -136,7 +140,11 @@ export default function RentOrBuyPage() {
             </li>
             <li>
               Limits on the tax breaks, which matter for big loans and high
-              property taxes, and state income tax.
+              property taxes.
+            </li>
+            <li>
+              PMI, which from 2026 some owners can deduct too. Leaving it out
+              leans the answer a little toward renting.
             </li>
             <li>
               What doesn&apos;t have a price: a landlord who fixes things, the

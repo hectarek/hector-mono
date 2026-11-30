@@ -98,14 +98,18 @@ describe("rent or buy, against NerdWallet's own example", () => {
   });
 
   it("matches every row of buying at 1 and 4 years when every buyer itemizes", () => {
+    // NerdWallet's figures, but at 1 year: NerdWallet taxes no gain on a sale within a year, and
+    // this page taxes the $1,280 gain at the 22% bracket, $281.60 less back (KTD10, rule 6.4).
+    const shortTermTax = 0.22 * (400_000 * 1.045 * 0.96 - 400_000);
+    expect(shortTermTax).toBeCloseTo(281.6, 2);
     const published = [
       {
         years: 1,
         along: 51_153,
         earned: 3_720,
         savings: 6_684,
-        back: 44_691,
-        total: 54_299,
+        back: 44_409,
+        total: 54_580,
       },
       {
         years: 4,
@@ -161,8 +165,9 @@ describe("rent or buy, the page's example", () => {
     expect(one.buy.alongTheWay).toBeCloseTo(38_208.84, 2);
     expect(one.buy.couldHaveEarned).toBeCloseTo(3_243.05, 2);
     expect(one.buy.taxSavings).toBeCloseTo(2_125.48, 2);
-    expect(one.buy.back).toBeCloseTo(39_192.56, 2);
-    expect(one.buy.total).toBeCloseTo(45_633.85, 2);
+    // Sold within a year, the $1,120 gain is taxed at the 22% bracket: $246.40.
+    expect(one.buy.back).toBeCloseTo(38_946.16, 2);
+    expect(one.buy.total).toBeCloseTo(45_880.25, 2);
 
     const seven = at(PAGE, 7);
     expect(seven.rent.total).toBeCloseTo(186_277.04, 2);
@@ -219,6 +224,20 @@ describe("rent or buy's money back", () => {
       sellingRate: 0,
     };
     expect(at(cash, 30).buy.back).toBe(1_000_000);
+  });
+
+  it("taxes a sale within a year at the bracket, with no tax-free part", () => {
+    const rising = { ...PAGE, homeGrowth: 0.1 };
+    const owed = mortgage(PAGE.home).months[11]?.balance ?? 0;
+    // $385,000 less 4% selling costs is $369,600: a $19,600 gain, taxed at 22%.
+    expect(at(rising, 1).buy.back).toBeCloseTo(369_600 - owed - 4_312, 2);
+  });
+
+  it("lets the gain go untaxed from 2 years, up to the exclusion", () => {
+    const rising = { ...PAGE, homeGrowth: 0.1 };
+    const owed = mortgage(PAGE.home).months[23]?.balance ?? 0;
+    // $423,500 less $16,940 selling costs: a $56,560 gain, under the $250,000 exclusion.
+    expect(at(rising, 2).buy.back).toBeCloseTo(423_500 - 16_940 - owed, 2);
   });
 
   it("pays nothing to a 15-year loan in years 16 to 20 of a stay", () => {

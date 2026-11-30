@@ -57,18 +57,22 @@ export default function MortgagePage() {
             <Word slug="interest">interest</Word>, worked out on what you still
             owe, and the rest pays down the{" "}
             <Word slug="principal">principal</Word>. You owe the most at the
-            start, so early payments are mostly interest. This is called{" "}
-            <Word slug="amortization">amortization</Word>.
+            start, so early payments go more to interest; on a 30-year loan,
+            mostly. This is called <Word slug="amortization">amortization</Word>
+            .
           </p>
           <p>
-            PMI is charged when the down payment is under 20% of the price. It
-            stops once you owe 78% of the price, or halfway through the loan,
-            whichever comes first.
+            PMI is charged on a conventional loan when the down payment is under
+            20% of the price. You can ask your lender to drop it once the
+            loan&apos;s schedule brings what you owe to 80% of the price. It
+            ends on its own at 78%, or halfway through the loan, whichever comes
+            first. FHA loans have their own insurance, with different rules.
           </p>
           <p>
             Every two weeks means half the monthly payment, 26 times a year.
             That&apos;s one extra monthly payment a year, all of it paying down
-            the loan.
+            the loan. The savings shown assume your lender applies each half
+            payment the day it arrives.
           </p>
         </section>
 
@@ -86,8 +90,10 @@ export default function MortgagePage() {
               today&apos;s amounts.
             </li>
             <li>
-              Points, lender fees and your credit score, which change the rate
-              you&apos;re offered.
+              Points, lender fees, your credit score and your down payment,
+              which change the rate you&apos;re offered. The example&apos;s rate
+              is Freddie Mac&apos;s weekly average, for buyers with about 20%
+              down and good credit.
             </li>
           </ul>
         </section>

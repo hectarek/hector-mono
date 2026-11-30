@@ -317,7 +317,7 @@ export function RentOrBuyCalculator() {
                 {...field("pmi")}
                 label="PMI a year, of the loan"
                 example={MORTGAGE_EXAMPLE.pmi}
-                hint="Only charged with less than 20% down."
+                hint="Charged on a conventional loan with less than 20% down."
               />
             </Group>
 
@@ -342,7 +342,7 @@ export function RentOrBuyCalculator() {
                 {...field("otherDeductions")}
                 label="Other deductions you'd list, a year"
                 example={example.otherDeductions}
-                hint="Such as state income tax or gifts to charity. Most people's come to less than the standard deduction, so 0 is fine if you're not sure."
+                hint="Such as state income tax or gifts to charity. If you pay state income tax, put in last year's amount: leaving 0 leans the answer toward renting."
               />
               <MoneyField
                 {...field("gains")}

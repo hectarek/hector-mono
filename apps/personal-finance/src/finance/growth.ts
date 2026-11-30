@@ -93,14 +93,18 @@ export function roundedGrowth(result: Growth): {
 export function describeGrowth(input: GrowthInput, result: Growth): string {
   const { start, deposit, frequency, years, depositYears, inflation } = input;
   const { putIn, earned, total: rounded } = roundedGrowth(result);
-  const each = `${formatDollars(deposit)} a ${frequency === "monthly" ? "month" : "year"}`;
+  // Deposits that stop at once mean nothing more goes in, which "for 0 years" would garble.
+  const noDeposits = depositYears === 0;
+  const each = noDeposits
+    ? "nothing more"
+    : `${formatDollars(deposit)} a ${frequency === "monthly" ? "month" : "year"}`;
   const lead =
     start > 0
       ? `Starting with ${formatDollars(start)} and putting in ${each}`
-      : `Putting in ${each}`;
+      : `Putting in ${noDeposits ? "nothing" : each}`;
   const rate = `${formatPercent(input.rate * 100)} a year`;
   const span =
-    depositYears !== null && depositYears < years
+    depositYears !== null && depositYears > 0 && depositYears < years
       ? `for ${formatYears(depositYears)}, then letting it grow until year ${years}, at ${rate}`
       : `for ${formatYears(years)} at ${rate}`;
   const total = formatDollars(rounded);
@@ -108,7 +112,7 @@ export function describeGrowth(input: GrowthInput, result: Growth): string {
   if (inflation === null) return `${lead} ${span}, you'd have about ${total}.`;
   const today = `${total} in today's dollars, at ${formatPercent(inflation * 100)} inflation`;
   if (earned < 0) {
-    return `${lead} ${span}, you'd have about ${today}: less than the ${formatDollars(putIn)} you put in, because inflation makes each dollar buy less.`;
+    return `${lead} ${span}, you'd have about ${today}: less than what you put in, ${formatDollars(putIn)} in today's dollars, because inflation makes each dollar buy less.`;
   }
   return `${lead} ${span}, you'd have about ${today}.`;
 }

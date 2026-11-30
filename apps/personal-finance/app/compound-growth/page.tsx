@@ -62,8 +62,13 @@ export default function CompoundGrowthPage() {
             together.
           </p>
           <p>
-            Real accounts often add their growth every month or every day, which
-            comes to a little more than this shows.
+            A yearly return already counts growth added each month or each day
+            along the way, so an account&apos;s APY or a long-run average can be
+            typed in as it is. Some calculators split the yearly rate into 12
+            monthly rates and add them up month by month, which works out to a
+            higher yearly rate: 7% becomes about 7.23%. So they show more: about
+            4% more for $200 a month over 30 years at 7%, and 17% more over 40
+            years at 11%.
           </p>
         </section>
 
