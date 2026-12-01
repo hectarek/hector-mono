@@ -279,6 +279,8 @@ export function GroceryList({
   cleanUp?: { canCleanUp: boolean; canUndo: boolean };
 }) {
   const [isClearing, startClearing] = useTransition();
+  // Clean up is running (D107): the list waits until it's done.
+  const [cleaning, setCleaning] = useState(false);
   const [clearError, setClearError] = useState<string>();
   // By aisle or by recipe (D60), kept in the address in place, as the library's Sort and group is.
   const searchParams = useSearchParams();
@@ -350,8 +352,28 @@ export function GroceryList({
 
   return (
     <div className="flex flex-col gap-4">
-      {canEdit && <AddItemForm spaceId={spaceId} />}
-      {canEdit && cleanUp && <CleanUpButton spaceId={spaceId} {...cleanUp} />}
+      {/* Nothing on the list can be touched while Clean up runs (D107): a change then would be
+        thrown away with the clean-up, as the list it read is gone. */}
+      {canEdit && (
+        <div inert={cleaning}>
+          <AddItemForm spaceId={spaceId} />
+        </div>
+      )}
+      {canEdit && cleanUp && (
+        <CleanUpButton
+          spaceId={spaceId}
+          {...cleanUp}
+          onCleaningChange={setCleaning}
+        />
+      )}
+      <div
+        inert={cleaning}
+        aria-busy={cleaning}
+        className={cn(
+          "flex flex-col gap-4 transition-opacity",
+          cleaning && "opacity-50",
+        )}
+      >
 
       {toBuy.some((item) => item.recipes.length) && (
         <NativeSelect
@@ -451,6 +473,7 @@ export function GroceryList({
           )}
         </details>
       )}
+      </div>
     </div>
   );
 }
