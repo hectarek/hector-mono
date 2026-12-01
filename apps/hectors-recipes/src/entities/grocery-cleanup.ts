@@ -199,6 +199,8 @@ export type CleanUpPlan = {
 export function planCleanUp(
   toBuy: CleanUpItem[],
   facts: IngredientFacts[],
+  // What the catalog knew before this clean-up, for counting the items it sorted.
+  known: IngredientFacts[] = facts,
 ): CleanUpPlan {
   const byId = new Map(facts.map((f) => [f.id, f]));
   const root = (id: string) => byId.get(byId.get(id)?.sameAsId ?? id);
@@ -225,8 +227,9 @@ export function planCleanUp(
     if (!ingredient) return [item];
     return replaced.get(item.id) ?? [];
   });
+  const knownById = new Map(known.map((f) => [f.id, f]));
   const aisleOf = (item: CleanUpItem) =>
-    item.ingredientId ? (byId.get(item.ingredientId)?.aisle ?? null) : null;
+    item.ingredientId ? (knownById.get(item.ingredientId)?.aisle ?? null) : null;
   const sorted = toBuy.filter((item) => {
     const ingredient = item.ingredientId ? root(item.ingredientId) : undefined;
     return aisleOf(item) === null && (ingredient?.aisle ?? null) !== null;

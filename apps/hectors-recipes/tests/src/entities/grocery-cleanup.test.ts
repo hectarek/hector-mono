@@ -140,17 +140,15 @@ describe("planCleanUp", () => {
       aisle: "bakery",
       shoppingUnit: "package",
     });
-    const plain = facts("plain", "tortilla", { sameAsId: "tortilla" });
-    const plan = planCleanUp(
-      [
-        item("12 corn tortillas", 12, null, "tortilla"),
-        item("8 tortillas", 8, null, "plain"),
-        item("Milk", null, null, null),
-      ],
-      [tortilla, plain],
-    );
-    // "8 tortillas" had no aisle of its own; corn tortillas already had one.
-    expect(plan.sorted).toBe(1);
+    const milk = facts("milk", "milk", { aisle: "dairy-and-eggs" });
+    const list = [
+      item("12 corn tortillas", 12, null, "tortilla"),
+      item("1 cup milk", 1, "cup", "milk"),
+      item("Paper towels", null, null, null),
+    ];
+    // Before: corn tortillas under Other, milk already in its aisle.
+    const known = [{ ...tortilla, aisle: null }, milk];
+    expect(planCleanUp(list, [tortilla, milk], known).sorted).toBe(1);
   });
 });
 

@@ -87,7 +87,7 @@ export const cleanUpGroceryListUseCase = (
         await groceryItemsRepository.lockList(planId, tx);
         const now = toBuy(await groceryItemsRepository.list(planId, tx));
         if (!sameList(sent, now)) throw new CleanUpError("list-changed");
-        const plan = planCleanUp(now, learned);
+        const plan = planCleanUp(now, learned, request.ingredients);
         await recipesRepository.learnIngredientFacts(learned, tx);
         await groceryItemsRepository.rewrite(
           planId,
