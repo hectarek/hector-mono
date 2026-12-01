@@ -1,3 +1,4 @@
+import type { IngredientFacts } from "@/src/entities/grocery-cleanup";
 import type {
   CreateRecipeRecord,
   ListedRecipe,
@@ -45,4 +46,16 @@ export interface IRecipesRepository {
   ): Promise<string | null>;
   // The recipe a public link opens, while the link is on.
   getIdByShareToken(token: string): Promise<string | undefined>;
+  // What the shared ingredient catalog knows about these ingredients (docs/ux-plan.md D109),
+  // in no particular order; missing ids are left out.
+  getIngredientFacts(
+    ids: string[],
+    tx?: ITransaction,
+  ): Promise<IngredientFacts[]>;
+  // Keeps what Clean up learned: an aisle, a same-as pointer and a shopping unit only where the
+  // catalog has none, and a conversion it already has wins.
+  learnIngredientFacts(
+    facts: IngredientFacts[],
+    tx: ITransaction,
+  ): Promise<void>;
 }

@@ -6,6 +6,7 @@ import type * as schema from "@/db/schema";
 import type { ILoggerService } from "@/src/application/services/logger.service.interface";
 import type { ITransactionManagerService } from "@/src/application/services/transaction-manager.service.interface";
 import {
+  CleanUpError,
   DatabaseOperationError,
   InputParseError,
   NotFoundError,
@@ -15,6 +16,7 @@ import {
 import type { ITransaction } from "@/src/entities/models/transaction.model";
 
 const DOMAIN_ERRORS = [
+  CleanUpError,
   DatabaseOperationError,
   InputParseError,
   NotFoundError,

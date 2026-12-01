@@ -1,6 +1,8 @@
 import { getInjection } from "@/di/container";
 import type { DI_RETURN_TYPES } from "@/di/types";
 import {
+  CleanUpError,
+  type CleanUpFailure,
   InputParseError,
   NotFoundError,
   PageFetchError,
@@ -134,6 +136,21 @@ const FETCH_FAILURES: Record<PageFetchFailure, string> = {
   unreachable: "Couldn't reach that site. Check the link, or try again soon.",
 };
 
+// What Groceries says when Clean up doesn't run (docs/ux-plan.md D107).
+const CLEAN_UP_FAILURES: Record<CleanUpFailure, string> = {
+  "nothing-to-clean": "There's nothing on the list to clean up.",
+  "already-clean":
+    "The list is already cleaned up. Add something new and it can run again.",
+  "list-changed": "The list changed while it was being cleaned up. Try again.",
+  "cannot-undo":
+    "The list has changed since it was cleaned up, so it can't be undone.",
+  "no-answer":
+    "Couldn't work out how to clean up the list. Try again in a minute.",
+  "budget-paused":
+    "Clean up is paused: the app has run out of AI credit. Let Hector know so he can add more.",
+  "service-unavailable": "Clean up isn't answering. Try again in a minute.",
+};
+
 export function toActionError(
   err: unknown,
   logger: DI_RETURN_TYPES["ILoggerService"],
@@ -153,6 +170,10 @@ export function toActionError(
   if (err instanceof UnauthorizedError || err instanceof NotFoundError) {
     logger.warn("Denied", { error: err.message });
     return { error: err.message };
+  }
+  if (err instanceof CleanUpError) {
+    logger.warn("Couldn't clean up a list", { reason: err.reason });
+    return { error: CLEAN_UP_FAILURES[err.reason] };
   }
   if (err instanceof RecipeReadError) {
     logger.warn("Couldn't read a recipe", { reason: err.reason });

@@ -1,4 +1,4 @@
-import type { Unit } from "./ingredient-line";
+import { UNITS, type Unit } from "./ingredient-line";
 
 // The one place the app converts units (docs/ux-plan.md D108). Code does every conversion and
 // sum, so one list adds up the same way every time; an AI only supplies what code can't know
@@ -27,6 +27,10 @@ const MEASURES: Partial<Record<Unit, { dimension: Dimension; base: number }>> =
 // A unit, or "each" for an amount with none ("2 onions"). Pinch, dash and the package units
 // (clove, bunch, can…) have no fixed size, so only an ingredient's own conversions convert them.
 export type AmountUnit = Unit | "each";
+export const AMOUNT_UNITS = [
+  ...UNITS,
+  "each",
+] as const satisfies readonly AmountUnit[];
 
 export type Amount = { quantity: number; unit: AmountUnit };
 

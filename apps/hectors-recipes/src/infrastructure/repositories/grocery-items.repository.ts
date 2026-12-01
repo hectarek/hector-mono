@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { and, asc, eq, max, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, max, sql } from "drizzle-orm";
 import {
   groceryItemRecipes,
   groceryItems,
@@ -8,6 +8,7 @@ import {
 } from "@/db/schema";
 import type { IGroceryItemsRepository } from "@/src/application/repositories/grocery-items.repository.interface";
 import type { ILoggerService } from "@/src/application/services/logger.service.interface";
+import type { CleanUpItem } from "@/src/entities/grocery-cleanup";
 import type { GroceryChanges, ItemRecipe } from "@/src/entities/grocery-merge";
 import type { GroceryItem } from "@/src/entities/models/grocery-item.model";
 import type { ITransaction } from "@/src/entities/models/transaction.model";
@@ -155,6 +156,52 @@ export class GroceryItemsRepository
       }
     } catch (err) {
       this.handleError(err, "applyChanges", { spaceId });
+    }
+  }
+
+  async rewrite(
+    spaceId: string,
+    removeIds: string[],
+    items: CleanUpItem[],
+    createdBy: string,
+    tx: ITransaction,
+  ): Promise<void> {
+    try {
+      const db = this.getDbContext(tx);
+      const ids = [...new Set([...removeIds, ...items.map((item) => item.id)])];
+      if (ids.length) {
+        await db
+          .delete(groceryItems)
+          .where(
+            and(
+              eq(groceryItems.spaceId, spaceId),
+              inArray(groceryItems.id, ids),
+            ),
+          );
+      }
+      if (items.length === 0) return;
+      await db.insert(groceryItems).values(
+        items.map((item) => ({
+          id: item.id,
+          spaceId,
+          text: item.text,
+          quantity: item.quantity,
+          unit: item.unit,
+          ingredientId: item.ingredientId,
+          createdBy,
+          createdAt: new Date(item.createdAt),
+        })),
+      );
+      const links = items.flatMap((item) =>
+        item.recipes.map(({ recipeId, quantity }) => ({
+          itemId: item.id,
+          recipeId,
+          quantity,
+        })),
+      );
+      if (links.length) await db.insert(groceryItemRecipes).values(links);
+    } catch (err) {
+      this.handleError(err, "rewrite", { spaceId });
     }
   }
 

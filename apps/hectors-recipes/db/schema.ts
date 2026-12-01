@@ -19,6 +19,11 @@ import {
 } from "drizzle-orm/pg-core";
 import { AISLES, type Aisle } from "@/src/entities/aisles";
 import type {
+  CleanUpAnswer,
+  CleanUpItem,
+  CleanUpRequest,
+} from "@/src/entities/grocery-cleanup";
+import type {
   InviteRole,
   SpaceRole,
   SpaceType,
@@ -27,6 +32,11 @@ import {
   TAG_CATEGORIES,
   type TagCategory,
 } from "@/src/entities/models/tag.model";
+import {
+  AMOUNT_UNITS,
+  type AmountUnit,
+  type Conversions,
+} from "@/src/entities/units";
 
 const createdAt = () =>
   timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
@@ -168,6 +178,18 @@ export const ingredients = pgTable(
     name: text("name").notNull(),
     // Where it's found in a store (ux-plan D25); null until something sets it.
     aisle: text("aisle").$type<Aisle>(),
+    // What Clean up has learned about it (ux-plan D108, D109); only Clean up writes these. The
+    // ingredient it's the same thing to buy as ("scallion" points to "green onion"), one step
+    // only, so what it points to points nowhere.
+    sameAsId: uuid("same_as_id").references((): AnyPgColumn => ingredients.id, {
+      onDelete: "set null",
+    }),
+    // The unit it's bought in (`each` for a count), and what one of each other unit is in it.
+    shoppingUnit: text("shopping_unit").$type<AmountUnit>(),
+    conversions: jsonb("conversions")
+      .$type<Conversions>()
+      .notNull()
+      .default({}),
   },
   (table) => [
     uniqueIndex("ingredients_name_unique_idx").on(table.name),
@@ -175,6 +197,12 @@ export const ingredients = pgTable(
       "ingredients_aisle_check",
       sql`${table.aisle} in (${sql.raw(AISLES.map((aisle) => `'${aisle}'`).join(", "))})`,
     ),
+    check(
+      "ingredients_shopping_unit_check",
+      sql`${table.shoppingUnit} in (${sql.raw(AMOUNT_UNITS.map((unit) => `'${unit}'`).join(", "))})`,
+    ),
+    check("ingredients_same_as_check", sql`${table.sameAsId} <> ${table.id}`),
+    index("ingredients_same_as_idx").on(table.sameAsId),
   ],
 );
 
@@ -300,6 +328,44 @@ export const groceryItems = pgTable(
       sql`${table.spaceType} = 'meal-plan'`,
     ),
     index("grocery_items_space_idx").on(table.spaceId),
+  ],
+);
+
+// Each Clean up of a list (ux-plan D107, D110): what was sent to the AI and what it answered,
+// the model and the instructions' version, tokens and time, and the list still to buy before
+// and after. Undo restores from `before` while the list is as `after` left it. Gone with the plan.
+export const groceryCleanups = pgTable(
+  "grocery_cleanups",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    spaceId: uuid("space_id").notNull(),
+    spaceType: text("space_type")
+      .$type<"meal-plan">()
+      .notNull()
+      .default("meal-plan"),
+    userId: uuid("user_id").notNull(),
+    model: text("model").notNull(),
+    instructionsVersion: text("instructions_version").notNull(),
+    inputTokens: integer("input_tokens"),
+    outputTokens: integer("output_tokens"),
+    durationMs: integer("duration_ms").notNull(),
+    request: jsonb("request").$type<CleanUpRequest>().notNull(),
+    answer: jsonb("answer").$type<CleanUpAnswer>().notNull(),
+    before: jsonb("before").$type<CleanUpItem[]>().notNull(),
+    after: jsonb("after").$type<CleanUpItem[]>().notNull(),
+    undoneAt: timestamp("undone_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (table) => [
+    foreignKey({
+      columns: [table.spaceId, table.spaceType],
+      foreignColumns: [spaces.id, spaces.type],
+    }).onDelete("cascade"),
+    check(
+      "grocery_cleanups_space_type_check",
+      sql`${table.spaceType} = 'meal-plan'`,
+    ),
+    index("grocery_cleanups_space_time_idx").on(table.spaceId, table.createdAt),
   ],
 );
 

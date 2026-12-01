@@ -1,5 +1,6 @@
 import type { IRecipesRepository } from "@/src/application/repositories/recipes.repository.interface";
 import { DatabaseOperationError } from "@/src/entities/errors/common";
+import type { IngredientFacts } from "@/src/entities/grocery-cleanup";
 import type {
   CreateRecipeRecord,
   ListedRecipe,
@@ -21,6 +22,8 @@ export class MockRecipesRepository implements IRecipesRepository {
   private lines: RecipeIngredient[] = [];
   private steps: RecipeStep[] = [];
   private ingredientIds = new Map<string, string>();
+  // What Clean up learned about each catalog ingredient, by id.
+  private facts = new Map<string, IngredientFacts>();
   // Each shared recipe's link token, by recipe id.
   private shareTokens = new Map<string, string>();
 
@@ -198,5 +201,39 @@ export class MockRecipesRepository implements IRecipesRepository {
     const id = crypto.randomUUID();
     this.ingredientIds.set(name, id);
     return id;
+  }
+
+  async getIngredientFacts(ids: string[]): Promise<IngredientFacts[]> {
+    const names = new Map(
+      [...this.ingredientIds].map(([name, id]) => [id, name]),
+    );
+    return ids.flatMap((id) => {
+      const name = names.get(id);
+      if (name === undefined) return [];
+      return [
+        this.facts.get(id) ?? {
+          id,
+          name,
+          aisle: null,
+          sameAsId: null,
+          shoppingUnit: null,
+          conversions: {},
+        },
+      ];
+    });
+  }
+
+  async learnIngredientFacts(facts: IngredientFacts[]): Promise<void> {
+    for (const fact of facts) {
+      const [known] = await this.getIngredientFacts([fact.id]);
+      if (!known) continue;
+      this.facts.set(fact.id, {
+        ...known,
+        aisle: known.aisle ?? fact.aisle,
+        sameAsId: known.sameAsId ?? fact.sameAsId,
+        shoppingUnit: known.shoppingUnit ?? fact.shoppingUnit,
+        conversions: { ...fact.conversions, ...known.conversions },
+      });
+    }
   }
 }
