@@ -89,7 +89,7 @@ export function CleanUpButton({
 }
 
 // What a clean-up changed, in a line: "Combined 9 items and sorted 12 into aisles."
-export function cleanedUpText({
+function cleanedUpText({
   combined,
   sorted,
 }: {

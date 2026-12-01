@@ -1,13 +1,11 @@
 import { z } from "zod";
 import type { ILoggerService } from "@/src/application/services/logger.service.interface";
-import type {
-  CleanUpResult,
-  ICleanUpGroceryListUseCase,
-} from "@/src/application/use-cases/grocery/clean-up-grocery-list.use-case";
+import type { ICleanUpGroceryListUseCase } from "@/src/application/use-cases/grocery/clean-up-grocery-list.use-case";
 import {
   InputParseError,
   UnauthenticatedError,
 } from "@/src/entities/errors/common";
+import type { CleanUpResult } from "@/src/entities/grocery-cleanup";
 
 const inputSchema = z.object({ spaceId: z.uuid() });
 

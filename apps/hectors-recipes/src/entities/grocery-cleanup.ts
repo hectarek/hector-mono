@@ -182,6 +182,9 @@ export function learnedFacts(
   return learned;
 }
 
+// What a clean-up did, as Groceries says it (D107).
+export type CleanUpResult = { combined: number; sorted: number };
+
 export type CleanUpPlan = {
   // The list still to buy after the clean-up, in its order.
   items: CleanUpItem[];
@@ -229,7 +232,9 @@ export function planCleanUp(
   });
   const knownById = new Map(known.map((f) => [f.id, f]));
   const aisleOf = (item: CleanUpItem) =>
-    item.ingredientId ? (knownById.get(item.ingredientId)?.aisle ?? null) : null;
+    item.ingredientId
+      ? (knownById.get(item.ingredientId)?.aisle ?? null)
+      : null;
   const sorted = toBuy.filter((item) => {
     const ingredient = item.ingredientId ? root(item.ingredientId) : undefined;
     return aisleOf(item) === null && (ingredient?.aisle ?? null) !== null;

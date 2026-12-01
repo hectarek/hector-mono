@@ -1,7 +1,5 @@
 "use client";
 
-import { CleanUpButton } from "@/app/_components/clean-up-button";
-
 import { Button } from "@repo/ui/components/button";
 import { Input } from "@repo/ui/components/input";
 import {
@@ -21,6 +19,7 @@ import {
   useTransition,
 } from "react";
 import { CheckRow } from "@/app/_components/check-row";
+import { CleanUpButton } from "@/app/_components/clean-up-button";
 import { GroceryItemSheet } from "@/app/_components/grocery-item-sheet";
 import { callAction } from "@/app/_lib/call-action";
 import type { PendingWrite } from "@/app/_lib/pending-writes";

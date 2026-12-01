@@ -1,0 +1,78 @@
+import { expect, type Page, test } from "@playwright/test";
+import { signUp } from "@/tests/flows/sign-up";
+
+// P33.7 with the real AI, a few cents a run: `FLOWS_AI=1 bun run test:flows`. Two recipes write
+// onions and olive oil two ways each; Clean up puts each together as one row, and Undo puts the
+// list back.
+test.use({ viewport: { width: 375, height: 812 } });
+
+async function addRecipe(
+  page: Page,
+  title: string,
+  lines: [amount: string, unit: string | null, name: string][],
+) {
+  await page.goto("/recipes/new/manual");
+  await page.getByRole("textbox", { name: "Title" }).fill(title);
+  for (const [index, [amount, unit, name]] of lines.entries()) {
+    const n = index + 1;
+    if (n > 1)
+      await page.getByRole("button", { name: "Add ingredient" }).click();
+    await page
+      .getByRole("textbox", { name: `Amount, ingredient ${n}` })
+      .fill(amount);
+    if (unit) {
+      await page
+        .getByRole("combobox", { name: `Unit, ingredient ${n}` })
+        .selectOption(unit);
+    }
+    await page
+      .getByRole("textbox", { name: `Ingredient ${n}`, exact: true })
+      .fill(name);
+  }
+  await page.getByRole("textbox", { name: "Step 1" }).fill("Cook it.");
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByRole("heading", { name: title })).toBeVisible();
+
+  await page.getByRole("button", { name: "Add to groceries" }).click();
+  const sheet = page.getByRole("dialog");
+  await sheet.getByRole("button", { name: "Add", exact: true }).click();
+  await expect(
+    sheet.getByRole("link", { name: "Open groceries" }),
+  ).toBeVisible();
+}
+
+const row = (page: Page, text: string) =>
+  page.getByText(text, { exact: true }).filter({ visible: true });
+
+test("@ai cleans up like items into one row each, and undoes", async ({
+  page,
+}) => {
+  test.setTimeout(300_000);
+  await signUp(page);
+  await addRecipe(page, "Chili", [
+    ["1", null, "yellow onion"],
+    ["2", "tbsp", "olive oil"],
+  ]);
+  await addRecipe(page, "Soup", [
+    ["1", null, "onion"],
+    ["1", "tsp", "extra virgin olive oil"],
+  ]);
+
+  await page.goto("/groceries");
+  await expect(row(page, "1 yellow onion")).toBeVisible();
+  await expect(row(page, "1 tsp extra virgin olive oil")).toBeVisible();
+
+  await page.getByRole("button", { name: "Clean up" }).click();
+  await expect(
+    page.getByText(/^(Combined|Sorted) .* items?/).filter({ visible: true }),
+  ).toBeVisible({ timeout: 150_000 });
+  await expect(row(page, "2 onions")).toBeVisible();
+  await expect(row(page, "1 yellow onion")).toHaveCount(0);
+  await expect(row(page, "1 tsp extra virgin olive oil")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Undo clean-up" }).click();
+  await expect(row(page, "1 yellow onion")).toBeVisible();
+  await expect(row(page, "1 onion")).toBeVisible();
+  await expect(row(page, "2 onions")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Clean up" })).toBeVisible();
+});

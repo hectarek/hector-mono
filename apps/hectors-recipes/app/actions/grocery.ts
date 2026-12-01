@@ -1,7 +1,5 @@
 "use server";
 
-import type { CleanUpResult } from "@/src/application/use-cases/grocery/clean-up-grocery-list.use-case";
-
 import { revalidatePath } from "next/cache";
 import { getCurrentUserId } from "@/app/_lib/current-user";
 import {
@@ -11,6 +9,7 @@ import {
   toActionError,
 } from "@/app/actions/shared";
 import { getInjection } from "@/di/container";
+import type { CleanUpResult } from "@/src/entities/grocery-cleanup";
 import type {
   AddToListResult,
   GroceryRange,

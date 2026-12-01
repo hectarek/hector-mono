@@ -10,6 +10,7 @@ import { listChanged } from "@/src/application/use-cases/grocery/list-changed";
 import { requireSpaceRole } from "@/src/application/use-cases/spaces/require-space-role";
 import { CleanUpError } from "@/src/entities/errors/common";
 import {
+  type CleanUpResult,
   canCleanUp,
   cleanUpRequest,
   learnedFacts,
@@ -18,8 +19,6 @@ import {
   toBuy,
 } from "@/src/entities/grocery-cleanup";
 import type { ITransaction } from "@/src/entities/models/transaction.model";
-
-export type CleanUpResult = { combined: number; sorted: number };
 
 export type ICleanUpGroceryListUseCase = ReturnType<
   typeof cleanUpGroceryListUseCase
