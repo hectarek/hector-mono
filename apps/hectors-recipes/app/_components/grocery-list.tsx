@@ -374,105 +374,104 @@ export function GroceryList({
           cleaning && "opacity-50",
         )}
       >
+        {toBuy.some((item) => item.recipes.length) && (
+          <NativeSelect
+            aria-label="Group by"
+            value={byRecipe ? "recipe" : "aisle"}
+            onChange={(event) => changeGroup(event.target.value)}
+            className="self-end"
+          >
+            <NativeSelectOption value="aisle">By aisle</NativeSelectOption>
+            <NativeSelectOption value="recipe">By recipe</NativeSelectOption>
+          </NativeSelect>
+        )}
 
-      {toBuy.some((item) => item.recipes.length) && (
-        <NativeSelect
-          aria-label="Group by"
-          value={byRecipe ? "recipe" : "aisle"}
-          onChange={(event) => changeGroup(event.target.value)}
-          className="self-end"
-        >
-          <NativeSelectOption value="aisle">By aisle</NativeSelectOption>
-          <NativeSelectOption value="recipe">By recipe</NativeSelectOption>
-        </NativeSelect>
-      )}
+        {toBuy.length > 0 && byRecipe ? (
+          <div className="flex flex-col gap-4">
+            {groupByRecipe(toBuy).map((group) => (
+              <section
+                key={group.recipeId ?? "by-hand"}
+                aria-label={group.label}
+                className="flex flex-col"
+              >
+                <h3
+                  className={
+                    group.recipeId
+                      ? "font-heading text-base"
+                      : "text-muted-foreground text-xs font-semibold tracking-wide uppercase"
+                  }
+                >
+                  {group.label}
+                </h3>
+                <ul className="flex flex-col divide-y">
+                  {group.rows.map(({ item, text }) => row(item, text))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        ) : toBuy.length > 0 && byAisle ? (
+          <div className="flex flex-col gap-4">
+            {aisles.map((group) => (
+              <section
+                key={group.label}
+                aria-label={group.label}
+                className="flex flex-col"
+              >
+                <h3 className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+                  {group.label}
+                </h3>
+                <ul className="flex flex-col divide-y">
+                  {group.items.map((item) => row(item))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        ) : toBuy.length > 0 ? (
+          <ul className="flex flex-col divide-y">
+            {stacked.map((item) => row(item))}
+          </ul>
+        ) : (
+          <p className="text-muted-foreground py-6 text-center text-sm">
+            {got.length
+              ? "Everything's in the cart."
+              : canEdit
+                ? "Nothing in groceries yet. Add items above, or add a recipe or your planned meals."
+                : "Nothing in groceries yet."}
+          </p>
+        )}
 
-      {toBuy.length > 0 && byRecipe ? (
-        <div className="flex flex-col gap-4">
-          {groupByRecipe(toBuy).map((group) => (
-            <section
-              key={group.recipeId ?? "by-hand"}
-              aria-label={group.label}
-              className="flex flex-col"
-            >
-              <h3
-                className={
-                  group.recipeId
-                    ? "font-heading text-base"
-                    : "text-muted-foreground text-xs font-semibold tracking-wide uppercase"
+        {got.length > 0 && (
+          <details className="rounded-xl border px-3 py-2">
+            <summary className="text-muted-foreground flex cursor-pointer items-center justify-between text-sm select-none">
+              <span>Got it ({got.length})</span>
+            </summary>
+            <ul className="flex flex-col divide-y">
+              {got.map((item) => row(item))}
+            </ul>
+            {canEdit && (
+              <Button
+                variant="secondary"
+                size="lg"
+                className="mt-2 mb-1"
+                disabled={isClearing}
+                onClick={() =>
+                  startClearing(async () =>
+                    setClearError(
+                      await callAction(() => clearCheckedItems(spaceId)),
+                    ),
+                  )
                 }
               >
-                {group.label}
-              </h3>
-              <ul className="flex flex-col divide-y">
-                {group.rows.map(({ item, text }) => row(item, text))}
-              </ul>
-            </section>
-          ))}
-        </div>
-      ) : toBuy.length > 0 && byAisle ? (
-        <div className="flex flex-col gap-4">
-          {aisles.map((group) => (
-            <section
-              key={group.label}
-              aria-label={group.label}
-              className="flex flex-col"
-            >
-              <h3 className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
-                {group.label}
-              </h3>
-              <ul className="flex flex-col divide-y">
-                {group.items.map((item) => row(item))}
-              </ul>
-            </section>
-          ))}
-        </div>
-      ) : toBuy.length > 0 ? (
-        <ul className="flex flex-col divide-y">
-          {stacked.map((item) => row(item))}
-        </ul>
-      ) : (
-        <p className="text-muted-foreground py-6 text-center text-sm">
-          {got.length
-            ? "Everything's in the cart."
-            : canEdit
-              ? "Nothing in groceries yet. Add items above, or add a recipe or your planned meals."
-              : "Nothing in groceries yet."}
-        </p>
-      )}
-
-      {got.length > 0 && (
-        <details className="rounded-xl border px-3 py-2">
-          <summary className="text-muted-foreground flex cursor-pointer items-center justify-between text-sm select-none">
-            <span>Got it ({got.length})</span>
-          </summary>
-          <ul className="flex flex-col divide-y">
-            {got.map((item) => row(item))}
-          </ul>
-          {canEdit && (
-            <Button
-              variant="secondary"
-              size="lg"
-              className="mt-2 mb-1"
-              disabled={isClearing}
-              onClick={() =>
-                startClearing(async () =>
-                  setClearError(
-                    await callAction(() => clearCheckedItems(spaceId)),
-                  ),
-                )
-              }
-            >
-              {isClearing ? "Clearing…" : "Clear checked"}
-            </Button>
-          )}
-          {clearError && (
-            <p role="alert" className="text-destructive mb-1 text-xs">
-              {clearError}
-            </p>
-          )}
-        </details>
-      )}
+                {isClearing ? "Clearing…" : "Clear checked"}
+              </Button>
+            )}
+            {clearError && (
+              <p role="alert" className="text-destructive mb-1 text-xs">
+                {clearError}
+              </p>
+            )}
+          </details>
+        )}
       </div>
     </div>
   );

@@ -8,6 +8,7 @@ import {
   type AmountUnit,
   amountIn,
   type Conversions,
+  dimensionOf,
   sumInto,
 } from "./units";
 
@@ -269,6 +270,10 @@ function mergeGroup(
   if (total === null) return pointed;
 
   const unit: Unit | null = shopping === "each" ? null : shopping;
+  // Something bought whole (a count, a can, a bunch, a head) is bought in whole ones: the total
+  // rounds up (Hector, 2026-12-01). Each recipe's share stays exact.
+  const quantity =
+    dimensionOf(shopping) === null ? Math.ceil(total - 1e-9) : total;
   const shares = new Map<string, number | null>();
   for (const item of pointed) {
     for (const link of item.recipes) {
@@ -294,9 +299,9 @@ function mergeGroup(
   return [
     {
       ...first,
-      quantity: total,
+      quantity,
       unit,
-      text: formatGroceryText({ quantity: total, unit, name: ingredient.name }),
+      text: formatGroceryText({ quantity, unit, name: ingredient.name }),
       recipes: [...shares].map(([recipeId, quantity]) => ({
         recipeId,
         quantity,

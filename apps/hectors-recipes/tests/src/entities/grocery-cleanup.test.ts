@@ -61,7 +61,8 @@ describe("planCleanUp", () => {
       ]),
     ];
     const plan = planCleanUp(list, [garlic, minced]);
-    expect(texts(plan.items)).toEqual(["¼ head garlic"]);
+    // A head is bought whole: ¼ of one rounds up, and each recipe's share stays exact.
+    expect(texts(plan.items)).toEqual(["1 head garlic"]);
     expect(plan.items[0]?.id).toBe(list[0]?.id);
     expect(plan.items[0]?.ingredientId).toBe("garlic");
     expect(plan.items[0]?.recipes).toEqual([
@@ -86,6 +87,32 @@ describe("planCleanUp", () => {
       [onion, yellow, oil, evoo],
     );
     expect(texts(plan.items)).toEqual(["3 onions", "3⅓ tbsp olive oil"]);
+  });
+
+  it("rounds up what's bought whole, and keeps a measure exact", () => {
+    const onion = facts("onion", "red onion", {
+      shoppingUnit: "each",
+      conversions: { tbsp: 0.0625 },
+    });
+    const oil = facts("oil", "olive oil", { shoppingUnit: "fl-oz" });
+    const plan = planCleanUp(
+      [
+        item("1 red onion", 1, null, "onion", [
+          { recipeId: "chili", quantity: 1 },
+        ]),
+        item("2 tbsp olive oil", 2, "tbsp", "oil"),
+        item("2 tbsp chopped red onion", 2, "tbsp", "onion", [
+          { recipeId: "salsa", quantity: 2 },
+        ]),
+        item("1 tsp olive oil", 1, "tsp", "oil"),
+      ],
+      [onion, oil],
+    );
+    expect(texts(plan.items)).toEqual(["2 red onions", "1⅛ fl oz olive oil"]);
+    expect(plan.items[0]?.recipes).toEqual([
+      { recipeId: "chili", quantity: 1 },
+      { recipeId: "salsa", quantity: 0.125 },
+    ]);
   });
 
   it("keeps rows apart, side by side, when an amount can't be converted", () => {

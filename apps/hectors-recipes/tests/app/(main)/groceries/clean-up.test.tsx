@@ -93,8 +93,9 @@ describe("Groceries' Clean up", () => {
     const user = userEvent.setup();
     const view = render(await page());
     const list = view.getByText(onion).closest("[aria-busy]");
-    const addBox = view.getByRole("textbox").closest("div[inert], form")
-      ?.parentElement;
+    const addBox = view
+      .getByRole("textbox")
+      .closest("div[inert], form")?.parentElement;
 
     await user.click(view.getByRole("button", { name: "Clean up" }));
     await view.findByText("Cleaning up your list. This can take a minute.");

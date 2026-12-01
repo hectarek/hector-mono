@@ -119,7 +119,10 @@ export class AiGatewayGroceryCleanerService implements IGroceryCleanerService {
 // check refuses it.
 function shortIds(request: CleanUpRequest) {
   const short = new Map(
-    request.ingredients.map((ingredient, index) => [ingredient.id, `${index + 1}`]),
+    request.ingredients.map((ingredient, index) => [
+      ingredient.id,
+      `${index + 1}`,
+    ]),
   );
   const long = new Map([...short].map(([id, shortId]) => [shortId, id]));
   return {
