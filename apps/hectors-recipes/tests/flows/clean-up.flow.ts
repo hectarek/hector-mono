@@ -37,7 +37,7 @@ async function addRecipe(
   const sheet = page.getByRole("dialog");
   await sheet.getByRole("button", { name: "Add", exact: true }).click();
   await expect(
-    sheet.getByRole("link", { name: "Open groceries" }),
+    sheet.getByRole("button", { name: "Open groceries" }),
   ).toBeVisible();
 }
 
