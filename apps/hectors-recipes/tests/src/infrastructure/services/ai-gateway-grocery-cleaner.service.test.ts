@@ -70,7 +70,7 @@ describe("AiGatewayGroceryCleanerService", () => {
     expect(reading.answer).toEqual(answer);
     expect(reading).toMatchObject({
       model: "anthropic/claude-sonnet-5.5",
-      instructionsVersion: "grocery-cleanup-2",
+      instructionsVersion: "grocery-cleanup-3",
       inputTokens: 10,
       outputTokens: 20,
     });

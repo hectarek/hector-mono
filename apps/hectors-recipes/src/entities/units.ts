@@ -42,6 +42,25 @@ export function dimensionOf(unit: AmountUnit): Dimension | null {
   return unit === "each" ? null : (MEASURES[unit]?.dimension ?? null);
 }
 
+// The largest of these measures (a cup over a tablespoon, a pound over an ounce), or null when
+// any of them isn't a volume or a weight, or they aren't all the same one.
+export function largestMeasure(units: AmountUnit[]): Unit | null {
+  let largest: Unit | null = null;
+  for (const unit of units) {
+    if (unit === "each") return null;
+    const measure = MEASURES[unit];
+    if (!measure) return null;
+    if (largest === null) {
+      largest = unit;
+      continue;
+    }
+    const current = MEASURES[largest];
+    if (!current || current.dimension !== measure.dimension) return null;
+    if (measure.base > current.base) largest = unit;
+  }
+  return largest;
+}
+
 // `quantity` of `from` in `to`, when both measure the same thing; null otherwise.
 export function convert(
   quantity: number,

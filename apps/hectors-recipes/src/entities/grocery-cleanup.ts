@@ -9,6 +9,7 @@ import {
   amountIn,
   type Conversions,
   dimensionOf,
+  largestMeasure,
   sumInto,
 } from "./units";
 
@@ -183,6 +184,16 @@ export function learnedFacts(
   return learned;
 }
 
+// How a run that asked the AI ended (D110): applied, or why it wasn't.
+export const CLEAN_UP_OUTCOMES = [
+  "applied",
+  "list-changed",
+  "no-answer",
+  "budget-paused",
+  "service-unavailable",
+] as const;
+export type CleanUpOutcome = (typeof CLEAN_UP_OUTCOMES)[number];
+
 // What a clean-up did, as Groceries says it (D107).
 export type CleanUpResult = { combined: number; sorted: number };
 
@@ -252,28 +263,35 @@ function mergeGroup(
     ingredientId: ingredient.id,
   }));
   const [first] = pointed;
-  const shopping = ingredient.shoppingUnit;
   // A lone item keeps its own words ("1½ lb chicken breasts (about 3)"): only a merge rewrites.
-  if (!first || shopping === null || pointed.length === 1) return pointed;
+  if (!first || pointed.length === 1) return pointed;
   const withAmounts = pointed.filter((item) => item.quantity !== null);
   if (withAmounts.length === 0)
     return [{ ...first, recipes: allRecipes(pointed) }];
-  const amountOf = (item: CleanUpItem) => ({
-    quantity: item.quantity ?? 0,
-    unit: amountUnit(item.unit),
-  });
+  const unitOf = (item: CleanUpItem) => amountUnit(item.unit);
+
+  // All spoons and cups, or all weights: added up in the largest one the recipes used, by fixed
+  // factors ("2¼ tsp salt", never "½ oz salt"; D108). Only a group that mixes a count with a
+  // measure ("1 red onion", "2 tbsp red onion") goes by the ingredient's shopping unit and the
+  // conversions the AI gave.
+  const measure = largestMeasure(withAmounts.map(unitOf));
+  const into = measure ?? ingredient.shoppingUnit;
+  const conversions = measure ? {} : ingredient.conversions;
+  if (into === null) return pointed;
   const total = sumInto(
-    withAmounts.map(amountOf),
-    shopping,
-    ingredient.conversions,
+    withAmounts.map((item) => ({
+      quantity: item.quantity ?? 0,
+      unit: unitOf(item),
+    })),
+    into,
+    conversions,
   );
   if (total === null) return pointed;
 
-  const unit: Unit | null = shopping === "each" ? null : shopping;
+  const unit: Unit | null = into === "each" ? null : into;
   // Something bought whole (a count, a can, a bunch, a head) is bought in whole ones: the total
   // rounds up (Hector, 2026-12-01). Each recipe's share stays exact.
-  const quantity =
-    dimensionOf(shopping) === null ? Math.ceil(total - 1e-9) : total;
+  const quantity = dimensionOf(into) === null ? Math.ceil(total - 1e-9) : total;
   const shares = new Map<string, number | null>();
   for (const item of pointed) {
     for (const link of item.recipes) {
@@ -281,9 +299,9 @@ function mergeGroup(
         link.quantity === null
           ? null
           : amountIn(
-              { quantity: link.quantity, unit: amountUnit(item.unit) },
-              shopping,
-              ingredient.conversions,
+              { quantity: link.quantity, unit: unitOf(item) },
+              into,
+              conversions,
             );
       const before = shares.get(link.recipeId);
       shares.set(

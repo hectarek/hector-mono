@@ -1,5 +1,11 @@
 import { describe, expect, it } from "bun:test";
-import { amountIn, convert, dimensionOf, sumInto } from "@/src/entities/units";
+import {
+  amountIn,
+  convert,
+  dimensionOf,
+  largestMeasure,
+  sumInto,
+} from "@/src/entities/units";
 
 const close = (value: number | null, expected: number) =>
   expect(value ?? Number.NaN).toBeCloseTo(expected, 6);
@@ -83,5 +89,15 @@ describe("amountIn and sumInto", () => {
         "cup",
       ),
     ).toBeNull();
+  });
+});
+
+describe("largestMeasure", () => {
+  it("picks the largest of one kind of measure, and nothing for a mix", () => {
+    expect(largestMeasure(["tsp", "cup", "tbsp"])).toBe("cup");
+    expect(largestMeasure(["oz", "g", "lb"])).toBe("lb");
+    expect(largestMeasure(["tsp", "g"])).toBeNull();
+    expect(largestMeasure(["tbsp", "each"])).toBeNull();
+    expect(largestMeasure(["clove"])).toBeNull();
   });
 });
