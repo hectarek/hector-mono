@@ -3,6 +3,7 @@
 export const AI_GATEWAY_MODELS = {
   // Opus for the careful read an import needs (ux-plan D36).
   recipeReader: "anthropic/claude-opus-5.5",
-  // Opus too for Clean up (ux-plan D107), whose answer changes a shared catalog (D109).
-  groceryCleaner: "anthropic/claude-opus-5.5",
+  // Sonnet for Clean up (ux-plan D107): on a 52-item list it gave Opus's answer in 29.5 s
+  // against 47 s, for less (Hector, 2026-12-01).
+  groceryCleaner: "anthropic/claude-sonnet-5.5",
 } as const;

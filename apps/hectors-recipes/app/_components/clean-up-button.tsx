@@ -10,15 +10,19 @@ import { cleanUpGroceries, undoGroceryCleanUp } from "@/app/actions/grocery";
 // Clean up and Undo, over the list on Groceries (docs/ux-plan.md D107), for editors. Clean up
 // shows while it can run (once, until something new is added, or after Undo); while the AI
 // answers, the produce row hops as it does for a recipe read. Undo shows while the list is as the
-// clean-up left it. After a clean-up, a line says what changed.
+// clean-up left it. After a clean-up, a line says what changed. While either runs, the list
+// beside it can't be touched (`onCleaningChange`).
 export function CleanUpButton({
   spaceId,
   canCleanUp,
   canUndo,
+  onCleaningChange,
 }: {
   spaceId: string;
   canCleanUp: boolean;
   canUndo: boolean;
+  // Told when Clean up starts and ends, so the list can wait.
+  onCleaningChange?: (cleaning: boolean) => void;
 }) {
   const [done, setDone] = useState<string>();
   const [error, setError] = useState<string>();
@@ -27,18 +31,22 @@ export function CleanUpButton({
   function cleanUp() {
     setError(undefined);
     setDone(undefined);
+    onCleaningChange?.(true);
     startTransition(async () => {
       const state = await callResultAction(() => cleanUpGroceries(spaceId));
       if (state?.ok) setDone(cleanedUpText(state.result));
       else setError(state?.error);
+      onCleaningChange?.(false);
     });
   }
 
   function undo() {
     setError(undefined);
     setDone(undefined);
+    onCleaningChange?.(true);
     startTransition(async () => {
       setError(await callAction(() => undoGroceryCleanUp(spaceId)));
+      onCleaningChange?.(false);
     });
   }
 

@@ -279,6 +279,8 @@ export function GroceryList({
   cleanUp?: { canCleanUp: boolean; canUndo: boolean };
 }) {
   const [isClearing, startClearing] = useTransition();
+  // Clean up is running (D107): the list waits until it's done.
+  const [cleaning, setCleaning] = useState(false);
   const [clearError, setClearError] = useState<string>();
   // By aisle or by recipe (D60), kept in the address in place, as the library's Sort and group is.
   const searchParams = useSearchParams();
@@ -350,107 +352,127 @@ export function GroceryList({
 
   return (
     <div className="flex flex-col gap-4">
-      {canEdit && <AddItemForm spaceId={spaceId} />}
-      {canEdit && cleanUp && <CleanUpButton spaceId={spaceId} {...cleanUp} />}
-
-      {toBuy.some((item) => item.recipes.length) && (
-        <NativeSelect
-          aria-label="Group by"
-          value={byRecipe ? "recipe" : "aisle"}
-          onChange={(event) => changeGroup(event.target.value)}
-          className="self-end"
-        >
-          <NativeSelectOption value="aisle">By aisle</NativeSelectOption>
-          <NativeSelectOption value="recipe">By recipe</NativeSelectOption>
-        </NativeSelect>
+      {/* Nothing on the list can be touched while Clean up runs (D107): a change then would be
+        thrown away with the clean-up, as the list it read is gone. */}
+      {canEdit && (
+        <div inert={cleaning}>
+          <AddItemForm spaceId={spaceId} />
+        </div>
       )}
+      {canEdit && cleanUp && (
+        <CleanUpButton
+          spaceId={spaceId}
+          {...cleanUp}
+          onCleaningChange={setCleaning}
+        />
+      )}
+      <div
+        inert={cleaning}
+        aria-busy={cleaning}
+        className={cn(
+          "flex flex-col gap-4 transition-opacity",
+          cleaning && "opacity-50",
+        )}
+      >
+        {toBuy.some((item) => item.recipes.length) && (
+          <NativeSelect
+            aria-label="Group by"
+            value={byRecipe ? "recipe" : "aisle"}
+            onChange={(event) => changeGroup(event.target.value)}
+            className="self-end"
+          >
+            <NativeSelectOption value="aisle">By aisle</NativeSelectOption>
+            <NativeSelectOption value="recipe">By recipe</NativeSelectOption>
+          </NativeSelect>
+        )}
 
-      {toBuy.length > 0 && byRecipe ? (
-        <div className="flex flex-col gap-4">
-          {groupByRecipe(toBuy).map((group) => (
-            <section
-              key={group.recipeId ?? "by-hand"}
-              aria-label={group.label}
-              className="flex flex-col"
-            >
-              <h3
-                className={
-                  group.recipeId
-                    ? "font-heading text-base"
-                    : "text-muted-foreground text-xs font-semibold tracking-wide uppercase"
+        {toBuy.length > 0 && byRecipe ? (
+          <div className="flex flex-col gap-4">
+            {groupByRecipe(toBuy).map((group) => (
+              <section
+                key={group.recipeId ?? "by-hand"}
+                aria-label={group.label}
+                className="flex flex-col"
+              >
+                <h3
+                  className={
+                    group.recipeId
+                      ? "font-heading text-base"
+                      : "text-muted-foreground text-xs font-semibold tracking-wide uppercase"
+                  }
+                >
+                  {group.label}
+                </h3>
+                <ul className="flex flex-col divide-y">
+                  {group.rows.map(({ item, text }) => row(item, text))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        ) : toBuy.length > 0 && byAisle ? (
+          <div className="flex flex-col gap-4">
+            {aisles.map((group) => (
+              <section
+                key={group.label}
+                aria-label={group.label}
+                className="flex flex-col"
+              >
+                <h3 className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+                  {group.label}
+                </h3>
+                <ul className="flex flex-col divide-y">
+                  {group.items.map((item) => row(item))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        ) : toBuy.length > 0 ? (
+          <ul className="flex flex-col divide-y">
+            {stacked.map((item) => row(item))}
+          </ul>
+        ) : (
+          <p className="text-muted-foreground py-6 text-center text-sm">
+            {got.length
+              ? "Everything's in the cart."
+              : canEdit
+                ? "Nothing in groceries yet. Add items above, or add a recipe or your planned meals."
+                : "Nothing in groceries yet."}
+          </p>
+        )}
+
+        {got.length > 0 && (
+          <details className="rounded-xl border px-3 py-2">
+            <summary className="text-muted-foreground flex cursor-pointer items-center justify-between text-sm select-none">
+              <span>Got it ({got.length})</span>
+            </summary>
+            <ul className="flex flex-col divide-y">
+              {got.map((item) => row(item))}
+            </ul>
+            {canEdit && (
+              <Button
+                variant="secondary"
+                size="lg"
+                className="mt-2 mb-1"
+                disabled={isClearing}
+                onClick={() =>
+                  startClearing(async () =>
+                    setClearError(
+                      await callAction(() => clearCheckedItems(spaceId)),
+                    ),
+                  )
                 }
               >
-                {group.label}
-              </h3>
-              <ul className="flex flex-col divide-y">
-                {group.rows.map(({ item, text }) => row(item, text))}
-              </ul>
-            </section>
-          ))}
-        </div>
-      ) : toBuy.length > 0 && byAisle ? (
-        <div className="flex flex-col gap-4">
-          {aisles.map((group) => (
-            <section
-              key={group.label}
-              aria-label={group.label}
-              className="flex flex-col"
-            >
-              <h3 className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
-                {group.label}
-              </h3>
-              <ul className="flex flex-col divide-y">
-                {group.items.map((item) => row(item))}
-              </ul>
-            </section>
-          ))}
-        </div>
-      ) : toBuy.length > 0 ? (
-        <ul className="flex flex-col divide-y">
-          {stacked.map((item) => row(item))}
-        </ul>
-      ) : (
-        <p className="text-muted-foreground py-6 text-center text-sm">
-          {got.length
-            ? "Everything's in the cart."
-            : canEdit
-              ? "Nothing in groceries yet. Add items above, or add a recipe or your planned meals."
-              : "Nothing in groceries yet."}
-        </p>
-      )}
-
-      {got.length > 0 && (
-        <details className="rounded-xl border px-3 py-2">
-          <summary className="text-muted-foreground flex cursor-pointer items-center justify-between text-sm select-none">
-            <span>Got it ({got.length})</span>
-          </summary>
-          <ul className="flex flex-col divide-y">
-            {got.map((item) => row(item))}
-          </ul>
-          {canEdit && (
-            <Button
-              variant="secondary"
-              size="lg"
-              className="mt-2 mb-1"
-              disabled={isClearing}
-              onClick={() =>
-                startClearing(async () =>
-                  setClearError(
-                    await callAction(() => clearCheckedItems(spaceId)),
-                  ),
-                )
-              }
-            >
-              {isClearing ? "Clearing…" : "Clear checked"}
-            </Button>
-          )}
-          {clearError && (
-            <p role="alert" className="text-destructive mb-1 text-xs">
-              {clearError}
-            </p>
-          )}
-        </details>
-      )}
+                {isClearing ? "Clearing…" : "Clear checked"}
+              </Button>
+            )}
+            {clearError && (
+              <p role="alert" className="text-destructive mb-1 text-xs">
+                {clearError}
+              </p>
+            )}
+          </details>
+        )}
+      </div>
     </div>
   );
 }

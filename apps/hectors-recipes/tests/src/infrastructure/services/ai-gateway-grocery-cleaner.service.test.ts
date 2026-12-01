@@ -69,8 +69,8 @@ describe("AiGatewayGroceryCleanerService", () => {
     ).clean(request);
     expect(reading.answer).toEqual(answer);
     expect(reading).toMatchObject({
-      model: "anthropic/claude-opus-5.5",
-      instructionsVersion: "grocery-cleanup-1",
+      model: "anthropic/claude-sonnet-5.5",
+      instructionsVersion: "grocery-cleanup-2",
       inputTokens: 10,
       outputTokens: 20,
     });

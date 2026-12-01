@@ -16,6 +16,8 @@ import type {
 export class MockGroceryCleanerService implements IGroceryCleanerService {
   requests: CleanUpRequest[] = [];
   failWith: CleanUpFailure | null = null;
+  // Held until it settles, so a test can look at the screen while the AI is answering.
+  answerAfter: Promise<unknown> | null = null;
   answerFor: (request: CleanUpRequest) => CleanUpAnswer = (request) => ({
     ingredients: request.ingredients.map((ingredient) => ({
       id: ingredient.id,
@@ -28,6 +30,7 @@ export class MockGroceryCleanerService implements IGroceryCleanerService {
 
   async clean(request: CleanUpRequest): Promise<CleanUpReading> {
     this.requests.push(request);
+    await this.answerAfter;
     if (this.failWith) throw new CleanUpError(this.failWith);
     return {
       answer: this.answerFor(request),
