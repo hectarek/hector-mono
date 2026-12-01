@@ -7,17 +7,20 @@ import type { ILoggerService } from "@/src/application/services/logger.service.i
 import { AISLES } from "@/src/entities/aisles";
 import { CleanUpError } from "@/src/entities/errors/common";
 import {
+  type CleanUpAnswer,
   type CleanUpRequest,
   cleanUpAnswerSchema,
 } from "@/src/entities/grocery-cleanup";
 import { AI_GATEWAY_MODELS } from "@/src/infrastructure/services/ai-gateway-models";
 
-const TIMEOUT_MS = 60_000;
+// As long as a recipe read's: a list of 50 ingredients took Opus over 60 s (2026-12-01).
+const TIMEOUT_MS = 120_000;
 
 // Recorded with each clean-up (docs/ux-plan.md D110), so a change here can be measured.
-const INSTRUCTIONS_VERSION = "grocery-cleanup-1";
+// 2: ingredients go by short ids ("1", "2"…), not uuids, and leave out what isn't known.
+const INSTRUCTIONS_VERSION = "grocery-cleanup-2";
 
-const INSTRUCTIONS = `You tidy a home cook's grocery list. You're given the ingredients on one list as JSON: each with its id, its name, what the app already knows about it (aisle, sameAsId, shoppingUnit, conversions) and the units its items on the list use (unitsOnList, where "each" is a count with no unit).
+const INSTRUCTIONS = `You tidy a home cook's grocery list. You're given the ingredients on one list as JSON: each with its id, its name, the units its items on the list use (unitsOnList, where "each" is a count with no unit), and whatever the app already knows about it (aisle, sameAs, shoppingUnit, conversions).
 Answer every ingredient once, with its id exactly as given:
 - sameAs: the id of another ingredient given here that a shopper buys as the same thing, such as "yellow onion" and "onion", "scallion" and "green onion", or "extra virgin olive oil" and "olive oil". Point to the one with the plainest name, and only to one that points nowhere. Things bought differently are not the same: garlic powder is not garlic, and chicken broth is not chicken. Null when there's none.
 - aisle: one of ${AISLES.join(", ")}.
@@ -41,18 +44,19 @@ export class AiGatewayGroceryCleanerService implements IGroceryCleanerService {
 
   async clean(request: CleanUpRequest): Promise<CleanUpReading> {
     const started = Date.now();
+    const wire = shortIds(request);
     try {
       const { gateway, generateText, Output } = await import("ai");
       const model = this.model ?? gateway(AI_GATEWAY_MODELS.groceryCleaner);
       const result = await generateText({
         model,
         instructions: INSTRUCTIONS,
-        messages: [{ role: "user", content: JSON.stringify(request) }],
+        messages: [{ role: "user", content: JSON.stringify(wire.request) }],
         output: Output.object({ schema: cleanUpAnswerSchema }),
         timeout: TIMEOUT_MS,
       });
       const reading = {
-        answer: result.output,
+        answer: wire.answer(result.output),
         model: AI_GATEWAY_MODELS.groceryCleaner,
         instructionsVersion: INSTRUCTIONS_VERSION,
         inputTokens: result.usage.inputTokens ?? null,
@@ -63,6 +67,7 @@ export class AiGatewayGroceryCleanerService implements IGroceryCleanerService {
         ingredients: request.ingredients.length,
         inputTokens: reading.inputTokens,
         outputTokens: reading.outputTokens,
+        reasoningTokens: result.usage.outputTokenDetails.reasoningTokens,
         durationMs: reading.durationMs,
       });
       return reading;
@@ -106,4 +111,41 @@ export class AiGatewayGroceryCleanerService implements IGroceryCleanerService {
       { cause: err },
     );
   }
+}
+
+// What's sent: each ingredient by a short id ("1", "2"…) rather than its uuid, which costs the
+// model dozens of tokens to read and to write back, and with only what's known about it. The
+// answer's ids are mapped back; one the request didn't have stays as it came, so the answer's
+// check refuses it.
+function shortIds(request: CleanUpRequest) {
+  const short = new Map(
+    request.ingredients.map((ingredient, index) => [ingredient.id, `${index + 1}`]),
+  );
+  const long = new Map([...short].map(([id, shortId]) => [shortId, id]));
+  return {
+    request: {
+      ingredients: request.ingredients.map((ingredient) => ({
+        id: short.get(ingredient.id),
+        name: ingredient.name,
+        unitsOnList: ingredient.unitsOnList,
+        ...(ingredient.aisle && { aisle: ingredient.aisle }),
+        ...(ingredient.sameAsId && {
+          sameAs: short.get(ingredient.sameAsId) ?? null,
+        }),
+        ...(ingredient.shoppingUnit && {
+          shoppingUnit: ingredient.shoppingUnit,
+        }),
+        ...(Object.keys(ingredient.conversions).length && {
+          conversions: ingredient.conversions,
+        }),
+      })),
+    },
+    answer: (answer: CleanUpAnswer): CleanUpAnswer => ({
+      ingredients: answer.ingredients.map((a) => ({
+        ...a,
+        id: long.get(a.id) ?? a.id,
+        sameAs: a.sameAs === null ? null : (long.get(a.sameAs) ?? a.sameAs),
+      })),
+    }),
+  };
 }
