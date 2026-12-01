@@ -136,14 +136,14 @@ Each screen lists its main action (the one filled button, D32), what its ⋯ hol
 - **Title:** "Groceries" over the plan's name, with a role badge. Plan pills above it in two or more plans.
 - **Main action:** Add, beside the add box (editors).
 - **⋯:** Invite (owner), Rename (owner), Members, Copy groceries (everyone, when something is left to buy: the items to buy, a line each, in aisle order; D94), Clear groceries (editors, when the list has items; asks first, D52).
-- **Also on it:** the add box; Group by, By aisle or By recipe (D60; shown when items came from recipes); the list under aisle or recipe headings; Got it (closed until tapped), holding the checked items and Clear checked.
+- **Also on it:** the add box; Clean up under it (editors, shown while it can run: once, until something new is added, or after Undo; D107), with the produce row hopping while the AI answers, then a line saying what it combined and sorted, and Undo clean-up while the list is as it left it; Group by, By aisle or By recipe (D60; shown when items came from recipes); the list under aisle or recipe headings; Got it (closed until tapped), holding the checked items and Clear checked.
 - **Rows:** tap to check off (the whole row; it folds into Got it); "for" its recipes; "Not saved yet" when offline; a ⋯ (editors) opening Edit and Remove from groceries.
 - **Live:** other people's changes appear as they're made (D21), with a refresh every 60 s. Check-offs made with no signal are kept and sent later (D8).
 - **Empty:** "Everything's in the cart.", or "Nothing in groceries yet. Add items above, or add a recipe or your planned meals." (viewers: "Nothing in groceries yet."). No button.
 - **Bold:** none.
 - **Reached from:** the Groceries tab; Open groceries from a recipe's Add to groceries, Meal plan's grocery box, or cook mode's Add to groceries.
 - **Leads to:** Members. Nothing links to recipes or Meal plan.
-- **Room:** used one-handed, in a store, often with bad signal. Keep it to the list: anything else goes behind the ⋯ or the row's ⋯.
+- **Room:** used one-handed, in a store, often with bad signal. Keep it to the list: anything else goes behind the ⋯ or the row's ⋯. Clean up is the one exception (Hector's call, H42): a button over the list, shown only while it can run.
 - **Motion (D89):** crossfades in from the other tabs or Open groceries. Live updates and the 60 s refresh move nothing.
 
 ### Books — `/books`
@@ -315,7 +315,7 @@ Outside `app/`: every bottom sheet is capped at 42rem and centred, in `@repo/ui`
 | Sideways swipe                                                                                                                         | D51, D54, D63, D105                                                                              | Meal plan's week, cook mode, and every page with a back link (a swipe right goes back)                                                                                                                                         |
 | A tap's message when the connection drops (`callAction`)                                                                               | AGENTS.md UI Rules                                                                               | Meal plan's meals and its grocery button, Groceries, a recipe's Add to meal plan and Add to groceries (cook mode's too)                                                                                                        |
 | Bold moments, one in view                                                                                                              | The design system; AGENTS.md UI Rules                                                            | Library tiles, a recipe's tile, Meal plan's Today sticker, the active tab, Welcome's produce row                                                                                                                               |
-| Waiting: the produce row in a wave                                                                                                     | D75, D104; AGENTS.md UI Rules                                                                    | Add by link or text, Add by photo or file (the AI reading), and every page while it can't be tapped yet (under the header, after 300 ms)                                                                                       |
+| Waiting: the produce row in a wave | D75, D104, D107; AGENTS.md UI Rules | Add by link or text, Add by photo or file (the AI reading), Groceries' Clean up (the AI answering), and every page while it can't be tapped yet (under the header, after 300 ms) |
 | Motion between screens: a card grows into its recipe, deeper and back, tabs crossfade, cook mode rises, a skeleton fades into its page | AGENTS.md UI Rules (D89)                                                                         | A library card into Recipe (grows); Recipe, Books, Copy recipes, Members, Join (deeper and back); the three tabs (crossfade); Cook mode (rises); every page with a loading screen (fades). Each screen's **Motion** says which |
 
 ## Where the app and its rules disagree

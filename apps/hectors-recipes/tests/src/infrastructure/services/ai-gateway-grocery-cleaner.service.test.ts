@@ -1,7 +1,10 @@
 import { describe, expect, it } from "bun:test";
 import { GatewayInternalServerError } from "@ai-sdk/gateway";
 import { MockLanguageModelV4 } from "ai/test";
-import type { CleanUpRequest } from "@/src/entities/grocery-cleanup";
+import type {
+  CleanUpAnswer,
+  CleanUpRequest,
+} from "@/src/entities/grocery-cleanup";
 import { AiGatewayGroceryCleanerService } from "@/src/infrastructure/services/ai-gateway-grocery-cleaner.service";
 import { MockLoggerService } from "@/src/infrastructure/services/mock-logger.service";
 
@@ -44,7 +47,7 @@ const request: CleanUpRequest = {
     },
   ],
 };
-const answer = {
+const answer: CleanUpAnswer = {
   ingredients: [
     {
       id: "onion",

@@ -30,6 +30,13 @@ export default async function GroceriesPage({
   );
   const canEdit = hasRole(current.role, "editor");
   const toBuy = toBuyText(items);
+  // Clean up and its Undo (D107), for editors.
+  const cleanUp = canEdit
+    ? await getInjection("IGetCleanUpStateController")(
+        { spaceId: current.id },
+        userId,
+      )
+    : undefined;
 
   return (
     <PageMotion>
@@ -65,6 +72,7 @@ export default async function GroceriesPage({
           spaceId={current.id}
           items={items}
           canEdit={canEdit}
+          cleanUp={cleanUp}
         />
       </div>
     </PageMotion>

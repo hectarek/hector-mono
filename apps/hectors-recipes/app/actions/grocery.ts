@@ -1,5 +1,7 @@
 "use server";
 
+import type { CleanUpResult } from "@/src/application/use-cases/grocery/clean-up-grocery-list.use-case";
+
 import { revalidatePath } from "next/cache";
 import { getCurrentUserId } from "@/app/_lib/current-user";
 import {
@@ -129,6 +131,52 @@ export async function clearCheckedItems(spaceId: string): Promise<ActionState> {
       err,
       actionLogger("clearCheckedItems"),
       "Couldn't clear groceries.",
+    );
+  }
+  revalidatePath("/groceries");
+  return null;
+}
+
+export type CleanUpState =
+  | { ok: true; result: CleanUpResult }
+  | { ok: false; error: string }
+  | null;
+
+// Clean up for Groceries (docs/ux-plan.md D107): like items together, in their aisles, with their
+// amounts added up. Says how many it combined and sorted.
+export async function cleanUpGroceries(spaceId: string): Promise<CleanUpState> {
+  let result: CleanUpResult;
+  try {
+    result = await getInjection("ICleanUpGroceryListController")(
+      { spaceId },
+      await getCurrentUserId(),
+    );
+  } catch (err) {
+    const failed = toActionError(
+      err,
+      actionLogger("cleanUpGroceries"),
+      "Couldn't clean up the list.",
+    );
+    return { ok: false, error: failed?.error ?? "Couldn't clean up the list." };
+  }
+  revalidatePath("/groceries");
+  return { ok: true, result };
+}
+
+// Undo for Clean up (D107): the list as it was, while it hasn't changed since.
+export async function undoGroceryCleanUp(
+  spaceId: string,
+): Promise<ActionState> {
+  try {
+    await getInjection("IUndoCleanUpController")(
+      { spaceId },
+      await getCurrentUserId(),
+    );
+  } catch (err) {
+    return toActionError(
+      err,
+      actionLogger("undoGroceryCleanUp"),
+      "Couldn't undo the clean-up.",
     );
   }
   revalidatePath("/groceries");

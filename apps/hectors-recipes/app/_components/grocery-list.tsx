@@ -1,5 +1,7 @@
 "use client";
 
+import { CleanUpButton } from "@/app/_components/clean-up-button";
+
 import { Button } from "@repo/ui/components/button";
 import { Input } from "@repo/ui/components/input";
 import {
@@ -269,10 +271,13 @@ export function GroceryList({
   spaceId,
   items,
   canEdit,
+  cleanUp,
 }: {
   spaceId: string;
   items: GroceryItem[];
   canEdit: boolean;
+  // Whether Clean up and its Undo can run (D107); left out for someone who can't edit.
+  cleanUp?: { canCleanUp: boolean; canUndo: boolean };
 }) {
   const [isClearing, startClearing] = useTransition();
   const [clearError, setClearError] = useState<string>();
@@ -347,6 +352,7 @@ export function GroceryList({
   return (
     <div className="flex flex-col gap-4">
       {canEdit && <AddItemForm spaceId={spaceId} />}
+      {canEdit && cleanUp && <CleanUpButton spaceId={spaceId} {...cleanUp} />}
 
       {toBuy.some((item) => item.recipes.length) && (
         <NativeSelect
