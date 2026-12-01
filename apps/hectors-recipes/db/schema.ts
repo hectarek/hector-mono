@@ -312,9 +312,6 @@ export const groceryItems = pgTable(
     ingredientId: uuid("ingredient_id").references(() => ingredients.id, {
       onDelete: "set null",
     }),
-    // No longer read or written (ux-plan D59): `grocery_item_recipes` says which recipes an
-    // item is for. Dropped after the deploy that stopped using it (two deploys, L8).
-    sourceNote: text("source_note"),
     createdBy: uuid("created_by").notNull(),
     createdAt: createdAt(),
   },
