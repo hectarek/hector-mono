@@ -16,5 +16,8 @@ export type CleanUpReading = {
 // Says what each ingredient on a grocery list is, for Clean up (docs/ux-plan.md D107). Throws
 // `CleanUpError` ("no-answer", "budget-paused", "service-unavailable") when it can't.
 export interface IGroceryCleanerService {
+  // Which model and instructions answer, recorded with a run that fails too (D110).
+  readonly model: string;
+  readonly instructionsVersion: string;
   clean(request: CleanUpRequest): Promise<CleanUpReading>;
 }

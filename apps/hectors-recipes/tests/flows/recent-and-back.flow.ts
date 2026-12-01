@@ -6,6 +6,15 @@ import { swipe } from "@/tests/flows/touch";
 // from the recipes this person opened (D106), and a swipe right on a recipe goes back (D105).
 test.use({ viewport: { width: 375, height: 812 } });
 
+// The view a recipe page records once it shows (D106), as the server answers it. A flow that left
+// the page at once could cut that request off; a person reading the recipe doesn't.
+const viewRecorded = (page: Page) =>
+  page.waitForResponse(
+    (response) =>
+      response.request().method() === "POST" &&
+      /\/recipes\/[0-9a-f-]{36}$/.test(new URL(response.url()).pathname),
+  );
+
 async function addRecipe(page: Page, title: string) {
   await page.goto("/recipes/new/manual");
   await page.getByRole("textbox", { name: "Title" }).fill(title);
@@ -13,9 +22,11 @@ async function addRecipe(page: Page, title: string) {
     .getByRole("textbox", { name: "Ingredient 1", exact: true })
     .fill("water");
   await page.getByRole("textbox", { name: "Step 1" }).fill("Cook it.");
+  const viewed = viewRecorded(page);
   await page.getByRole("button", { name: "Save" }).click();
   // Saving opens the recipe, which counts as viewing it.
   await expect(page.getByRole("heading", { name: title })).toBeVisible();
+  await viewed;
 }
 
 // Each card's words: its tile's letter, its title and its tags.
@@ -32,16 +43,23 @@ test("orders the library by what you opened, and a swipe right goes back", async
   await addRecipe(page, "Apple Cake");
   await addRecipe(page, "Zucchini Soup");
 
-  // Opened last comes first, though A to Z would put it last.
+  // Opened last comes first, though A to Z would put it last. Reloaded until it does: in
+  // development a reload can answer with the library's previous order once (the lesson in
+  // docs/solutions/test-failures/next-dev-answers-a-reload-from-the-private-cache-it-kept.md).
   await page.goto("/");
   await expect
-    .poll(() => cards(page))
+    .poll(async () => {
+      await page.reload();
+      return cards(page);
+    })
     .toEqual(titled("Zucchini Soup", "Apple Cake"));
 
   // From the library into Apple Cake, then a swipe right goes back to the library.
+  const viewed = viewRecorded(page);
   await page.getByRole("link", { name: /Apple Cake/ }).click();
   const heading = page.getByRole("heading", { name: "Apple Cake" });
   await expect(heading).toBeVisible();
+  await viewed;
   await swipe(page, heading, "right");
   await expect(page).toHaveURL(/\/$/);
   await expect(

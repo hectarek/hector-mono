@@ -108,10 +108,29 @@ describe("planCleanUp", () => {
       ],
       [onion, oil],
     );
-    expect(texts(plan.items)).toEqual(["2 red onions", "1⅛ fl oz olive oil"]);
+    // Spoons stay spoons, whatever the shopping unit (fl oz here).
+    expect(texts(plan.items)).toEqual(["2 red onions", "2⅓ tbsp olive oil"]);
     expect(plan.items[0]?.recipes).toEqual([
       { recipeId: "chili", quantity: 1 },
       { recipeId: "salsa", quantity: 0.125 },
+    ]);
+  });
+
+  it("adds spoons and cups in the largest one the recipes used, never a weight", () => {
+    const salt = facts("salt", "salt", { shoppingUnit: "oz" });
+    const broth = facts("broth", "vegetable broth", { shoppingUnit: "fl-oz" });
+    const plan = planCleanUp(
+      [
+        item("1½ tsp salt", 1.5, "tsp", "salt"),
+        item("1 cup vegetable broth", 1, "cup", "broth"),
+        item("¾ tsp salt", 0.75, "tsp", "salt"),
+        item("4 tbsp vegetable broth", 4, "tbsp", "broth"),
+      ],
+      [salt, broth],
+    );
+    expect(texts(plan.items)).toEqual([
+      "2¼ tsp salt",
+      "1¼ cups vegetable broth",
     ]);
   });
 

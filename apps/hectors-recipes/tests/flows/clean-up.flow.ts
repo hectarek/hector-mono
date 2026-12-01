@@ -2,8 +2,8 @@ import { expect, type Page, test } from "@playwright/test";
 import { signUp } from "@/tests/flows/sign-up";
 
 // P33.7 with the real AI, a few cents a run: `FLOWS_AI=1 bun run test:flows`. Two recipes write
-// onions and olive oil two ways each; Clean up puts each together as one row, and Undo puts the
-// list back.
+// onions two ways, and one uses sea salt where the other uses salt. Clean up puts the onions
+// together as one row and keeps the two salts apart (D109), and Undo puts the list back.
 test.use({ viewport: { width: 375, height: 812 } });
 
 async function addRecipe(
@@ -51,16 +51,16 @@ test("@ai cleans up like items into one row each, and undoes", async ({
   await signUp(page);
   await addRecipe(page, "Chili", [
     ["1", null, "yellow onion"],
-    ["2", "tbsp", "olive oil"],
+    ["1", "tsp", "sea salt"],
   ]);
   await addRecipe(page, "Soup", [
     ["1", null, "onion"],
-    ["1", "tsp", "extra virgin olive oil"],
+    ["0.5", "tsp", "salt"],
   ]);
 
   await page.goto("/groceries");
   await expect(row(page, "1 yellow onion")).toBeVisible();
-  await expect(row(page, "1 tsp extra virgin olive oil")).toBeVisible();
+  await expect(row(page, "1 tsp sea salt")).toBeVisible();
 
   await page.getByRole("button", { name: "Clean up" }).click();
   await expect(
@@ -68,7 +68,9 @@ test("@ai cleans up like items into one row each, and undoes", async ({
   ).toBeVisible({ timeout: 150_000 });
   await expect(row(page, "2 onions")).toBeVisible();
   await expect(row(page, "1 yellow onion")).toHaveCount(0);
-  await expect(row(page, "1 tsp extra virgin olive oil")).toHaveCount(0);
+  // Two kinds of salt are two products.
+  await expect(row(page, "1 tsp sea salt")).toBeVisible();
+  await expect(row(page, "½ tsp salt")).toBeVisible();
 
   await page.getByRole("button", { name: "Undo clean-up" }).click();
   await expect(row(page, "1 yellow onion")).toBeVisible();

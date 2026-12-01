@@ -1,8 +1,8 @@
-import { desc, eq, max, sql } from "drizzle-orm";
+import { and, asc, desc, eq, max, sql } from "drizzle-orm";
 import { groceryCleanups } from "@/db/schema";
 import type {
   GroceryCleanUp,
-  GroceryCleanUpRecord,
+  GroceryCleanUpRun,
   IGroceryCleanupsRepository,
 } from "@/src/application/repositories/grocery-cleanups.repository.interface";
 import type { ILoggerService } from "@/src/application/services/logger.service.interface";
@@ -26,7 +26,34 @@ export class GroceryCleanupsRepository
         .select({
           id: groceryCleanups.id,
           spaceId: groceryCleanups.spaceId,
+          before: groceryCleanups.before,
+          after: groceryCleanups.after,
+          undoneAt: groceryCleanups.undoneAt,
+          createdAt: groceryCleanups.createdAt,
+        })
+        .from(groceryCleanups)
+        .where(
+          and(
+            eq(groceryCleanups.spaceId, spaceId),
+            eq(groceryCleanups.outcome, "applied"),
+          ),
+        )
+        .orderBy(desc(groceryCleanups.createdAt))
+        .limit(1);
+      // An applied run always has a list after it.
+      return row ? { ...row, after: row.after ?? [] } : null;
+    } catch (err) {
+      this.handleError(err, "latest", { spaceId });
+    }
+  }
+
+  async list(spaceId: string, tx?: ITransaction): Promise<GroceryCleanUpRun[]> {
+    try {
+      return await this.getDbContext(tx)
+        .select({
+          spaceId: groceryCleanups.spaceId,
           userId: groceryCleanups.userId,
+          outcome: groceryCleanups.outcome,
           model: groceryCleanups.model,
           instructionsVersion: groceryCleanups.instructionsVersion,
           inputTokens: groceryCleanups.inputTokens,
@@ -36,33 +63,29 @@ export class GroceryCleanupsRepository
           answer: groceryCleanups.answer,
           before: groceryCleanups.before,
           after: groceryCleanups.after,
-          undoneAt: groceryCleanups.undoneAt,
-          createdAt: groceryCleanups.createdAt,
         })
         .from(groceryCleanups)
         .where(eq(groceryCleanups.spaceId, spaceId))
-        .orderBy(desc(groceryCleanups.createdAt))
-        .limit(1);
-      return row ?? null;
+        .orderBy(asc(groceryCleanups.createdAt));
     } catch (err) {
-      this.handleError(err, "latest", { spaceId });
+      this.handleError(err, "list", { spaceId });
     }
   }
 
-  async add(record: GroceryCleanUpRecord, tx: ITransaction): Promise<void> {
+  async add(run: GroceryCleanUpRun, tx: ITransaction): Promise<void> {
     try {
       const db = this.getDbContext(tx);
-      // Now, or just after the list's newest clean-up, so the latest is always the last made.
+      // Now, or just after the list's newest run, so the latest is always the last made.
       const newest = db
         .select({ createdAt: max(groceryCleanups.createdAt) })
         .from(groceryCleanups)
-        .where(eq(groceryCleanups.spaceId, record.spaceId));
+        .where(eq(groceryCleanups.spaceId, run.spaceId));
       await db.insert(groceryCleanups).values({
-        ...record,
+        ...run,
         createdAt: sql`greatest(now(), (${newest}) + interval '1 millisecond')`,
       });
     } catch (err) {
-      this.handleError(err, "add", { spaceId: record.spaceId });
+      this.handleError(err, "add", { spaceId: run.spaceId });
     }
   }
 

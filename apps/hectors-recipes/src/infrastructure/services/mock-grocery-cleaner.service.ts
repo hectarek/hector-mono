@@ -14,6 +14,8 @@ import type {
 // Answers from `answerFor`, by default: each ingredient its own, in the pantry, bought in the
 // first unit its items use. Tests set it, or `failWith`.
 export class MockGroceryCleanerService implements IGroceryCleanerService {
+  readonly model = "mock";
+  readonly instructionsVersion = "mock";
   requests: CleanUpRequest[] = [];
   failWith: CleanUpFailure | null = null;
   // Held until it settles, so a test can look at the screen while the AI is answering.
