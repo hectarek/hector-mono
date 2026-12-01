@@ -21,14 +21,17 @@ describe("the mortgage calculator", () => {
   it("opens on the example's monthly cost, built from its parts", () => {
     render(<MortgageCalculator />);
     expect(liveRegion().textContent).toBe(EXAMPLE_SENTENCE);
-    expect(screen.getByText("= $2,792")).toBeTruthy();
+    // The month's parts add up to the sentence's amount.
+    expect(screen.getByText("Your $2,792 month")).toBeTruthy();
     expect(
       screen.getByText(/PMI ends on its own after 9 years and 10 months/),
     ).toBeTruthy();
     expect(
       screen.getByText(/drop it sooner, from July 2035, when you'll owe 80%/),
     ).toBeTruthy();
-    expect(screen.getByText("$45,500 at closing:")).toBeTruthy();
+    expect(
+      screen.getByText("Cash at closing").parentElement?.textContent,
+    ).toContain("$45,500");
     // Everything you'd pay counts the cash at closing: $960,792.39 + $45,500.
     expect(screen.getByText("$1,006,292")).toBeTruthy();
   });

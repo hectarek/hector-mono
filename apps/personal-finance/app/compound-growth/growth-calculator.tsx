@@ -8,16 +8,21 @@ import { CalculatorLayout } from "@/app/_components/calculator/calculator-layout
 import {
   ResultChart,
   ResultTable,
-  type Series,
 } from "@/app/_components/calculator/chart-and-table";
-import { MoneyField } from "@/app/_components/calculator/money-field";
-import { OldBrowserNote } from "@/app/_components/calculator/old-browser-note";
+import {
+  FieldGroup,
+  FieldInfo,
+  FieldRow,
+  MoneyField,
+} from "@/app/_components/calculator/money-field";
 import { readExample } from "@/app/_components/calculator/read-example";
 import {
-  ResultBody,
-  ResultParts,
-} from "@/app/_components/calculator/result-parts";
-import { ResultSentence } from "@/app/_components/calculator/result-sentence";
+  ChartCaption,
+  type Readout,
+  type Series,
+} from "@/app/_components/calculator/readout";
+import { ResultParts } from "@/app/_components/calculator/result-parts";
+import { Explainer } from "@/app/_components/explainer";
 import { GROWTH_EXAMPLE, QUICK_RETURNS } from "@/src/finance/assumptions";
 import {
   DEPOSIT_RULE,
@@ -33,15 +38,15 @@ import { checkField, type FieldRule } from "@/src/finance/parse";
 // The fields in the order they're shown, which is the order their messages are named in.
 const FIELDS = {
   deposit: DEPOSIT_RULE,
-  // A term of 0 years would grow nothing, so it starts at 1, as its slider does.
-  years: { unit: "years", noun: "how many years", range: { min: 1, max: 80 } },
-  rate: { unit: "percent", noun: "a yearly return" },
   start: { unit: "dollars", noun: "a starting amount" },
   depositYears: {
     unit: "years",
     noun: "how long to keep putting money in",
     optional: true,
   },
+  // A term of 0 years would grow nothing, so it starts at 1, as its slider does.
+  years: { unit: "years", noun: "how many years", range: { min: 1, max: 80 } },
+  rate: { unit: "percent", noun: "a yearly return" },
   inflation: { unit: "percent", noun: "an inflation rate" },
 } as const satisfies Record<string, FieldRule>;
 
@@ -106,11 +111,12 @@ function earnedLabel(earned: number, today: boolean): string {
   return today ? "What it earned, after inflation" : "What it earned";
 }
 
-// Growth over time (R11): what you put in, what it grew to, and a chart and table by year,
-// in dollars as they'll be or in today's dollars. Each valid change recomputes it; while a
-// field is invalid the last valid result stays in place, hidden, so the page keeps its shape.
-// The state follows recipes' servings scaler, without its URL mirror: nothing typed goes into
-// the link (R25).
+// Growth over time (R11), laid out as the mortgage calculator Hector approved on 2026-12-01
+// (U15, U16): a bar for each year, what you put in under what it earned, with that year's numbers
+// on a pointer, a tap or the keyboard; the fields in two groups; the answer beside them; the
+// table behind an accordion. In dollars as they'll be or in today's dollars. Each valid change
+// recomputes it; while a field is invalid the last valid result stays in place, hidden, so the
+// page keeps its shape. Nothing typed goes into the link (R25).
 export function GrowthCalculator() {
   const [form, setForm] = useState(EXAMPLE_FORM);
   const [lastValid, setLastValid] = useState(() =>
@@ -137,158 +143,53 @@ export function GrowthCalculator() {
   const today = lastValid.inflation !== null;
   const { putIn, earned } = roundedGrowth(result);
   const inToday = today ? ", in today's dollars" : "";
+  const lost = result.byYear.some((row) => row.total < row.putIn);
 
   const series: Series[] = [
-    { key: "putIn", label: "What you put in", color: "var(--chart-2)" },
-    {
-      key: "total",
-      label: "What it grew to",
-      color: "var(--chart-1)",
-      line: true,
-    },
+    { key: "putIn", label: "What you put in", tone: 2, kind: "bar" },
+    { key: "earned", label: earnedLabel(1, today), tone: 1, kind: "bar" },
+    ...(lost
+      ? [
+          {
+            key: "lost",
+            label: "Lost to inflation",
+            tone: 5,
+            kind: "bar",
+          } satisfies Series,
+        ]
+      : []),
   ];
+  // What you put in, under what it earned; a year that's worth less than what went in shows what
+  // inflation took on top, so the bar still reaches what was put in.
   const rows = result.byYear.map((row) => ({
     label: row.year === 0 ? "Start" : String(row.year),
-    values: [row.putIn, row.total],
+    values: [
+      Math.min(row.putIn, row.total),
+      Math.max(0, row.total - row.putIn),
+      Math.max(0, row.putIn - row.total),
+    ],
   }));
 
   return (
     <CalculatorLayout
-      panel={
-        <>
-          {/* The page's answer, raised on green, with its chart under it. */}
-          <div data-field="green" data-raised className="rounded-xl px-5 py-3">
-            <ResultSentence
-              message={
-                reading.ok ? describeGrowth(lastValid, result) : reading.problem
-              }
-            />
-          </div>
-          <OldBrowserNote />
-          <ResultBody hidden={!reading.ok}>
-            <ResultChart series={series} rows={rows} />
-          </ResultBody>
-        </>
+      message={reading.ok ? describeGrowth(lastValid, result) : reading.problem}
+      hidden={!reading.ok}
+      caption={
+        <ChartCaption
+          title={`What you put in and what it grew to, year by year${inToday}`}
+          series={series}
+        />
       }
-      fields={
-        <>
-          <MoneyField
-            {...field("deposit")}
-            label="Deposit"
-            example={GROWTH_EXAMPLE.deposit}
-            slider={
-              form.frequency === "monthly"
-                ? { min: 0, max: 1000, step: 25 }
-                : { min: 0, max: 12000, step: 250 }
-            }
-            hint="Nothing you type here is saved or sent."
-          >
-            <ToggleGroup
-              aria-label="How often the deposit goes in"
-              variant="choice"
-              size="lg"
-              value={[form.frequency]}
-              onValueChange={(values) => {
-                const picked = values[0];
-                if (picked === "monthly" || picked === "yearly") {
-                  change({ ...form, frequency: picked });
-                }
-              }}
-            >
-              <ToggleGroupItem value="monthly" className="min-h-11">
-                Each month
-              </ToggleGroupItem>
-              <ToggleGroupItem value="yearly" className="min-h-11">
-                Each year
-              </ToggleGroupItem>
-            </ToggleGroup>
-          </MoneyField>
-
-          <MoneyField
-            {...field("years")}
-            label="Years"
-            example={GROWTH_EXAMPLE.years}
-            slider={{ min: 1, max: 50, step: 1 }}
-          />
-
-          <MoneyField
-            {...field("rate")}
-            label="Yearly return"
-            example={GROWTH_EXAMPLE.rate}
-          >
-            <fieldset className="flex flex-wrap items-center gap-3.5">
-              <legend className="mb-3 text-base text-muted-foreground">
-                Quick picks, before inflation
-              </legend>
-              {QUICK_RETURNS.map((pick) => (
-                <Button
-                  key={pick}
-                  variant="outline"
-                  size="lg"
-                  className="min-h-11 min-w-14"
-                  aria-pressed={form.text.rate === String(pick)}
-                  onClick={() => setText("rate", String(pick))}
-                >
-                  {pick}%
-                </Button>
-              ))}
-            </fieldset>
-          </MoneyField>
-
-          <MoneyField
-            {...field("start")}
-            label="Starting amount"
-            example={GROWTH_EXAMPLE.start}
-            slider={{ min: 0, max: 100000, step: 1000 }}
-            hint="Money you already have, put in on day one."
-          />
-
-          <MoneyField
-            {...field("depositYears")}
-            label="Keep putting money in for"
-            example={null}
-            hint="Leave it empty to put money in every year."
-          />
-
-          <div className="space-y-2 rounded-xl bg-muted px-4.5 py-4">
-            {/* A native button with a sibling label (Base UI's pattern for htmlFor), so the
-              label is tied to a control Biome can see. The label is the 44px tap target. */}
-            <div className="flex items-center gap-3">
-              <Switch
-                id="growth-todays-dollars"
-                nativeButton
-                render={<button type="button" />}
-                checked={form.todaysDollars}
-                onCheckedChange={(checked) =>
-                  change({ ...form, todaysDollars: checked })
-                }
-              />
-              <label
-                htmlFor="growth-todays-dollars"
-                className="flex min-h-11 items-center font-extrabold"
-              >
-                Show in today&apos;s dollars
-              </label>
-            </div>
-            <p className="text-base text-muted-foreground">
-              Prices rise over time. That&apos;s inflation, and it means a
-              dollar buys less later. Today&apos;s dollars shows each amount as
-              what it would buy now.
-            </p>
-          </div>
-
-          {form.todaysDollars && (
-            <MoneyField
-              {...field("inflation")}
-              label="Inflation a year"
-              example={GROWTH_EXAMPLE.inflation}
-            />
-          )}
-        </>
+      chart={
+        <ResultChart
+          series={series}
+          rows={rows}
+          readout={(index) => yearReadout(result, index, today)}
+          pickLabel="Read a year's numbers"
+        />
       }
-    >
-      <ResultBody hidden={!reading.ok}>
-        <div className="space-y-3">
+      answer={
+        <>
           <ResultParts
             parts={[
               { label: `What you put in${inToday}`, amount: putIn },
@@ -301,14 +202,167 @@ export function GrowthCalculator() {
             The return is a yearly rate, such as an account&apos;s APY:
             calculators that split it into 12 monthly rates show more.
           </p>
-        </div>
+        </>
+      }
+      fields={
+        <>
+          <FieldGroup title="Putting money in">
+            <p className="pb-2 font-extrabold text-base">
+              Nothing you type here is saved or sent.
+            </p>
+            <MoneyField
+              {...field("deposit")}
+              label="Deposit"
+              example={GROWTH_EXAMPLE.deposit}
+              slider={
+                form.frequency === "monthly"
+                  ? { min: 0, max: 1000, step: 25 }
+                  : { min: 0, max: 12000, step: 250 }
+              }
+            >
+              <ToggleGroup
+                aria-label="How often the deposit goes in"
+                variant="choice"
+                size="lg"
+                value={[form.frequency]}
+                onValueChange={(values) => {
+                  const picked = values[0];
+                  if (picked === "monthly" || picked === "yearly") {
+                    change({ ...form, frequency: picked });
+                  }
+                }}
+              >
+                <ToggleGroupItem value="monthly" className="min-h-11">
+                  Each month
+                </ToggleGroupItem>
+                <ToggleGroupItem value="yearly" className="min-h-11">
+                  Each year
+                </ToggleGroupItem>
+              </ToggleGroup>
+            </MoneyField>
+            <MoneyField
+              {...field("start")}
+              label="Starting amount"
+              example={GROWTH_EXAMPLE.start}
+              slider={{ min: 0, max: 100000, step: 1000 }}
+              hint="Money you already have, put in on day one."
+            />
+            <MoneyField
+              {...field("depositYears")}
+              label="Keep putting money in for"
+              example={null}
+              hint="Leave it empty to put money in every year."
+            />
+          </FieldGroup>
+
+          <FieldGroup title="How it grows">
+            <MoneyField
+              {...field("years")}
+              label="Years"
+              example={GROWTH_EXAMPLE.years}
+              slider={{ min: 1, max: 50, step: 1 }}
+            />
+            <MoneyField
+              {...field("rate")}
+              label="Yearly return"
+              example={GROWTH_EXAMPLE.rate}
+            >
+              <fieldset className="flex flex-wrap items-center gap-2">
+                <legend className="float-left mr-1 text-base text-muted-foreground">
+                  Quick picks, before inflation
+                </legend>
+                {QUICK_RETURNS.map((pick) => (
+                  <Button
+                    key={pick}
+                    variant="outline"
+                    size="lg"
+                    className="min-h-11 min-w-14"
+                    aria-pressed={form.text.rate === String(pick)}
+                    onClick={() => setText("rate", String(pick))}
+                  >
+                    {pick}%
+                  </Button>
+                ))}
+              </fieldset>
+            </MoneyField>
+            {/* A native button with a sibling label (Base UI's pattern for htmlFor), so the
+              label is tied to a control Biome can see. */}
+            <FieldRow
+              label={
+                <label
+                  htmlFor="growth-todays-dollars"
+                  className="font-extrabold leading-tight"
+                >
+                  Show in today&apos;s dollars
+                </label>
+              }
+              info={
+                <FieldInfo label="Today's dollars">
+                  <p>
+                    Prices rise over time. That&apos;s inflation, and it means a
+                    dollar buys less later. Today&apos;s dollars shows each
+                    amount as what it would buy now.
+                  </p>
+                </FieldInfo>
+              }
+            >
+              <Switch
+                id="growth-todays-dollars"
+                nativeButton
+                render={<button type="button" />}
+                checked={form.todaysDollars}
+                onCheckedChange={(checked) =>
+                  change({ ...form, todaysDollars: checked })
+                }
+              />
+            </FieldRow>
+            {form.todaysDollars && (
+              <MoneyField
+                {...field("inflation")}
+                label="Inflation a year"
+                example={GROWTH_EXAMPLE.inflation}
+              />
+            )}
+          </FieldGroup>
+        </>
+      }
+    >
+      <Explainer title="Year by year">
         <ResultTable
           caption={`Year by year${inToday}`}
           rowHeader="Year"
-          columns={series}
-          rows={rows}
+          columns={[
+            { key: "putIn", label: "What you put in" },
+            { key: "earned", label: "What it earned" },
+            { key: "total", label: "What it grew to" },
+          ]}
+          rows={result.byYear.map((row) => ({
+            label: row.year === 0 ? "Start" : String(row.year),
+            values: [row.putIn, row.total - row.putIn, row.total],
+          }))}
         />
-      </ResultBody>
+      </Explainer>
     </CalculatorLayout>
   );
+}
+
+// A year's numbers (U16): what went in by then, what it earned or lost, and what it came to.
+function yearReadout(
+  result: ReturnType<typeof growth>,
+  index: number,
+  today: boolean,
+): Readout {
+  const row = result.byYear[index];
+  if (!row) return { title: "", lines: [] };
+  const gain = row.total - row.putIn;
+  return {
+    title: `${row.year === 0 ? "At the start" : `After ${row.year} ${row.year === 1 ? "year" : "years"}`}${today ? ", in today's dollars" : ""}`,
+    lines: [
+      { label: "What you put in", amount: row.putIn, series: "putIn" },
+      gain < 0
+        ? { label: "Lost to inflation", amount: -gain, series: "lost" }
+        : { label: earnedLabel(gain, today), amount: gain, series: "earned" },
+      { label: "What it grew to", amount: row.total, rule: true },
+    ],
+  };
 }

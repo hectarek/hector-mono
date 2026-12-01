@@ -3,7 +3,8 @@
 import { ToggleGroup, ToggleGroupItem } from "@repo/ui/components/toggle-group";
 
 // A choice of two or three, as the design system's toggle: dollars or a percent, a 30- or
-// 15-year loan, filing single or jointly. Exactly one is always picked.
+// 15-year loan, filing single or jointly. Exactly one is always picked. An option shown as a
+// symbol, such as $, has its name spoken instead.
 export function ChoiceSwitch<Value extends string>({
   label,
   options,
@@ -11,7 +12,7 @@ export function ChoiceSwitch<Value extends string>({
   onValueChange,
 }: {
   label: string;
-  options: readonly { value: Value; label: string }[];
+  options: readonly { value: Value; label: string; name?: string }[];
   value: Value;
   onValueChange: (value: Value) => void;
 }) {
@@ -31,7 +32,8 @@ export function ChoiceSwitch<Value extends string>({
         <ToggleGroupItem
           key={option.value}
           value={option.value}
-          className="min-h-11"
+          aria-label={option.name}
+          className="min-h-11 min-w-11"
         >
           {option.label}
         </ToggleGroupItem>
@@ -41,6 +43,6 @@ export function ChoiceSwitch<Value extends string>({
 }
 
 export const UNIT_OPTIONS = [
-  { value: "dollars", label: "Dollars" },
-  { value: "percent", label: "Percent" },
+  { value: "dollars", label: "$", name: "Dollars" },
+  { value: "percent", label: "%", name: "Percent" },
 ] as const;

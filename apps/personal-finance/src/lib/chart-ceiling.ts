@@ -16,3 +16,15 @@ export function chartTicks(ceiling: number): number[] {
   const parts = String(ceiling).startsWith("1") ? 4 : 5;
   return Array.from({ length: parts + 1 }, (_, i) => (ceiling / parts) * i);
 }
+
+const STEPS = [1, 2, 2.5, 5]
+  .flatMap((step) => [0, 1, 2, 3, 4, 5, 6, 7, 8].map((p) => step * 10 ** p))
+  .sort((a, b) => a - b);
+
+// The ticks of a second scale, on the right, whose marks fall on the first scale's gridlines:
+// the smallest round step that, taken once for each of the first scale's parts, reaches the
+// largest value. A mortgage's balance, beside its yearly payments.
+export function alignedTicks(largest: number, parts: number): number[] {
+  const step = STEPS.find((s) => s * parts >= largest) ?? largest / parts;
+  return Array.from({ length: parts + 1 }, (_, i) => step * i);
+}

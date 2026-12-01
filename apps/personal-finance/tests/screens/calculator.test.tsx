@@ -19,7 +19,7 @@ function liveRegion(): HTMLElement {
 function resultBody(): HTMLElement {
   const body = screen
     .getByText("What you put in", { selector: "dt" })
-    .closest("dl")?.parentElement?.parentElement;
+    .closest("dl")?.parentElement;
   if (!body) throw new Error("No result body");
   return body;
 }
@@ -191,9 +191,10 @@ describe("the growth calculator", () => {
     ).mockReturnValue(new DOMRect(0, 0, 320, 256));
     render(<GrowthCalculator />);
     size.mockRestore();
-    const chart = document.querySelector<HTMLElement>('[data-slot="chart"]');
-    if (!chart) throw new Error("No chart");
-    expect(chart.getAttribute("aria-hidden")).toBe("true");
+    const chart = document
+      .querySelector<HTMLElement>('[data-slot="chart"]')
+      ?.closest<HTMLElement>('[aria-hidden="true"]');
+    if (!chart) throw new Error("No chart hidden from screen readers");
     // The chart drew, so the check below has something to look in.
     expect(chart.querySelector("svg")).not.toBeNull();
     expect(
@@ -201,5 +202,22 @@ describe("the growth calculator", () => {
         'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])',
       ).length,
     ).toBe(0);
+  });
+
+  it("reads any year's numbers by keyboard, from a range input over the years", () => {
+    render(<GrowthCalculator />);
+    const years = screen.getByRole("slider", { name: "Read a year's numbers" });
+    fireEvent.focus(years);
+    expect(years.getAttribute("aria-valuetext")).toBe(
+      "At the start: What you put in $0, What it earned $0, What it grew to $0.",
+    );
+    fireEvent.change(years, { target: { value: "30" } });
+    expect(years.getAttribute("aria-valuetext")).toBe(
+      "After 30 years: What you put in $72,000, What it earned $161,979, What it grew to $233,979.",
+    );
+    // The same numbers show in the strip under the chart, which a reader can put away.
+    expect(screen.getByText("After 30 years")).toBeTruthy();
+    fireEvent.keyDown(years, { key: "Escape" });
+    expect(screen.queryByText("After 30 years")).toBeNull();
   });
 });

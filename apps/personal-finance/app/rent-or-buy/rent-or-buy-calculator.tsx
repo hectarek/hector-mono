@@ -1,30 +1,35 @@
 "use client";
 
 import { Button } from "@repo/ui/components/button";
-import { type ReactNode, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { CalculatorLayout } from "@/app/_components/calculator/calculator-layout";
-import {
-  ResultChart,
-  type Series,
-} from "@/app/_components/calculator/chart-and-table";
+import { ResultChart } from "@/app/_components/calculator/chart-and-table";
 import {
   ChoiceSwitch,
   UNIT_OPTIONS,
 } from "@/app/_components/calculator/choice-switch";
-import { MoneyField } from "@/app/_components/calculator/money-field";
-import { OldBrowserNote } from "@/app/_components/calculator/old-browser-note";
+import {
+  FieldGroup,
+  FieldRow,
+  MoneyField,
+} from "@/app/_components/calculator/money-field";
 import { readExample } from "@/app/_components/calculator/read-example";
-import { ResultBody } from "@/app/_components/calculator/result-parts";
-import { ResultSentence } from "@/app/_components/calculator/result-sentence";
+import {
+  ChartCaption,
+  type Readout,
+  type Series,
+} from "@/app/_components/calculator/readout";
 import {
   MORTGAGE_EXAMPLE,
   RENT_OR_BUY_EXAMPLE,
 } from "@/src/finance/assumptions";
+import { formatDollars, formatYears } from "@/src/finance/format";
 import { checkField } from "@/src/finance/parse";
 import {
   averageMonth,
   describeBreakEven,
   describeRentOrBuy,
+  type RentOrBuy,
   rentOrBuy,
 } from "@/src/finance/rent-or-buy";
 import {
@@ -38,7 +43,7 @@ import {
   switchDownUnit,
   toHash,
 } from "./rent-or-buy-form";
-import { RentOrBuyResults } from "./rent-or-buy-results";
+import { RentOrBuyAnswer, RentOrBuyExplainers } from "./rent-or-buy-results";
 
 // The fields under "Change the assumptions", which opens by itself when one of them is wrong.
 const ASSUMPTIONS: readonly FieldName[] = [
@@ -66,18 +71,21 @@ const SERIES: Series[] = [
   {
     key: "rent",
     label: "Renting, a month",
-    color: "var(--chart-3)",
+    tone: 2,
+    kind: "line",
     dotted: true,
   },
-  { key: "buy", label: "Buying, a month", color: "var(--chart-1)", line: true },
+  { key: "buy", label: "Buying, a month", tone: 1, kind: "line" },
 ];
 
 const example = RENT_OR_BUY_EXAMPLE;
 
 // Our own version of NerdWallet's Rent vs. Buy Calculator (R13 as changed, U7, KTD10): what
-// renting and buying each cost over the years you'd stay. The answer and the chart of every
-// stay's average month stay in view while the fields change (R27). While a field is invalid, the
-// last valid result stays in place, hidden, so the page keeps its shape (R16, KTD12).
+// renting and buying each cost over the years you'd stay, laid out as the mortgage calculator
+// Hector approved on 2026-12-01 (U15, U16). The chart of every stay's average month, with a point
+// a stay and its numbers on a pointer, a tap or the keyboard, stays in view while the fields
+// change (R27). While a field is invalid, the last valid result stays in place, hidden, so the
+// page keeps its shape (R16, KTD12).
 export function RentOrBuyCalculator() {
   const [form, setForm] = useState(EXAMPLE_FORM);
   const [lastValid, setLastValid] = useState(() =>
@@ -119,13 +127,28 @@ export function RentOrBuyCalculator() {
   // The chart marks the stay picked. Where buying's line drops under renting's is where it
   // starts to cost less, which the sentence under the panel states.
   const stay = result.chosen.years;
+  // Where buying first costs less, when that's after the first year and isn't the stay picked.
+  const first = result.buyingCostsLess[0]?.from;
+  const breakEven = first && first > 1 && first !== stay ? first : null;
+  // Each mark's word sits on the side away from the other mark, unless that runs off the chart.
+  const side = (at: number, other: number | null) => {
+    if (at <= 3) return "right" as const;
+    if (at >= 27) return "left" as const;
+    if (other !== null)
+      return at < other ? ("left" as const) : ("right" as const);
+    return at > 20 ? ("left" as const) : ("right" as const);
+  };
   const marks = [
-    {
-      at: String(stay),
-      label: "Your stay",
-      // Its word sits on the side with room for it.
-      side: stay > 20 ? ("left" as const) : ("right" as const),
-    },
+    { at: String(stay), label: "Your stay", side: side(stay, breakEven) },
+    ...(breakEven === null
+      ? []
+      : [
+          {
+            at: String(breakEven),
+            label: "Buying costs less",
+            side: side(breakEven, stay),
+          },
+        ]),
   ];
   const rows = result.stays.map((each) => {
     const month = averageMonth(each);
@@ -153,89 +176,109 @@ export function RentOrBuyCalculator() {
 
   return (
     <CalculatorLayout
-      panel={
-        <>
-          <div data-field="green" data-raised className="rounded-xl px-5 py-3">
-            <ResultSentence
-              message={reading.ok ? describeRentOrBuy(result) : reading.problem}
-              spoken={
-                reading.ok
-                  ? `${describeRentOrBuy(result)} ${describeBreakEven(result)}`
-                  : reading.problem
-              }
-            />
-          </div>
-          <OldBrowserNote />
-          <ResultBody hidden={!reading.ok}>
-            <ResultChart series={SERIES} rows={rows} marks={marks} />
-          </ResultBody>
-        </>
+      message={reading.ok ? describeRentOrBuy(result) : reading.problem}
+      spoken={
+        reading.ok
+          ? `${describeRentOrBuy(result)} ${describeBreakEven(result)}`
+          : reading.problem
       }
+      hidden={!reading.ok}
+      caption={
+        <ChartCaption
+          title="The average month, for every stay from 1 to 30 years"
+          series={SERIES}
+        />
+      }
+      chart={
+        <ResultChart
+          series={SERIES}
+          rows={rows}
+          marks={marks}
+          readout={(index) => stayReadout(result, index)}
+          pickLabel="Read a stay's average month"
+        />
+      }
+      answerTop={
+        <p
+          data-raised
+          className="rounded-xl bg-secondary px-4.5 py-3 font-extrabold"
+        >
+          {describeBreakEven(result)}
+        </p>
+      }
+      answer={<RentOrBuyAnswer result={result} />}
       fields={
         <>
-          <MoneyField
-            {...field("rent")}
-            label="Rent a month"
-            example={example.rent}
-            hint="Nothing you type is saved or sent. Share puts these numbers in a link, only if you tap it."
-            slider={{ min: 500, max: 6_000, step: 50 }}
-          />
-          <MoneyField
-            {...field("price")}
-            label="Home price"
-            example={MORTGAGE_EXAMPLE.price}
-            slider={{ min: 50_000, max: 1_500_000, step: 5_000 }}
-          />
-          <MoneyField
-            {...field("down")}
-            label="Down payment"
-            example={
-              form.downUnit === "percent" ? MORTGAGE_EXAMPLE.downPercent : null
-            }
-            slider={
-              form.downUnit === "percent"
-                ? { min: 0, max: 50, step: 1 }
-                : { min: 0, max: 500_000, step: 5_000 }
-            }
-          >
-            <ChoiceSwitch
-              label="Down payment in"
-              options={UNIT_OPTIONS}
-              value={form.downUnit}
-              onValueChange={(unit) => change(switchDownUnit(form, unit))}
+          <FieldGroup title="The rent and the home">
+            <p className="pb-2 font-extrabold text-base">
+              Nothing you type is saved or sent. Share puts these numbers in a
+              link, only if you tap it.
+            </p>
+            <MoneyField
+              {...field("rent")}
+              label="Rent a month"
+              example={example.rent}
+              slider={{ min: 500, max: 6_000, step: 50 }}
             />
-          </MoneyField>
-          <MoneyField
-            {...field("rate")}
-            label="Interest rate"
-            example={MORTGAGE_EXAMPLE.rate}
-            slider={{ min: 2, max: 12, step: 0.05 }}
-          />
-          <Choice legend="Loan term">
-            <ChoiceSwitch
-              label="Loan term"
-              options={LOAN_TERMS.map((term) => ({
-                value: String(term),
-                label: `${term} years`,
-              }))}
-              value={String(form.term)}
-              onValueChange={(picked) => {
-                const term = LOAN_TERMS.find((t) => String(t) === picked);
-                if (term) change({ ...form, term });
-              }}
+            <MoneyField
+              {...field("price")}
+              label="Home price"
+              example={MORTGAGE_EXAMPLE.price}
+              slider={{ min: 50_000, max: 1_500_000, step: 5_000 }}
             />
-          </Choice>
-          <MoneyField
-            {...field("stay")}
-            label="Years you'd stay"
-            example={example.stay}
-            slider={{ min: 1, max: 30, step: 1 }}
-          />
+            <MoneyField
+              {...field("down")}
+              label="Down payment"
+              example={
+                form.downUnit === "percent"
+                  ? MORTGAGE_EXAMPLE.downPercent
+                  : null
+              }
+              slider={
+                form.downUnit === "percent"
+                  ? { min: 0, max: 50, step: 1 }
+                  : { min: 0, max: 500_000, step: 5_000 }
+              }
+            >
+              <ChoiceSwitch
+                label="Down payment in"
+                options={UNIT_OPTIONS}
+                value={form.downUnit}
+                onValueChange={(unit) => change(switchDownUnit(form, unit))}
+              />
+            </MoneyField>
+            <MoneyField
+              {...field("rate")}
+              label="Interest rate"
+              example={MORTGAGE_EXAMPLE.rate}
+              slider={{ min: 2, max: 12, step: 0.05 }}
+            />
+            <FieldRow label={<span className="font-extrabold">Loan term</span>}>
+              <ChoiceSwitch
+                label="Loan term"
+                options={LOAN_TERMS.map((term) => ({
+                  value: String(term),
+                  label: `${term} years`,
+                }))}
+                value={String(form.term)}
+                onValueChange={(picked) => {
+                  const term = LOAN_TERMS.find((t) => String(t) === picked);
+                  if (term) change({ ...form, term });
+                }}
+              />
+            </FieldRow>
+            <MoneyField
+              {...field("stay")}
+              label="Years you'd stay"
+              example={example.stay}
+              slider={{ min: 1, max: 30, step: 1 }}
+            />
+          </FieldGroup>
 
           <details
             open={assumptionsOpen || ASSUMPTIONS.some(isInvalid)}
             onToggle={(event) => setAssumptionsOpen(event.currentTarget.open)}
-            className="space-y-4"
+            className="space-y-3"
           >
             <summary className="inline-flex min-h-11 cursor-pointer items-center font-extrabold underline decoration-3 decoration-accent underline-offset-4">
               Change the assumptions
@@ -244,7 +287,7 @@ export function RentOrBuyCalculator() {
               Each starts at a typical value. Change any you know.
             </p>
 
-            <Group title="Renting">
+            <FieldGroup title="Renting">
               <MoneyField
                 {...field("deposit")}
                 label="Security deposit"
@@ -267,9 +310,9 @@ export function RentOrBuyCalculator() {
                 label="Rent increase a year"
                 example={example.rentGrowth}
               />
-            </Group>
+            </FieldGroup>
 
-            <Group title="Buying">
+            <FieldGroup title="Buying">
               <MoneyField
                 {...field("closing")}
                 label="Closing costs, of the price"
@@ -319,20 +362,23 @@ export function RentOrBuyCalculator() {
                 example={MORTGAGE_EXAMPLE.pmi}
                 hint="Charged on a conventional loan with less than 20% down."
               />
-            </Group>
+            </FieldGroup>
 
-            <Group title="Taxes and investing">
-              <Choice legend="Filing taxes as">
-                <ChoiceSwitch
-                  label="Filing taxes as"
-                  options={[
-                    { value: "single", label: "Single" },
-                    { value: "joint", label: "Married, filing jointly" },
-                  ]}
-                  value={form.filing}
-                  onValueChange={(filing) => change({ ...form, filing })}
-                />
-              </Choice>
+            <FieldGroup title="Taxes and investing">
+              <FieldRow
+                label={<span className="font-extrabold">Filing taxes as</span>}
+                extras={
+                  <ChoiceSwitch
+                    label="Filing taxes as"
+                    options={[
+                      { value: "single", label: "Single" },
+                      { value: "joint", label: "Married, filing jointly" },
+                    ]}
+                    value={form.filing}
+                    onValueChange={(filing) => change({ ...form, filing })}
+                  />
+                }
+              />
               <MoneyField
                 {...field("bracket")}
                 label="Your tax bracket"
@@ -359,7 +405,7 @@ export function RentOrBuyCalculator() {
                 label="Inflation a year"
                 example={example.inflation}
               />
-            </Group>
+            </FieldGroup>
           </details>
 
           <div className="flex flex-wrap items-center gap-3.5">
@@ -378,28 +424,26 @@ export function RentOrBuyCalculator() {
         </>
       }
     >
-      <ResultBody hidden={!reading.ok}>
-        <RentOrBuyResults result={result} />
-      </ResultBody>
+      <RentOrBuyExplainers result={result} />
     </CalculatorLayout>
   );
 }
 
-function Group({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="space-y-4">
-      <h3 className="font-extrabold font-heading text-xl">{title}</h3>
-      {children}
-    </section>
-  );
-}
-
-// A choice that isn't typed, in the same well as a field.
-function Choice({ legend, children }: { legend: string; children: ReactNode }) {
-  return (
-    <fieldset className="space-y-2 rounded-xl bg-muted px-4.5 py-4">
-      <legend className="float-left mb-2 font-extrabold">{legend}</legend>
-      <div className="clear-left">{children}</div>
-    </fieldset>
-  );
+// A stay's numbers (U16): the average month renting and buying, and which costs less.
+function stayReadout(result: RentOrBuy, index: number): Readout {
+  const stay = result.stays[index];
+  if (!stay) return { title: "", lines: [] };
+  const month = averageMonth(stay);
+  const gap = Math.round(month.rent) - Math.round(month.buy);
+  return {
+    title: `Staying ${formatYears(stay.years)}`,
+    lines: [
+      { label: "Renting, a month", amount: month.rent, series: "rent" },
+      { label: "Buying, a month", amount: month.buy, series: "buy" },
+    ],
+    note:
+      gap === 0
+        ? "They cost about the same."
+        : `${gap > 0 ? "Buying" : "Renting"} costs ${formatDollars(Math.abs(gap))} a month less.`,
+  };
 }

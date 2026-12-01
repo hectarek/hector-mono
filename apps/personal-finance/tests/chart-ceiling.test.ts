@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { chartCeiling, chartTicks } from "@/src/lib/chart-ceiling";
+import {
+  alignedTicks,
+  chartCeiling,
+  chartTicks,
+} from "@/src/lib/chart-ceiling";
 
 describe("a chart's ceiling", () => {
   it("is the first round amount at or above the largest value", () => {
@@ -30,5 +34,21 @@ describe("a chart's ticks", () => {
     expect(chartTicks(500_000)).toEqual([
       0, 100_000, 200_000, 300_000, 400_000, 500_000,
     ]);
+  });
+});
+
+describe("a second scale's ticks", () => {
+  it("fall on the first scale's gridlines, at round amounts", () => {
+    // The mortgage example: payments under $50,000 a year in five parts, beside a $315,000 loan.
+    expect(alignedTicks(315_000, 5)).toEqual([
+      0, 100_000, 200_000, 300_000, 400_000, 500_000,
+    ]);
+    expect(alignedTicks(315_000, 4)).toEqual([
+      0, 100_000, 200_000, 300_000, 400_000,
+    ]);
+    expect(alignedTicks(80_000, 4)).toEqual([
+      0, 20_000, 40_000, 60_000, 80_000,
+    ]);
+    expect(alignedTicks(0, 5)).toEqual([0, 1, 2, 3, 4, 5]);
   });
 });
