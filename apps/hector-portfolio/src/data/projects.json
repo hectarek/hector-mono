@@ -264,6 +264,163 @@
       ]
     },
     {
+      "id": "hectors-recipes",
+      "slug": "hectors-recipes",
+      "title": "Hector's Recipes",
+      "description": "A recipe app that reads a recipe from a link, a photo or a PDF, plans the week's dinners and turns them into a grocery list.",
+      "longDescription": "It keeps the recipes I cook in one place I can share. AI reads a recipe from a link, pasted text, photos or a PDF into a form I check before saving. Recipe books, the week's meal plan and the grocery list can each be shared, and cook mode walks through a recipe one step at a time.",
+      "technologies": [
+        "TypeScript",
+        "Next.js",
+        "AI SDK",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "React",
+        "Tailwind CSS",
+        "Neon",
+        "Vercel"
+      ],
+      "image": "/projects/hectors-recipes.webp",
+      "url": "https://recipes.hectorfgonzalez.com",
+      "github": null,
+      "featured": false,
+      "date": "2026-09-23",
+      "status": "Live App",
+      "role": "Sole designer and engineer",
+      "highlights": [
+        "AI fills the recipe form from a link, pasted text, up to three photos or a 10-page PDF, and nothing saves until it's checked.",
+        "Recipe books, meal plans and grocery lists share one invite system with owner, editor and viewer roles, and a shared grocery list updates live.",
+        "Cook mode shows one step at a time in large type, with the ingredients that step uses, timers, and the screen kept on.",
+        "Lint rules enforce the code's layers, and browser tests sign up, add a recipe, plan it and shop for it on a test database."
+      ],
+      "screenshots": [
+        {
+          "src": "/projects/recipes-cook-mode.webp",
+          "width": 780,
+          "height": 1688,
+          "alt": "Cook mode on a phone: step 1 of 4 of a turkey chili in large type, above the two ingredients it uses",
+          "caption": "Cook mode: one step at a time, with the ingredients it uses."
+        },
+        {
+          "src": "/projects/recipes-meal-plan.webp",
+          "width": 780,
+          "height": 1688,
+          "alt": "A week's meal plan on a phone, with a dinner on each day from Tuesday to Saturday",
+          "caption": "The week's plan. One button adds every planned meal's ingredients to the grocery list."
+        },
+        {
+          "src": "/projects/recipes-groceries.webp",
+          "width": 780,
+          "height": 1688,
+          "alt": "A grocery list on a phone, grouped into produce, pantry and other, each item naming its recipe",
+          "caption": "The grocery list, by aisle, with the recipe each item is for."
+        }
+      ]
+    },
+    {
+      "id": "personal-finance",
+      "slug": "personal-finance",
+      "title": "Personal Finance",
+      "description": "Money explained in plain words for friends and family: one idea per page, my intro talk as a walkthrough, and calculators to try on a phone.",
+      "longDescription": "I text this free site to people who ask me about money. Each page holds one idea, and the pages sit in six topics. My intro talk is a 17-step walkthrough, and three calculators show growth over time, what a home really costs each month, and whether renting or buying comes out ahead. Nothing anyone types is saved or sent.",
+      "technologies": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Recharts",
+        "Vercel"
+      ],
+      "image": "/projects/personal-finance.webp",
+      "url": "https://finance.hectorfgonzalez.com",
+      "github": null,
+      "featured": false,
+      "date": "2026-11-28",
+      "status": "Live Site",
+      "role": "Sole designer and engineer",
+      "highlights": [
+        "It's written for a reader with no money background who opens one link on a phone. The first time a page uses a money word, a tap shows its plain definition in place.",
+        "The mortgage calculator splits a month into the loan, interest, tax, insurance, PMI and HOA, and charts every year of the loan.",
+        "Rent or buy rebuilds NerdWallet's calculator, checked against NerdWallet's published example.",
+        "It's fully static, with no accounts and no database. Share puts the numbers in a link only when it's tapped."
+      ],
+      "screenshots": [
+        {
+          "src": "/projects/finance-walkthrough.webp",
+          "width": 780,
+          "height": 1688,
+          "alt": "Step 1 of 17 on a phone: Why money is worth learning, with a dollar-bill sticker",
+          "caption": "Start here: my intro talk, one idea per step."
+        },
+        {
+          "src": "/projects/finance-mortgage.webp",
+          "width": 780,
+          "height": 1688,
+          "alt": "The mortgage calculator on a phone: a $350,000 home with 10% down at 7.21% costs about $2,792 a month, above a chart of each year's payments",
+          "caption": "What a home really costs each month, with every year charted."
+        },
+        {
+          "src": "/projects/finance-rent-or-buy.webp",
+          "width": 780,
+          "height": 1688,
+          "alt": "The rent-or-buy calculator on a phone: buying costs $10,764 less over 7 years, about $128 a month, above a chart",
+          "caption": "Rent or buy: what each costs over the years you'd stay."
+        }
+      ]
+    },
+    {
+      "id": "community-game-library",
+      "slug": "community-game-library",
+      "title": "Community Game Library",
+      "description": "A shared library for friends' board games: who owns what, loans with due dates nobody has to remember, and game nights.",
+      "longDescription": "A friend group's board games sit in several homes, and borrowing happens in the group chat, where nobody keeps track. This app puts everyone's shelves in one place. A loan has a due date and reminders on both sides, and a game night has seats, RSVPs, a waitlist and the games on the table. It's built for one circle of about 12 friends and installs to the home screen.",
+      "technologies": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "Tailwind CSS",
+        "Vercel"
+      ],
+      "image": "/projects/community-game-library.webp",
+      "url": null,
+      "github": null,
+      "featured": false,
+      "date": "2026-11-22",
+      "status": "Live App",
+      "role": "Sole designer and engineer",
+      "highlights": [
+        "Each member is a playing piece in their own shape and color: in a seat at a game night, in the line for a game, beside a loan.",
+        "A friend link makes two people friends at once, so a group joins from the chat it already uses.",
+        "Its catalog of more than 2,000 games is its own, built from Wikidata and Wikipedia.",
+        "I set what it does and picked the look with two friends. Claude Code agents built it in 26 units over 8 batches, each merged only after lint, type checks and tests passed."
+      ],
+      "screenshots": [
+        {
+          "src": "/projects/game-library-loans.webp",
+          "width": 780,
+          "height": 1688,
+          "alt": "The Loans tab on a phone: Sam asked for Moss & Mortar, and Night Market, borrowed from Alice, is due Dec 15 on a two-week track",
+          "caption": "Loans: what needs you first, then what you've borrowed, with its due date on a track."
+        },
+        {
+          "src": "/projects/game-library-night.webp",
+          "width": 780,
+          "height": 1688,
+          "alt": "A game night on a phone: Wednesday game night at Robin's place, 3 of 6 going, and two games on the table",
+          "caption": "A game night: who's going and the games on the table."
+        },
+        {
+          "src": "/projects/game-library-game.webp",
+          "width": 780,
+          "height": 1688,
+          "alt": "A game's page on a phone: Fenwick Fair, available, with its players, time and complexity, and Alice's copy with a Borrow button",
+          "caption": "A game's page, with each friend's copy to borrow."
+        }
+      ]
+    },
+    {
       "id": "grand-theft-autonomous",
       "slug": "grand-theft-autonomous",
       "title": "Grand Theft Autonomous",
@@ -521,42 +678,6 @@
           "height": 1200,
           "alt": "CTAC graduates in business dress standing together in an office",
           "caption": "CTAC graduates at a partner's office."
-        }
-      ]
-    },
-    {
-      "id": "hector-mono",
-      "slug": "hector-mono",
-      "title": "hector-mono",
-      "description": "My public monorepo: this site, a recipes app, a bookmarks app, and an AI tools catalog, on a shared component library with strict CI.",
-      "longDescription": "Where I build in public: five apps, including this site, a recipes app with sign-in and a Postgres database, Stash for bookmarks, and a catalog of AI and web tools on the AI SDK, all sharing one component library.",
-      "technologies": [
-        "TypeScript",
-        "Next.js",
-        "React",
-        "Bun",
-        "Turborepo",
-        "Drizzle ORM",
-        "PostgreSQL",
-        "Tailwind CSS",
-        "AI SDK"
-      ],
-      "url": null,
-      "github": "https://github.com/hectarek/hector-mono",
-      "featured": false,
-      "date": "2026-10-01",
-      "status": "Open Source",
-      "role": "Sole engineer",
-      "highlights": [
-        "The backend apps keep clean-architecture layers, and lint rules enforce them rather than convention.",
-        "One design system: shadcn/ui components, with a lint rule that fails CI on any color or style outside the system.",
-        "Every pull request runs lint, typecheck and tests for the packages it touches.",
-        "I build it with Claude. I write a short spec before I prompt, read every change like a teammate's pull request, and the decisions are mine."
-      ],
-      "links": [
-        {
-          "label": "Recipes app",
-          "url": "https://recipes.hectorfgonzalez.com"
         }
       ]
     }
