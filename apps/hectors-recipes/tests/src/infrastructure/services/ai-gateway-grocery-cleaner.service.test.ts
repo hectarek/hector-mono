@@ -97,9 +97,10 @@ describe("AiGatewayGroceryCleanerService", () => {
     for (const { answer: given, reason } of cases) {
       const { model } = fakeModel(given);
       await expect(
-        new AiGatewayGroceryCleanerService(new MockLoggerService(), model).clean(
-          request,
-        ),
+        new AiGatewayGroceryCleanerService(
+          new MockLoggerService(),
+          model,
+        ).clean(request),
       ).rejects.toMatchObject({ reason });
     }
   });
