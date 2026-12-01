@@ -18,10 +18,12 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 import { AISLES, type Aisle } from "@/src/entities/aisles";
-import type {
-  CleanUpAnswer,
-  CleanUpItem,
-  CleanUpRequest,
+import {
+  CLEAN_UP_OUTCOMES,
+  type CleanUpAnswer,
+  type CleanUpItem,
+  type CleanUpOutcome,
+  type CleanUpRequest,
 } from "@/src/entities/grocery-cleanup";
 import type {
   InviteRole,
@@ -346,10 +348,16 @@ export const groceryCleanups = pgTable(
     inputTokens: integer("input_tokens"),
     outputTokens: integer("output_tokens"),
     durationMs: integer("duration_ms").notNull(),
+    // Every run that asked the AI (migration 0023): applied, or why not. A failed run has no
+    // answer or list after it, unless the answer came and the list changed while it did.
+    outcome: text("outcome")
+      .$type<CleanUpOutcome>()
+      .notNull()
+      .default("applied"),
     request: jsonb("request").$type<CleanUpRequest>().notNull(),
-    answer: jsonb("answer").$type<CleanUpAnswer>().notNull(),
+    answer: jsonb("answer").$type<CleanUpAnswer>(),
     before: jsonb("before").$type<CleanUpItem[]>().notNull(),
-    after: jsonb("after").$type<CleanUpItem[]>().notNull(),
+    after: jsonb("after").$type<CleanUpItem[]>(),
     undoneAt: timestamp("undone_at", { withTimezone: true }),
     createdAt: createdAt(),
   },
@@ -361,6 +369,10 @@ export const groceryCleanups = pgTable(
     check(
       "grocery_cleanups_space_type_check",
       sql`${table.spaceType} = 'meal-plan'`,
+    ),
+    check(
+      "grocery_cleanups_outcome_check",
+      sql`${table.outcome} in (${sql.raw(CLEAN_UP_OUTCOMES.map((o) => `'${o}'`).join(", "))})`,
     ),
     index("grocery_cleanups_space_time_idx").on(table.spaceId, table.createdAt),
   ],

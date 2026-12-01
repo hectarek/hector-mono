@@ -155,6 +155,43 @@ describeEachBackend("Clean up for Groceries", () => {
     });
   });
 
+  it("records every run that asked the AI, a failed one too, and only applied ones count", async () => {
+    const { app, planId } = await onionsAndOil();
+    const answer = app.cleaner.answerFor;
+    app.cleaner.answerFor = () => ({ ingredients: [] });
+    await expect(app.cleanUpGroceryList(planId, OWNER)).rejects.toEqual(
+      new CleanUpError("no-answer"),
+    );
+    app.cleaner.answerFor = answer;
+    app.cleaner.failWith = "service-unavailable";
+    await expect(app.cleanUpGroceryList(planId, OWNER)).rejects.toEqual(
+      new CleanUpError("service-unavailable"),
+    );
+    app.cleaner.failWith = null;
+    // Two failed runs don't stop it, and don't count as a clean-up to undo.
+    expect(await app.getCleanUpState(planId, OWNER)).toEqual({
+      canCleanUp: true,
+      canUndo: false,
+    });
+    await app.cleanUpGroceryList(planId, OWNER);
+    expect(await app.getCleanUpState(planId, OWNER)).toEqual({
+      canCleanUp: false,
+      canUndo: true,
+    });
+
+    const runs = await app.repos.groceryCleanups.list(planId);
+    expect(
+      runs.map((r) => [r.outcome, r.answer === null, r.after === null]),
+    ).toEqual([
+      ["no-answer", false, true],
+      ["service-unavailable", true, true],
+      ["applied", false, false],
+    ]);
+    expect(runs.every((r) => r.model === "mock" && r.before.length === 4)).toBe(
+      true,
+    );
+  });
+
   it("is for editors of the plan, and needs something to clean", async () => {
     const { app, planId } = await onionsAndOil();
     await app.join(planId, PARTNER, "viewer");

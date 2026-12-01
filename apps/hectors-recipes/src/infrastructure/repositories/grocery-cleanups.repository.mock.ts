@@ -1,22 +1,35 @@
 import type {
   GroceryCleanUp,
-  GroceryCleanUpRecord,
+  GroceryCleanUpRun,
   IGroceryCleanupsRepository,
 } from "@/src/application/repositories/grocery-cleanups.repository.interface";
+
+type StoredRun = GroceryCleanUpRun & {
+  id: string;
+  undoneAt: Date | null;
+  createdAt: Date;
+};
 
 export class MockGroceryCleanupsRepository
   implements IGroceryCleanupsRepository
 {
-  // Every clean-up, oldest first.
-  private cleanUps: GroceryCleanUp[] = [];
+  // Every run, oldest first.
+  private runs: StoredRun[] = [];
 
   async latest(spaceId: string): Promise<GroceryCleanUp | null> {
-    return this.cleanUps.filter((c) => c.spaceId === spaceId).at(-1) ?? null;
+    const run = this.runs
+      .filter((r) => r.spaceId === spaceId && r.outcome === "applied")
+      .at(-1);
+    return run ? { ...run, after: run.after ?? [] } : null;
   }
 
-  async add(record: GroceryCleanUpRecord): Promise<void> {
-    this.cleanUps.push({
-      ...record,
+  async list(spaceId: string): Promise<GroceryCleanUpRun[]> {
+    return this.runs.filter((r) => r.spaceId === spaceId);
+  }
+
+  async add(run: GroceryCleanUpRun): Promise<void> {
+    this.runs.push({
+      ...run,
       id: crypto.randomUUID(),
       undoneAt: null,
       createdAt: new Date(),
@@ -24,8 +37,8 @@ export class MockGroceryCleanupsRepository
   }
 
   async markUndone(id: string): Promise<void> {
-    this.cleanUps = this.cleanUps.map((c) =>
-      c.id === id ? { ...c, undoneAt: new Date() } : c,
+    this.runs = this.runs.map((r) =>
+      r.id === id ? { ...r, undoneAt: new Date() } : r,
     );
   }
 }
