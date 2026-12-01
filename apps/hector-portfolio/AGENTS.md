@@ -45,6 +45,8 @@ tests/                 # Tests
 - All data lives in `src/data/*.json`
 - `src/lib/data.ts` exposes typed getters: `getProfile()`, `getExperience()`, `getProjects()`, etc.
 - Pages call these directly in Server Components
+- `/projects` lists `projects.json` in file order, and `featured: true` only picks the home page's three, so a project's place on the page is its place in the file
+- A project's `description` is its card's text, cut after three lines (`line-clamp-3`): about 140 characters fit at every width, and 157 didn't (2026-12-01). After changing one, check `/projects` at 390, 800 and 1280 px
 
 ## Patterns
 

@@ -33,7 +33,7 @@ interface ReadingItem {
 const LINK_CLASS =
   "underline decoration-accent/40 underline-offset-4 hover:decoration-accent";
 
-const LAST_UPDATED = { label: "Oct 23, 2026", iso: "2026-10-23" };
+const LAST_UPDATED = { label: "Dec 1, 2026", iso: "2026-12-01" };
 
 const FOCUS_ITEMS: FocusItem[] = [
   {
@@ -58,8 +58,20 @@ const FOCUS_ITEMS: FocusItem[] = [
     body: "Next up: measuring how often the app reads a recipe right, so a prompt change can't quietly make it worse.",
   },
   {
-    area: "hector-mono",
-    body: "My public monorepo: this site, the recipes app and an AI tools catalog. Every pull request runs lint, typecheck and tests.",
+    area: "A finance site and a game library",
+    body: (
+      <>
+        A{" "}
+        <Link href="/projects/personal-finance" className={LINK_CLASS}>
+          personal finance site
+        </Link>{" "}
+        I text to people who ask me about money, and a{" "}
+        <Link href="/projects/community-game-library" className={LINK_CLASS}>
+          board-game library
+        </Link>{" "}
+        my friends will use for their games, loans and game nights.
+      </>
+    ),
   },
 ];
 
