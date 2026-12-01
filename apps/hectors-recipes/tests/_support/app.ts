@@ -4,6 +4,7 @@
 import { beforeEach, describe } from "bun:test";
 import type { IActivityEventsRepository } from "@/src/application/repositories/activity-events.repository.interface";
 import type { IBookmarksRepository } from "@/src/application/repositories/bookmarks.repository.interface";
+import type { IGroceryCleanupsRepository } from "@/src/application/repositories/grocery-cleanups.repository.interface";
 import type { IGroceryItemsRepository } from "@/src/application/repositories/grocery-items.repository.interface";
 import type { IPlanEntriesRepository } from "@/src/application/repositories/plan-entries.repository.interface";
 import type { IRecipesRepository } from "@/src/application/repositories/recipes.repository.interface";
@@ -13,12 +14,15 @@ import type { ITransactionManagerService } from "@/src/application/services/tran
 import { addGroceryItemUseCase } from "@/src/application/use-cases/grocery/add-grocery-item.use-case";
 import { addPlanToListUseCase } from "@/src/application/use-cases/grocery/add-plan-to-list.use-case";
 import { addRecipesToListUseCase } from "@/src/application/use-cases/grocery/add-recipes-to-list.use-case";
+import { cleanUpGroceryListUseCase } from "@/src/application/use-cases/grocery/clean-up-grocery-list.use-case";
 import { clearCheckedItemsUseCase } from "@/src/application/use-cases/grocery/clear-checked-items.use-case";
 import { clearGroceryListUseCase } from "@/src/application/use-cases/grocery/clear-grocery-list.use-case";
+import { getCleanUpStateUseCase } from "@/src/application/use-cases/grocery/get-clean-up-state.use-case";
 import { getGroceryListUseCase } from "@/src/application/use-cases/grocery/get-grocery-list.use-case";
 import { listMealsToAddUseCase } from "@/src/application/use-cases/grocery/list-meals-to-add.use-case";
 import { removeGroceryItemUseCase } from "@/src/application/use-cases/grocery/remove-grocery-item.use-case";
 import { setGroceryItemCheckedUseCase } from "@/src/application/use-cases/grocery/set-grocery-item-checked.use-case";
+import { undoCleanUpUseCase } from "@/src/application/use-cases/grocery/undo-clean-up.use-case";
 import { updateGroceryItemUseCase } from "@/src/application/use-cases/grocery/update-grocery-item.use-case";
 import { addPlanEntryUseCase } from "@/src/application/use-cases/plan/add-plan-entry.use-case";
 import { changeEntryDaysUseCase } from "@/src/application/use-cases/plan/change-entry-days.use-case";
@@ -61,6 +65,8 @@ import { ActivityEventsRepository } from "@/src/infrastructure/repositories/acti
 import { MockActivityEventsRepository } from "@/src/infrastructure/repositories/activity-events.repository.mock";
 import { BookmarksRepository } from "@/src/infrastructure/repositories/bookmarks.repository";
 import { MockBookmarksRepository } from "@/src/infrastructure/repositories/bookmarks.repository.mock";
+import { GroceryCleanupsRepository } from "@/src/infrastructure/repositories/grocery-cleanups.repository";
+import { MockGroceryCleanupsRepository } from "@/src/infrastructure/repositories/grocery-cleanups.repository.mock";
 import { GroceryItemsRepository } from "@/src/infrastructure/repositories/grocery-items.repository";
 import { MockGroceryItemsRepository } from "@/src/infrastructure/repositories/grocery-items.repository.mock";
 import { PlanEntriesRepository } from "@/src/infrastructure/repositories/plan-entries.repository";
@@ -71,6 +77,7 @@ import { SpacesRepository } from "@/src/infrastructure/repositories/spaces.repos
 import { MockSpacesRepository } from "@/src/infrastructure/repositories/spaces.repository.mock";
 import { TagsRepository } from "@/src/infrastructure/repositories/tags.repository";
 import { MockTagsRepository } from "@/src/infrastructure/repositories/tags.repository.mock";
+import { MockGroceryCleanerService } from "@/src/infrastructure/services/mock-grocery-cleaner.service";
 import { MockLoggerService } from "@/src/infrastructure/services/mock-logger.service";
 import { MockRealtimeService } from "@/src/infrastructure/services/mock-realtime.service";
 import { MockTransactionManagerService } from "@/src/infrastructure/services/mock-transaction-manager.service";
@@ -91,6 +98,7 @@ export type Repositories = {
   groceryItems: IGroceryItemsRepository;
   bookmarks: IBookmarksRepository;
   activity: IActivityEventsRepository;
+  groceryCleanups: IGroceryCleanupsRepository;
   transactions: ITransactionManagerService;
 };
 
@@ -112,6 +120,7 @@ function mockRepositories(): Repositories {
     groceryItems,
     bookmarks,
     activity,
+    groceryCleanups: new MockGroceryCleanupsRepository(),
     transactions: new MockTransactionManagerService(),
   };
 }
@@ -127,6 +136,7 @@ export function postgresRepositories(): Repositories {
     groceryItems: new GroceryItemsRepository(log),
     bookmarks: new BookmarksRepository(log),
     activity: new ActivityEventsRepository(log),
+    groceryCleanups: new GroceryCleanupsRepository(log),
     transactions: new TransactionManagerService(log),
   };
 }
@@ -174,15 +184,43 @@ export function makeApp(repos: Repositories = currentBackend.repositories()) {
     groceryItems,
     bookmarks,
     activity,
+    groceryCleanups,
     transactions,
   } = repos;
 
   // What grocery writes would have published (ux-plan D21).
   const realtime = new MockRealtimeService();
+  // Clean up's AI (ux-plan D107): tests set its answer or failure.
+  const cleaner = new MockGroceryCleanerService();
 
   const app = {
     repos,
     realtime,
+    cleaner,
+
+    cleanUpGroceryList: cleanUpGroceryListUseCase(
+      groceryItems,
+      recipes,
+      groceryCleanups,
+      spaces,
+      cleaner,
+      transactions,
+      realtime,
+      log,
+    ),
+    undoCleanUp: undoCleanUpUseCase(
+      groceryItems,
+      groceryCleanups,
+      spaces,
+      transactions,
+      realtime,
+      log,
+    ),
+    getCleanUpState: getCleanUpStateUseCase(
+      groceryItems,
+      groceryCleanups,
+      spaces,
+    ),
 
     createSpace: createSpaceUseCase(spaces, transactions, log),
     ensurePersonalSpace: ensurePersonalSpaceUseCase(spaces, transactions, log),

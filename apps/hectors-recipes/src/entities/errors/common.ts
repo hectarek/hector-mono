@@ -39,6 +39,30 @@ export class LiveUpdatesOffError extends Error {
   }
 }
 
+// Why Clean up for Groceries (docs/ux-plan.md D107) didn't run or couldn't be undone.
+export type CleanUpFailure =
+  // Nothing on the list has an ingredient to group.
+  | "nothing-to-clean"
+  // It ran, and nothing's been added since (it runs once until something new is added).
+  | "already-clean"
+  // The list changed while the AI was answering, or since the clean-up, so Undo can't run.
+  | "list-changed"
+  | "cannot-undo"
+  // The AI's answer didn't hold together, or there wasn't one.
+  | "no-answer"
+  | "budget-paused"
+  | "service-unavailable";
+
+export class CleanUpError extends Error {
+  constructor(
+    readonly reason: CleanUpFailure,
+    message = "Couldn't clean up the list",
+    options?: ErrorOptions,
+  ) {
+    super(message, options);
+  }
+}
+
 // Why reading a recipe with AI failed, as the person should hear it.
 export type RecipeReadFailure =
   | "no-recipe-found"

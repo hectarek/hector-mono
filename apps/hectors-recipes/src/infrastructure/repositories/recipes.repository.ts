@@ -11,6 +11,7 @@ import type { IRecipesRepository } from "@/src/application/repositories/recipes.
 import type { ILoggerService } from "@/src/application/services/logger.service.interface";
 import type { Aisle } from "@/src/entities/aisles";
 import { DatabaseOperationError } from "@/src/entities/errors/common";
+import type { IngredientFacts } from "@/src/entities/grocery-cleanup";
 import type {
   CreateRecipeRecord,
   ListedRecipe,
@@ -402,5 +403,49 @@ export class RecipesRepository
       idsByName.set(row.name, row.id);
     }
     return idsByName;
+  }
+
+  async getIngredientFacts(
+    ids: string[],
+    tx?: ITransaction,
+  ): Promise<IngredientFacts[]> {
+    if (ids.length === 0) return [];
+    try {
+      return await this.getDbContext(tx)
+        .select({
+          id: ingredients.id,
+          name: ingredients.name,
+          aisle: ingredients.aisle,
+          sameAsId: ingredients.sameAsId,
+          shoppingUnit: ingredients.shoppingUnit,
+          conversions: ingredients.conversions,
+        })
+        .from(ingredients)
+        .where(inArray(ingredients.id, ids));
+    } catch (err) {
+      this.handleError(err, "getIngredientFacts", { count: ids.length });
+    }
+  }
+
+  async learnIngredientFacts(
+    facts: IngredientFacts[],
+    tx: ITransaction,
+  ): Promise<void> {
+    try {
+      const db = this.getDbContext(tx);
+      for (const fact of facts) {
+        await db
+          .update(ingredients)
+          .set({
+            aisle: sql`coalesce(${ingredients.aisle}, ${fact.aisle})`,
+            sameAsId: sql`coalesce(${ingredients.sameAsId}, ${fact.sameAsId}::uuid)`,
+            shoppingUnit: sql`coalesce(${ingredients.shoppingUnit}, ${fact.shoppingUnit})`,
+            conversions: sql`${JSON.stringify(fact.conversions)}::jsonb || ${ingredients.conversions}`,
+          })
+          .where(eq(ingredients.id, fact.id));
+      }
+    } catch (err) {
+      this.handleError(err, "learnIngredientFacts", { count: facts.length });
+    }
   }
 }

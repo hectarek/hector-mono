@@ -1,5 +1,6 @@
 import type { IActivityEventsRepository } from "@/src/application/repositories/activity-events.repository.interface";
 import type { IBookmarksRepository } from "@/src/application/repositories/bookmarks.repository.interface";
+import type { IGroceryCleanupsRepository } from "@/src/application/repositories/grocery-cleanups.repository.interface";
 import type { IGroceryItemsRepository } from "@/src/application/repositories/grocery-items.repository.interface";
 import type { IPlanEntriesRepository } from "@/src/application/repositories/plan-entries.repository.interface";
 import type { IRecipeReadsRepository } from "@/src/application/repositories/recipe-reads.repository.interface";
@@ -7,6 +8,7 @@ import type { IRecipesRepository } from "@/src/application/repositories/recipes.
 import type { ISpacesRepository } from "@/src/application/repositories/spaces.repository.interface";
 import type { ITagsRepository } from "@/src/application/repositories/tags.repository.interface";
 import type { IAuthenticationService } from "@/src/application/services/authentication.service.interface";
+import type { IGroceryCleanerService } from "@/src/application/services/grocery-cleaner.service.interface";
 import type { ILoggerService } from "@/src/application/services/logger.service.interface";
 import type { IRealtimeService } from "@/src/application/services/realtime.service.interface";
 import type { IRecipePageFetcherService } from "@/src/application/services/recipe-page-fetcher.service.interface";
@@ -15,12 +17,15 @@ import type { ITransactionManagerService } from "@/src/application/services/tran
 import type { IAddGroceryItemUseCase } from "@/src/application/use-cases/grocery/add-grocery-item.use-case";
 import type { IAddPlanToListUseCase } from "@/src/application/use-cases/grocery/add-plan-to-list.use-case";
 import type { IAddRecipesToListUseCase } from "@/src/application/use-cases/grocery/add-recipes-to-list.use-case";
+import type { ICleanUpGroceryListUseCase } from "@/src/application/use-cases/grocery/clean-up-grocery-list.use-case";
 import type { IClearCheckedItemsUseCase } from "@/src/application/use-cases/grocery/clear-checked-items.use-case";
 import type { IClearGroceryListUseCase } from "@/src/application/use-cases/grocery/clear-grocery-list.use-case";
+import type { IGetCleanUpStateUseCase } from "@/src/application/use-cases/grocery/get-clean-up-state.use-case";
 import type { IGetGroceryListUseCase } from "@/src/application/use-cases/grocery/get-grocery-list.use-case";
 import type { IListMealsToAddUseCase } from "@/src/application/use-cases/grocery/list-meals-to-add.use-case";
 import type { IRemoveGroceryItemUseCase } from "@/src/application/use-cases/grocery/remove-grocery-item.use-case";
 import type { ISetGroceryItemCheckedUseCase } from "@/src/application/use-cases/grocery/set-grocery-item-checked.use-case";
+import type { IUndoCleanUpUseCase } from "@/src/application/use-cases/grocery/undo-clean-up.use-case";
 import type { IUpdateGroceryItemUseCase } from "@/src/application/use-cases/grocery/update-grocery-item.use-case";
 import type { IAddPlanEntryUseCase } from "@/src/application/use-cases/plan/add-plan-entry.use-case";
 import type { IChangeEntryDaysUseCase } from "@/src/application/use-cases/plan/change-entry-days.use-case";
@@ -63,12 +68,15 @@ import type { IUpdateMemberRoleUseCase } from "@/src/application/use-cases/space
 import type { IAddGroceryItemController } from "@/src/interface-adapters/controllers/grocery/add-grocery-item.controller";
 import type { IAddPlanToListController } from "@/src/interface-adapters/controllers/grocery/add-plan-to-list.controller";
 import type { IAddRecipesToListController } from "@/src/interface-adapters/controllers/grocery/add-recipes-to-list.controller";
+import type { ICleanUpGroceryListController } from "@/src/interface-adapters/controllers/grocery/clean-up-grocery-list.controller";
 import type { IClearCheckedItemsController } from "@/src/interface-adapters/controllers/grocery/clear-checked-items.controller";
 import type { IClearGroceryListController } from "@/src/interface-adapters/controllers/grocery/clear-grocery-list.controller";
+import type { IGetCleanUpStateController } from "@/src/interface-adapters/controllers/grocery/get-clean-up-state.controller";
 import type { IGetGroceryListController } from "@/src/interface-adapters/controllers/grocery/get-grocery-list.controller";
 import type { IListMealsToAddController } from "@/src/interface-adapters/controllers/grocery/list-meals-to-add.controller";
 import type { IRemoveGroceryItemController } from "@/src/interface-adapters/controllers/grocery/remove-grocery-item.controller";
 import type { ISetGroceryItemCheckedController } from "@/src/interface-adapters/controllers/grocery/set-grocery-item-checked.controller";
+import type { IUndoCleanUpController } from "@/src/interface-adapters/controllers/grocery/undo-clean-up.controller";
 import type { IUpdateGroceryItemController } from "@/src/interface-adapters/controllers/grocery/update-grocery-item.controller";
 import type { IAddPlanEntryController } from "@/src/interface-adapters/controllers/plan/add-plan-entry.controller";
 import type { IChangeEntryDaysController } from "@/src/interface-adapters/controllers/plan/change-entry-days.controller";
@@ -129,6 +137,14 @@ export const DI_SYMBOLS = {
   ITagsRepository: Symbol.for("ITagsRepository"),
   IPlanEntriesRepository: Symbol.for("IPlanEntriesRepository"),
   IGroceryItemsRepository: Symbol.for("IGroceryItemsRepository"),
+  IGroceryCleanupsRepository: Symbol.for("IGroceryCleanupsRepository"),
+  IGroceryCleanerService: Symbol.for("IGroceryCleanerService"),
+  ICleanUpGroceryListUseCase: Symbol.for("ICleanUpGroceryListUseCase"),
+  IUndoCleanUpUseCase: Symbol.for("IUndoCleanUpUseCase"),
+  IGetCleanUpStateUseCase: Symbol.for("IGetCleanUpStateUseCase"),
+  ICleanUpGroceryListController: Symbol.for("ICleanUpGroceryListController"),
+  IUndoCleanUpController: Symbol.for("IUndoCleanUpController"),
+  IGetCleanUpStateController: Symbol.for("IGetCleanUpStateController"),
 
   IEnsurePersonalSpaceUseCase: Symbol.for("IEnsurePersonalSpaceUseCase"),
   ICreateRecipeUseCase: Symbol.for("ICreateRecipeUseCase"),
@@ -247,6 +263,14 @@ export interface DI_RETURN_TYPES {
   ITagsRepository: ITagsRepository;
   IPlanEntriesRepository: IPlanEntriesRepository;
   IGroceryItemsRepository: IGroceryItemsRepository;
+  IGroceryCleanupsRepository: IGroceryCleanupsRepository;
+  IGroceryCleanerService: IGroceryCleanerService;
+  ICleanUpGroceryListUseCase: ICleanUpGroceryListUseCase;
+  IUndoCleanUpUseCase: IUndoCleanUpUseCase;
+  IGetCleanUpStateUseCase: IGetCleanUpStateUseCase;
+  ICleanUpGroceryListController: ICleanUpGroceryListController;
+  IUndoCleanUpController: IUndoCleanUpController;
+  IGetCleanUpStateController: IGetCleanUpStateController;
 
   IEnsurePersonalSpaceUseCase: IEnsurePersonalSpaceUseCase;
   ICreateRecipeUseCase: ICreateRecipeUseCase;

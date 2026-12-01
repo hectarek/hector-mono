@@ -1,4 +1,5 @@
 import type { IGroceryItemsRepository } from "@/src/application/repositories/grocery-items.repository.interface";
+import type { CleanUpItem } from "@/src/entities/grocery-cleanup";
 import type { GroceryChanges } from "@/src/entities/grocery-merge";
 import type { GroceryItem } from "@/src/entities/models/grocery-item.model";
 
@@ -78,6 +79,37 @@ export class MockGroceryItemsRepository implements IGroceryItemsRepository {
     const before = this.items.length;
     this.items = this.items.filter((item) => item.spaceId !== spaceId);
     return before - this.items.length;
+  }
+
+  async rewrite(
+    spaceId: string,
+    removeIds: string[],
+    items: CleanUpItem[],
+  ): Promise<void> {
+    // Titles as the links had them: the mock has no recipes of its own.
+    const titles = new Map(
+      this.items.flatMap((item) =>
+        item.recipes.map((r) => [r.recipeId, r.title]),
+      ),
+    );
+    const ids = new Set([...removeIds, ...items.map((item) => item.id)]);
+    this.items = this.items.filter(
+      (item) => !(item.spaceId === spaceId && ids.has(item.id)),
+    );
+    for (const item of items) {
+      this.items.push({
+        ...item,
+        spaceId,
+        checked: false,
+        createdAt: new Date(item.createdAt),
+        aisle: null,
+        recipes: item.recipes.map((link) => ({
+          ...link,
+          title: titles.get(link.recipeId) ?? "",
+        })),
+      });
+    }
+    this.items.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
   }
 
   private push(spaceId: string, item: GroceryChanges["inserts"][number]): void {
