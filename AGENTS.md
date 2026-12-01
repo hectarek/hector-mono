@@ -23,9 +23,9 @@ Context is part of the deliverable — keep it lean, layered, and current. See [
 - Work that spans sessions runs from a plan doc in the app's `docs/`, and that doc is the plan of record ([playbook](docs/development/agent-context-playbook.md#work-that-spans-sessions-the-plan-doc)). A task in Hector's private tracker only links to it: never copy the plan's steps into a task. Where Hector chooses it, the doc becomes the initial spec instead, and his tracker holds the live state, one task per unit ([playbook](docs/development/agent-context-playbook.md#a-spec-and-live-tasks)): `apps/job-search` works this way.
 
 ## Do
-- use `bun` for everything (never npm/yarn)
+- use `bun` for everything (never npm/yarn); the exception is `apps/clippy-friday`, a Rust app built with `cargo`
 - use `@repo/ui` components before creating new ones
-- use kebab-case for all file and folder names. Exceptions: `AGENTS.md`, `README.md`, `SECURITY.md`, `LICENSE`, `SKILL.md` (the name Claude Code requires), `.github/pull_request_template.md`, generated Drizzle migrations (`db/migrations/`), and Next.js route syntax such as `(main)`, `[id]` and `_components`
+- use kebab-case for all file and folder names. Exceptions: `AGENTS.md`, `README.md`, `SECURITY.md`, `LICENSE`, `SKILL.md` (the name Claude Code requires), `.github/pull_request_template.md`, generated Drizzle migrations (`db/migrations/`), Next.js route syntax such as `(main)`, `[id]` and `_components`, and the names Rust requires in `apps/clippy-friday` (`Cargo.toml`, `Cargo.lock`, snake_case module files)
 - use named exports over default exports
 - use async/await over `.then()` chains
 - use Server Components first, add `"use client"` only when necessary
@@ -83,7 +83,7 @@ Then run `bun run dead-code` (Fallow, whole repo, under a second): it fails on a
 If you touched tests, also run them from the app: `cd apps/<app> && bun test tests/path/to/affected.test.ts`.
 Claude Code's `PostToolUse` hook (`.claude/hooks/lint-on-edit.sh`) already runs each edited file through its package's linters, Biome with `--write` and then Oxlint, and reports what's left; fix it before moving on. It runs after every edit, so an import added in one edit and first used in a later one reports as unused in between, with a suggestion to remove it: add an import in the same edit as its first use, and don't remove one the next edit uses. Typecheck and tests aren't in the hook, so the checks above still apply.
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck and tests for every package a PR affects, using Turbo's `--filter='...[origin/main]'`, and the dead-code check on the whole repo. Lint fails if `biome check --write` would change a file, or on any warning (every `lint` script runs `biome check --error-on-warnings` and `oxlint --deny-warnings`), so run `bun check` before pushing. Builds are left to Vercel's per-PR deploys. Each Vercel project skips a push that changes neither its app nor a package the app uses (its Skip deployment setting), but a push that touches a root file outside a workspace package, such as this file, `.claude/` or a root config, deploys every app. `docs/` is a workspace package of its own (`@repo/docs`) that no app uses, so a change there deploys none ([docs/monorepo-guide.md](docs/monorepo-guide.md#building-only-the-apps-that-changed)). An app with tests needs a `test` script in its `package.json` for Turbo to pick it up.
+CI (`.github/workflows/ci.yml`) runs lint, typecheck and tests for every package a PR affects, using Turbo's `--filter='...[origin/main]'`, and the dead-code check on the whole repo. Lint fails if `biome check --write` would change a file, or on any warning (every `lint` script runs `biome check --error-on-warnings` and `oxlint --deny-warnings`), so run `bun check` before pushing. Builds are left to Vercel's per-PR deploys. Each Vercel project skips a push that changes neither its app nor a package the app uses (its Skip deployment setting), but a push that touches a root file outside a workspace package, such as this file, `.claude/` or a root config, deploys every app. `docs/` is a workspace package of its own (`@repo/docs`) that no app uses, so a change there deploys none ([docs/monorepo-guide.md](docs/monorepo-guide.md#building-only-the-apps-that-changed)). An app with tests needs a `test` script in its `package.json` for Turbo to pick it up. `apps/clippy-friday` (Rust) is checked by its own workflow, `.github/workflows/clippy-friday.yml`, on macOS and Windows.
 
 ## Lint and Dead Code
 Biome lints and formats; Oxlint runs only the shadcn design-system rules and the complex apps' architecture rules; Fallow finds dead code. Config, rule lists, exemptions and gotchas: [docs/lint-and-dead-code.md](docs/lint-and-dead-code.md).
@@ -130,6 +130,7 @@ apps/
   community-game-library/  # Friends' board-game library: loans and game nights (Next.js + Neon + Drizzle + auth + object storage) — clean arch on recipes' pattern
   seating-chart/       # Wedding seating chart: tables on a grid, guests, saved in localStorage (Solid 2.0 + Vite, no backend)
   personal-finance/    # Personal finance explainers and calculators to text to anyone, all in the browser (Next.js, fully static, no backend)
+  clippy-friday/       # Friday, a desktop helper for Windows and macOS (Rust + eframe, built with cargo) — its own CI workflow, no Vercel project
 
 packages/
   ui/                  # Shared UI components (shadcn/ui based) — see packages/ui/AGENTS.md

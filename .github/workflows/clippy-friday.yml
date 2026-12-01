@@ -1,0 +1,111 @@
+# Check and build Friday (apps/clippy-friday), the Rust desktop app, on macOS and Windows whenever it
+# changes. ci.yml runs Turbo, which leaves this app alone: its package.json has no scripts.
+name: Friday
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - apps/clippy-friday/**
+      - .github/workflows/clippy-friday.yml
+  push:
+    branches:
+      - main
+    paths:
+      - apps/clippy-friday/**
+      - .github/workflows/clippy-friday.yml
+  workflow_dispatch:
+
+# Read-only token: the workflow only reads the code (and the repo is public, so PRs can come from forks).
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: apps/clippy-friday
+
+jobs:
+  macos:
+    name: macOS (universal binary)
+    runs-on: macos-latest
+    env:
+      # The spec's floor is macOS 12; Rust's defaults are 10.12 (Intel) and 11.0 (Apple Silicon).
+      MACOSX_DEPLOYMENT_TARGET: "12.0"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+          components: rustfmt, clippy
+
+      - name: Cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/clippy-friday
+
+      - name: Format
+        run: cargo fmt --check
+
+      - name: Lint
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test
+
+      - name: Build both architectures
+        run: |
+          cargo build --release --target aarch64-apple-darwin
+          cargo build --release --target x86_64-apple-darwin
+
+      # One file for Apple Silicon and Intel; each slice keeps its linker signature. upload-artifact
+      # drops the executable bit, so the binary travels in a tarball.
+      - name: Merge into a universal binary
+        run: |
+          lipo -create -output target/friday target/aarch64-apple-darwin/release/friday target/x86_64-apple-darwin/release/friday
+          lipo -info target/friday
+          tar -czf target/friday-macos-universal.tar.gz -C target friday
+
+      - name: Upload
+        uses: actions/upload-artifact@v7
+        with:
+          path: apps/clippy-friday/target/friday-macos-universal.tar.gz
+          archive: false
+
+  windows:
+    name: Windows (x64)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+          components: clippy
+
+      - name: Cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/clippy-friday
+
+      - name: Lint
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test
+
+      - name: Build
+        run: cargo build --release --target x86_64-pc-windows-msvc
+
+      - name: Upload
+        uses: actions/upload-artifact@v7
+        with:
+          path: apps/clippy-friday/target/x86_64-pc-windows-msvc/release/friday.exe
+          archive: false

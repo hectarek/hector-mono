@@ -1,0 +1,5 @@
+{
+  "name": "clippy-friday",
+  "private": true,
+  "description": "A Rust app built with cargo. This file only makes the folder a workspace package, so Vercel skips pushes that change it; it has no scripts, so Turbo leaves it alone (apps/clippy-friday/AGENTS.md)."
+}
