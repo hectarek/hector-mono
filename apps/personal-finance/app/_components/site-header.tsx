@@ -10,6 +10,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-20 border-foreground border-b-3 bg-card">
       <nav
         aria-label="Site"
+        data-column
         className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5"
       >
         <Link

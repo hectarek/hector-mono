@@ -58,7 +58,12 @@ export default function RootLayout({
         </a>
         <SiteHeader />
         {/* The page's sheet: cream edge to edge on a phone, raised on paper from 768px. */}
-        <main id="main" data-sheet className="mx-auto w-full max-w-3xl flex-1">
+        <main
+          id="main"
+          data-sheet
+          data-column
+          className="mx-auto w-full max-w-3xl flex-1"
+        >
           {children}
         </main>
         <SiteFooter />

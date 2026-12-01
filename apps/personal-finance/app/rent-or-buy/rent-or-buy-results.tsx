@@ -1,4 +1,5 @@
 import { ResultTable } from "@/app/_components/calculator/chart-and-table";
+import { Explainer } from "@/app/_components/explainer";
 import {
   allocateRounded,
   formatDollars,
@@ -6,7 +7,6 @@ import {
 } from "@/src/finance/format";
 import {
   averageMonth,
-  describeBreakEven,
   type PathCost,
   type RentOrBuy,
 } from "@/src/finance/rent-or-buy";
@@ -32,62 +32,50 @@ function partsAsPaid(path: PathCost): number[] {
   ]);
 }
 
-// Everything under the fields that explains the answer: the two totals, how each is built, and
-// the average a month for every stay, the chart's numbers (R22).
-export function RentOrBuyResults({ result }: { result: RentOrBuy }) {
+// The answer's numbers beside the fields: what renting and buying each cost over the stay
+// picked, in today's dollars, the one that costs less raised on green.
+export function RentOrBuyAnswer({ result }: { result: RentOrBuy }) {
   const { chosen } = result;
-  const rent = partsAsPaid(chosen.rent);
-  const buy = partsAsPaid(chosen.buy);
-  const sum = (parts: readonly number[]) =>
-    parts.reduce((total, part) => total + part, 0);
-  // The totals in today's dollars, as the headline compares them.
   const rentToday = Math.round(chosen.rent.total);
   const buyToday = Math.round(chosen.buy.total);
   const over = formatYears(chosen.years);
   const cheaper =
     rentToday === buyToday ? null : rentToday < buyToday ? "rent" : "buy";
+  return (
+    <>
+      <dl className="grid grid-cols-2 gap-2.5">
+        <Total
+          label={`Renting, over ${over}`}
+          amount={rentToday}
+          less={cheaper === "rent"}
+        />
+        <Total
+          label={`Buying, over ${over}`}
+          amount={buyToday}
+          less={cheaper === "buy"}
+        />
+      </dl>
+      <p className="text-base text-muted-foreground">
+        In today&apos;s dollars: what each costs, once what you get back is
+        taken off.
+      </p>
+    </>
+  );
+}
+
+// The calculator's tables, each closed at first (U15): how each total is built, and the
+// average month for every stay, the chart's equivalent (R22).
+export function RentOrBuyExplainers({ result }: { result: RentOrBuy }) {
+  const { chosen } = result;
+  const rent = partsAsPaid(chosen.rent);
+  const buy = partsAsPaid(chosen.buy);
+  const sum = (parts: readonly number[]) =>
+    parts.reduce((total, part) => total + part, 0);
+  const over = formatYears(chosen.years);
 
   return (
-    <div className="space-y-10">
-      <div className="space-y-3">
-        <p
-          data-raised
-          className="rounded-xl bg-secondary px-4.5 py-4 font-extrabold"
-        >
-          {describeBreakEven(result)}
-        </p>
-        <p className="text-base text-muted-foreground">
-          The chart shows the average month for every stay from 1 to 30 years,
-          with your stay marked.
-        </p>
-      </div>
-
-      <section aria-labelledby="rent-or-buy-totals" className="space-y-3">
-        <h2 id="rent-or-buy-totals" data-type="section-title">
-          Over {over}
-        </h2>
-        <dl className="grid grid-cols-2 gap-3">
-          <Total
-            label={`Renting, over ${over}`}
-            amount={rentToday}
-            less={cheaper === "rent"}
-          />
-          <Total
-            label={`Buying, over ${over}`}
-            amount={buyToday}
-            less={cheaper === "buy"}
-          />
-        </dl>
-        <p className="text-base text-muted-foreground">
-          In today&apos;s dollars: what each costs, once what you get back is
-          taken off.
-        </p>
-      </section>
-
-      <section aria-labelledby="rent-or-buy-parts" className="space-y-3">
-        <h2 id="rent-or-buy-parts" data-type="section-title">
-          How each total is built
-        </h2>
+    <>
+      <Explainer title="How each total is built">
         <ResultTable
           caption={`Over ${over}`}
           rowHeader="Part"
@@ -106,7 +94,10 @@ export function RentOrBuyResults({ result }: { result: RentOrBuy }) {
             },
             {
               label: "Total, in today's dollars",
-              values: [rentToday, buyToday],
+              values: [
+                Math.round(chosen.rent.total),
+                Math.round(chosen.buy.total),
+              ],
             },
           ]}
         />
@@ -133,40 +124,32 @@ export function RentOrBuyResults({ result }: { result: RentOrBuy }) {
             for the same stay.
           </li>
         </ul>
-      </section>
+      </Explainer>
 
-      <section aria-labelledby="rent-or-buy-by-stay" className="space-y-3">
-        <h2 id="rent-or-buy-by-stay" data-type="section-title">
-          The longer you stay
-        </h2>
+      <Explainer title="The average month, for every stay">
         <p>
           Buying costs a lot up front, and more again when you sell. The longer
           you stay, the more years share those costs, so buying&apos;s average
           month falls over the first years. Over a long stay it can climb again,
           as what the money could have earned keeps growing.
         </p>
-        <details className="space-y-4">
-          <summary className="inline-flex min-h-11 cursor-pointer items-center font-extrabold underline decoration-3 decoration-accent underline-offset-4">
-            See the average month for every stay
-          </summary>
-          <ResultTable
-            caption="Average cost a month, in today's dollars, by how long you stay"
-            rowHeader="Stay"
-            columns={[
-              { key: "rent", label: "Renting" },
-              { key: "buy", label: "Buying" },
-            ]}
-            rows={result.stays.map((stay) => {
-              const month = averageMonth(stay);
-              return {
-                label: formatYears(stay.years),
-                values: [month.rent, month.buy],
-              };
-            })}
-          />
-        </details>
-      </section>
-    </div>
+        <ResultTable
+          caption="Average cost a month, in today's dollars, by how long you stay"
+          rowHeader="Stay"
+          columns={[
+            { key: "rent", label: "Renting" },
+            { key: "buy", label: "Buying" },
+          ]}
+          rows={result.stays.map((stay) => {
+            const month = averageMonth(stay);
+            return {
+              label: formatYears(stay.years),
+              values: [month.rent, month.buy],
+            };
+          })}
+        />
+      </Explainer>
+    </>
   );
 }
 

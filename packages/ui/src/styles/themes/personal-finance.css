@@ -492,6 +492,33 @@
   }
 }
 
+/* Below 1024px a chart's 30 years of bars are too narrow for a point on every year: the lines
+   go without them, and the year a reader taps still gets its large point. The bars' cream edge,
+   which parts a bar's segments, thins to suit. */
+@media (width < 64rem) {
+  [data-theme="personal-finance"] [data-slot="chart"] .recharts-line-dots {
+    display: none;
+  }
+  [data-theme="personal-finance"]
+    [data-slot="chart"]
+    .recharts-bar-rectangle
+    path {
+    stroke-width: 0.75px;
+  }
+}
+
+/* A calculator (data-wide) gets a wider column on a laptop, so its chart can run across the page
+   with the fields and the answer side by side under it. The page, the header and the footer
+   (data-column) widen together. Next keeps pages a reader visited in the document, hidden by
+   React's Activity with an inline `display: none !important`, so a hidden calculator must not
+   widen the page that's showing (React 19.2, 2026-12-01: revisit if React hides them another way). */
+[data-theme="personal-finance"]:has(
+    [data-wide]:not([style*="display: none"], [style*="display: none"] *)
+  )
+  [data-column] {
+  max-width: 80rem;
+}
+
 /* --------------------------------------------------------------------------
    Sliders: a fat kraft track filling green, and a cream thumb with an ink edge and the hard
    shadow. The row is 44px tall, so the whole track is easy to hit with a thumb.

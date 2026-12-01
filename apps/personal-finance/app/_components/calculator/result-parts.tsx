@@ -1,21 +1,4 @@
-import { cn } from "@repo/ui/lib/utils";
-import type { ReactNode } from "react";
 import { formatDollars } from "@/src/finance/format";
-
-// Everything under the headline sentence: the parts, the chart and the table. While a field
-// is empty or out of range it keeps its height, so the page doesn't jump, but hides its
-// numbers (visibility: hidden), so no stale figure can be seen or read (R16, KTD12).
-export function ResultBody({
-  hidden,
-  children,
-}: {
-  hidden: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <div className={cn("space-y-8", hidden && "invisible")}>{children}</div>
-  );
-}
 
 type Part = { label: string; amount: number };
 

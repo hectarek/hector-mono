@@ -7,7 +7,10 @@ const LINK =
 // terms and privacy page (R26, U12).
 export function SiteFooter() {
   return (
-    <footer className="mx-auto w-full max-w-3xl px-6 py-6 text-muted-foreground text-sm">
+    <footer
+      data-column
+      className="mx-auto w-full max-w-3xl px-6 py-6 text-muted-foreground text-sm"
+    >
       <p>
         For learning, not financial advice. Nothing you type is saved or sent.
       </p>

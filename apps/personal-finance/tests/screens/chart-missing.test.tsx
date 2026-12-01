@@ -15,7 +15,7 @@ describe("a calculator whose chart fails to load", () => {
     render(<GrowthCalculator />);
     expect(
       await screen.findByText(
-        "The chart didn't load. The table below has every number.",
+        "The chart didn't load. The tables below have every number.",
       ),
     ).toBeTruthy();
     expect(screen.getByRole("table")).toBeTruthy();
