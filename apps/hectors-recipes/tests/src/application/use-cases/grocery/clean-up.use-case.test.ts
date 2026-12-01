@@ -41,6 +41,7 @@ async function onionsAndOil() {
         shoppingUnit: i.name.includes("onion") ? "each" : "tbsp",
         conversions: [],
       })),
+      items: [],
     };
   };
   const list = async () =>
@@ -141,7 +142,7 @@ describeEachBackend("Clean up for Groceries", () => {
   it("changes nothing when the answer doesn't hold together, or the AI fails", async () => {
     const { app, planId, list } = await onionsAndOil();
     const before = await list();
-    app.cleaner.answerFor = () => ({ ingredients: [] });
+    app.cleaner.answerFor = () => ({ ingredients: [], items: [] });
     await expect(app.cleanUpGroceryList(planId, OWNER)).rejects.toEqual(
       new CleanUpError("no-answer"),
     );
@@ -158,7 +159,7 @@ describeEachBackend("Clean up for Groceries", () => {
   it("records every run that asked the AI, a failed one too, and only applied ones count", async () => {
     const { app, planId } = await onionsAndOil();
     const answer = app.cleaner.answerFor;
-    app.cleaner.answerFor = () => ({ ingredients: [] });
+    app.cleaner.answerFor = () => ({ ingredients: [], items: [] });
     await expect(app.cleanUpGroceryList(planId, OWNER)).rejects.toEqual(
       new CleanUpError("no-answer"),
     );
@@ -190,6 +191,72 @@ describeEachBackend("Clean up for Groceries", () => {
     expect(runs.every((r) => r.model === "mock" && r.before.length === 4)).toBe(
       true,
     );
+  });
+
+  it("puts salt & pepper into the salt and pepper rows, with what the recipe left out estimated", async () => {
+    const app = makeApp();
+    const planId = await app.newSpace("meal-plan", OWNER, "My Plan");
+    const bookId = await app.newSpace("recipe-book");
+    const kofta = await app.newRecipe(bookId, {
+      title: "Kofta",
+      yieldServings: 4,
+      ingredients: [{ raw: "¾ tsp salt" }, { raw: "salt & pepper" }],
+    });
+    const bowl = await app.newRecipe(bookId, {
+      title: "Salmon bowl",
+      ingredients: [{ raw: "½ tsp black pepper" }],
+    });
+    await app.addRecipesToList(planId, [{ recipeId: kofta.id }], OWNER);
+    await app.addRecipesToList(planId, [{ recipeId: bowl.id }], OWNER);
+    app.cleaner.answerFor = (request: CleanUpRequest) => {
+      const id = (name: string) =>
+        request.ingredients.find((i) => i.name === name)?.id ?? "";
+      return {
+        ingredients: request.ingredients.map((i) => ({
+          id: i.id,
+          sameAs: null,
+          aisle: "spices-and-seasonings",
+          shoppingUnit: "tsp",
+          conversions: [],
+        })),
+        items: request.items.map((item) => ({
+          id: item.id,
+          parts: [
+            { ingredient: id("salt"), quantity: 0.5, unit: "tsp" },
+            { ingredient: id("black pepper"), quantity: 0.25, unit: "tsp" },
+          ],
+        })),
+      };
+    };
+
+    const result = await app.cleanUpGroceryList(planId, OWNER);
+    // Asked about by itself, with its recipe.
+    expect(app.cleaner.requests[0]?.items).toEqual([
+      expect.objectContaining({
+        text: "salt & pepper",
+        recipes: [{ title: "Kofta", servings: 4 }],
+      }),
+    ]);
+    const list = await app.getGroceryList(planId, OWNER);
+    expect(
+      list.map((i) => [i.text, i.recipes.map((r) => [r.title, r.quantity])]),
+    ).toEqual([
+      ["1¼ tsp salt", [["Kofta", 1.25]]],
+      [
+        "¾ tsp black pepper",
+        [
+          ["Salmon bowl", 0.5],
+          ["Kofta", 0.25],
+        ],
+      ],
+    ]);
+    expect(result.combined).toBe(1);
+
+    // Undo puts it back as it was.
+    await app.undoCleanUp(planId, OWNER);
+    expect(
+      (await app.getGroceryList(planId, OWNER)).map((i) => i.text),
+    ).toEqual(["¾ tsp salt", "salt & pepper", "½ tsp black pepper"]);
   });
 
   it("is for editors of the plan, and needs something to clean", async () => {

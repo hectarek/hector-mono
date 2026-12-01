@@ -46,6 +46,7 @@ const request: CleanUpRequest = {
       unitsOnList: ["each"],
     },
   ],
+  items: [],
 };
 const answer: CleanUpAnswer = {
   ingredients: [
@@ -57,6 +58,7 @@ const answer: CleanUpAnswer = {
       conversions: [],
     },
   ],
+  items: [],
 };
 
 // D107, D110: the Gateway's model answers Clean up, and what's recorded comes with it.
@@ -70,11 +72,49 @@ describe("AiGatewayGroceryCleanerService", () => {
     expect(reading.answer).toEqual(answer);
     expect(reading).toMatchObject({
       model: "anthropic/claude-sonnet-5.5",
-      instructionsVersion: "grocery-cleanup-3",
+      instructionsVersion: "grocery-cleanup-4",
       inputTokens: 10,
       outputTokens: 20,
     });
     expect(sent[0]).toContain('\\"name\\":\\"onion\\"');
+  });
+
+  it("sends ingredients and items by short ids, and maps the answer's back", async () => {
+    const withItem: CleanUpRequest = {
+      ...request,
+      items: [
+        {
+          id: "item-uuid",
+          text: "Onion, to taste",
+          ingredientId: "onion",
+          recipes: [{ title: "Soup", servings: 4 }],
+        },
+      ],
+    };
+    const { model, sent } = fakeModel({
+      text: JSON.stringify({
+        ingredients: [{ ...answer.ingredients[0], id: "1" }],
+        items: [
+          {
+            id: "i1",
+            parts: [{ ingredient: "1", quantity: 1, unit: "each" }],
+          },
+        ],
+      }),
+    });
+    const reading = await new AiGatewayGroceryCleanerService(
+      new MockLoggerService(),
+      model,
+    ).clean(withItem);
+    expect(sent[0]).toContain(
+      '{\\"id\\":\\"i1\\",\\"text\\":\\"Onion, to taste\\",\\"ingredient\\":\\"1\\",\\"recipes\\":[{\\"title\\":\\"Soup\\",\\"servings\\":4}]}',
+    );
+    expect(reading.answer.items).toEqual([
+      {
+        id: "item-uuid",
+        parts: [{ ingredient: "onion", quantity: 1, unit: "each" }],
+      },
+    ]);
   });
 
   it("names why it failed", async () => {

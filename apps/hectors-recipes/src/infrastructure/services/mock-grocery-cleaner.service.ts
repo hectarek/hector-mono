@@ -12,7 +12,8 @@ import type {
 } from "@/src/entities/grocery-cleanup";
 
 // Answers from `answerFor`, by default: each ingredient its own, in the pantry, bought in the
-// first unit its items use. Tests set it, or `failWith`.
+// first unit its items use, and nothing said of the items asked about one by one. Tests set it,
+// or `failWith`.
 export class MockGroceryCleanerService implements IGroceryCleanerService {
   readonly model = "mock";
   readonly instructionsVersion = "mock";
@@ -28,6 +29,7 @@ export class MockGroceryCleanerService implements IGroceryCleanerService {
       shoppingUnit: ingredient.unitsOnList[0] ?? "each",
       conversions: [],
     })),
+    items: [],
   });
 
   async clean(request: CleanUpRequest): Promise<CleanUpReading> {
