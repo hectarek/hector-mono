@@ -16,11 +16,13 @@ import {
   type CleanUpFailure,
 } from "@/src/entities/errors/common";
 import {
+  askedAbout,
   CLEAN_UP_OUTCOMES,
   type CleanUpOutcome,
   type CleanUpResult,
   canCleanUp,
   cleanUpRequest,
+  itemParts,
   learnedFacts,
   planCleanUp,
   sameList,
@@ -84,7 +86,31 @@ export const cleanUpGroceryListUseCase = (
           f.sameAsId && !ids.includes(f.sameAsId) ? [f.sameAsId] : [],
         );
         const targets = await recipesRepository.getIngredientFacts(more, tx);
-        return { sent, request: cleanUpRequest(sent, [...facts, ...targets]) };
+        // The recipes of the items asked about one by one, so the AI can judge an amount a
+        // recipe left out (D111).
+        const recipeIds = [
+          ...new Set(
+            sent
+              .filter(askedAbout)
+              .flatMap((item) => item.recipes.map((link) => link.recipeId)),
+          ),
+        ];
+        const recipes = recipeIds.length
+          ? await recipesRepository.getByIds(recipeIds, tx)
+          : [];
+        return {
+          sent,
+          request: cleanUpRequest(
+            sent,
+            [...facts, ...targets],
+            new Map(
+              recipes.map((recipe) => [
+                recipe.id,
+                { title: recipe.title, servings: recipe.yieldServings },
+              ]),
+            ),
+          ),
+        };
       },
     );
 
@@ -145,7 +171,12 @@ export const cleanUpGroceryListUseCase = (
         await groceryItemsRepository.lockList(planId, tx);
         const now = toBuy(await groceryItemsRepository.list(planId, tx));
         if (!sameList(sent, now)) throw new CleanUpError("list-changed");
-        const plan = planCleanUp(now, learned, request.ingredients);
+        const plan = planCleanUp(
+          now,
+          learned,
+          request.ingredients,
+          itemParts(request, reading.answer),
+        );
         await recipesRepository.learnIngredientFacts(learned, tx);
         await groceryItemsRepository.rewrite(
           planId,

@@ -6,6 +6,7 @@ import {
   canUndo,
   cleanUpRequest,
   type IngredientFacts,
+  itemParts,
   learnedFacts,
   planCleanUp,
   sameList,
@@ -198,6 +199,228 @@ describe("planCleanUp", () => {
   });
 });
 
+// D111: the items asked about one by one. An item that names several products goes into their
+// rows, and an amount a recipe left out is estimated into the row's total.
+describe("planCleanUp with what the items are", () => {
+  const salt = facts("salt", "salt", { aisle: "spices-and-seasonings" });
+  const pepper = facts("pepper", "black pepper");
+  const ground = facts("ground", "ground pepper", { sameAsId: "pepper" });
+  const fresh = facts("fresh", "fresh ground pepper", { sameAsId: "pepper" });
+  const tsp = (quantity: number) => ({ quantity, unit: "tsp" as const });
+  const part = (ingredientId: string, amount: ReturnType<typeof tsp>) => ({
+    ingredientId,
+    amount,
+  });
+
+  it("splits an item into the rows of what it names, with estimates in the totals and shares", () => {
+    const list = [
+      item("¾ tsp salt", 0.75, "tsp", "salt", [
+        { recipeId: "kofta", quantity: 0.75 },
+      ]),
+      item("½ tsp ground pepper", 0.5, "tsp", "ground", [
+        { recipeId: "bowl", quantity: 0.5 },
+      ]),
+      item("salt & pepper", null, null, null, [
+        { recipeId: "kofta", quantity: null },
+      ]),
+      item("fresh ground pepper (to taste)", null, null, "fresh", [
+        { recipeId: "bowl", quantity: null },
+      ]),
+    ];
+    const [, , saltAndPepper, toTaste] = list;
+    const parts = new Map([
+      [
+        saltAndPepper?.id ?? "",
+        [part("salt", tsp(0.5)), part("pepper", tsp(0.25))],
+      ],
+      [toTaste?.id ?? "", [part("fresh", tsp(0.25))]],
+    ]);
+    const plan = planCleanUp(
+      list,
+      [salt, pepper, ground, fresh],
+      undefined,
+      parts,
+    );
+    expect(texts(plan.items)).toEqual(["1¼ tsp salt", "1 tsp black pepper"]);
+    expect(plan.items.map((i) => i.recipes)).toEqual([
+      [{ recipeId: "kofta", quantity: 1.25 }],
+      [
+        { recipeId: "bowl", quantity: 0.75 },
+        { recipeId: "kofta", quantity: 0.25 },
+      ],
+    ]);
+    expect(plan.combined).toBe(2);
+  });
+
+  it("splits an item whose own ingredient names several products", () => {
+    const both = facts("both", "salt & pepper");
+    const list = [
+      item("1 tsp salt", 1, "tsp", "salt"),
+      item("Salt & pepper", null, null, "both"),
+      item("¼ tsp black pepper", 0.25, "tsp", "pepper"),
+    ];
+    const parts = new Map([
+      [list[1]?.id ?? "", [part("salt", tsp(0.5)), part("pepper", tsp(0.25))]],
+    ]);
+    const plan = planCleanUp(list, [salt, pepper, both], undefined, parts);
+    expect(texts(plan.items)).toEqual(["1½ tsp salt", "½ tsp black pepper"]);
+  });
+
+  it("keeps an item whole when one of its parts has no row to go into", () => {
+    const list = [
+      item("¾ tsp salt", 0.75, "tsp", "salt"),
+      item("salt & pepper", null, null, null),
+    ];
+    const parts = new Map([
+      [list[1]?.id ?? "", [part("salt", tsp(0.5)), part("pepper", tsp(0.25))]],
+    ]);
+    const plan = planCleanUp(list, [salt, pepper], undefined, parts);
+    expect(texts(plan.items)).toEqual(["¾ tsp salt", "salt & pepper"]);
+    expect(plan.combined).toBe(0);
+  });
+
+  it("leaves out an estimate the row can't convert", () => {
+    const basil = facts("basil", "basil");
+    const list = [
+      item("4 tbsp basil", 4, "tbsp", "basil", [
+        { recipeId: "pesto", quantity: 4 },
+      ]),
+      item("Fresh basil leaves", null, null, "basil", [
+        { recipeId: "pasta", quantity: null },
+      ]),
+    ];
+    const parts = new Map([
+      [
+        list[1]?.id ?? "",
+        [
+          {
+            ingredientId: "basil",
+            amount: { quantity: 1, unit: "bunch" as const },
+          },
+        ],
+      ],
+    ]);
+    const plan = planCleanUp(list, [basil], undefined, parts);
+    expect(texts(plan.items)).toEqual(["4 tbsp basil"]);
+    expect(plan.items[0]?.recipes).toEqual([
+      { recipeId: "pesto", quantity: 4 },
+      { recipeId: "pasta", quantity: null },
+    ]);
+  });
+
+  it("keeps the words of a lone item, and of a row with no amounts, estimates or not", () => {
+    const list = [
+      item("Fine salt", null, null, "salt"),
+      item("Pepper, to taste", null, null, "pepper"),
+      item("Ground pepper", null, null, "ground"),
+    ];
+    const parts = new Map(
+      list.map((i) => [i.id, [part(i.ingredientId ?? "", tsp(0.25))]]),
+    );
+    const plan = planCleanUp(list, [salt, pepper, ground], undefined, parts);
+    expect(texts(plan.items)).toEqual(["Fine salt", "Pepper, to taste"]);
+  });
+
+  it("puts an item with no ingredient and its own amount into the row it names", () => {
+    const lemon = facts("lemon", "lemon", { shoppingUnit: "each" });
+    const list = [
+      item("1 lemon", 1, null, "lemon"),
+      item("2 lemons", 2, null, null),
+    ];
+    // The item's own amount, not the part's.
+    const parts = new Map([
+      [
+        list[1]?.id ?? "",
+        [
+          {
+            ingredientId: "lemon",
+            amount: { quantity: 5, unit: "each" as const },
+          },
+        ],
+      ],
+    ]);
+    const plan = planCleanUp(list, [lemon], undefined, parts);
+    expect(texts(plan.items)).toEqual(["3 lemons"]);
+  });
+});
+
+describe("itemParts", () => {
+  const list = [
+    item("1 tsp salt", 1, "tsp", "salt"),
+    item("salt & pepper", null, null, null, [
+      { recipeId: "kofta", quantity: null },
+    ]),
+    item("Pepper", null, null, "pepper"),
+  ];
+  const [, saltAndPepper, toTaste] = list;
+  const request = cleanUpRequest(
+    list,
+    [facts("salt", "salt"), facts("pepper", "black pepper")],
+    new Map([["kofta", { title: "Kofta", servings: 4 }]]),
+  );
+  const parts = (
+    id: string,
+    given: { ingredient: string; quantity: number }[],
+  ) => ({
+    id,
+    parts: given.map((p) => ({ ...p, unit: "tsp" as const })),
+  });
+
+  it("sends the items with no amount or no ingredient, with their recipes", () => {
+    expect(request.items).toEqual([
+      {
+        id: saltAndPepper?.id ?? "",
+        text: "salt & pepper",
+        ingredientId: null,
+        recipes: [{ title: "Kofta", servings: 4 }],
+      },
+      {
+        id: toTaste?.id ?? "",
+        text: "Pepper",
+        ingredientId: "pepper",
+        recipes: [],
+      },
+    ]);
+  });
+
+  it("keeps the parts that hold together, and leaves an item out otherwise", () => {
+    const answer = (items: CleanUpAnswer["items"]): CleanUpAnswer => ({
+      ingredients: [],
+      items,
+    });
+    const usable = itemParts(
+      request,
+      answer([
+        parts(saltAndPepper?.id ?? "", [
+          { ingredient: "salt", quantity: 0.5 },
+          { ingredient: "pepper", quantity: 0.25 },
+        ]),
+        // A second answer for the same item doesn't count.
+        parts(saltAndPepper?.id ?? "", []),
+      ]),
+    );
+    expect(usable.get(saltAndPepper?.id ?? "")).toEqual([
+      { ingredientId: "salt", amount: { quantity: 0.5, unit: "tsp" } },
+      { ingredientId: "pepper", amount: { quantity: 0.25, unit: "tsp" } },
+    ]);
+
+    const refused = [
+      parts(toTaste?.id ?? "", []),
+      parts(toTaste?.id ?? "", [{ ingredient: "paprika", quantity: 1 }]),
+      parts(toTaste?.id ?? "", [
+        { ingredient: "pepper", quantity: 1 },
+        { ingredient: "pepper", quantity: 1 },
+      ]),
+      parts(toTaste?.id ?? "", [{ ingredient: "pepper", quantity: 0 }]),
+      // An item that wasn't asked about.
+      parts(list[0]?.id ?? "", [{ ingredient: "salt", quantity: 1 }]),
+    ];
+    for (const bad of refused) {
+      expect(itemParts(request, answer([bad])).size).toBe(0);
+    }
+  });
+});
+
 describe("learnedFacts", () => {
   const list = [
     item("2 cloves garlic", 2, "clove", "garlic"),
@@ -218,6 +441,7 @@ describe("learnedFacts", () => {
       conversions: [],
       ...a,
     })),
+    items: [],
   });
 
   it("sends the units each ingredient's items use", () => {
