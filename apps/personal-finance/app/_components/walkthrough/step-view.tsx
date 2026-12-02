@@ -3,10 +3,10 @@ import { Band } from "@/app/_components/band";
 import { Sticker } from "@/app/_components/sticker";
 import { TopicTile } from "@/app/_components/topic-tile";
 import { Word } from "@/app/_components/word";
-import { STEPS, textParts } from "@/src/content/steps";
+import { PARTS, STEPS, textParts } from "@/src/content/steps";
 import { TOPICS } from "@/src/content/topics";
-import { StepDiagram } from "./diagrams";
-import { GrowthExample } from "./growth-example";
+import { GrowthSlide } from "./growth-slide";
+import { SlideDrawing } from "./slides";
 import { StepShell } from "./step-shell";
 
 type Step = (typeof STEPS)[number];
@@ -33,20 +33,10 @@ function Text({ text }: { text: string }) {
   );
 }
 
-function Block({ step, block }: { step: Step; block: Step["blocks"][number] }) {
+function Block({ block }: { block: Step["blocks"][number] }) {
   switch (block.kind) {
     case "text":
       return <Text text={block.text} />;
-    case "list":
-      return (
-        <ul className="list-disc space-y-2 pl-6">
-          {block.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      );
-    case "diagram":
-      return <StepDiagram diagram={block.diagram} />;
     case "reveal":
       // A native disclosure, so it opens before the page's code loads, and a swipe that starts
       // on it doesn't change the step.
@@ -59,18 +49,6 @@ function Block({ step, block }: { step: Step; block: Step["blocks"][number] }) {
             <Text text={block.text} />
           </div>
         </details>
-      );
-    case "growth":
-      return (
-        <GrowthExample
-          id={step.slug}
-          deposit={block.deposit}
-          frequency={block.frequency}
-          depositYears={block.depositYears}
-          years={block.years}
-          yearlyReturn={block.yearlyReturn}
-          startAge={block.startAge}
-        />
       );
     case "link":
       return (
@@ -99,14 +77,8 @@ function blockKey(block: Step["blocks"][number]): string {
   switch (block.kind) {
     case "text":
       return block.text;
-    case "list":
-      return block.items.join("|");
-    case "diagram":
-      return block.diagram;
     case "reveal":
       return block.summary;
-    case "growth":
-      return `growth-${block.frequency}-${block.deposit}`;
     case "link":
       return block.slug;
     case "topics":
@@ -114,13 +86,41 @@ function blockKey(block: Step["blocks"][number]): string {
   }
 }
 
-// One step of the walkthrough: its place in the talk, its title, its blocks, and Back and Next.
+// The slide's picture, first on the page and as wide as it. A statement slide's picture is the
+// band itself.
+function Picture({ step }: { step: Step }) {
+  const { picture } = step;
+  switch (picture.kind) {
+    case "statement":
+      return null;
+    case "drawing":
+      return <SlideDrawing drawing={picture.drawing} />;
+    case "growth":
+      return (
+        <GrowthSlide
+          id={step.slug}
+          deposit={picture.deposit}
+          frequency={picture.frequency}
+          depositYears={picture.depositYears}
+          years={picture.years}
+          yearlyReturn={picture.yearlyReturn}
+          startAge={picture.startAge}
+          reaction={picture.reaction}
+          footnote={picture.footnote}
+        />
+      );
+  }
+}
+
+// One step of the walkthrough: its place in the talk, its title, its slide's picture, the
+// words, and Back and Next.
 export function StepView({ index }: { index: number }) {
   const step = STEPS[index];
   if (!step) return null;
   const previous = index > 0 ? stepPath(index - 1) : null;
   const nextStep = STEPS[index + 1];
   const next = nextStep ? stepPath(index + 1) : null;
+  const statement = step.picture.kind === "statement";
 
   return (
     <StepShell previous={previous} next={next}>
@@ -154,13 +154,24 @@ export function StepView({ index }: { index: number }) {
             )
           }
         >
-          <h1 data-step-heading tabIndex={-1} data-type="page-title">
+          {step.part !== null && (
+            <p className="font-extrabold text-base">
+              Part {step.part} of {PARTS.length}: {PARTS[step.part - 1]}
+            </p>
+          )}
+          <h1
+            data-step-heading
+            tabIndex={-1}
+            data-type={statement ? "site-title" : "page-title"}
+            className={statement ? "py-8" : undefined}
+          >
             {step.title}
           </h1>
         </Band>
         <div className="space-y-6 px-6 pt-2 pb-10">
+          <Picture step={step} />
           {step.blocks.map((block) => (
-            <Block key={blockKey(block)} step={step} block={block} />
+            <Block key={blockKey(block)} block={block} />
           ))}
           {nextStep && next && (
             <Link

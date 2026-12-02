@@ -16,8 +16,9 @@ export type Series = {
   key: string;
   label: string;
   tone: ChartTone;
-  // A bar a year, stacked with the chart's other bars, or a line with a point a year.
-  kind: "bar" | "line";
+  // A bar a year, stacked with the chart's other bars; a band, stacked with the chart's other
+  // bands (the walkthrough's growth slides); or a line with a point a year.
+  kind: "bar" | "area" | "line";
   // A line drawn dotted, told apart from a solid one by more than colour.
   dotted?: boolean;
   // A cream line with an ink edge, which reads over the bars: a mortgage's balance.
@@ -51,7 +52,7 @@ export function readoutText(readout: Readout): string {
 }
 
 function Swatch({ series }: { series: Series }) {
-  if (series.kind === "bar") {
+  if (series.kind !== "line") {
     return (
       <span
         aria-hidden="true"
@@ -99,9 +100,12 @@ function ChartKey({ series }: { series: readonly Series[] }) {
 export function ChartCaption({
   title,
   series,
+  hint = "Tap a year for its numbers.",
 }: {
   title: string;
   series: readonly Series[];
+  // What a phone's reader can tap for.
+  hint?: string;
 }) {
   return (
     <div className="space-y-1 lg:flex lg:items-baseline lg:justify-between lg:gap-6 lg:space-y-0">
@@ -109,7 +113,7 @@ export function ChartCaption({
         {title}
         <span className="font-normal text-base text-muted-foreground lg:hidden">
           {" "}
-          Tap a year for its numbers.
+          {hint}
         </span>
       </p>
       <ChartKey series={series} />

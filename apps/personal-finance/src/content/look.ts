@@ -15,6 +15,12 @@ export type StickerName =
   | "tax-form"
   | "price-tag"
   | "flag"
-  | "calculator";
+  | "calculator"
+  | "car"
+  | "money-bag"
+  | "umbrella"
+  | "grad-cap"
+  | "no"
+  | "yes";
 
 export type Look = { field: Field; sticker: StickerName | null };

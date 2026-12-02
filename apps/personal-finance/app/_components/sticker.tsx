@@ -267,6 +267,112 @@ const ART: Record<Exclude<StickerName, "jar">, Art> = {
       ),
     ],
   },
+  car: {
+    width: 130,
+    height: 86,
+    parts: [
+      {
+        kind: "path",
+        d: "M30,36 L44,14 Q47,10 52,10 H84 Q89,10 92,14 L106,36 Z",
+        fill: "gold",
+      },
+      rect(6, 32, 118, 34, 13, "gold"),
+      {
+        kind: "path",
+        d: "M40,34 L50,18 H64 V34 Z",
+        fill: "cream",
+        inner: true,
+      },
+      {
+        kind: "path",
+        d: "M70,34 V18 H84 L96,34 Z",
+        fill: "cream",
+        inner: true,
+      },
+      rect(108, 42, 12, 8, 4, "cream", { inner: true }),
+      { kind: "circle", cx: 36, cy: 68, r: 14, fill: "ink" },
+      { kind: "circle", cx: 94, cy: 68, r: 14, fill: "ink" },
+      { kind: "circle", cx: 36, cy: 68, r: 5, fill: "kraft", inner: true },
+      { kind: "circle", cx: 94, cy: 68, r: 5, fill: "kraft", inner: true },
+    ],
+  },
+  "money-bag": {
+    width: 104,
+    height: 116,
+    parts: [
+      {
+        kind: "path",
+        d: "M30,6 Q52,18 74,6 L64,28 H40 Z",
+        fill: "gold",
+      },
+      {
+        kind: "path",
+        d: "M52,28 C90,28 100,74 94,94 Q90,112 72,112 H32 Q14,112 10,94 C4,74 14,28 52,28 Z",
+        fill: "gold",
+      },
+      rect(36, 24, 32, 10, 5, "gold-deep"),
+      line(
+        "M60,62 C60,55 44,55 44,63 C44,71 60,69 60,78 C60,86 44,86 44,79",
+        "green-deep",
+        5,
+      ),
+      line("M52,50 V92", "green-deep", 4),
+      rect(22, 60, 8, 26, 4, "cream", { inner: true, opacity: 0.6 }),
+    ],
+  },
+  umbrella: {
+    width: 120,
+    height: 112,
+    parts: [
+      { kind: "ellipse", cx: 60, cy: 102, rx: 50, ry: 9, fill: "kraft" },
+      rect(57, 36, 7, 66, 3.5, "ink"),
+      {
+        kind: "path",
+        d: "M8,50 Q60,-14 112,50 Q99,42 86,50 Q73,42 60,50 Q47,42 34,50 Q21,42 8,50 Z",
+        fill: "gold",
+      },
+      {
+        kind: "path",
+        d: "M60,10 Q48,26 47,46 Q53,42 60,48 Q67,42 73,46 Q72,26 60,10 Z",
+        fill: "green",
+        inner: true,
+      },
+    ],
+  },
+  "grad-cap": {
+    width: 124,
+    height: 92,
+    parts: [
+      {
+        kind: "path",
+        d: "M30,40 V64 Q62,84 94,64 V40 Z",
+        fill: "green-deep",
+      },
+      {
+        kind: "path",
+        d: "M62,6 L118,30 L62,54 L6,30 Z",
+        fill: "ink",
+      },
+      line("M62,30 L102,40 V66", "gold", 4),
+      { kind: "circle", cx: 102, cy: 70, r: 6, fill: "gold" },
+    ],
+  },
+  no: {
+    width: 80,
+    height: 80,
+    parts: [
+      { kind: "circle", cx: 40, cy: 40, r: 36, fill: "ink" },
+      line("M26,26 L54,54 M54,26 L26,54", "cream", 9),
+    ],
+  },
+  yes: {
+    width: 80,
+    height: 80,
+    parts: [
+      { kind: "circle", cx: 40, cy: 40, r: 36, fill: "green" },
+      line("M22,42 L35,55 L59,27", "cream", 9),
+    ],
+  },
 };
 
 // Room around the art for the edge, in the art's own units.
@@ -369,6 +475,12 @@ const ON_TILE: Record<StickerName, number> = {
   "price-tag": 68,
   flag: 58,
   calculator: 48,
+  car: 76,
+  "money-bag": 58,
+  umbrella: 66,
+  "grad-cap": 74,
+  no: 50,
+  yes: 50,
 };
 
 export function TileSticker({
