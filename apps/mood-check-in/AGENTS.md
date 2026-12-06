@@ -1,0 +1,67 @@
+# AGENTS.md — mood-check-in
+
+> Read the root [AGENTS.md](../../AGENTS.md) first. This file only covers mood-check-in-specific context.
+
+## Overview
+
+A public, anonymous mood check-in, after the printed mood meter: feeling words on a grid by energy (up) and pleasantness (right), in four colored quadrants. A visitor picks up to three, presses Check in, and shares the picks with the time: the system share sheet where the browser has one, Copy text, or Save picture.
+
+It must stay anonymous (Hector's brief, 2026-12-06): no name or any other input about the person, no cookies, no storage, no analytics, and no request beyond loading the site. Fonts are self-hosted through Fontsource. Don't add any of those without his OK.
+
+## Stack
+
+- React 19 on plain Vite through `@vitejs/plugin-react`: one static page, no router, no server. `index.html` loads `src/main.tsx`. `vite build` writes `dist/`.
+- Tailwind v4 through `@tailwindcss/vite`. `src/styles.css` imports `@repo/ui/styles/globals.css` and the `mood-check-in` theme. `Button` and `Dialog` come from `@repo/ui`.
+- Light only: no `ThemeProvider`.
+
+## Architecture
+
+Simple app: no DI, no layers.
+
+```
+index.html               page shell, data-theme="mood-check-in"
+src/
+  main.tsx               createRoot(…).render(<App />)
+  app.tsx                the state: picks, the quadrant a phone shows, the notice, the check-in
+  model/                 plain TypeScript, tested with bun test
+    feelings.ts          the word list, and each word's quadrant and strength
+    picks.ts             togglePick: at most three
+    check-in.ts          the shared text, the time and the picture's file name
+  card.ts                draws the check-in on a canvas (the preview) and returns its PNG
+  share.ts               share sheet, clipboard, download
+  components/            meter, quadrant map (phones), picks tray, check-in dialog, axes
+tests/model/             one test file per model file
+```
+
+## The word list
+
+`src/model/feelings.ts` holds the words, one list of rows per quadrant, the most energy first, each row from the least pleasant word to the most. Add a whole row or column at a time: side-by-side quadrants keep the same row count and stacked ones the same column count, or `tests/model/feelings.test.ts` fails. A word's color strength (1 next to the center, 5 in the corner) follows from its position.
+
+Tiles on a 320px phone are about 54px wide, so a word longer than about eight letters marks its syllables with `·` ("Dis·ap·point·ed"). The tile gets soft hyphens there and breaks onto two lines only when it has to; the shared text and ids drop the marks. Don't rely on `hyphens: auto` alone: the desktop app's browser pane hyphenated nothing with it, and `overflow-wrap: anywhere` as a fallback split even nine-letter words mid-syllable ([lesson](../../docs/solutions/ui-bugs/tight-tiles-need-soft-hyphens-not-hyphens-auto.md)).
+
+## Colors
+
+All color lives in `packages/ui/src/styles/themes/mood-check-in.css`, reached through attributes, never classes: `data-quadrant` on a quadrant or chip, `data-strength` on a tile (`aria-pressed="true"` makes it the solid pick), `data-region` on a phone map button, `data-swatch` on a dot. Its header lists them and the contrast ratios. `card.ts` reads the same custom properties from `<html>`, so the picture follows the theme.
+
+## The preview is a canvas
+
+The check-in dialog draws the card into a `<canvas role="img">` and shares that canvas's PNG. It isn't an `<img>`: the shared Biome config turns on Next.js's rules for every package, and `noImgElement` refuses `<img>` here too (see docs/lint-and-dead-code.md).
+
+## Checking it in a browser
+
+Claude's browser pane refuses clipboard writes (`NotAllowedError`) and has no `navigator.share`, so Copy text shows its fallback message there and Share doesn't appear. Check both on a phone. Save picture downloads a file, so leave it out of automated runs.
+
+## Commands
+
+```bash
+bun run dev --filter=mood-check-in      # http://localhost:3105
+bun run build --filter=mood-check-in
+cd apps/mood-check-in && bun test
+```
+
+## Before Finishing Any Change
+
+```bash
+bun check --filter=mood-check-in && bun ts --filter=mood-check-in && bun run test --filter=mood-check-in
+bun run dead-code
+```

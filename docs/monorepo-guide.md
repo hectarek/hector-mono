@@ -202,7 +202,7 @@ bun run deps:interactive  # bun update --interactive --recursive: pick what to u
 
 After updating, always run `bun ts && bun check && bun run test && bun run dead-code` to verify nothing broke. A new Biome can reformat files during `bun check`, and a new Fallow can find what an older one missed or stop needing an exception ([lint-and-dead-code.md](./lint-and-dead-code.md)).
 
-From a Claude Code session, run `deps:check` outside the sandbox (2026-11-20). Inside it, `bun outdated` fails with "unable to write files to tempdir: EPERM", even with `TMPDIR` set to a writable folder.
+From a Claude Code session, run `deps:check` outside the sandbox (2026-11-20). Inside it, `bun outdated` fails with "unable to write files to tempdir: EPERM", even with `TMPDIR` set to a writable folder. `bun install` fails the same way, and runs inside the sandbox with Bun's own variables pointed there: `BUN_TMPDIR="$TMPDIR" BUN_INSTALL_CACHE_DIR="$TMPDIR/bun-cache" bun install`, with `registry.npmjs.org` allowed (2026-12-06; untried for `bun outdated`).
 
 ### Experimental Next.js options
 
