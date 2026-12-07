@@ -28,23 +28,40 @@ export function PicksTray({
       aria-label="Your check-in"
       className="sticky bottom-0 border-t border-border bg-background pb-safe outline-none"
     >
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
-        <div className="flex min-w-0 flex-1 basis-56 flex-col gap-1">
+      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:gap-3">
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
           {picks.length === 0 ? (
             <p className="text-sm text-muted-foreground">Nothing picked yet.</p>
           ) : (
-            <ul aria-label="Your picks" className="flex flex-wrap gap-1.5">
+            // One row on a phone, whatever the words: 12px text and no x there, which fits any
+            // three words at 375px (the three longest, 86, 84 and 79px, plus 26px of padding, dot
+            // and border each); narrower than that, a long word ends in "…" rather than wrapping.
+            // Tapping a chip removes it.
+            <ul
+              aria-label="Your picks"
+              className="flex gap-1 sm:flex-wrap sm:gap-1.5"
+            >
               {picks.map((pick) => (
-                <li key={pick.id} data-quadrant={pick.quadrant}>
+                <li
+                  key={pick.id}
+                  data-quadrant={pick.quadrant}
+                  className="flex min-w-0"
+                >
                   <button
                     type="button"
                     aria-label={`Remove ${pick.word}`}
                     onClick={() => onRemove(pick)}
-                    className="flex h-8.5 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-muted px-3 text-sm font-medium outline-none hover:bg-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                    className="flex h-8 min-w-0 cursor-pointer items-center gap-1 rounded-full border border-border bg-muted px-1.5 text-xs font-medium outline-none hover:bg-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:h-8.5 sm:gap-1.5 sm:px-3 sm:text-sm"
                   >
-                    <span data-swatch className="size-2.5 rounded-full" />
-                    {pick.word}
-                    <X aria-hidden className="size-3.5 opacity-60" />
+                    <span
+                      data-swatch
+                      className="size-2 shrink-0 rounded-full sm:size-2.5"
+                    />
+                    <span className="truncate">{pick.word}</span>
+                    <X
+                      aria-hidden
+                      className="hidden size-3.5 shrink-0 opacity-60 sm:block"
+                    />
                   </button>
                 </li>
               ))}
@@ -57,7 +74,8 @@ export function PicksTray({
             {notice}
           </p>
         </div>
-        <div className="ml-auto flex shrink-0 gap-2">
+        {/* On a phone the buttons share the bar's width; from sm they sit at its end. */}
+        <div className="grid auto-cols-fr grid-flow-col gap-2 sm:ml-auto sm:flex sm:shrink-0">
           {picks.length >= maxPicks && (
             <Button look="secondary" onClick={onStartOver}>
               Start over

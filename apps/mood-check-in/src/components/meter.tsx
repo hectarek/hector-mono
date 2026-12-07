@@ -15,9 +15,9 @@ type MeterProps = {
 // there; the fuller meter's stay about as narrow as a phone's, so its text stays small.
 const tiles = {
   roomy:
-    "flex h-14 min-w-16 flex-1 basis-0 cursor-pointer items-center justify-center rounded-tile px-0.5 text-center text-xs leading-tight font-medium hyphens-auto transition-opacity outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 md:h-12 lg:text-sm",
+    "flex h-14 min-w-19 flex-1 basis-0 cursor-pointer items-center justify-center rounded-tile px-0.5 text-center text-xs leading-tight font-medium hyphens-auto transition-opacity outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 md:h-12 md:min-w-16 lg:text-sm",
   dense:
-    "flex h-14 min-w-16 flex-1 basis-0 cursor-pointer items-center justify-center rounded-tile px-0.5 text-center text-xs leading-tight font-medium hyphens-auto transition-opacity outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 md:h-12",
+    "flex h-14 min-w-19 flex-1 basis-0 cursor-pointer items-center justify-center rounded-tile px-0.5 text-center text-xs leading-tight font-medium hyphens-auto transition-opacity outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 md:h-12 md:min-w-16",
 } as const;
 
 /** High energy on top, low below, each half unpleasant then pleasant. */
@@ -29,7 +29,8 @@ const halvesOf = (meter: MeterData) =>
 
 /**
  * The whole meter in one frame, with its axes pinned to the frame's left and bottom edges. A
- * tile never gets narrower than 4rem, so the meter has a minimum width, and a narrower screen
+ * tile never gets narrower than 76px on a phone (then only 9 of the 256 words take two lines)
+ * or 64px from md, so the meter has a minimum width, and a narrower screen
  * scrolls the frame both ways, like a map. A meter shorter than its frame, as on a tall screen,
  * sits in the frame's middle (its auto margins); a taller one starts at the top and scrolls. The
  * scroll padding keeps a tile that keyboard focus scrolls to clear of the axes.
