@@ -8,7 +8,7 @@ The plan of record for the second round of work on the mood check-in, after Hect
 | ----------------- | --------------------------------------------------------------------------------------------------------------------- |
 | Phase             | 3 (more feelings) in progress on `feat/mood-check-in-more-feelings`; Phases 1 and 2 merged (hectarek/hector-mono#163) |
 | Next task         | P3.1's review, then P3.2                                                                                              |
-| Waiting on Hector | H4: the run's result (94 of 100 against a bar of 95) and how candidates are chosen                                    |
+| Waiting on Hector | H4: a review of the 7 × 7 layout (`report.md` in the experiment)                                                      |
 | Last updated      | 2026-12-07                                                                                                            |
 
 ## How to resume (read first in a new context window)
@@ -97,6 +97,7 @@ One branch and PR. It touches only `apps/mood-check-in`, so only this app deploy
   - **Output:** Opus's score against the printed meter, and the 196 words with their ratings, quadrant and cell, ready for the word list.
   - **Evidence so far:** the experiment is `evals/experiments/mood-check-in/word-placement/`: 268 words (the printed 100 and 168 candidates written for the meter's gaps, D8), prompt v1, Opus 5.5 three times per word, and `place.mjs` (the score, the per-quadrant assignment and the report) with 17 tests, among them the assignment against brute force. An offline run with promptfoo's echo provider loaded every word and wrote an export `place.mjs` reads; on made-up ratings that match the printed meter it scored 100% and 1.00 and filled every quadrant 7 × 7. **Left:** H3, then the review (H4).
   - **Run 1 (2026-12-07):** at Hector's request the ratings came from Opus 5.5 in the Claude Code session, not through Zen (H3 no longer needs his terminal): three fresh subagents rated all 268 words blind, each in its own shuffled order. Against the printed meter: 94 of 100 in their printed quadrant (bar 95), Spearman 0.92 pleasantness and 0.89 energy (bar 0.8), positive within every quadrant. The layout keeps every printed word but drops common words such as Overwhelmed, Scared and Confident, because candidates compete on fit alone. The experiment's README has the full result; `report.md`, `layout.json` and `ratings.json` wait uncommitted for the review.
+  - **The "how common" pass (2026-12-07):** Hector accepted 94 of 100 and asked that common words win close calls. Three more blind raters scored how often people use each word for their own feelings (they never differed by more than 1.4), and the assignment now gives a candidate 0.5 per point above 5. 27 new words changed: Overwhelmed, Scared, Sick, Good, Confident, Thankful and Safe came in; rarely used ones such as Expectant and Jubilant went out.
 - [ ] **P3.2** The "Need more feelings?" button — C · D7 · needs P3.1, P1.1
   - **Do:** the word list holds both layouts. The button at the top right switches between them, and picks carry over. The picture and the shared text don't change.
   - **Verify:** the word-list tests cover both layouts' shape. At 7 × 7 the phone frame pans, opens centered, and keeps 44 × 44 px tiles; the desktop fits or pans by the same rule.
