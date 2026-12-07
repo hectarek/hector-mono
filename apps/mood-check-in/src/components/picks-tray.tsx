@@ -1,26 +1,30 @@
 import { Button } from "@repo/ui/components/button";
 import { X } from "lucide-react";
 import type { Feeling } from "../model/feelings";
+import { maxPicks } from "../model/picks";
 
 type PicksTrayProps = {
   picks: readonly Feeling[];
   /** Said when a fourth pick is refused; empty otherwise. */
   notice: string;
   onRemove: (feeling: Feeling) => void;
+  /** Shown once all three are picked, for someone who closed the check-in without starting over. */
+  onStartOver: () => void;
   onCheckIn: () => void;
 };
 
-/** The bar along the bottom: what's picked, and the button that makes the check-in. */
+/** The bar along the bottom: what's picked, and the buttons that start over and make the check-in. */
 export function PicksTray({
   picks,
   notice,
   onRemove,
+  onStartOver,
   onCheckIn,
 }: PicksTrayProps) {
   return (
     <div className="sticky bottom-0 border-t border-border bg-background pb-safe">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
+        <div className="flex min-w-0 flex-1 basis-56 flex-col gap-1">
           {picks.length === 0 ? (
             <p className="text-sm text-muted-foreground">Nothing picked yet.</p>
           ) : (
@@ -48,9 +52,16 @@ export function PicksTray({
             {notice}
           </p>
         </div>
-        <Button size="lg" disabled={picks.length === 0} onClick={onCheckIn}>
-          Check in
-        </Button>
+        <div className="ml-auto flex shrink-0 gap-2">
+          {picks.length >= maxPicks && (
+            <Button size="lg" variant="outline" onClick={onStartOver}>
+              Start over
+            </Button>
+          )}
+          <Button size="lg" disabled={picks.length === 0} onClick={onCheckIn}>
+            Check in
+          </Button>
+        </div>
       </div>
     </div>
   );

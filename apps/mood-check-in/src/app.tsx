@@ -47,6 +47,7 @@ export function App() {
         picks={picks}
         notice={notice}
         onRemove={press}
+        onStartOver={startOver}
         onCheckIn={() => setCheckIn({ feelings: picks, at: new Date() })}
       />
 
