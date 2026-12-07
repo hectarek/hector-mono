@@ -37,6 +37,18 @@ describe("checkInText", () => {
       "I'm feeling calm, at ease, and tired.\nSunday, December 6, 2026 at 2:41 PM",
     );
   });
+
+  it("ends with the site's address when given one", () => {
+    expect(
+      checkInText(
+        { feelings: pick("Calm"), at },
+        "en-US",
+        "https://example.com",
+      ),
+    ).toBe(
+      "I'm feeling calm.\nSunday, December 6, 2026 at 2:41 PM\nhttps://example.com",
+    );
+  });
 });
 
 describe("imageFileName", () => {
