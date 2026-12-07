@@ -1,0 +1,64 @@
+# Word placement: where each feeling goes on the 7 × 7 meter
+
+**Question.** Where on the mood meter does each feeling word belong, by how pleasant it is and how much energy it carries? The answer fills the mood check-in's "Need more feelings?" view: each quadrant grows from the printed meter's 5 × 5 to 7 × 7, so 196 words where the printed meter has 100. The method is the round-two plan's D10 as revised on 2026-12-07 (`apps/mood-check-in/docs/round-two-plan.md`): one model, Claude Opus 5.5, rates every word; no human ratings and no embeddings.
+
+**Words.** `tests/words.json` holds 268:
+
+- The printed meter's 100, with their rows and columns, copied from `apps/mood-check-in/src/model/feelings.ts`. Opus rates them too: they're how its ratings are checked, and the 7 × 7 view places all 196 words by rating (Hector, 2026-12-07).
+- 168 candidates, about 42 for each quadrant, for 96 places. They're chosen for accuracy, not to sound current (D8). They fill what the printed meter leaves out: fear (scared, terrified), shame and guilt, hurt and grief, belonging (left out, appreciated, supported), body states (hangry, achy, sick), rest and relief (rested, relieved, settled), and the everyday answers people give (fine, okay, meh). Each one's `aim` is the quadrant it was written for; where it lands comes from its ratings.
+
+A word longer than about eight letters carries the app's syllable marks ("Over·whelmed"); the prompt gets it without them.
+
+**What counts as good**, set before the first run:
+
+- Every answer is a `{"pleasantness", "energy"}` object on 1 to 9 (`checks.mjs`).
+- Against the printed meter, which was laid out by people:
+  - at least 95 of the 100 printed words rated into their printed quadrant;
+  - Spearman's rank correlation of at least 0.8 across the meter, between pleasantness and the printed column and between energy and the printed row;
+  - a positive correlation on both axes within every quadrant.
+
+  The printed columns and rows are coarse, five steps with many ties, so a perfect score isn't expected. If Opus falls short, the next prompt is a new file (`prompts/v2.json`); the bar doesn't move.
+- The layout keeps every printed word and fills each quadrant's 49 cells, and Hector reviews the 7 × 7 and the flagged words before it goes into the app.
+
+**Model.** Claude Opus 5.5 (label A), Hector's choice. Each word three times; `place.mjs` averages the three and flags a word whose runs spread more than 2 on an axis. promptfoo keys each repeat's cache entry separately (`:repeat1`, `:repeat2`), so the three are three answers.
+
+## From ratings to the meter
+
+`place.mjs` reads a run's export and, per D10:
+
+1. Averages each word's three ratings.
+2. Scores the printed words against the printed meter (the criteria above).
+3. Puts each candidate in the quadrant its ratings fall in (exactly 5 counts as pleasant, or high energy). A printed word stays in its printed quadrant even when its ratings cross a line, and the report names it.
+4. In each quadrant, spreads the words' pleasantness over the 7 columns and their energy over the 7 rows, by rank, and fills the 49 cells with one optimal assignment (the Hungarian method). Its 25 printed words always get a cell; the candidates compete for the other 24, and the ones left over are dropped.
+5. Writes `layout.json` (the 7 × 7 grids, ready for the app's word list), `ratings.json` (every word's averaged ratings and spread) and `report.md` (the scores, the grids, and the words to review: wide spreads, new words near a line, the dropped candidates).
+
+## Run it
+
+From `evals/`, with `OPENCODE_API_KEY` in `evals/.env`. First three words, three times each, for about a cent, to see Opus answer in the right shape:
+
+```bash
+bun run eval -c experiments/mood-check-in/word-placement/promptfooconfig.yaml -n 3
+```
+
+Then every word, saved for the record. That's 804 requests of about 270 tokens in and 20 out, so about $1.20 at Zen's Opus price ($4 in, $20 out per million tokens):
+
+```bash
+bun run eval -c experiments/mood-check-in/word-placement/promptfooconfig.yaml -o experiments/mood-check-in/word-placement/results/$(date +%F).json
+```
+
+Then the meter, from the export:
+
+```bash
+bun experiments/mood-check-in/word-placement/place.mjs experiments/mood-check-in/word-placement/results/$(date +%F).json
+```
+
+`results/` is git-ignored. `layout.json`, `ratings.json` and `report.md` are committed once Hector has reviewed them.
+
+## Runs
+
+| Date | Commit | Prompt | Result |
+| ---- | ------ | ------ | ------ |
+
+## Verdict
+
+None yet.
