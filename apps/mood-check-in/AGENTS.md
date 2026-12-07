@@ -4,7 +4,7 @@
 
 ## Overview
 
-A public, anonymous mood check-in, after the printed mood meter: feeling words on a grid by energy (up) and pleasantness (right), in four colored quadrants. A visitor picks up to three, presses Check in, and shares the picks with the time: the system share sheet where the browser has one, Copy text, or Save picture.
+Mood Right Now (moodrightnow.org; the folder and the Vercel project keep the name mood-check-in) is a public, anonymous mood check-in, after the printed mood meter: feeling words on a grid by energy (up) and pleasantness (right), in four colored quadrants. A visitor picks up to three, presses Check in, and shares the picks with the time: the system share sheet where the browser has one, Copy text, or Save picture.
 
 It must stay anonymous (Hector's brief, 2026-12-06): no name or any other input about the person, no cookies, no storage, no analytics, and no request beyond loading the site. Fonts are self-hosted through Fontsource. Don't add any of those without his OK.
 
@@ -36,6 +36,7 @@ src/
   styles.css             the app's tokens and the meter's colors
   components/            meter (the frame that pans), axes, picks tray, check-in and About dialogs, button
 art/                     the link-preview picture's and home-screen icon's sources (see Link previews)
+vercel.json              security headers, and the old vercel.app address's redirect (see Security headers)
 tests/model/             one test file per model file
 ```
 
@@ -57,21 +58,29 @@ All color lives in `src/styles.css`. The meter's colors are reached through attr
 
 ## On a phone
 
-Every phone pixel of height goes to the meter (Hector, 2026-12-07). The "More feelings" button (its `compact` look) shares the title's row, and the picks bar's two buttons split its width. The three picks stay on one row: chips are 12px with no x on a phone, so any three words fit at 375px. The three longest, Overstimulated, Uncomfortable and Accomplished, are 86, 84 and 79px, plus 26px each for padding, dot and border. Narrower than that, a long word ends in "…" rather than wrapping. Tiles are at least 76px wide on a phone, where only 9 of the 256 words take two lines; from md they're 64px, so the 8 × 8 fits a 1280px screen.
+Every phone pixel of height goes to the meter (Hector, 2026-12-07). The heading balances its lines (`text-balance`), two at 375px, and the "More feelings" button (its `compact` look) shares the title's row, and the picks bar's two buttons split its width. The three picks stay on one row: chips are 12px with no x on a phone, so any three words fit at 375px. The three longest, Overstimulated, Uncomfortable and Accomplished, are 86, 84 and 79px, plus 26px each for padding, dot and border. Narrower than that, a long word ends in "…" rather than wrapping. Tiles are at least 76px wide on a phone, where only 9 of the 256 words take two lines; from md they're 64px, so the 8 × 8 fits a 1280px screen.
 
 ## The About note
 
-`about-dialog.tsx` is the site's About and privacy note (Hector, 2026-12-07: a note rather than terms of service): what the site does, that it keeps nothing and its host sees IP addresses, that it isn't medical care (with the 988 Lifeline), and credit to RULER's mood meter. Its privacy sentence has to stay true: anything that adds a cookie, storage or a request changes it. Shared and copied check-ins end with the site's address (`checkInText`'s `site`), so whoever gets one can open it.
+`about-dialog.tsx` is the site's About and privacy note (Hector, 2026-12-07: a note rather than terms of service): what the site does, that it keeps nothing and its host sees IP addresses, that it isn't medical care (with the 988 Lifeline), and credit to RULER's mood meter. Its privacy sentence has to stay true: anything that adds a cookie, storage or a request changes it, and the content security policy (see Security headers) blocks a request to anywhere else. Shared and copied check-ins end with the site's address (`checkInText`'s `site`), so whoever gets one can open it.
 
 ## Link previews
 
-`index.html` carries Open Graph and Twitter tags. Their full URLs come from `%SITE_URL%`, which `vite.config.ts` fills in at build time from Vercel's `VERCEL_PROJECT_PRODUCTION_URL`: the shortest custom production domain, else the vercel.app one, so a new domain takes over on the next deployment. The picture is `public/link-preview.png` (1200 × 630), and the home-screen icon `public/apple-touch-icon.png` (180 × 180). Both are rendered from `art/link-preview.html` and `art/touch-icon.html` with Playwright's headless Chromium, which has to run outside Claude Code's sandbox ([lesson](../../docs/solutions/developer-experience/lighthouse-and-axe-from-a-claude-code-session.md)). From this folder:
+`index.html` carries Open Graph and Twitter tags. Their full URLs come from `%SITE_URL%`, which `vite.config.ts` fills in at build time from Vercel's `VERCEL_PROJECT_PRODUCTION_URL`: the shortest custom production domain, else the vercel.app one, so a new domain takes over on the next deployment. The main address is the bare moodrightnow.org, with www redirecting to it (round-two plan, D21), because the shared picture prints `location.host` and the shared text `location.origin`. The picture is `public/link-preview.png` (1200 × 630), and the home-screen icon `public/apple-touch-icon.png` (180 × 180). Both are rendered from `art/link-preview.html` and `art/touch-icon.html` with Playwright's headless Chromium, which has to run outside Claude Code's sandbox ([lesson](../../docs/solutions/developer-experience/lighthouse-and-axe-from-a-claude-code-session.md)). From this folder:
 
 ```bash
 CH=~/Library/Caches/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-mac-arm64/chrome-headless-shell
 $CH --headless --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=2000 --screenshot=$PWD/public/link-preview.png "file://$PWD/art/link-preview.html"
 $CH --headless --hide-scrollbars --force-device-scale-factor=1 --window-size=180,180 --virtual-time-budget=1000 --screenshot=$PWD/public/apple-touch-icon.png "file://$PWD/art/touch-icon.html"
 ```
+
+## Security headers
+
+`vercel.json` sends every response a content security policy and the usual hardening headers (Hector, 2026-12-07; round-two plan, D22). The policy starts from `default-src 'none'` and allows only the site's own scripts, styles, fonts and manifest, plus `data:` and `blob:` images; `connect-src` is `'none'`. That works because `vite build` writes no inline script or style and Fontsource's fonts are files in `dist/assets`. React's `style` props are set through the DOM, which the policy allows. A new script, style, font or image from anywhere else, or an inline `<script>` or `style` attribute in `index.html`, needs the policy changed first, and probably the About note too. Vercel's preview toolbar loads a script from vercel.live, so the policy blocks it on preview deployments; production has none.
+
+The same file redirects the old address, mood-check-in-peach.vercel.app, to moodrightnow.org. Vercel already sends `Strict-Transport-Security`.
+
+`vite preview` ignores `vercel.json`, so to test a change to the policy, build, serve `dist/` with the file's headers (a few lines of `Bun.serve` that read `vercel.json`), use the page in the browser pane, and listen for `securitypolicyviolation` events.
 
 ## The check-in dialog
 

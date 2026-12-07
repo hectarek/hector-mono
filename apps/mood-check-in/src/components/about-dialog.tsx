@@ -58,10 +58,10 @@ export function AboutDialog({ open, onClose }: AboutDialogProps) {
               </Button>
             </div>
             <p>
-              Find the words for how you feel right now. Each word sits on the
-              meter by how pleasant the feeling is and how much energy it
-              carries. Pick up to three, and share them with the time if you
-              like.
+              Mood Right Now helps you find the words for how you feel. Each
+              word sits on the meter by how pleasant the feeling is and how much
+              energy it carries. Pick up to three, and share them with the time
+              if you like.
             </p>
             <section className="flex flex-col gap-1">
               <h3 className="font-semibold">Privacy</h3>

@@ -46,8 +46,8 @@ export function App() {
         <header className="flex flex-col gap-1">
           {/* The button sits in the title's row, so on a phone it takes no height of its own. */}
           <div className="flex items-center justify-between gap-3">
-            <h1 className="min-w-0 text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl">
-              How are you feeling?
+            <h1 className="min-w-0 text-xl font-semibold tracking-tight text-balance sm:text-2xl md:text-3xl">
+              What is your mood right now?
             </h1>
             <Button look="compact" onClick={() => setMore(!more)}>
               {more ? (
@@ -61,7 +61,7 @@ export function App() {
             </Button>
           </div>
           <p className="text-sm text-muted-foreground md:text-base">
-            Find up to three words for how you feel right now.{" "}
+            Find up to three words for how you feel.{" "}
             <Button look="link" onClick={() => setAbout(true)}>
               About
             </Button>
