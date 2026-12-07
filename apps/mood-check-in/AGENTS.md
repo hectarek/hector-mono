@@ -13,7 +13,8 @@ Work in progress runs from [docs/round-two-plan.md](docs/round-two-plan.md): pho
 ## Stack
 
 - React 19 on plain Vite through `@vitejs/plugin-react`: one static page, no router, no server. `index.html` loads `src/main.tsx`. `vite build` writes `dist/`.
-- Tailwind v4 through `@tailwindcss/vite`. `src/styles.css` imports `@repo/ui/styles/globals.css` and the `mood-check-in` theme. `Button` and `Dialog` come from `@repo/ui`.
+- Tailwind v4 through `@tailwindcss/vite`. The app has its own style system, not `@repo/ui`'s (Hector, 2026-12-07; round-two plan, D5): `src/styles.css` imports Tailwind and the Inter font and holds every token, and the app depends on no shared UI package, so a change there doesn't rebuild it. Its one button is `src/components/button.tsx` (three looks, no `className`), and the check-in is a native `<dialog>`.
+- The design lint still runs: `components.json` points `tailwind.css` at `src/styles.css`, so `no-raw-colors` and `no-unknown-classes` accept only the colors declared there (`--color-*` in its `@theme inline`). A new color is a token there first.
 - Light only: no `ThemeProvider`.
 
 ## Architecture
@@ -21,7 +22,7 @@ Work in progress runs from [docs/round-two-plan.md](docs/round-two-plan.md): pho
 Simple app: no DI, no layers.
 
 ```
-index.html               page shell, data-theme="mood-check-in"
+index.html               page shell
 src/
   main.tsx               createRoot(…).render(<App />)
   app.tsx                the state: picks, the notice, the check-in
@@ -31,7 +32,8 @@ src/
     check-in.ts          the shared text, the time and the picture's file name
   card.ts                draws the check-in on a canvas (the preview) and returns its PNG
   share.ts               share sheet, clipboard, download
-  components/            meter (the frame that pans), picks tray, check-in dialog, axes
+  styles.css             the app's tokens and the meter's colors
+  components/            meter (the frame that pans), axes, picks tray, check-in dialog, button
 tests/model/             one test file per model file
 ```
 
@@ -47,7 +49,11 @@ A tile is never narrower than 4rem (64px), so a word longer than about eight let
 
 ## Colors
 
-All color lives in `packages/ui/src/styles/themes/mood-check-in.css`, reached through attributes, never classes: `data-quadrant` on a quadrant or chip, `data-strength` on a tile (`aria-pressed="true"` makes it the solid pick), `data-swatch` on a dot. The theme still styles `data-region`, which only the phone's quadrant map used; it goes when the theme moves into the app (round-two plan, P2.2). Its header lists them and the contrast ratios. `card.ts` reads the same custom properties from `<html>`, so the picture follows the theme.
+All color lives in `src/styles.css`. The meter's colors are reached through attributes, never classes: `data-quadrant` on a quadrant or chip, `data-strength` on a tile (`aria-pressed="true"` makes it the solid pick), `data-swatch` on a dot. Its header lists them and the contrast ratios. `card.ts` reads the same custom properties from `<html>`, so the picture follows the theme.
+
+## The check-in dialog
+
+`check-in-dialog.tsx` is a native `<dialog>` opened with `showModal()`, which puts it above the page, moves focus in, closes it on Escape and gives focus back on close. A tap outside the panel lands on a full-screen button behind the panel (`tabIndex={-1}`, `aria-hidden`) that closes it. `closedby="any"` would do that with no button, but Safari doesn't support it (December 2026), and a click handler on the `<dialog>` itself fails Biome's `useKeyWithClickEvents`.
 
 ## The preview is a canvas
 

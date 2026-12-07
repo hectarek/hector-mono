@@ -1,17 +1,10 @@
-import { Button } from "@repo/ui/components/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@repo/ui/components/dialog";
-import { Copy, Download, Share } from "lucide-react";
-import { useCallback, useState } from "react";
+import { Copy, Download, Share, X } from "lucide-react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { drawCard } from "../card";
 import type { CheckIn } from "../model/check-in";
 import { checkInText, imageFileName } from "../model/check-in";
 import { canShare, copyText, saveImage, share } from "../share";
+import { Button } from "./button";
 
 type CheckInDialogProps = {
   checkIn: CheckIn | null;
@@ -24,6 +17,9 @@ export function CheckInDialog({
   onClose,
   onStartOver,
 }: CheckInDialogProps) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  const descriptionId = useId();
   const [image, setImage] = useState<File | null>(null);
   const [status, setStatus] = useState("");
 
@@ -52,6 +48,15 @@ export function CheckInDialog({
     },
     [checkIn],
   );
+
+  // The native dialog opens with the check-in: showModal puts it above the page, moves focus
+  // into it and closes it on Escape, and closing gives focus back to Check in.
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element) return;
+    if (checkIn && !element.open) element.showModal();
+    if (!checkIn && element.open) element.close();
+  }, [checkIn]);
 
   const text = checkIn ? checkInText(checkIn) : "";
 
@@ -83,51 +88,76 @@ export function CheckInDialog({
   }
 
   return (
-    <Dialog open={checkIn !== null} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-lg">
-        <DialogHeader>
-          <DialogTitle>Your check-in</DialogTitle>
-          <DialogDescription>
-            Share it, copy it or save the picture. It goes only where you send
-            it.
-          </DialogDescription>
-        </DialogHeader>
-        <canvas
-          ref={drawInto}
-          role="img"
-          aria-label={text}
-          className="aspect-3/2 h-auto w-full rounded-lg border border-border bg-muted"
-        />
-        <div className="flex flex-wrap gap-2">
-          {canShare() && (
-            <Button size="lg" disabled={!image} onClick={onShare}>
-              <Share aria-hidden />
-              Share
-            </Button>
-          )}
-          <Button size="lg" variant="outline" onClick={onCopy}>
-            <Copy aria-hidden />
-            Copy text
-          </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            disabled={!image}
-            onClick={onSave}
-          >
-            <Download aria-hidden />
-            Save picture
-          </Button>
-        </div>
-        <div className="flex items-center justify-between gap-2">
-          <p role="status" className="text-sm text-muted-foreground">
-            {status}
-          </p>
-          <Button variant="quiet" onClick={onStartOver}>
-            Start over
-          </Button>
-        </div>
-      </DialogContent>
-    </Dialog>
+    <dialog
+      ref={dialog}
+      aria-labelledby={titleId}
+      aria-describedby={descriptionId}
+      onClose={onClose}
+      className="m-0 h-full max-h-none w-full max-w-none flex-col overflow-y-auto border-0 bg-transparent p-4 backdrop:bg-foreground/40 open:flex"
+    >
+      {checkIn && (
+        <>
+          {/* Fills the screen behind the panel, so a tap outside the panel closes it. Escape
+              and Close do the same from the keyboard, so it stays out of the tab order. */}
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-hidden="true"
+            onClick={() => dialog.current?.close()}
+            className="absolute inset-0 cursor-default"
+          />
+          <div className="relative m-auto flex w-full max-w-lg flex-col gap-4 rounded-xl border border-border bg-background p-6 text-foreground shadow-lg">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex flex-col gap-1.5">
+                <h2 id={titleId} className="text-lg leading-none font-semibold">
+                  Your check-in
+                </h2>
+                <p id={descriptionId} className="text-sm text-muted-foreground">
+                  Share it, copy it or save the picture. It goes only where you
+                  send it.
+                </p>
+              </div>
+              <Button
+                look="quiet"
+                aria-label="Close"
+                onClick={() => dialog.current?.close()}
+              >
+                <X aria-hidden className="size-4" />
+              </Button>
+            </div>
+            <canvas
+              ref={drawInto}
+              role="img"
+              aria-label={text}
+              className="aspect-3/2 h-auto w-full rounded-lg border border-border bg-muted"
+            />
+            <div className="flex flex-wrap gap-2">
+              {canShare() && (
+                <Button disabled={!image} onClick={onShare}>
+                  <Share aria-hidden className="size-4" />
+                  Share
+                </Button>
+              )}
+              <Button look="outline" onClick={onCopy}>
+                <Copy aria-hidden className="size-4" />
+                Copy text
+              </Button>
+              <Button look="outline" disabled={!image} onClick={onSave}>
+                <Download aria-hidden className="size-4" />
+                Save picture
+              </Button>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <p role="status" className="text-sm text-muted-foreground">
+                {status}
+              </p>
+              <Button look="quiet" onClick={onStartOver}>
+                Start over
+              </Button>
+            </div>
+          </div>
+        </>
+      )}
+    </dialog>
   );
 }

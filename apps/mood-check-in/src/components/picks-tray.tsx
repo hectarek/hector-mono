@@ -1,7 +1,7 @@
-import { Button } from "@repo/ui/components/button";
 import { X } from "lucide-react";
 import type { Feeling } from "../model/feelings";
 import { maxPicks } from "../model/picks";
+import { Button } from "./button";
 
 type PicksTrayProps = {
   picks: readonly Feeling[];
@@ -54,11 +54,11 @@ export function PicksTray({
         </div>
         <div className="ml-auto flex shrink-0 gap-2">
           {picks.length >= maxPicks && (
-            <Button size="lg" variant="outline" onClick={onStartOver}>
+            <Button look="outline" onClick={onStartOver}>
               Start over
             </Button>
           )}
-          <Button size="lg" disabled={picks.length === 0} onClick={onCheckIn}>
+          <Button disabled={picks.length === 0} onClick={onCheckIn}>
             Check in
           </Button>
         </div>
