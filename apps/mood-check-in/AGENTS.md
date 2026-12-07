@@ -8,6 +8,8 @@ A public, anonymous mood check-in, after the printed mood meter: feeling words o
 
 It must stay anonymous (Hector's brief, 2026-12-06): no name or any other input about the person, no cookies, no storage, no analytics, and no request beyond loading the site. Fonts are self-hosted through Fontsource. Don't add any of those without his OK.
 
+Work in progress runs from [docs/round-two-plan.md](docs/round-two-plan.md): phone panning, full-length axes, its own style system, and more feelings. Read its Status block first.
+
 ## Stack
 
 - React 19 on plain Vite through `@vitejs/plugin-react`: one static page, no router, no server. `index.html` loads `src/main.tsx`. `vite build` writes `dist/`.
