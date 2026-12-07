@@ -30,8 +30,9 @@ const halvesOf = (meter: MeterData) =>
 /**
  * The whole meter in one frame, with its axes pinned to the frame's left and bottom edges. A
  * tile never gets narrower than 4rem, so the meter has a minimum width, and a narrower screen
- * scrolls the frame both ways, like a map. The scroll padding keeps a tile that keyboard focus
- * scrolls to clear of the axes.
+ * scrolls the frame both ways, like a map. A meter shorter than its frame, as on a tall screen,
+ * sits in the frame's middle (its auto margins); a taller one starts at the top and scrolls. The
+ * scroll padding keeps a tile that keyboard focus scrolls to clear of the axes.
  */
 export function Meter({ meter, picks, full, onPress }: MeterProps) {
   const picked = new Set(picks.map((pick) => pick.id));
@@ -60,9 +61,9 @@ export function Meter({ meter, picks, full, onPress }: MeterProps) {
   return (
     <div
       ref={frame}
-      className="relative min-h-0 flex-1 scroll-pb-7 scroll-pl-7 overflow-auto overscroll-contain"
+      className="relative flex min-h-0 flex-1 scroll-pb-7 scroll-pl-7 flex-col overflow-auto overscroll-contain"
     >
-      <div className="flex min-w-min flex-col">
+      <div className="my-auto flex min-w-min flex-col">
         <div className="flex">
           <EnergyAxis />
           <div ref={grid} className="flex flex-1 flex-col gap-3 p-1">
