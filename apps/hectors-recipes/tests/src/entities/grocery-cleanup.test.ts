@@ -182,20 +182,33 @@ describe("planCleanUp", () => {
     ]);
   });
 
-  it("counts the items that leave Other for an aisle", () => {
+  it("counts the items that move to another aisle than the list showed", () => {
     const tortilla = facts("tortilla", "corn tortilla", {
       aisle: "bakery",
       shoppingUnit: "package",
     });
+    const corn = facts("corn", "corn", { aisle: "produce" });
+    const tostone = facts("tostone", "tostones", { aisle: "frozen" });
     const milk = facts("milk", "milk", { aisle: "dairy-and-eggs" });
     const list = [
       item("12 corn tortillas", 12, null, "tortilla"),
+      item("1 cup corn", 1, "cup", "corn"),
+      item("1 bag tostones", 1, null, "tostone"),
       item("1 cup milk", 1, "cup", "milk"),
       item("Paper towels", null, null, null),
     ];
-    // Before: corn tortillas under Other, milk already in its aisle.
-    const known = [{ ...tortilla, aisle: null }, milk];
-    expect(planCleanUp(list, [tortilla, milk], known).sorted).toBe(1);
+    // Before, only milk had an aisle in the catalog. The rule showed the tortillas in the bakery
+    // and the corn under frozen, and knew no aisle for tostones (D112): the corn and the tostones
+    // moved.
+    const known = [
+      { ...tortilla, aisle: null },
+      { ...corn, aisle: null },
+      { ...tostone, aisle: null },
+      milk,
+    ];
+    expect(
+      planCleanUp(list, [tortilla, corn, tostone, milk], known).sorted,
+    ).toBe(2);
   });
 });
 

@@ -61,8 +61,9 @@ describeEachBackend("Clean up for Groceries", () => {
 
     const result = await app.cleanUpGroceryList(planId, OWNER);
     expect(result.combined).toBe(2);
-    // All four were under Other: the catalog knew no aisle for any of them.
-    expect(result.sorted).toBe(4);
+    // The catalog knew no aisle for any of them, but the rule (D112) already showed each in the
+    // aisle the AI gave, so none moved.
+    expect(result.sorted).toBe(0);
     expect(await list()).toEqual(["2 onions", "2⅓ tbsp olive oil"]);
     const [onions] = await app.getGroceryList(planId, OWNER);
     expect(onions?.recipes.map((r) => [r.title, r.quantity])).toEqual([

@@ -64,9 +64,21 @@ test("sign up, add a recipe, plan it, shop for it, start the list over", async (
   // The recipe page, kept hidden by Next.js (D88), lists the same words, so only what shows.
   const row = (text: string) =>
     page.getByText(text, { exact: true }).filter({ visible: true });
+  // D112: an item typed in has no catalog ingredient, so its aisle is the one its words say.
+  await page.getByRole("textbox", { name: "Add an item" }).fill("cream cheese");
+  await page.getByRole("button", { name: "Add", exact: true }).click();
+  await expect(
+    page
+      .getByRole("region", { name: "Dairy & eggs" })
+      .getByText("cream cheese"),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: "Produce" }).getByText("1 onion"),
+  ).toBeVisible();
   await row("1 lb ground turkey").click();
   await row("1 onion").click();
-  const gotIt = page.getByRole("group").getByText("Got it (2)");
+  await row("cream cheese").click();
+  const gotIt = page.getByRole("group").getByText("Got it (3)");
   await expect(page.getByText("Everything's in the cart.")).toBeVisible();
   await expect(gotIt).toBeVisible();
 
@@ -85,7 +97,7 @@ test("sign up, add a recipe, plan it, shop for it, start the list over", async (
   await page.getByRole("button", { name: /^More for / }).click();
   await page.getByRole("button", { name: "Clear groceries" }).click();
   const question = page.getByRole("group", { name: "Clear all groceries?" });
-  await expect(question).toContainText("all 2 items");
+  await expect(question).toContainText("all 3 items");
   await question.getByRole("button", { name: "Clear groceries" }).click();
   await expect(page.getByText("List cleared.")).toBeVisible();
   await page.keyboard.press("Escape");
