@@ -20,7 +20,9 @@ A word longer than about eight letters carries the app's syllable marks ("Over·
   The printed columns and rows are coarse, five steps with many ties, so a perfect score isn't expected. If Opus falls short, the next prompt is a new file (`prompts/v2.json`); the bar doesn't move.
 - The layout keeps every printed word and fills each quadrant's 49 cells, and Hector reviews the 7 × 7 and the flagged words before it goes into the app.
 
-**Model.** Claude Opus 5.5 (label A), Hector's choice. Each word three times; `place.mjs` averages the three and flags a word whose runs spread more than 2 on an axis. promptfoo keys each repeat's cache entry separately (`:repeat1`, `:repeat2`), so the three are three answers.
+**Model.** Claude Opus 5.5 (label A), Hector's choice. Each word three times; `place.mjs` averages the three and flags a word whose runs spread more than 2 on an axis.
+
+Hector asked for the ratings to come from Opus in the Claude Code session rather than through Zen (2026-12-07), so run 1 was made there: three Opus 5.5 subagents, each starting fresh, rated all 268 words with prompt v1's rules. Each saw only those rules and the words, without syllable marks and in its own shuffled order. None saw which words are printed, where they sit, or which quadrant a candidate was written for, so the check against the printed meter stays blind. Their three passes stand in for promptfoo's three repeats. The one difference from `promptfooconfig.yaml` is that a subagent rates the whole list in one go, where promptfoo sends one word per request. The config stays for a later run through Zen, with Opus or other models; promptfoo keys each repeat's cache entry separately (`:repeat1`, `:repeat2`), so its three repeats are three answers.
 
 ## From ratings to the meter
 
@@ -33,6 +35,18 @@ A word longer than about eight letters carries the app's syllable marks ("Over·
 5. Writes `layout.json` (the 7 × 7 grids, ready for the app's word list), `ratings.json` (every word's averaged ratings and spread) and `report.md` (the scores, the grids, and the words to review: wide spreads, new words near a line, the dropped candidates).
 
 ## Run it
+
+### In a Claude Code session (run 1)
+
+1. Write the 268 words without syllable marks, three times, each in its own shuffled order (run 1 used Python's `random.Random(seed).shuffle` with seeds 101, 202 and 303), to `words-1.txt`, `words-2.txt` and `words-3.txt`.
+2. Start three Opus 5.5 subagents at once. Give each prompt v1's rules, one list, and an output path, and tell it to read nothing else and to rate each word on its own. Each writes a JSON array of `{"word", "pleasantness", "energy"}` objects, one per word, and checks it has all 268 on the 1 to 9 scale.
+3. Copy the three files into `results/` (git-ignored) and lay out the meter from them:
+
+```bash
+bun experiments/mood-check-in/word-placement/place.mjs experiments/mood-check-in/word-placement/results/2026-12-07-session-1.json experiments/mood-check-in/word-placement/results/2026-12-07-session-2.json experiments/mood-check-in/word-placement/results/2026-12-07-session-3.json
+```
+
+### Through OpenCode Zen
 
 From `evals/`, with `OPENCODE_API_KEY` in `evals/.env`. First three words, three times each, for about a cent, to see Opus answer in the right shape:
 

@@ -1,5 +1,7 @@
 // Turns a run's ratings into the 7 x 7 meter (the round-two plan's D10, as revised):
-//   bun experiments/mood-check-in/word-placement/place.mjs <results/YYYY-MM-DD.json>
+//   bun experiments/mood-check-in/word-placement/place.mjs <results file>...
+// A results file is a promptfoo export, or a session rater's list of
+// {"word", "pleasantness", "energy"} objects (README, "Run it"); give as many as there are.
 // It scores Opus against the printed meter, fills each quadrant's 49 cells with its 25 printed
 // words and the candidates that fit best, and writes layout.json, ratings.json and report.md
 // beside this file.
@@ -28,17 +30,29 @@ const KEEP = 1e6;
 /** @typedef {{ marked: string, printed: boolean } & Summary} Entry */
 
 /**
- * Every word's ratings in a promptfoo export, keyed by the word as the prompt got it. Answers
- * that aren't a rating are left out.
- * @param {{ results?: { results?: { vars?: { word?: string }, response?: { output?: unknown } }[] } }} exported
+ * Every word's ratings in results files, keyed by the word as the rater got it. A file is a
+ * promptfoo export, or a session rater's list of {"word", "pleasantness", "energy"} objects.
+ * Answers that aren't a rating are left out.
+ * @param {unknown[]} files
  */
-export function ratingsFrom(exported) {
+export function ratingsFrom(files) {
   /** @type {Map<string, Rating[]>} */
   const byWord = new Map();
-  for (const row of exported.results?.results ?? []) {
-    const word = row.vars?.word;
-    const rating = parseRating(String(row.response?.output ?? ""));
-    if (word && rating) byWord.set(word, [...(byWord.get(word) ?? []), rating]);
+  const add = (/** @type {unknown} */ word, /** @type {string} */ answer) => {
+    const rating = parseRating(answer);
+    if (typeof word === "string" && word && rating)
+      byWord.set(word, [...(byWord.get(word) ?? []), rating]);
+  };
+  for (const file of files) {
+    if (Array.isArray(file)) {
+      for (const { word, pleasantness, energy } of file)
+        add(word, JSON.stringify({ pleasantness, energy }));
+    } else {
+      /** @type {{ results?: { results?: { vars?: { word?: string }, response?: { output?: unknown } }[] } }} */
+      const exported = /** @type {never} */ (file);
+      for (const row of exported.results?.results ?? [])
+        add(row.vars?.word, String(row.response?.output ?? ""));
+    }
   }
   return byWord;
 }
@@ -407,11 +421,17 @@ export function report(score, result) {
 }
 
 if (import.meta.main) {
-  const path = process.argv[2];
-  if (!path)
-    throw new Error("Give the run's export: place.mjs results/YYYY-MM-DD.json");
+  const paths = process.argv.slice(2);
+  if (paths.length === 0)
+    throw new Error(
+      "Give the run's results: place.mjs results/<file>.json ...",
+    );
   const words = await readWords();
-  const ratings = ratingsFrom(JSON.parse(await readFile(path, "utf8")));
+  const ratings = ratingsFrom(
+    await Promise.all(
+      paths.map(async (path) => JSON.parse(await readFile(path, "utf8"))),
+    ),
+  );
   const summaries = new Map(
     [...ratings].map(([word, list]) => [word, summarize(list)]),
   );

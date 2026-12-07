@@ -140,7 +140,7 @@ describe("ratingsFrom and summarize", () => {
         ],
       },
     };
-    const ratings = ratingsFrom(exported);
+    const ratings = ratingsFrom([exported]);
     expect(ratings.get("Calm")).toHaveLength(2);
     expect(summarize(ratings.get("Calm") ?? [])).toEqual({
       pleasantness: 7.5,
@@ -148,6 +148,21 @@ describe("ratingsFrom and summarize", () => {
       spread: 1,
       runs: 2,
     });
+  });
+
+  it("reads session raters' lists alongside an export", () => {
+    const ratings = ratingsFrom([
+      [
+        { word: "Meh", pleasantness: 4.2, energy: 3 },
+        { word: "Meh", pleasantness: 12, energy: 3 },
+      ],
+      [{ word: "Meh", pleasantness: 3.8, energy: 3.4 }],
+    ]);
+    const meh = summarize(ratings.get("Meh") ?? []);
+    expect(meh.runs).toBe(2);
+    expect(meh.pleasantness).toBeCloseTo(4);
+    expect(meh.energy).toBeCloseTo(3.2);
+    expect(meh.spread).toBeCloseTo(0.4);
   });
 });
 
