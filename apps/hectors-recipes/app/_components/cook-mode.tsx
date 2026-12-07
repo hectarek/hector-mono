@@ -861,7 +861,8 @@ function StepScreen({
           aria-hidden
           className="font-heading text-primary text-5xl leading-none"
         >
-          {number}
+          {/* With its period, as the recipe page's markers: the serif's 1 alone reads as I. */}
+          {number}.
         </span>
         <p className="text-2xl leading-relaxed">
           <InlineMarkdown>{step.text}</InlineMarkdown>
