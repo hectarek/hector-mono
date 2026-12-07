@@ -13,7 +13,7 @@ Work in progress runs from [docs/round-two-plan.md](docs/round-two-plan.md): pho
 ## Stack
 
 - React 19 on plain Vite through `@vitejs/plugin-react`: one static page, no router, no server. `index.html` loads `src/main.tsx`. `vite build` writes `dist/`.
-- Tailwind v4 through `@tailwindcss/vite`. The app has its own style system, not `@repo/ui`'s (Hector, 2026-12-07; round-two plan, D5): `src/styles.css` imports Tailwind and the Inter font and holds every token, and the app depends on no shared UI package, so a change there doesn't rebuild it. Its one button is `src/components/button.tsx` (three looks, no `className`), and the check-in is a native `<dialog>`.
+- Tailwind v4 through `@tailwindcss/vite`. The app has its own style system, not `@repo/ui`'s (Hector, 2026-12-07; round-two plan, D5): `src/styles.css` imports Tailwind and the Geist font and holds every token, and the app depends on no shared UI package, so a change there doesn't rebuild it. Its one button is `src/components/button.tsx` (three looks, no `className`), and the check-in is a native `<dialog>`.
 - The design lint still runs: `components.json` points `tailwind.css` at `src/styles.css`, so `no-raw-colors` and `no-unknown-classes` accept only the colors declared there (`--color-*` in its `@theme inline`). A new color is a token there first.
 - Light only: no `ThemeProvider`.
 

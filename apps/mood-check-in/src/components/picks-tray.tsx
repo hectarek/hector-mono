@@ -35,7 +35,7 @@ export function PicksTray({
                     type="button"
                     aria-label={`Remove ${pick.word}`}
                     onClick={() => onRemove(pick)}
-                    className="flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border border-border px-2.5 text-sm font-medium outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                    className="flex h-8.5 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-muted px-3 text-sm font-medium outline-none hover:bg-border focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span data-swatch className="size-2.5 rounded-full" />
                     {pick.word}
@@ -54,7 +54,7 @@ export function PicksTray({
         </div>
         <div className="ml-auto flex shrink-0 gap-2">
           {picks.length >= maxPicks && (
-            <Button look="outline" onClick={onStartOver}>
+            <Button look="secondary" onClick={onStartOver}>
               Start over
             </Button>
           )}

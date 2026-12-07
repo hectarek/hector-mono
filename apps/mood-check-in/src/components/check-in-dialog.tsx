@@ -106,7 +106,7 @@ export function CheckInDialog({
             onClick={() => dialog.current?.close()}
             className="absolute inset-0 cursor-default"
           />
-          <div className="relative m-auto flex w-full max-w-lg flex-col gap-4 rounded-xl border border-border bg-background p-6 text-foreground shadow-lg">
+          <div className="relative m-auto flex w-full max-w-lg flex-col gap-4 rounded-panel border border-border bg-background p-5 text-foreground shadow-xl">
             <div className="flex items-start justify-between gap-2">
               <div className="flex flex-col gap-1.5">
                 <h2 id={titleId} className="text-lg leading-none font-semibold">
@@ -129,7 +129,7 @@ export function CheckInDialog({
               ref={drawInto}
               role="img"
               aria-label={text}
-              className="aspect-3/2 h-auto w-full rounded-lg border border-border bg-muted"
+              className="aspect-3/2 h-auto w-full rounded-tile border border-border bg-muted"
             />
             <div className="flex flex-wrap gap-2">
               {canShare() && (
@@ -138,11 +138,11 @@ export function CheckInDialog({
                   Share
                 </Button>
               )}
-              <Button look="outline" onClick={onCopy}>
+              <Button look="secondary" onClick={onCopy}>
                 <Copy aria-hidden className="size-4" />
                 Copy text
               </Button>
-              <Button look="outline" disabled={!image} onClick={onSave}>
+              <Button look="secondary" disabled={!image} onClick={onSave}>
                 <Download aria-hidden className="size-4" />
                 Save picture
               </Button>

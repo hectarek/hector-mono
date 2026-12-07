@@ -2,79 +2,87 @@
    MOOD CHECK-IN: the app's own style system
    The app has its own tokens and components, not @repo/ui's (round-two plan, D5). Tailwind
    reads the tokens through @theme inline, and the design lint reads them from this file
-   (components.json names it), so a class outside them fails `bun check`. The values are the
-   first version's until Hector picks a style option (round-two plan, P2.1).
+   (components.json names it), so a class outside them fails `bun check`.
 
-   The meter's own colors are --mood-* custom properties, computed in OKLCH with these
-   contrasts: ink on every tint 7.3:1 or more, white on the red, blue and green solids 4.7:1 or
-   more, ink on the yellow solid 8:1. Per quadrant (red, yellow, blue, green):
-   - --mood-<q>-1 to -5: tints from next to the meter's center (1) to its far corner (5).
-   - --mood-<q>: the solid color of a picked feeling. --mood-<q>-on: text on the solid.
-   - --mood-<q>-ink: text on a tint, and the ring around a picked feeling.
+   Hector's pick (2026-12-07; round-two plan, D12): option A's colors with option B's
+   everything else, from the style options canvas.
+   - Type: Geist, self-hosted. Tiles 12px, medium weight (14px from lg up).
+   - Shapes: tiles and the picture rounded-tile (12px), the dialog rounded-panel (20px),
+     buttons and chips rounded-full.
+   - Space: 6px between tiles, 12px between quadrants; buttons 44px tall.
+   - Neutrals: white paper, zinc ink (#18181b), muted text #5c5c5c (6.7:1 on white).
+
+   The meter's colors are --mood-* custom properties, five OKLCH steps per quadrant (red,
+   yellow, blue, green), deeper toward the corners as on the printed chart:
+   - --mood-<q>-1 to -5: from next to the meter's center (1) to its far corner (5). Ink on
+     1 to 4 (5.1:1 or more). On 5, --mood-<q>-on-5: white on red, blue and green (4.6:1 or
+     more), ink on yellow (9.7:1).
+   - --mood-<q>: a picked feeling, a step darker than 5, so a pick in the corner still stands
+     out. --mood-<q>-on: its text, white on red, blue and green (7.6:1 or more), ink on
+     yellow (5.5:1).
    card.ts reads them, and --background, --foreground and --muted-foreground, from <html>,
    so a change here changes the shared picture too.
 
    Components reach them only through attributes, never a class:
-   - data-quadrant="red|yellow|blue|green": scopes --mood-tint-1 to -5, --mood-solid,
-     --mood-on-solid and --mood-ink to that quadrant, and colors its text with the ink.
-   - data-strength="1" to "5" inside a quadrant: that tint as the background. With
-     aria-pressed="true" it takes the solid, its text color and an ink ring instead.
+   - data-quadrant="red|yellow|blue|green": scopes --mood-tint-1 to -5, --mood-on-tint-5,
+     --mood-solid and --mood-on-solid to that quadrant.
+   - data-strength="1" to "5" inside a quadrant: that step as the background, with its text
+     color. With aria-pressed="true" it takes the solid, its text and an ink ring instead.
    - data-swatch inside a quadrant: a dot in the quadrant's solid color.
    ========================================================================== */
 
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/geist";
 
 :root {
   --background: #ffffff;
-  --foreground: #1c1917;
-  --primary: #1c1917;
+  --foreground: #18181b;
+  --primary: #18181b;
   --primary-foreground: #ffffff;
-  --muted: #f5f5f4;
-  --muted-foreground: #66605b;
-  --border: #e7e5e4;
-  --ring: #1c1917;
-  --radius: 0.625rem;
+  --muted: #f4f4f5;
+  --muted-foreground: #5c5c5c;
+  --border: #e4e4e7;
+  --ring: #18181b;
 
-  --mood-red-1: #fef0ee;
-  --mood-red-2: #ffe2df;
-  --mood-red-3: #ffd1cd;
-  --mood-red-4: #febfb9;
-  --mood-red-5: #ffa8a0;
-  --mood-red: #d02b31;
+  --mood-red-1: #ffd6d1;
+  --mood-red-2: #fdb1a8;
+  --mood-red-3: #f2897e;
+  --mood-red-4: #e06257;
+  --mood-red-5: #c53732;
+  --mood-red-on-5: #ffffff;
+  --mood-red: #941617;
   --mood-red-on: #ffffff;
-  --mood-red-ink: #4e201e;
 
-  --mood-yellow-1: #fbf3df;
-  --mood-yellow-2: #f8e8c3;
-  --mood-yellow-3: #f4dca3;
-  --mood-yellow-4: #ecce83;
-  --mood-yellow-5: #e3be61;
-  --mood-yellow: #f7c323;
-  --mood-yellow-on: #3e2e00;
-  --mood-yellow-ink: #3e2e00;
+  --mood-yellow-1: #fff1cf;
+  --mood-yellow-2: #ffe4a1;
+  --mood-yellow-3: #fcd679;
+  --mood-yellow-4: #f5c84e;
+  --mood-yellow-5: #ecb91e;
+  --mood-yellow-on-5: #18181b;
+  --mood-yellow: #c68100;
+  --mood-yellow-on: #18181b;
 
-  --mood-blue-1: #ecf4fe;
-  --mood-blue-2: #ddebfe;
-  --mood-blue-3: #c9e0fe;
-  --mood-blue-4: #b3d4ff;
-  --mood-blue-5: #99c6ff;
-  --mood-blue: #096acb;
+  --mood-blue-1: #cee3ff;
+  --mood-blue-2: #a2caff;
+  --mood-blue-3: #70adfb;
+  --mood-blue-4: #4390ee;
+  --mood-blue-5: #026fd7;
+  --mood-blue-on-5: #ffffff;
+  --mood-blue: #004e9b;
   --mood-blue-on: #ffffff;
-  --mood-blue-ink: #153153;
 
-  --mood-green-1: #e6f9ea;
-  --mood-green-2: #d1f4d9;
-  --mood-green-3: #b8eec5;
-  --mood-green-4: #9fe4b1;
-  --mood-green-5: #84d99c;
-  --mood-green: #1e8347;
+  --mood-green-1: #caebd1;
+  --mood-green-2: #9bd9ab;
+  --mood-green-3: #65c281;
+  --mood-green-4: #23aa5b;
+  --mood-green-5: #008844;
+  --mood-green-on-5: #ffffff;
+  --mood-green: #00612e;
   --mood-green-on: #ffffff;
-  --mood-green-ink: #0d3a1e;
 }
 
 @theme inline {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
@@ -83,8 +91,8 @@
   --color-ring: var(--ring);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
+  --radius-tile: 0.75rem;
+  --radius-panel: 1.25rem;
 }
 
 /* The iPhone's home indicator: pad the picks bar by its inset. */
@@ -109,9 +117,9 @@
   --mood-tint-3: var(--mood-red-3);
   --mood-tint-4: var(--mood-red-4);
   --mood-tint-5: var(--mood-red-5);
+  --mood-on-tint-5: var(--mood-red-on-5);
   --mood-solid: var(--mood-red);
   --mood-on-solid: var(--mood-red-on);
-  --mood-ink: var(--mood-red-ink);
 }
 
 [data-quadrant="yellow"] {
@@ -120,9 +128,9 @@
   --mood-tint-3: var(--mood-yellow-3);
   --mood-tint-4: var(--mood-yellow-4);
   --mood-tint-5: var(--mood-yellow-5);
+  --mood-on-tint-5: var(--mood-yellow-on-5);
   --mood-solid: var(--mood-yellow);
   --mood-on-solid: var(--mood-yellow-on);
-  --mood-ink: var(--mood-yellow-ink);
 }
 
 [data-quadrant="blue"] {
@@ -131,9 +139,9 @@
   --mood-tint-3: var(--mood-blue-3);
   --mood-tint-4: var(--mood-blue-4);
   --mood-tint-5: var(--mood-blue-5);
+  --mood-on-tint-5: var(--mood-blue-on-5);
   --mood-solid: var(--mood-blue);
   --mood-on-solid: var(--mood-blue-on);
-  --mood-ink: var(--mood-blue-ink);
 }
 
 [data-quadrant="green"] {
@@ -142,13 +150,13 @@
   --mood-tint-3: var(--mood-green-3);
   --mood-tint-4: var(--mood-green-4);
   --mood-tint-5: var(--mood-green-5);
+  --mood-on-tint-5: var(--mood-green-on-5);
   --mood-solid: var(--mood-green);
   --mood-on-solid: var(--mood-green-on);
-  --mood-ink: var(--mood-green-ink);
 }
 
-[data-quadrant] {
-  color: var(--mood-ink);
+[data-strength] {
+  color: var(--foreground);
 }
 
 [data-strength="1"] {
@@ -169,6 +177,7 @@
 
 [data-strength="5"] {
   background-color: var(--mood-tint-5);
+  color: var(--mood-on-tint-5);
 }
 
 [data-strength][aria-pressed="true"] {
@@ -176,7 +185,7 @@
   color: var(--mood-on-solid);
   box-shadow:
     0 0 0 2px var(--background),
-    0 0 0 4px var(--mood-ink);
+    0 0 0 4px var(--foreground);
 }
 
 [data-swatch] {
