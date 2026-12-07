@@ -1,7 +1,7 @@
 import { Bookmark, Clock, Users } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-import { ProduceTile, produceFor } from "@/app/_components/produce-tile";
+import { ProduceTile } from "@/app/_components/produce-tile";
+import { RecipePhoto } from "@/app/_components/recipe-photo";
 import { RecipePicture } from "@/app/_components/recipe-picture";
 import type { Recipe } from "@/src/entities/models/recipe.model";
 import { videoThumbnail } from "@/src/entities/video-link";
@@ -25,24 +25,17 @@ export function RecipeCard({
   const photo =
     recipe.imageUrl ??
     (recipe.videoUrl ? videoThumbnail(recipe.videoUrl, "medium") : null);
+  const tile = <ProduceTile recipe={recipe} size="card" />;
   const picture = photo ? (
-    // Unoptimized: photos come from any recipe site, served as they are (no remotePatterns,
-    // no image-optimization quota).
-    <Image
+    <RecipePhoto
       src={photo}
-      alt=""
       width={400}
       height={300}
-      unoptimized
       className="bg-muted aspect-4/3 h-auto w-full object-cover"
+      fallback={tile}
     />
   ) : (
-    <ProduceTile
-      produce={produceFor(recipe.id)}
-      className="font-heading aspect-4/3 items-end p-3 text-5xl leading-none"
-    >
-      {recipe.title.charAt(0).toUpperCase()}
-    </ProduceTile>
+    tile
   );
 
   return (

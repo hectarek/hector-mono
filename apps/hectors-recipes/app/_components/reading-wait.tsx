@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useRef } from "react";
 import { ProduceArt } from "@/app/_components/produce-art";
-import type { Produce } from "@/app/_components/produce-tile";
+import type { Produce } from "@/src/entities/produce";
 
 const ROW: Produce[] = ["tomato", "carrot", "lemon", "basil", "plum"];
 

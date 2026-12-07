@@ -10,6 +10,7 @@ import Link from "next/link";
 import { BackLink } from "@/app/_components/back-link";
 import { BulkCopyForm } from "@/app/_components/bulk-copy-form";
 import { PageMotion } from "@/app/_components/page-motion";
+import { ProduceRow } from "@/app/_components/produce-art";
 import { ReadyMark } from "@/app/_components/ready-mark";
 import { getCurrentUserId } from "@/app/_lib/current-user";
 import { loadBooks } from "@/app/_lib/load-books";
@@ -51,6 +52,7 @@ export default async function CopyRecipesPage({
         {targets.length === 0 ? (
           <Empty className="my-5">
             <EmptyHeader>
+              <ProduceRow />
               <EmptyTitle>No book to copy into</EmptyTitle>
               <EmptyDescription>
                 You need another book you can edit. Create one first.

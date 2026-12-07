@@ -22,6 +22,7 @@ import {
 import { CheckRow } from "@/app/_components/check-row";
 import { CleanUpButton } from "@/app/_components/clean-up-button";
 import { GroceryItemSheet } from "@/app/_components/grocery-item-sheet";
+import { ProduceRow } from "@/app/_components/produce-art";
 import { callAction } from "@/app/_lib/call-action";
 import type { PendingWrite } from "@/app/_lib/pending-writes";
 import { usePendingWrites } from "@/app/_lib/use-pending-writes";
@@ -438,13 +439,18 @@ export function GroceryList({
             {stacked.map((item) => row(item))}
           </ul>
         ) : (
-          <p className="text-muted-foreground py-6 text-center text-base">
-            {got.length
-              ? "Everything's in the cart."
-              : canEdit
-                ? "Nothing in groceries yet. Add items above, or add a recipe or your planned meals."
-                : "Nothing in groceries yet."}
-          </p>
+          <div className="flex flex-col items-center gap-3 py-6">
+            {!got.length && (
+              <ProduceRow row={["carrot", "broccoli", "lemon"]} />
+            )}
+            <p className="text-muted-foreground text-center text-base">
+              {got.length
+                ? "Everything's in the cart."
+                : canEdit
+                  ? "Nothing in groceries yet. Add items above, or add a recipe or your planned meals."
+                  : "Nothing in groceries yet."}
+            </p>
+          </div>
         )}
 
         {got.length > 0 && (

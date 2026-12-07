@@ -6,12 +6,12 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@repo/ui/components/empty";
-import { BookOpen, Copy, Library, Plus } from "lucide-react";
+import { Copy, Library, Plus } from "lucide-react";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { LibraryResults } from "@/app/_components/library-results";
 import { PageMotion } from "@/app/_components/page-motion";
-import { ProduceTile } from "@/app/_components/produce-tile";
+import { ProduceRow } from "@/app/_components/produce-art";
 import { ReadyMark } from "@/app/_components/ready-mark";
 import { PageTitle, SpaceHeader } from "@/app/_components/space-header";
 import { SpaceSwitcher } from "@/app/_components/space-switcher";
@@ -121,12 +121,7 @@ export default async function LibraryPage({
           empty={
             <Empty className="my-6">
               <EmptyHeader>
-                <ProduceTile
-                  produce="tomato"
-                  className="size-12 -rotate-4 items-center justify-center rounded-xl"
-                >
-                  <BookOpen className="size-6" />
-                </ProduceTile>
+                <ProduceRow />
                 <EmptyTitle>No recipes yet</EmptyTitle>
                 <EmptyDescription>
                   {canEdit

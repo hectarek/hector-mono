@@ -7,6 +7,7 @@ import {
   EmptyTitle,
 } from "@repo/ui/components/empty";
 import Link from "next/link";
+import { ProduceRow } from "@/app/_components/produce-art";
 import { ReadyMark } from "@/app/_components/ready-mark";
 
 export default function NotFound() {
@@ -15,6 +16,7 @@ export default function NotFound() {
       <ReadyMark />
       <Empty>
         <EmptyHeader>
+          <ProduceRow />
           <EmptyTitle>Not found</EmptyTitle>
           <EmptyDescription>
             This page doesn&apos;t exist, or it&apos;s in a book or plan
