@@ -70,8 +70,9 @@ bun experiments/mood-check-in/word-placement/place.mjs experiments/mood-check-in
 
 ## Runs
 
-| Date | Commit | Prompt | Result |
-| ---- | ------ | ------ | ------ |
+| Date       | Commit  | Prompt                   | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------- | ------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-07 | 9242ccc | v1, three session raters | Every rating on the scale; no word's three runs spread more than 2. Printed words in their printed quadrant: 94 of 100, one short of the bar (Pleasant and Blissful rated green, Disgusted red, Loving and Carefree yellow, Sleepy blue). Spearman across the meter: 0.92 pleasantness, 0.89 energy (bar 0.8); within quadrants 0.45 to 0.82, all positive. The layout drops common words such as Overwhelmed, Scared and Confident, since it chooses candidates by fit alone. Waiting on Hector's review. |
 
 ## Verdict
 
