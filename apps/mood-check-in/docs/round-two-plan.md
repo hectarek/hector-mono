@@ -4,12 +4,12 @@ The plan of record for the second round of work on the mood check-in, after Hect
 
 ## Status
 
-|                   |                                                        |
-| ----------------- | ------------------------------------------------------ |
-| Phase             | 1 (fixes), in progress on `feat/mood-check-in-round-two` |
-| Next task         | P1.1                                                   |
-| Waiting on Hector | Nothing                                                |
-| Last updated      | 2026-12-07                                             |
+|                   |                                                          |
+| ----------------- | -------------------------------------------------------- |
+| Phase             | 1 (fixes) done on `feat/mood-check-in-round-two`, not pushed |
+| Next task         | Phase 1's PR, then P2.1                                  |
+| Waiting on Hector | OK to push Phase 1 and open its PR                       |
+| Last updated      | 2026-12-07                                               |
 
 ## How to resume (read first in a new context window)
 
@@ -55,17 +55,20 @@ The plan of record for the second round of work on the mood check-in, after Hect
 
 One branch and PR. It touches only `apps/mood-check-in`, so only this app deploys.
 
-- [~] **P1.1** Pan the whole meter on a phone — C · D2
+- [x] **P1.1** Pan the whole meter on a phone — C · D2
   - **Found:** below `md`, `app.tsx` shows `QuadrantMap` and `Meter` renders only the chosen quadrant (`shownOnPhone`). Tiles on a 320 px phone are about 54 px wide.
   - **Do:** one grid for every width, inside a frame that scrolls both ways when the screen is narrower than the grid's minimum width. Pick a tile size that fits the longest marked word in two lines and keeps 44 × 44 px. Open centered on the crossing. Remove `QuadrantMap` and `shownOnPhone`. Keep the picks bar sticky at the bottom.
   - **Verify:** at 320, 375, 768 and 1280 px, every tile is at least 44 × 44 px and no word leaves its tile (the overflow check in [the soft-hyphen lesson](../../../docs/solutions/ui-bugs/tight-tiles-need-soft-hyphens-not-hyphens-auto.md)). The frame opens centered. A pan doesn't pick a word. Tab reaches every tile and scrolls it into view. The desktop layout fits without scrolling.
-- [ ] **P1.2** Axes along the whole meter — C · D3
+  - **Evidence:** `meter.tsx` holds the whole meter in one frame (`overflow-auto`, `overscroll-contain`); tiles are `min-w-16`, the quadrants can't shrink below their tiles, and the page no longer scrolls (`h-dvh`). `quadrant-map.tsx` is gone. In the browser pane: at 320 px the frame is 288 × 423 over a 716 × 636 meter, at 375 px 343 × 551 over 688 wide, and at 768 and 1280 px the meter fits without panning. The smallest tile is 64 × 56 px on phones, 66 × 48 at 768 and 104 × 48 at 1280. No word leaves its tile at any of the four widths; 14 words take two lines at 320 px and none at 1280. Focusing the first and last tiles scrolls each into view clear of the axes. Not tested: a real touch pan. A browser doesn't fire a click for a touch that moves to scroll, and the pane can't make one.
+- [x] **P1.2** Axes along the whole meter — C · D3
   - **Found:** `axes.tsx` shows "More energy" above the meter and "More pleasant" below it, and hides both on phones.
   - **Do:** a full-height Energy arrow on the left and a full-width Pleasantness arrow at the bottom, both double-headed and labeled at the middle. Inside the frame, they stay pinned to its left and bottom edges while the grid pans.
   - **Verify:** both axes are in view at every width and at the frame's four corners. A screen reader hears them once; the quadrant labels already say "High energy, unpleasant".
-- [ ] **P1.3** Start over in the picks bar — C · D4
+  - **Evidence:** `axes.tsx` draws each axis as a line with two arrowheads, `sticky` to the frame's left and bottom; each label sits on a zero-size sticky anchor (`top-1/2 bottom-1/2`, `left-1/2 right-1/2`), so it stays at the middle of the frame. At 375 px, scrolled to each of the four corners, both labels stayed inside the frame. The meter opens with the crossing at the exact middle of the part of the frame the axes leave uncovered (0 px off at 320 px). Each label is in the page once, as text; not tried with a screen reader.
+- [x] **P1.3** Start over in the picks bar — C · D4
   - **Do:** with three picks, the picks bar shows Start over beside Check in, wired to `startOver` in `app.tsx`.
   - **Verify:** pick three, open the dialog, close it, press Start over: the picks clear and the notice goes.
+  - **Evidence:** `picks-tray.tsx` shows Start over beside Check in at three picks, wired to `startOver`. In the browser pane: no Start over at two picks, Start over at three; after the dialog's Close, the three picks stayed and the bar's Start over cleared them, unpressed every tile and left the notice empty. On a 375 px phone the bar wraps its buttons under the chips (139 px tall with three picks).
 
 ## Phase 2: The app's own style system
 
@@ -95,3 +98,4 @@ One branch and PR. It touches only `apps/mood-check-in`, so only this app deploy
 ## Session log
 
 - **2026-12-07.** Hector reviewed the first version (hectarek/hector-mono#161, merged) and asked for this round. His answers set D7, D8 and the brief in D6. Plan written; Hector OK'd it the same day (H1). **Next:** P1.1.
+- **2026-12-07.** Phase 1 done: P1.1 to P1.3, with a fix to where the meter opens. Checks pass: lint, typecheck, 19 tests, dead code; `vite build` gives 107 KB of JavaScript and 26 KB of CSS, gzipped. Not pushed. **Next:** Hector's OK to push and open Phase 1's PR, then P2.1.
