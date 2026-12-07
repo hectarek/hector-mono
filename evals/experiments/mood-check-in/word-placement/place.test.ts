@@ -8,6 +8,7 @@ import {
   ranks,
   ratingsFrom,
   report,
+  SIZE,
   scorePrinted,
   spearman,
   summarize,
@@ -193,20 +194,20 @@ describe("placeQuadrant", () => {
     return { marked, printed, pleasantness, energy, spread: 0, runs: 3 };
   }
 
-  it("keeps every printed word, fills 49 cells and drops the rest", () => {
+  it("keeps every printed word, fills every cell and drops the rest", () => {
     const next = numbers(3);
     const pool: Entry[] = [
       ...Array.from({ length: 25 }, (_, i) =>
         entry(`printed-${i}`, true, 1 + next() * 4, 5 + next() * 4),
       ),
-      ...Array.from({ length: 30 }, (_, i) =>
+      ...Array.from({ length: SIZE * SIZE - 25 + 6 }, (_, i) =>
         entry(`new-${i}`, false, 1 + next() * 4, 5 + next() * 4),
       ),
     ];
     const { grid, dropped } = placeQuadrant(pool);
     const placed = grid.flat();
-    expect(placed).toHaveLength(49);
-    expect(new Set(placed.map((e) => e.marked)).size).toBe(49);
+    expect(placed).toHaveLength(SIZE * SIZE);
+    expect(new Set(placed.map((e) => e.marked)).size).toBe(SIZE * SIZE);
     expect(placed.filter((e) => e.printed)).toHaveLength(25);
     expect(dropped).toHaveLength(6);
     expect(dropped.every((e) => !e.printed)).toBe(true);
@@ -214,8 +215,8 @@ describe("placeQuadrant", () => {
 
   it("puts the least pleasant, highest energy word top left and the opposite bottom right", () => {
     const pool: Entry[] = [];
-    for (let row = 0; row < 7; row++) {
-      for (let column = 0; column < 7; column++) {
+    for (let row = 0; row < SIZE; row++) {
+      for (let column = 0; column < SIZE; column++) {
         pool.push(
           entry(`${row}-${column}`, row < 5 && column < 5, column, 10 - row),
         );
@@ -223,14 +224,14 @@ describe("placeQuadrant", () => {
     }
     const { grid } = placeQuadrant(pool);
     expect(grid[0][0].marked).toBe("0-0");
-    expect(grid[6][6].marked).toBe("6-6");
+    expect(grid[SIZE - 1][SIZE - 1].marked).toBe(`${SIZE - 1}-${SIZE - 1}`);
     expect(grid[3][5].marked).toBe("3-5");
   });
 
   it("gives a contested cell to the more common of two equally good fits", () => {
     const pool: Entry[] = [];
-    for (let row = 0; row < 7; row++) {
-      for (let column = 0; column < 7; column++) {
+    for (let row = 0; row < SIZE; row++) {
+      for (let column = 0; column < SIZE; column++) {
         if (row === 3 && column === 3) continue;
         pool.push(
           entry(`${row}-${column}`, row < 5 && column < 5, column, 10 - row),
@@ -246,7 +247,7 @@ describe("placeQuadrant", () => {
     expect(dropped.map((e) => e.marked)).toEqual(["Rare"]);
   });
 
-  it("refuses a quadrant with fewer than 49 words", () => {
+  it("refuses a quadrant with fewer words than cells", () => {
     expect(() => placeQuadrant([entry("one", true, 2, 8)])).toThrow();
   });
 });
@@ -292,7 +293,7 @@ describe("scorePrinted, layout and report", () => {
     const candidates: { word: string; aim: Quadrant }[] = [];
     const withCandidates = new Map(summaries);
     for (const quadrant of QUADRANTS) {
-      for (let i = 0; i < 26; i++) {
+      for (let i = 0; i < SIZE * SIZE - 25 + 2; i++) {
         const word = `${quadrant}-new-${i}`;
         candidates.push({ word, aim: quadrant });
         const base = ratingAt(quadrant, 2, 2);
@@ -315,7 +316,7 @@ describe("scorePrinted, layout and report", () => {
     const result = layout({ printed, candidates }, withCandidates);
     for (const quadrant of QUADRANTS) {
       const placed = result.grids[quadrant].flat();
-      expect(placed).toHaveLength(49);
+      expect(placed).toHaveLength(SIZE * SIZE);
       expect(placed.filter((e: Entry) => e.printed)).toHaveLength(25);
     }
     expect(result.dropped).toHaveLength(8);

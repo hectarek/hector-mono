@@ -1,9 +1,9 @@
-// Turns a run's ratings into the 7 x 7 meter (the round-two plan's D10, as revised):
+// Turns a run's ratings into the 8 x 8 meter (the round-two plan's D7 and D10, as revised):
 //   bun experiments/mood-check-in/word-placement/place.mjs <results file>...
 // A results file is a promptfoo export, a session rater's list of
 // {"word", "pleasantness", "energy"} objects, or a list of {"word", "common"} objects from the
 // pass that rates how often people use each word (README, "Run it"); give as many as there are.
-// It scores Opus against the printed meter, fills each quadrant's 49 cells with its 25 printed
+// It scores Opus against the printed meter, fills each quadrant's 64 cells with its 25 printed
 // words and the candidates that fit best, and writes layout.json, ratings.json and report.md
 // beside this file.
 import { readFile, writeFile } from "node:fs/promises";
@@ -13,7 +13,8 @@ import { parseRating } from "./checks.mjs";
 import { plain, readWords } from "./tests/load-words.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const SIZE = 7;
+// Each quadrant's rows and columns: 8 x 8 (Hector, 2026-12-07; the plan first had 7 x 7).
+export const SIZE = 8;
 /** @type {readonly Quadrant[]} */
 const QUADRANTS = ["red", "yellow", "blue", "green"];
 const TOP = new Set(["red", "yellow"]);
@@ -273,7 +274,7 @@ export function assign(cost) {
 }
 
 /**
- * Values spread evenly over the grid's 0 to 6 by their rank.
+ * Values spread evenly over the grid's 0 to SIZE - 1 by their rank.
  * @param {number[]} values
  */
 export function spreadOver(values) {
@@ -284,7 +285,7 @@ export function spreadOver(values) {
 }
 
 /**
- * One quadrant's 7 x 7 cells, by one assignment over its words: pleasantness runs left to right
+ * One quadrant's SIZE x SIZE cells, by one assignment over its words: pleasantness runs left to right
  * and energy top to bottom, as on the whole meter, each spread by rank. Printed words always get
  * a cell; candidates compete for the rest, a more common one winning a close call, and the ones
  * left over are dropped. A candidate with no "how common" score counts as 5.
@@ -324,7 +325,7 @@ export function placeQuadrant(pool) {
 }
 
 /**
- * The whole 7 x 7 meter from every word's summary. A printed word stays in its printed quadrant
+ * The whole meter from every word's summary. A printed word stays in its printed quadrant
  * (D10); a candidate goes where its ratings put it.
  * @param {import("./tests/load-words.mjs").Words} words
  * @param {Map<string, Summary>} summaries
