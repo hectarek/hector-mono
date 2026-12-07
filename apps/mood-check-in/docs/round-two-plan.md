@@ -7,8 +7,8 @@ The plan of record for the second round of work on the mood check-in, after Hect
 |                   |                                                                                                                  |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------- |
 | Phase             | 5 (ready to share) on `feat/mood-check-in-ready-to-share`; Phases 1 to 4 merged (hectarek/hector-mono#163, #165) |
-| Next task         | Merge Phase 5's PR (hectarek/hector-mono#167) once H6 is done and Vercel's daily limit has reset                 |
-| Waiting on Hector | H6: moodrightnow.org as the main address in Vercel, and Cloudflare's records left unproxied                      |
+| Next task         | Merge Phase 5's PR (hectarek/hector-mono#167) once Vercel's daily limit has reset                                |
+| Waiting on Hector | His OK to merge #167                                                                                             |
 | Last updated      | 2026-12-07                                                                                                       |
 
 ## How to resume (read first in a new context window)
@@ -151,7 +151,7 @@ Hector, 2026-12-07, after Phases 3 and 4 merged.
 - **H3** The paid model runs for P3.1, from his terminal. Not needed: the ratings came from Opus in the session (D10 revised).
 - **H4** A review of the words P3.1 flags. Hector asked for the 8 × 8 and the build before reviewing; the review happens in the app.
 - **H5** A domain: his pick from the shortlist, bought in Vercel. Given 2026-12-07: moodrightnow.org, bought on Cloudflare (D20).
-- **H6** Make moodrightnow.org the main address in Vercel (www redirects to it, D21), and keep Cloudflare's records for it unproxied ("DNS only"): a proxied record puts Cloudflare between visitors and the site, which the About note doesn't mention, and its bot protection can set a cookie. Claude's Vercel connector can't change an attached domain's redirect, and the CLI here isn't signed in.
+- **H6** Make moodrightnow.org the main address in Vercel (www redirects to it, D21), and keep Cloudflare's records for it unproxied ("DNS only"): a proxied record puts Cloudflare between visitors and the site, which the About note doesn't mention, and its bot protection can set a cookie. Claude's Vercel connector can't change an attached domain's redirect, and the CLI here isn't signed in. Given 2026-12-07: Vercel lists moodrightnow.org with no redirect and www with a 308 to it; DNS answers with Vercel's addresses (A 216.198.79.1, www a CNAME to vercel-dns), and moodrightnow.org answers 200 from Vercel with no cookie and no Cloudflare header.
 
 ## Session log
 
@@ -163,3 +163,4 @@ Hector, 2026-12-07, after Phases 3 and 4 merged.
 - **2026-12-07.** Hector asked for black text on every tile, the meter centered on tall screens, and an audit before sharing, all in Phase 3's PR (D13, D14, Phase 4). Done; axe and Lighthouse clean. **Next:** the PR and the preview's performance.
 - **2026-12-07.** Hector asked for a phone layout that gives the meter more room, a new subtitle, an About and privacy note, the site in shares, and link previews (D15 to D19). Done on `feat/mood-check-in-ready-to-share`. **Next:** the PR, and his pick of a domain (H5).
 - **2026-12-07.** Hector bought moodrightnow.org and asked for the new name across the app and for what else public use needs. He chose the heading, the bare domain and security headers (D20 to D22); P5.4 and P5.5 done, on the same branch as Phase 5. **Next:** H6, then merge #167 after Vercel's daily limit resets.
+- **2026-12-07.** Hector made moodrightnow.org the main address in Vercel and set Cloudflare's records to DNS only (H6, checked). **Next:** merge #167 once Vercel's daily limit resets, then check the headers and a link preview on the live site.
