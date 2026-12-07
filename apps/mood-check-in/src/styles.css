@@ -1,3 +1,193 @@
-@import "@fontsource-variable/inter";
-@import "@repo/ui/styles/globals.css";
-@import "@repo/ui/styles/themes/mood-check-in.css";
+/* ==========================================================================
+   MOOD CHECK-IN: the app's own style system
+   The app has its own tokens and components, not @repo/ui's (round-two plan, D5). Tailwind
+   reads the tokens through @theme inline, and the design lint reads them from this file
+   (components.json names it), so a class outside them fails `bun check`.
+
+   Hector's pick (2026-12-07; round-two plan, D12): option A's colors with option B's
+   everything else, from the style options canvas.
+   - Type: Geist, self-hosted. Tiles 12px, medium weight (14px from lg up).
+   - Shapes: tiles and the picture rounded-tile (12px), the dialog rounded-panel (20px),
+     buttons and chips rounded-full.
+   - Space: 6px between tiles, 12px between quadrants; buttons 44px tall.
+   - Neutrals: white paper, zinc ink (#18181b), muted text #5c5c5c (6.7:1 on white).
+
+   The meter's colors are --mood-* custom properties, five OKLCH steps per quadrant (red,
+   yellow, blue, green), deeper toward the corners as on the printed chart:
+   - --mood-<q>-1 to -5: from next to the meter's center (1) to its far corner (5). Ink on
+     1 to 4 (5.1:1 or more). On 5, --mood-<q>-on-5: white on red, blue and green (4.6:1 or
+     more), ink on yellow (9.7:1).
+   - --mood-<q>: a picked feeling, a step darker than 5, so a pick in the corner still stands
+     out. --mood-<q>-on: its text, white on red, blue and green (7.6:1 or more), ink on
+     yellow (5.5:1).
+   card.ts reads them, and --background, --foreground and --muted-foreground, from <html>,
+   so a change here changes the shared picture too.
+
+   Components reach them only through attributes, never a class:
+   - data-quadrant="red|yellow|blue|green": scopes --mood-tint-1 to -5, --mood-on-tint-5,
+     --mood-solid and --mood-on-solid to that quadrant.
+   - data-strength="1" to "5" inside a quadrant: that step as the background, with its text
+     color. With aria-pressed="true" it takes the solid, its text and an ink ring instead.
+   - data-swatch inside a quadrant: a dot in the quadrant's solid color.
+   ========================================================================== */
+
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+
+:root {
+  --background: #ffffff;
+  --foreground: #18181b;
+  --primary: #18181b;
+  --primary-foreground: #ffffff;
+  --muted: #f4f4f5;
+  --muted-foreground: #5c5c5c;
+  --border: #e4e4e7;
+  --ring: #18181b;
+
+  --mood-red-1: #ffd6d1;
+  --mood-red-2: #fdb1a8;
+  --mood-red-3: #f2897e;
+  --mood-red-4: #e06257;
+  --mood-red-5: #c53732;
+  --mood-red-on-5: #ffffff;
+  --mood-red: #941617;
+  --mood-red-on: #ffffff;
+
+  --mood-yellow-1: #fff1cf;
+  --mood-yellow-2: #ffe4a1;
+  --mood-yellow-3: #fcd679;
+  --mood-yellow-4: #f5c84e;
+  --mood-yellow-5: #ecb91e;
+  --mood-yellow-on-5: #18181b;
+  --mood-yellow: #c68100;
+  --mood-yellow-on: #18181b;
+
+  --mood-blue-1: #cee3ff;
+  --mood-blue-2: #a2caff;
+  --mood-blue-3: #70adfb;
+  --mood-blue-4: #4390ee;
+  --mood-blue-5: #026fd7;
+  --mood-blue-on-5: #ffffff;
+  --mood-blue: #004e9b;
+  --mood-blue-on: #ffffff;
+
+  --mood-green-1: #caebd1;
+  --mood-green-2: #9bd9ab;
+  --mood-green-3: #65c281;
+  --mood-green-4: #23aa5b;
+  --mood-green-5: #008844;
+  --mood-green-on-5: #ffffff;
+  --mood-green: #00612e;
+  --mood-green-on: #ffffff;
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --radius-tile: 0.75rem;
+  --radius-panel: 1.25rem;
+}
+
+/* The iPhone's home indicator: pad the picks bar by its inset. */
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: color-mix(in oklab, var(--color-ring) 50%, transparent);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+[data-quadrant="red"] {
+  --mood-tint-1: var(--mood-red-1);
+  --mood-tint-2: var(--mood-red-2);
+  --mood-tint-3: var(--mood-red-3);
+  --mood-tint-4: var(--mood-red-4);
+  --mood-tint-5: var(--mood-red-5);
+  --mood-on-tint-5: var(--mood-red-on-5);
+  --mood-solid: var(--mood-red);
+  --mood-on-solid: var(--mood-red-on);
+}
+
+[data-quadrant="yellow"] {
+  --mood-tint-1: var(--mood-yellow-1);
+  --mood-tint-2: var(--mood-yellow-2);
+  --mood-tint-3: var(--mood-yellow-3);
+  --mood-tint-4: var(--mood-yellow-4);
+  --mood-tint-5: var(--mood-yellow-5);
+  --mood-on-tint-5: var(--mood-yellow-on-5);
+  --mood-solid: var(--mood-yellow);
+  --mood-on-solid: var(--mood-yellow-on);
+}
+
+[data-quadrant="blue"] {
+  --mood-tint-1: var(--mood-blue-1);
+  --mood-tint-2: var(--mood-blue-2);
+  --mood-tint-3: var(--mood-blue-3);
+  --mood-tint-4: var(--mood-blue-4);
+  --mood-tint-5: var(--mood-blue-5);
+  --mood-on-tint-5: var(--mood-blue-on-5);
+  --mood-solid: var(--mood-blue);
+  --mood-on-solid: var(--mood-blue-on);
+}
+
+[data-quadrant="green"] {
+  --mood-tint-1: var(--mood-green-1);
+  --mood-tint-2: var(--mood-green-2);
+  --mood-tint-3: var(--mood-green-3);
+  --mood-tint-4: var(--mood-green-4);
+  --mood-tint-5: var(--mood-green-5);
+  --mood-on-tint-5: var(--mood-green-on-5);
+  --mood-solid: var(--mood-green);
+  --mood-on-solid: var(--mood-green-on);
+}
+
+[data-strength] {
+  color: var(--foreground);
+}
+
+[data-strength="1"] {
+  background-color: var(--mood-tint-1);
+}
+
+[data-strength="2"] {
+  background-color: var(--mood-tint-2);
+}
+
+[data-strength="3"] {
+  background-color: var(--mood-tint-3);
+}
+
+[data-strength="4"] {
+  background-color: var(--mood-tint-4);
+}
+
+[data-strength="5"] {
+  background-color: var(--mood-tint-5);
+  color: var(--mood-on-tint-5);
+}
+
+[data-strength][aria-pressed="true"] {
+  background-color: var(--mood-solid);
+  color: var(--mood-on-solid);
+  box-shadow:
+    0 0 0 2px var(--background),
+    0 0 0 4px var(--foreground);
+}
+
+[data-swatch] {
+  background-color: var(--mood-solid);
+}

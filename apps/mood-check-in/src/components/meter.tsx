@@ -1,52 +1,98 @@
-import { cn } from "@repo/ui/lib/utils";
-import type { Feeling, Quadrant } from "../model/feelings";
+import { useLayoutEffect, useRef } from "react";
+import type { Feeling } from "../model/feelings";
 import { meter } from "../model/feelings";
+import { EnergyAxis, PleasantnessAxis } from "./axes";
 
 type MeterProps = {
   picks: readonly Feeling[];
   full: boolean;
-  /** The quadrant a phone shows; wider screens show all four. */
-  shownOnPhone: Quadrant | null;
   onPress: (feeling: Feeling) => void;
 };
 
-export function Meter({ picks, full, shownOnPhone, onPress }: MeterProps) {
+/** High energy on top, low below, each half unpleasant then pleasant. */
+const halves = (["High energy", "Low energy"] as const).map((energy) => ({
+  energy,
+  quadrants: meter.filter((quadrant) => quadrant.energy === energy),
+}));
+
+/**
+ * The whole meter in one frame, with its axes pinned to the frame's left and bottom edges. A
+ * tile never gets narrower than 4rem, so the meter has a minimum width, and a narrower screen
+ * scrolls the frame both ways, like a map. The scroll padding keeps a tile that keyboard focus
+ * scrolls to clear of the axes.
+ */
+export function Meter({ picks, full, onPress }: MeterProps) {
   const picked = new Set(picks.map((pick) => pick.id));
+  const frame = useRef<HTMLDivElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
+
+  // Open on the point where the four quadrants meet, centered in the part of the frame the
+  // axes leave uncovered, so the mildest words of all four show.
+  useLayoutEffect(() => {
+    if (!frame.current || !grid.current) return;
+    const { clientWidth, clientHeight, scrollHeight } = frame.current;
+    const { offsetLeft, offsetTop, offsetWidth, offsetHeight } = grid.current;
+    const energyAxisWidth = offsetLeft;
+    const pleasantnessAxisHeight = scrollHeight - offsetTop - offsetHeight;
+    frame.current.scrollLeft =
+      offsetLeft +
+      offsetWidth / 2 -
+      (energyAxisWidth + (clientWidth - energyAxisWidth) / 2);
+    frame.current.scrollTop =
+      offsetTop +
+      offsetHeight / 2 -
+      (clientHeight - pleasantnessAxisHeight) / 2;
+  }, []);
 
   return (
-    <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-      {meter.map(({ quadrant, label, rows }) => (
-        <section
-          key={quadrant}
-          aria-label={label}
-          data-quadrant={quadrant}
-          className={cn(
-            "flex-col gap-1",
-            quadrant === shownOnPhone ? "flex" : "hidden md:flex",
-          )}
-        >
-          {rows.map((row) => (
-            <div key={row[0]?.id} className="flex gap-1">
-              {row.map((feeling) => {
-                const isPicked = picked.has(feeling.id);
-                return (
-                  <button
-                    key={feeling.id}
-                    type="button"
-                    data-strength={feeling.strength}
-                    aria-pressed={isPicked}
-                    aria-disabled={full && !isPicked}
-                    onClick={() => onPress(feeling)}
-                    className="flex h-14 min-w-0 flex-1 basis-0 cursor-pointer items-center justify-center rounded-md px-0.5 text-center text-xs leading-tight font-medium hyphens-auto transition-opacity outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 md:h-12 lg:text-sm"
+    <div
+      ref={frame}
+      className="relative min-h-0 flex-1 scroll-pb-7 scroll-pl-7 overflow-auto overscroll-contain"
+    >
+      <div className="flex min-w-min flex-col">
+        <div className="flex">
+          <EnergyAxis />
+          <div ref={grid} className="flex flex-1 flex-col gap-3 p-1">
+            {halves.map(({ energy, quadrants }) => (
+              <div key={energy} className="flex gap-3">
+                {quadrants.map(({ quadrant, label, rows }) => (
+                  <section
+                    key={quadrant}
+                    aria-label={label}
+                    data-quadrant={quadrant}
+                    className="flex flex-1 basis-0 flex-col gap-1.5"
                   >
-                    {feeling.breakable}
-                  </button>
-                );
-              })}
-            </div>
-          ))}
-        </section>
-      ))}
+                    {rows.map((row) => (
+                      <div key={row[0]?.id} className="flex gap-1.5">
+                        {row.map((feeling) => {
+                          const isPicked = picked.has(feeling.id);
+                          return (
+                            <button
+                              key={feeling.id}
+                              type="button"
+                              data-strength={feeling.strength}
+                              aria-pressed={isPicked}
+                              aria-disabled={full && !isPicked}
+                              onClick={() => onPress(feeling)}
+                              className="flex h-14 min-w-16 flex-1 basis-0 cursor-pointer items-center justify-center rounded-tile px-0.5 text-center text-xs leading-tight font-medium hyphens-auto transition-opacity outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 md:h-12 lg:text-sm"
+                            >
+                              {feeling.breakable}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ))}
+                  </section>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="sticky bottom-0 z-10 flex h-7 bg-background">
+          <div className="sticky left-0 z-10 w-7 shrink-0 bg-background" />
+          <PleasantnessAxis />
+        </div>
+      </div>
     </div>
   );
 }

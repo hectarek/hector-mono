@@ -6,7 +6,7 @@
 // each other the same number of columns, so the meter stays one grid
 // (tests/model/feelings.test.ts checks it). Colors and strength follow from the position.
 //
-// A tile on a 320px phone is about 54px wide, so a word longer than about eight letters marks where it
+// A tile is never narrower than 64px, so a word longer than about eight letters marks where it
 // may break across two lines, with "·" between syllables: "Dis·ap·point·ed". The tile shows a
 // hyphen there only if the word doesn't fit; shared text and ids never have the marks.
 

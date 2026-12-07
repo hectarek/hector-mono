@@ -8,10 +8,13 @@ A public, anonymous mood check-in, after the printed mood meter: feeling words o
 
 It must stay anonymous (Hector's brief, 2026-12-06): no name or any other input about the person, no cookies, no storage, no analytics, and no request beyond loading the site. Fonts are self-hosted through Fontsource. Don't add any of those without his OK.
 
+Work in progress runs from [docs/round-two-plan.md](docs/round-two-plan.md): phone panning, full-length axes, its own style system, and more feelings. Read its Status block first.
+
 ## Stack
 
 - React 19 on plain Vite through `@vitejs/plugin-react`: one static page, no router, no server. `index.html` loads `src/main.tsx`. `vite build` writes `dist/`.
-- Tailwind v4 through `@tailwindcss/vite`. `src/styles.css` imports `@repo/ui/styles/globals.css` and the `mood-check-in` theme. `Button` and `Dialog` come from `@repo/ui`.
+- Tailwind v4 through `@tailwindcss/vite`. The app has its own style system, not `@repo/ui`'s (Hector, 2026-12-07; round-two plan, D5): `src/styles.css` imports Tailwind and the Geist font and holds every token, and the app depends on no shared UI package, so a change there doesn't rebuild it. Its one button is `src/components/button.tsx` (three looks, no `className`), and the check-in is a native `<dialog>`.
+- The design lint still runs: `components.json` points `tailwind.css` at `src/styles.css`, so `no-raw-colors` and `no-unknown-classes` accept only the colors declared there (`--color-*` in its `@theme inline`). A new color is a token there first.
 - Light only: no `ThemeProvider`.
 
 ## Architecture
@@ -19,17 +22,18 @@ It must stay anonymous (Hector's brief, 2026-12-06): no name or any other input 
 Simple app: no DI, no layers.
 
 ```
-index.html               page shell, data-theme="mood-check-in"
+index.html               page shell
 src/
   main.tsx               createRoot(…).render(<App />)
-  app.tsx                the state: picks, the quadrant a phone shows, the notice, the check-in
+  app.tsx                the state: picks, the notice, the check-in
   model/                 plain TypeScript, tested with bun test
     feelings.ts          the word list, and each word's quadrant and strength
     picks.ts             togglePick: at most three
     check-in.ts          the shared text, the time and the picture's file name
   card.ts                draws the check-in on a canvas (the preview) and returns its PNG
   share.ts               share sheet, clipboard, download
-  components/            meter, quadrant map (phones), picks tray, check-in dialog, axes
+  styles.css             the app's tokens and the meter's colors
+  components/            meter (the frame that pans), axes, picks tray, check-in dialog, button
 tests/model/             one test file per model file
 ```
 
@@ -37,11 +41,19 @@ tests/model/             one test file per model file
 
 `src/model/feelings.ts` holds the words, one list of rows per quadrant, the most energy first, each row from the least pleasant word to the most. Add a whole row or column at a time: side-by-side quadrants keep the same row count and stacked ones the same column count, or `tests/model/feelings.test.ts` fails. A word's color strength (1 next to the center, 5 in the corner) follows from its position.
 
-Tiles on a 320px phone are about 54px wide, so a word longer than about eight letters marks its syllables with `·` ("Dis·ap·point·ed"). The tile gets soft hyphens there and breaks onto two lines only when it has to; the shared text and ids drop the marks. Don't rely on `hyphens: auto` alone: the desktop app's browser pane hyphenated nothing with it, and `overflow-wrap: anywhere` as a fallback split even nine-letter words mid-syllable ([lesson](../../docs/solutions/ui-bugs/tight-tiles-need-soft-hyphens-not-hyphens-auto.md)).
+A tile is never narrower than 4rem (64px), so a word longer than about eight letters marks its syllables with `·` ("Dis·ap·point·ed"). The tile gets soft hyphens there and breaks onto two lines only when it has to; the shared text and ids drop the marks. Don't rely on `hyphens: auto` alone: the desktop app's browser pane hyphenated nothing with it, and `overflow-wrap: anywhere` as a fallback split even nine-letter words mid-syllable ([lesson](../../docs/solutions/ui-bugs/tight-tiles-need-soft-hyphens-not-hyphens-auto.md)).
+
+## The meter pans
+
+`meter.tsx` puts the whole meter in one frame at every width. Tiles have a minimum width (`min-w-16`) and the quadrants can't shrink below their tiles, so the meter has a minimum width; on a narrower screen the frame (`overflow-auto`) scrolls both ways, and the page itself doesn't scroll (`h-dvh` on the root). The frame opens centered on the point where the quadrants meet. The axes (`axes.tsx`) run the meter's full height and width, as on the printed meter, and are `sticky` to the frame's left and bottom edges; each label sits on a zero-size sticky anchor held at the frame's middle (`top-1/2 bottom-1/2`, `left-1/2 right-1/2`), so both labels stay in view wherever the meter is panned. The frame's scroll padding keeps a tile that keyboard focus scrolls to clear of them. There is no per-quadrant view on phones (Hector, 2026-12-07: people should scroll around the whole list).
 
 ## Colors
 
-All color lives in `packages/ui/src/styles/themes/mood-check-in.css`, reached through attributes, never classes: `data-quadrant` on a quadrant or chip, `data-strength` on a tile (`aria-pressed="true"` makes it the solid pick), `data-region` on a phone map button, `data-swatch` on a dot. Its header lists them and the contrast ratios. `card.ts` reads the same custom properties from `<html>`, so the picture follows the theme.
+All color lives in `src/styles.css`. The meter's colors are reached through attributes, never classes: `data-quadrant` on a quadrant or chip, `data-strength` on a tile (`aria-pressed="true"` makes it the solid pick), `data-swatch` on a dot. Its header lists them and the contrast ratios. `card.ts` reads the same custom properties from `<html>`, so the picture follows the theme.
+
+## The check-in dialog
+
+`check-in-dialog.tsx` is a native `<dialog>` opened with `showModal()`, which puts it above the page, moves focus in, closes it on Escape and gives focus back on close. A tap outside the panel lands on a full-screen button behind the panel (`tabIndex={-1}`, `aria-hidden`) that closes it. `closedby="any"` would do that with no button, but Safari doesn't support it (December 2026), and a click handler on the `<dialog>` itself fails Biome's `useKeyWithClickEvents`.
 
 ## The preview is a canvas
 

@@ -10,7 +10,7 @@ import { meter } from "./model/feelings";
 const width = 1080;
 const height = 720;
 const pad = 72;
-const font = '"Inter Variable", ui-sans-serif, system-ui, sans-serif';
+const font = '"Geist Variable", ui-sans-serif, system-ui, sans-serif';
 
 const pillHeight = 112;
 const pillGap = 24;
