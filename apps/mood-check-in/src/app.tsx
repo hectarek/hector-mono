@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Axes } from "./components/axes";
 import { CheckInDialog } from "./components/check-in-dialog";
 import { Meter } from "./components/meter";
 import { PicksTray } from "./components/picks-tray";
@@ -41,13 +40,7 @@ export function App() {
           </p>
         </header>
 
-        <Axes>
-          <Meter
-            picks={picks}
-            full={picks.length >= maxPicks}
-            onPress={press}
-          />
-        </Axes>
+        <Meter picks={picks} full={picks.length >= maxPicks} onPress={press} />
       </main>
 
       <PicksTray

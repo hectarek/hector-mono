@@ -43,7 +43,7 @@ A tile is never narrower than 4rem (64px), so a word longer than about eight let
 
 ## The meter pans
 
-`meter.tsx` puts the whole meter in one frame at every width. Tiles have a minimum width (`min-w-16`) and the quadrants can't shrink below their tiles, so the meter has a minimum width; on a narrower screen the frame (`overflow-auto`) scrolls both ways, and the page itself doesn't scroll (`h-dvh` on the root). The frame opens centered on the point where the quadrants meet. There is no per-quadrant view on phones (Hector, 2026-12-07: people should scroll around the whole list).
+`meter.tsx` puts the whole meter in one frame at every width. Tiles have a minimum width (`min-w-16`) and the quadrants can't shrink below their tiles, so the meter has a minimum width; on a narrower screen the frame (`overflow-auto`) scrolls both ways, and the page itself doesn't scroll (`h-dvh` on the root). The frame opens centered on the point where the quadrants meet. The axes (`axes.tsx`) run the meter's full height and width, as on the printed meter, and are `sticky` to the frame's left and bottom edges; each label sits on a zero-size sticky anchor held at the frame's middle (`top-1/2 bottom-1/2`, `left-1/2 right-1/2`), so both labels stay in view wherever the meter is panned. The frame's scroll padding keeps a tile that keyboard focus scrolls to clear of them. There is no per-quadrant view on phones (Hector, 2026-12-07: people should scroll around the whole list).
 
 ## Colors
 
