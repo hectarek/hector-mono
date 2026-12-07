@@ -107,7 +107,7 @@ function WakeLockIcon({
       type="button"
       aria-label="The screen may lock. Show why"
       onClick={onShowWarning}
-      className="bg-warning text-warning-foreground flex size-9 shrink-0 items-center justify-center rounded-full"
+      className="bg-muted text-muted-foreground flex size-9 shrink-0 items-center justify-center rounded-full"
     >
       <SunDim className="size-5" aria-hidden />
     </button>
@@ -124,13 +124,14 @@ function WakeLockWarning({
   return (
     <div
       role="status"
-      className="bg-warning text-warning-foreground flex items-center gap-1.5 rounded-lg py-1 ps-3 pe-1 text-xs"
+      // The quiet note style every small notice shares (docs/ux-plan.md D117), as the
+      // install hint's.
+      className="bg-muted text-muted-foreground flex items-center gap-2 rounded-xl py-1 ps-3 pe-1 text-sm"
     >
-      <SunDim className="size-3.5 shrink-0" aria-hidden />
-      <p className="flex-1">{WAKE_LOCK_TEXT[status]}</p>
-      {/* Ghost keeps the warning's own colour; quiet would mute it on the yellow. */}
+      <SunDim className="size-4 shrink-0" aria-hidden />
+      <p className="flex-1 leading-snug">{WAKE_LOCK_TEXT[status]}</p>
       <Button
-        variant="ghost"
+        variant="quiet"
         size="icon-lg"
         aria-label="Dismiss"
         onClick={onDismiss}

@@ -5,6 +5,7 @@ import { Button } from "@repo/ui/components/button";
 import { useTheme } from "@repo/ui/components/theme-provider";
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
+import { ACCOUNT_CARD } from "@/app/_lib/account-cards";
 
 const MODES = [
   { value: "light", label: "Light", Icon: Sun },
@@ -14,7 +15,7 @@ const MODES = [
 
 const noSubscription = () => () => {};
 
-// Neon's SettingsCard, so it matches the account cards it sits under.
+// Neon's SettingsCard, so it matches the account cards it sits under, flat as they are.
 export function AppearanceCard() {
   const { theme, setTheme } = useTheme();
   // The choice is saved in localStorage, so the server can't know it: select nothing
@@ -26,6 +27,7 @@ export function AppearanceCard() {
   );
   return (
     <SettingsCard
+      classNames={ACCOUNT_CARD}
       title="Appearance"
       description="Light or dark, or match your device's setting."
       instructions="Saved on this device."

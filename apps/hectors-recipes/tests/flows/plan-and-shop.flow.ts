@@ -78,7 +78,7 @@ test("sign up, add a recipe, plan it, shop for it, start the list over", async (
   await row("1 lb ground turkey").click();
   await row("1 onion").click();
   await row("cream cheese").click();
-  const gotIt = page.getByRole("group").getByText("Got it (3)");
+  const gotIt = page.getByRole("group").getByText("Got it", { exact: true });
   await expect(page.getByText("Everything's in the cart.")).toBeVisible();
   await expect(gotIt).toBeVisible();
 
