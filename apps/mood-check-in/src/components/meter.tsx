@@ -26,14 +26,22 @@ export function Meter({ picks, full, onPress }: MeterProps) {
   const frame = useRef<HTMLDivElement>(null);
   const grid = useRef<HTMLDivElement>(null);
 
-  // Open on the point where the four quadrants meet, so the mildest words of all four show.
+  // Open on the point where the four quadrants meet, centered in the part of the frame the
+  // axes leave uncovered, so the mildest words of all four show.
   useLayoutEffect(() => {
     if (!frame.current || !grid.current) return;
+    const { clientWidth, clientHeight, scrollHeight } = frame.current;
     const { offsetLeft, offsetTop, offsetWidth, offsetHeight } = grid.current;
+    const energyAxisWidth = offsetLeft;
+    const pleasantnessAxisHeight = scrollHeight - offsetTop - offsetHeight;
     frame.current.scrollLeft =
-      offsetLeft + offsetWidth / 2 - frame.current.clientWidth / 2;
+      offsetLeft +
+      offsetWidth / 2 -
+      (energyAxisWidth + (clientWidth - energyAxisWidth) / 2);
     frame.current.scrollTop =
-      offsetTop + offsetHeight / 2 - frame.current.clientHeight / 2;
+      offsetTop +
+      offsetHeight / 2 -
+      (clientHeight - pleasantnessAxisHeight) / 2;
   }, []);
 
   return (
