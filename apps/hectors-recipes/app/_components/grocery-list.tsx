@@ -72,6 +72,7 @@ function ItemRow({
   canEdit,
   queuedChecked,
   unsaved,
+  arrived,
   run,
   hold,
   release,
@@ -83,6 +84,8 @@ function ItemRow({
   // A check or uncheck made with no signal, waiting to be sent: shown as done meanwhile.
   queuedChecked: boolean | undefined;
   unsaved: boolean;
+  // Added after the list opened, so it drops in (D120).
+  arrived: boolean;
   // Sends a tap, or queues it with no signal; resolves to the server's error, if any.
   run: (write: PendingWrite) => Promise<string | undefined>;
   // Pin the item in the section it's shown in while it animates, then let it move.
@@ -149,7 +152,11 @@ function ItemRow({
   }
 
   return (
-    <li ref={rowRef} className="flex flex-col overflow-hidden">
+    <li
+      ref={rowRef}
+      data-arrived={arrived || undefined}
+      className="flex flex-col overflow-hidden"
+    >
       <div className="flex items-center gap-2">
         {/* The whole row checks the item off, and the ⋯ beside it stays a separate target. */}
         <CheckRow
@@ -287,6 +294,8 @@ export function GroceryList({
   const [isClearing, startClearing] = useTransition();
   // Clean up is running (D107): the list waits until it's done.
   const [cleaning, setCleaning] = useState(false);
+  // The items there when the list opened: any other drops in as it arrives (D120).
+  const [opened] = useState(() => new Set(items.map((item) => item.id)));
   const [clearError, setClearError] = useState<string>();
   // By aisle or by recipe (D60), kept in the address in place, as the library's Sort and group is.
   const searchParams = useSearchParams();
@@ -350,6 +359,7 @@ export function GroceryList({
       canEdit={canEdit}
       queuedChecked={queuedChecked(item)}
       unsaved={queued.has(item.id)}
+      arrived={!opened.has(item.id)}
       run={run}
       hold={hold}
       release={release}

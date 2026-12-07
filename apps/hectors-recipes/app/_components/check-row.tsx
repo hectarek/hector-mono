@@ -46,10 +46,8 @@ export function CheckRow({
         )}
       >
         <Check
-          className={cn(
-            "size-4 transition-transform duration-200 motion-reduce:transition-none",
-            checked ? "scale-100" : "scale-0",
-          )}
+          data-check-mark
+          className={cn("size-4", checked ? "scale-100" : "scale-0")}
         />
       </span>
       {children}

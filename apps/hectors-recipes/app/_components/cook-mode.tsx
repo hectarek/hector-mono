@@ -529,6 +529,7 @@ function CookModeContent({
         {step ? (
           <StepScreen
             step={step}
+            number={index + 1}
             uses={stepIngredients(step.text, lines).map((line) => (
               <li key={line.position}>{ingredient(line)}</li>
             ))}
@@ -837,10 +838,12 @@ function IngredientsSheet({
 // it uses (D65), and its timer.
 function StepScreen({
   step,
+  number,
   uses,
   timer,
 }: {
   step: Step;
+  number: number;
   uses: ReactNode[];
   timer: ReactNode;
 }) {
@@ -851,9 +854,19 @@ function StepScreen({
           {step.section}
         </p>
       )}
-      <p className="text-2xl leading-relaxed">
-        <InlineMarkdown>{step.text}</InlineMarkdown>
-      </p>
+      <div className="flex flex-col gap-1">
+        {/* The step's number, as the recipe page marks its steps (docs/ux-plan.md D119). The
+            header already says "Step 2 of 4", so this is for the eye only. */}
+        <span
+          aria-hidden
+          className="font-heading text-primary text-5xl leading-none"
+        >
+          {number}
+        </span>
+        <p className="text-2xl leading-relaxed">
+          <InlineMarkdown>{step.text}</InlineMarkdown>
+        </p>
+      </div>
       {uses.length > 0 && (
         <div className="flex flex-col gap-1">
           <h2 className="text-muted-foreground text-sm">This step uses</h2>
