@@ -4,12 +4,12 @@ The plan of record for the second round of work on the mood check-in, after Hect
 
 ## Status
 
-|                   |                                                          |
-| ----------------- | -------------------------------------------------------- |
-| Phase             | 1 (fixes) done on `feat/mood-check-in-round-two`, not pushed |
-| Next task         | Phase 1's PR, then P2.1                                  |
-| Waiting on Hector | OK to push Phase 1 and open its PR                       |
-| Last updated      | 2026-12-07                                               |
+|                   |                                                              |
+| ----------------- | ------------------------------------------------------------ |
+| Phase             | 2 (style system) in progress on `feat/mood-check-in-round-two`, with Phase 1 done there; not pushed |
+| Next task         | P2.2's restyle, once Hector picks an option              |
+| Waiting on Hector | H2: a pick among the three style options                 |
+| Last updated      | 2026-12-07                                                   |
 
 ## How to resume (read first in a new context window)
 
@@ -26,7 +26,7 @@ The plan of record for the second round of work on the mood check-in, after Hect
 
 - Task line: `- [ ] **Pn.m** Title — owner · D… · needs …`. States: `[ ]` open, `[~]` in progress, `[x]` done, `[-]` dropped, with the reason.
 - Owners: C is Claude, H is Hector, C+H is Claude after Hector's OK at that moment.
-- One branch and PR per phase, one commit per task: `type(mood-check-in): Pn.m summary`.
+- One branch and PR per phase, one commit per task: `type(mood-check-in): Pn.m summary`. Revised 2026-12-07: Phases 1 and 2 share `feat/mood-check-in-round-two` and one PR, since Phase 1 wasn't pushed before Hector asked for the next phase.
 
 ## Decisions
 
@@ -72,11 +72,13 @@ One branch and PR. It touches only `apps/mood-check-in`, so only this app deploy
 
 ## Phase 2: The app's own style system
 
-- [ ] **P2.1** Draw the style options — C · D6 · needs H2
+- [x] **P2.1** Draw the style options — C · D6 · needs H2
   - **Do:** two or three complete directions inside the brief, each its own system: the grotesk, radius, spacing, the tile, chip, button and dialog, and the tuned quadrant palette. Show each with the meter, the picks bar and the check-in dialog in a private artifact. No pick from Claude.
-- [ ] **P2.2** Build the chosen system — C · D5, D6 · needs H2
+  - **Evidence:** three options on a private Design canvas, ["Mood check-in: style options"](https://claude.ai/artifact/BWesp32JKzTvuUiQuBMdcZ), each showing the phone screen panned to the crossing with three picks, the check-in dialog with its picture, and its type, color, shape and components. A · Chart (Inter Tight; square corners, capitals, deep colors; a pick is boxed in black), B · Instrument (Geist; one soft radius family, pill buttons and chips, roomy; a pick fills with the quadrant's deep color and a ring), C · Ink (Hanken Grotesk; bold headline, 6px corners, hairline gaps; picks, chips and buttons are black ink and color stays on the meter). Each palette is five OKLCH steps per hue, and every tile's text passes 4.5:1; option B's yellow pick takes dark text, since white on it measures 3.7:1.
+- [~] **P2.2** Build the chosen system — C · D5, D6 · needs H2
   - **Do:** tokens in the app's stylesheet, the app's own components, `components.json` pointed at that stylesheet, `@repo/ui` and its theme file dropped (with the theme's `data-region`, which only the quadrant map used), and the AGENTS.md files updated (root, app, `packages/ui`). `card.ts` reads the new tokens, so the picture follows.
   - **Verify:** the checks pass with the design lint still on. Tile text keeps at least 4.5:1 contrast. Sharing works as before (D1), and the picture shows the same things in the new style.
+  - **Evidence so far (the move, with today's look):** `src/styles.css` holds the tokens and the meter's colors, moved from `packages/ui` (its `data-region` rules dropped), and the app no longer depends on `@repo/ui`: `turbo ls --filter='...@repo/ui'` lists 9 apps, without this one. `components.json` points at `src/styles.css`; a probe class `bg-nonexistent` and `text-red-500` both failed `no-raw-colors`, whose error listed only the app's own colors. `button.tsx` has three looks and takes no `className`. The check-in is a native `<dialog>`: in the browser pane, a real Escape closed it and gave focus back to Check in, a tap outside the panel closed it, a tap inside didn't, and Close did. Colors and font measured the same as before. Checks pass: lint, typecheck, the app's 19 tests and `packages/ui`'s 32, dead code. `vite build`: 75 KB of JavaScript and 5 KB of CSS, gzipped (107 KB and 26 KB with `@repo/ui`). **Left:** the picked option's font, palette, radius, spacing and component shapes.
 
 ## Phase 3: More feelings
 
@@ -91,7 +93,7 @@ One branch and PR. It touches only `apps/mood-check-in`, so only this app deploy
 ## Needs from Hector
 
 - **H1** OK on this plan, D2 to D11. Given 2026-12-07.
-- **H2** A pick among P2.1's style options.
+- **H2** A pick among P2.1's style options (open).
 - **H3** The paid model runs for P3.1, from his terminal.
 - **H4** A review of the words P3.1 flags.
 
@@ -99,3 +101,4 @@ One branch and PR. It touches only `apps/mood-check-in`, so only this app deploy
 
 - **2026-12-07.** Hector reviewed the first version (hectarek/hector-mono#161, merged) and asked for this round. His answers set D7, D8 and the brief in D6. Plan written; Hector OK'd it the same day (H1). **Next:** P1.1.
 - **2026-12-07.** Phase 1 done: P1.1 to P1.3, with a fix to where the meter opens. Checks pass: lint, typecheck, 19 tests, dead code; `vite build` gives 107 KB of JavaScript and 26 KB of CSS, gzipped. Not pushed. **Next:** Hector's OK to push and open Phase 1's PR, then P2.1.
+- **2026-12-07.** Hector asked for the next phase. P2.1's three options are on the canvas, and P2.2's move off `@repo/ui` is done with today's look, so the pick changes only values and shapes. Phases 1 and 2 will ship as one PR. **Next:** H2, then P2.2's restyle.
