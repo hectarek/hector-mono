@@ -118,7 +118,7 @@ export function CheckInDialog({
                 </p>
               </div>
               <Button
-                look="quiet"
+                look="icon"
                 aria-label="Close"
                 onClick={() => dialog.current?.close()}
               >
@@ -151,7 +151,7 @@ export function CheckInDialog({
               <p role="status" className="text-sm text-muted-foreground">
                 {status}
               </p>
-              <Button look="quiet" onClick={onStartOver}>
+              <Button look="secondary" onClick={onStartOver}>
                 Start over
               </Button>
             </div>
