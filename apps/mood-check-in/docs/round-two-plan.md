@@ -4,12 +4,12 @@ The plan of record for the second round of work on the mood check-in, after Hect
 
 ## Status
 
-|                   |                                                                                                                            |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Phase             | 3 (more feelings) done on `feat/mood-check-in-more-feelings`, not pushed; Phases 1 and 2 merged (hectarek/hector-mono#163) |
-| Next task         | Phase 3's PR                                                                                                               |
-| Waiting on Hector | H4: the 8 × 8 in the app                                                                                                   |
-| Last updated      | 2026-12-07                                                                                                                 |
+|                   |                                                                                                                               |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Phase             | 3 (more feelings) and 4 (polish) done on `feat/mood-check-in-more-feelings`; Phases 1 and 2 merged (hectarek/hector-mono#163) |
+| Next task         | The PR for Phases 3 and 4, and a performance check on its preview                                                             |
+| Waiting on Hector | H4: the 8 × 8 in the app                                                                                                      |
+| Last updated      | 2026-12-07                                                                                                                    |
 
 ## How to resume (read first in a new context window)
 
@@ -60,6 +60,8 @@ The plan of record for the second round of work on the mood check-in, after Hect
   5. No embeddings: they'd be a second signal with nothing to check them against.
 - **D11 The fixes come first.** Phase 1 ships the phone, axes and Start over fixes on the current look; the style system follows in Phase 2. Reason: the fixes don't depend on the style, and restyling them later is a change of tokens.
 - **D12 The style: option A's colors with option B's everything else.** Hector, 2026-12-07, from P2.1's canvas: "I like the colors of A but everything else in B." So the meter takes A's five deeper steps per quadrant and its text rule (ink on 1 to 4; white on 5, except yellow), and the rest is B: Geist, 12px tiles with 6px gaps and 12px between quadrants, pill buttons and chips 44px tall, a 20px dialog, and a pick that fills with its quadrant's deep color and an ink ring. A's corner tiles are already about as dark as B's pick color, so the pick is a step darker than step 5 (yellow's is a deep amber with ink text, 5.5:1); otherwise a picked corner word would barely stand out.
+- **D13 Black text on every tile, white on every pick.** Hector, 2026-12-07: one text color on the meter, so step 5 of red, blue and green got lighter, to the deepest each hue can be with the ink at 4.76:1 (4.5:1 is the minimum); yellow's stays gold, since a yellow that deep turns olive. A pick fills a much darker color with white text (5.2:1 on yellow's ochre, 7:1 or more on the others).
+- **D14 The meter sits in the middle of a tall screen.** Hector, 2026-12-07: when the meter is shorter than the space between the header and the picks bar, it's centered there instead of hanging at the top.
 
 ## Phase 1: Fixes
 
@@ -106,6 +108,18 @@ One branch and PR. It touches only `apps/mood-check-in`, so only this app deploy
   - **Verify:** the word-list tests cover both layouts' shape. At 7 × 7 the phone frame pans, opens centered, and keeps 44 × 44 px tiles; the desktop fits or pans by the same rule.
   - **Evidence:** `feelings.ts` builds `printedMeter` and `fullMeter` (from `more-feelings.ts`, the experiment's 8 × 8 layout) and `meterFor`; `<Meter>` takes the meter to show and gets a `key` per meter, so a switch opens centered; the header's "Need more feelings?" / "Fewer feelings" button switches them, and the page is `max-w-7xl` so the 8 × 8 fits a 1280 px screen's width. The 8 × 8 tiles keep 12px text at every width (`lg:text-sm` made "Overstimulated" overflow its 69px desktop tile). The picture draws `meterFor(picks)`. Tests: 24 pass, among them the 8 × 8's shape, every printed word in its printed quadrant, the corners at strength 5, and `meterFor`. In the browser pane at 320, 375 and 1280 px: 100 and 256 tiles, at least 64 × 56 on phones, no word outside its tile, the 8 × 8 opening centered; Calm stayed picked across the switch, Hangry and Freaked out stayed in the bar after switching back, and the check-in's picture drew the 8 × 8 with them; no cookies, storage or outside requests.
 
+## Phase 4: Polish before sharing
+
+Hector, 2026-12-07, in the same PR as Phase 3.
+
+- [x] **P4.1** Black tile text and darker picks — C · D13
+  - **Evidence:** `src/styles.css`'s palette and its header. In the browser pane at 1280 × 1100: every unpicked tile's text is the ink, the lowest at 4.76:1; every picked tile's is white, the lowest at 5.21:1.
+- [x] **P4.2** The meter centered on a tall screen — C · D14
+  - **Evidence:** at 1280 × 1100 the printed meter had 164 px above and below it in its frame; at 375 × 740 the frame still scrolls both ways and opens with the crossing at its middle.
+- [x] **P4.3** An audit for accessibility, Lighthouse and consistency — C
+  - **Found:** axe-core 4.14 (loaded into the running app) flagged the picks bar as outside any landmark. Lighthouse 13.6 (headless Chromium, accessibility, best practices and SEO) scored 100, 100 and 91: no `robots.txt`. By hand: Start over was a pill in the bar and an underlined link in the dialog; the chips' focus ring had no offset, unlike every other control's; the "That's three" notice was smaller (12px) than the dialog's status (14px); and a keyboard user had to tab through every word, up to 256, to reach Check in.
+  - **Evidence:** the picks bar is a section labeled "Your check-in"; `public/robots.txt`; Start over is the secondary pill in both places, and Close a 44px round icon button (the `icon` look replaces `quiet`); the chips' ring has the 2px offset; the notice is 14px; a "Skip to check in" link shows on the first Tab and moves focus to the bar. After the fixes: axe found nothing on the printed meter, the 8 × 8, three picks, or the open dialog; Lighthouse scored 100, 100 and 100. Performance is measured on the PR's Vercel preview, not the dev server.
+
 ## Needs from Hector
 
 - **H1** OK on this plan, D2 to D11. Given 2026-12-07.
@@ -120,3 +134,4 @@ One branch and PR. It touches only `apps/mood-check-in`, so only this app deploy
 - **2026-12-07.** Hector asked for the next phase. P2.1's three options are on the canvas, and P2.2's move off `@repo/ui` is done with today's look, so the pick changes only values and shapes. Phases 1 and 2 will ship as one PR. **Next:** H2, then P2.2's restyle.
 - **2026-12-07.** Hector picked A's colors with B's everything else (D12); P2.2 restyled the app to it. Phase 2 done. **Next:** his OK to push Phases 1 and 2 and open the PR; Phase 3 starts with P3.1, its own task on his board.
 - **2026-12-07.** Hector chose to rate in the session rather than through Zen, accepted 94 of 100, asked for the "how common" pass, then for 8 × 8 and the build. Run 2 rated 346 words; P3.1 and P3.2 done. **Next:** Phase 3's PR, and his look at the 8 × 8 in the app (H4).
+- **2026-12-07.** Hector asked for black text on every tile, the meter centered on tall screens, and an audit before sharing, all in Phase 3's PR (D13, D14, Phase 4). Done; axe and Lighthouse clean. **Next:** the PR and the preview's performance.
