@@ -4,12 +4,12 @@ The plan of record for the second round of work on the mood check-in, after Hect
 
 ## Status
 
-|                   |                                                               |
-| ----------------- | ------------------------------------------------------------- |
-| Phase             | 1 (fixes) and 2 (style system) done: hectarek/hector-mono#163 |
-| Next task         | P3.1 (Hector's board, its own task), after #163 merges        |
-| Waiting on Hector | A review of #163; H3 for P3.1                                 |
-| Last updated      | 2026-12-07                                                    |
+|                   |                                                                                                                       |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Phase             | 3 (more feelings) in progress on `feat/mood-check-in-more-feelings`; Phases 1 and 2 merged (hectarek/hector-mono#163) |
+| Next task         | P3.1's run, then P3.2                                                                                                 |
+| Waiting on Hector | H3: the Opus run from his terminal (the experiment's README has the commands)                                         |
+| Last updated      | 2026-12-07                                                                                                            |
 
 ## How to resume (read first in a new context window)
 
@@ -49,6 +49,13 @@ The plan of record for the second round of work on the mood check-in, after Hect
   3. Embeddings, as a cross-check: fit a simple regression from a model's word embeddings to the human ratings, and see where it puts each word. Affect is one of the main dimensions that organize word embeddings ([a 2016 study of skip-gram vectors](https://doi.org/10.3758/s13423-016-1053-2)).
   4. A test against the printed meter: how closely does each method put the original 100 words where the meter has them?
   5. Onto the grid: a word's quadrant comes from whether its valence and arousal fall above or below neutral. Within a quadrant, the 49 words go to the 49 cells by an optimal assignment that keeps each word as close as possible to its rated position. Words where the methods disagree go to Hector for review.
+
+  **Revised 2026-12-07: Opus only.** Hector chose one model, Claude Opus 5.5, and no human ratings. The NRC lexicon's terms limit it to non-commercial research and education, ask an app that uses it for a credit line, and forbid redistribution; he chose to keep it out. So:
+  1. Opus rates every word, the 100 printed ones included, for pleasantness and energy on 1 to 9, three times each, and the three are averaged.
+  2. The check is the printed meter: how often Opus puts a printed word in its printed quadrant, and how well its ratings keep the printed order within each quadrant (Spearman's rank correlation, by row for energy and by column for pleasantness).
+  3. Each quadrant's 49 cells are filled by one optimal assignment over its 25 printed words, which always stay, and its candidates, which compete for the other 24 cells. A candidate's quadrant comes from its ratings; candidates left over are dropped.
+  4. A printed word keeps its printed quadrant even when Opus rates it across a line. Those words, words whose three ratings spread widely, and words close to a line go to Hector (H4).
+  5. No embeddings: they'd be a second signal with nothing to check them against.
 - **D11 The fixes come first.** Phase 1 ships the phone, axes and Start over fixes on the current look; the style system follows in Phase 2. Reason: the fixes don't depend on the style, and restyling them later is a change of tokens.
 - **D12 The style: option A's colors with option B's everything else.** Hector, 2026-12-07, from P2.1's canvas: "I like the colors of A but everything else in B." So the meter takes A's five deeper steps per quadrant and its text rule (ink on 1 to 4; white on 5, except yellow), and the rest is B: Geist, 12px tiles with 6px gaps and 12px between quadrants, pill buttons and chips 44px tall, a 20px dialog, and a pick that fills with its quadrant's deep color and an ink ring. A's corner tiles are already about as dark as B's pick color, so the pick is a step darker than step 5 (yellow's is a deep amber with ink text, 5.5:1); otherwise a picked corner word would barely stand out.
 
@@ -84,10 +91,11 @@ One branch and PR. It touches only `apps/mood-check-in`, so only this app deploy
 
 ## Phase 3: More feelings
 
-- [ ] **P3.1** Choose the 96 new words and place all 196 — C+H · D8, D9, D10 · needs H3, H4
+- [~] **P3.1** Choose the 96 new words and place all 196 — C+H · D8, D9, D10 · needs H3, H4
   - Its own task on Hector's board. A model experiment in `evals/experiments/mood-check-in/word-placement/`, following `evals/AGENTS.md`: the README states the question and what counts as good before the first run, and paid runs happen from Hector's terminal.
-  - **Do:** a candidate list wider than 96, chosen for coverage of the meter (D8); the human ratings where they exist; the model ratings and the embedding cross-check; each method's score against the human ratings and against the printed meter; the 7 × 7 layout per quadrant by D10's assignment; the list of disagreements for Hector.
-  - **Output:** the chosen method with its scores, and the 196 words with their valence, arousal, quadrant and cell, ready for the word list.
+  - **Do (D10 as revised):** a candidate list wider than 96, chosen for coverage of the meter (D8); Opus's ratings of every word; its score against the printed meter; the 7 × 7 layout per quadrant by D10's assignment; the list of flags for Hector.
+  - **Output:** Opus's score against the printed meter, and the 196 words with their ratings, quadrant and cell, ready for the word list.
+  - **Evidence so far:** the experiment is `evals/experiments/mood-check-in/word-placement/`: 268 words (the printed 100 and 168 candidates written for the meter's gaps, D8), prompt v1, Opus 5.5 three times per word, and `place.mjs` (the score, the per-quadrant assignment and the report) with 17 tests, among them the assignment against brute force. An offline run with promptfoo's echo provider loaded every word and wrote an export `place.mjs` reads; on made-up ratings that match the printed meter it scored 100% and 1.00 and filled every quadrant 7 × 7. **Left:** H3, then the review (H4).
 - [ ] **P3.2** The "Need more feelings?" button — C · D7 · needs P3.1, P1.1
   - **Do:** the word list holds both layouts. The button at the top right switches between them, and picks carry over. The picture and the shared text don't change.
   - **Verify:** the word-list tests cover both layouts' shape. At 7 × 7 the phone frame pans, opens centered, and keeps 44 × 44 px tiles; the desktop fits or pans by the same rule.
