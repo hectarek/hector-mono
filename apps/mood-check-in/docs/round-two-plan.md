@@ -4,12 +4,12 @@ The plan of record for the second round of work on the mood check-in, after Hect
 
 ## Status
 
-|                   |                                                                                                     |
-| ----------------- | --------------------------------------------------------------------------------------------------- |
-| Phase             | 1 (fixes) and 2 (style system) done on `feat/mood-check-in-round-two`, not pushed |
-| Next task         | The PR for Phases 1 and 2, then P3.1 (Hector's board, its own task) |
-| Waiting on Hector | OK to push Phases 1 and 2 and open the PR; H3 for P3.1        |
-| Last updated      | 2026-12-07                                                                                          |
+|                   |                                                               |
+| ----------------- | ------------------------------------------------------------- |
+| Phase             | 1 (fixes) and 2 (style system) done: hectarek/hector-mono#163 |
+| Next task         | P3.1 (Hector's board, its own task), after #163 merges        |
+| Waiting on Hector | A review of #163; H3 for P3.1                                 |
+| Last updated      | 2026-12-07                                                    |
 
 ## How to resume (read first in a new context window)
 
