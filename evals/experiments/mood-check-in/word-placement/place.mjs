@@ -1,7 +1,8 @@
 // Turns a run's ratings into the 7 x 7 meter (the round-two plan's D10, as revised):
 //   bun experiments/mood-check-in/word-placement/place.mjs <results file>...
-// A results file is a promptfoo export, or a session rater's list of
-// {"word", "pleasantness", "energy"} objects (README, "Run it"); give as many as there are.
+// A results file is a promptfoo export, a session rater's list of
+// {"word", "pleasantness", "energy"} objects, or a list of {"word", "common"} objects from the
+// pass that rates how often people use each word (README, "Run it"); give as many as there are.
 // It scores Opus against the printed meter, fills each quadrant's 49 cells with its 25 printed
 // words and the candidates that fit best, and writes layout.json, ratings.json and report.md
 // beside this file.
@@ -23,10 +24,13 @@ const SPREAD_LIMIT = 2;
 const LINE_MARGIN = 0.5;
 // Subtracted from a printed word's costs, so every assignment keeps it.
 const KEEP = 1e6;
+// A candidate one point more common on the 1 to 9 scale outweighs fitting half a squared cell
+// worse, so a common word wins a close call (Hector, 2026-12-07).
+const COMMON_WEIGHT = 0.5;
 
 /** @typedef {import("./tests/load-words.mjs").Quadrant} Quadrant */
 /** @typedef {import("./checks.mjs").Rating} Rating */
-/** @typedef {{ pleasantness: number, energy: number, spread: number, runs: number }} Summary */
+/** @typedef {{ pleasantness: number, energy: number, spread: number, runs: number, common?: number }} Summary */
 /** @typedef {{ marked: string, printed: boolean } & Summary} Entry */
 
 /**
@@ -55,6 +59,30 @@ export function ratingsFrom(files) {
     }
   }
   return byWord;
+}
+
+/**
+ * Every word's mean "how common" score in results files: lists of {"word", "common"} objects,
+ * each on 1 to 9. Other files and entries are left out.
+ * @param {unknown[]} files
+ */
+export function commonFrom(files) {
+  /** @type {Map<string, number[]>} */
+  const byWord = new Map();
+  for (const file of files) {
+    if (!Array.isArray(file)) continue;
+    for (const { word, common } of file) {
+      if (typeof word !== "string" || typeof common !== "number") continue;
+      if (common < 1 || common > 9) continue;
+      byWord.set(word, [...(byWord.get(word) ?? []), common]);
+    }
+  }
+  return new Map(
+    [...byWord].map(([word, scores]) => [
+      word,
+      scores.reduce((sum, score) => sum + score, 0) / scores.length,
+    ]),
+  );
 }
 
 /**
@@ -258,7 +286,8 @@ export function spreadOver(values) {
 /**
  * One quadrant's 7 x 7 cells, by one assignment over its words: pleasantness runs left to right
  * and energy top to bottom, as on the whole meter, each spread by rank. Printed words always get
- * a cell; candidates compete for the rest, and the ones left over are dropped.
+ * a cell; candidates compete for the rest, a more common one winning a close call, and the ones
+ * left over are dropped. A candidate with no "how common" score counts as 5.
  * @param {Entry[]} pool
  */
 export function placeQuadrant(pool) {
@@ -281,7 +310,7 @@ export function placeQuadrant(pool) {
         (entry, w) =>
           (columns[w] - column) ** 2 +
           (rows[w] - row) ** 2 -
-          (entry.printed ? KEEP : 0),
+          (entry.printed ? KEEP : COMMON_WEIGHT * ((entry.common ?? 5) - 5)),
       ),
     );
   }
@@ -343,7 +372,7 @@ export function layout(words, summaries) {
 
 const fixed = (/** @type {number} */ n) => n.toFixed(2);
 const rated = (/** @type {Entry} */ entry) =>
-  `${plain(entry.marked)} (${entry.pleasantness.toFixed(1)}, ${entry.energy.toFixed(1)})`;
+  `${plain(entry.marked)} (${entry.pleasantness.toFixed(1)}, ${entry.energy.toFixed(1)}${entry.common === undefined ? "" : `; common ${entry.common.toFixed(1)}`})`;
 
 /**
  * The report a person reads before the layout goes into the app.
@@ -354,7 +383,7 @@ export function report(score, result) {
   const lines = [
     "# Word placement: report",
     "",
-    "Ratings are (pleasantness, energy), each the mean of the runs, on 1 to 9.",
+    'Ratings are (pleasantness, energy), each the mean of the runs, on 1 to 9; "common" is the mean of the pass that rates how often people use the word for their own feelings, also on 1 to 9.',
     "",
     "## Against the printed meter",
     "",
@@ -427,13 +456,19 @@ if (import.meta.main) {
       "Give the run's results: place.mjs results/<file>.json ...",
     );
   const words = await readWords();
-  const ratings = ratingsFrom(
-    await Promise.all(
-      paths.map(async (path) => JSON.parse(await readFile(path, "utf8"))),
-    ),
+  const files = await Promise.all(
+    paths.map(async (path) => JSON.parse(await readFile(path, "utf8"))),
   );
+  const common = commonFrom(files);
   const summaries = new Map(
-    [...ratings].map(([word, list]) => [word, summarize(list)]),
+    [...ratingsFrom(files)].map(([word, list]) => {
+      const summary = summarize(list);
+      const score = common.get(word);
+      return [
+        word,
+        score === undefined ? summary : { ...summary, common: score },
+      ];
+    }),
   );
   const score = scorePrinted(words.printed, summaries);
   const result = layout(words, summaries);

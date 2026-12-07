@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import {
   assign,
+  commonFrom,
   layout,
   placeQuadrant,
   quadrantOf,
@@ -166,6 +167,22 @@ describe("ratingsFrom and summarize", () => {
   });
 });
 
+describe("commonFrom", () => {
+  it("averages each word's 'how common' scores and skips anything else", () => {
+    const common = commonFrom([
+      [
+        { word: "Meh", common: 6 },
+        { word: "Meh", common: 12 },
+        { word: "Calm", pleasantness: 7, energy: 2 },
+      ],
+      [{ word: "Meh", common: 7 }],
+      { results: { results: [] } },
+    ]);
+    expect(common.get("Meh")).toBe(6.5);
+    expect(common.has("Calm")).toBe(false);
+  });
+});
+
 describe("placeQuadrant", () => {
   function entry(
     marked: string,
@@ -208,6 +225,25 @@ describe("placeQuadrant", () => {
     expect(grid[0][0].marked).toBe("0-0");
     expect(grid[6][6].marked).toBe("6-6");
     expect(grid[3][5].marked).toBe("3-5");
+  });
+
+  it("gives a contested cell to the more common of two equally good fits", () => {
+    const pool: Entry[] = [];
+    for (let row = 0; row < 7; row++) {
+      for (let column = 0; column < 7; column++) {
+        if (row === 3 && column === 3) continue;
+        pool.push(
+          entry(`${row}-${column}`, row < 5 && column < 5, column, 10 - row),
+        );
+      }
+    }
+    pool.push(
+      { ...entry("Rare", false, 3, 7), common: 2 },
+      { ...entry("Common", false, 3, 7), common: 8 },
+    );
+    const { grid, dropped } = placeQuadrant(pool);
+    expect(grid.flat().map((e) => e.marked)).toContain("Common");
+    expect(dropped.map((e) => e.marked)).toEqual(["Rare"]);
   });
 
   it("refuses a quadrant with fewer than 49 words", () => {
