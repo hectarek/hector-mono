@@ -51,7 +51,8 @@ export function InstallHint() {
   return (
     <div
       role="note"
-      className="bg-muted mb-4 flex items-start gap-3 rounded-xl p-3 text-sm"
+      // The quiet note style every small notice shares (docs/ux-plan.md D117).
+      className="bg-muted text-muted-foreground mb-4 flex items-center gap-2 rounded-xl py-1 ps-3 pe-1 text-sm"
     >
       <p className="flex-1 leading-snug">
         Use this like an app: tap{" "}
@@ -59,8 +60,8 @@ export function InstallHint() {
         then <strong>Add to Home Screen</strong>.
       </p>
       <Button
-        variant="ghost"
-        size="icon-sm"
+        variant="quiet"
+        size="icon-lg"
         aria-label="Dismiss"
         onClick={dismiss}
       >

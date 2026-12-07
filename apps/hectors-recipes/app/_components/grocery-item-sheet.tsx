@@ -112,7 +112,7 @@ export function GroceryItemSheet({
               <Button
                 type="button"
                 size="lg"
-                variant="secondary"
+                variant="quiet"
                 onClick={() => setEditing(false)}
               >
                 Cancel

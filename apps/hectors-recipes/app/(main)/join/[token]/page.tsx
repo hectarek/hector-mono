@@ -10,6 +10,7 @@ import Link from "next/link";
 import { BackLink } from "@/app/_components/back-link";
 import { JoinButton } from "@/app/_components/join-button";
 import { PageMotion } from "@/app/_components/page-motion";
+import { ProduceRow } from "@/app/_components/produce-art";
 import { ReadyMark } from "@/app/_components/ready-mark";
 import { getCurrentUserId } from "@/app/_lib/current-user";
 import {
@@ -55,6 +56,7 @@ export default async function JoinPage({
           <BackLink href="/" label="Recipes" />
           <Empty className="my-8">
             <EmptyHeader>
+              <ProduceRow />
               <EmptyTitle>This invite link isn&apos;t active</EmptyTitle>
               <EmptyDescription>
                 It may have been turned off. Ask for a new link.
@@ -82,6 +84,7 @@ export default async function JoinPage({
         <BackLink href="/" label="Recipes" />
         <Empty className="my-8">
           <EmptyHeader>
+            <ProduceRow />
             <EmptyTitle>
               {invite.alreadyMember
                 ? `You're already in “${invite.spaceName}”`

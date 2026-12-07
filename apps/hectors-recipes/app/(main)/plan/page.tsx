@@ -126,7 +126,7 @@ export default async function PlanPage({
               className="flex items-center justify-between gap-2"
             >
               <Button
-                variant="secondary"
+                variant="bordered"
                 size="icon-lg"
                 nativeButton={false}
                 render={
@@ -144,14 +144,14 @@ export default async function PlanPage({
                     {formatWeekRange(monday)}
                   </span>
                   {isThisWeek && (
-                    <span className="text-muted-foreground text-xs">
+                    <span className="text-muted-foreground text-sm">
                       This week
                     </span>
                   )}
                 </div>
                 {!isThisWeek && (
                   <Button
-                    variant="secondary"
+                    variant="bordered"
                     size="lg"
                     nativeButton={false}
                     render={<ShowLink href={weekHref(today)} />}
@@ -161,7 +161,7 @@ export default async function PlanPage({
                 )}
               </div>
               <Button
-                variant="secondary"
+                variant="bordered"
                 size="icon-lg"
                 nativeButton={false}
                 render={<ShowLink href={nextWeekHref} aria-label="Next week" />}

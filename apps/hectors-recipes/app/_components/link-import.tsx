@@ -162,7 +162,7 @@ export function LinkImport({
                 {stage.error}
               </p>
               {stage.linkFailed && (
-                <p className="text-muted-foreground text-sm">
+                <p className="text-muted-foreground text-base">
                   You can copy the recipe&apos;s text from the page and paste it
                   above in place of the link.
                 </p>

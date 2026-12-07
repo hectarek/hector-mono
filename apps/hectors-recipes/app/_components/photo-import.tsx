@@ -247,14 +247,14 @@ export function PhotoImport({
         <div className="flex flex-col gap-4">
           {readsLeft === 0 ? (
             // Every read here is an AI read, so with none left today it says so up front (D48).
-            <p className="text-sm">
+            <p className="text-base">
               You&apos;ve read {DAILY_RECIPE_READS} recipes with AI in the last
               day, the most for one day. Photos and files can be read again
               tomorrow.
             </p>
           ) : (
             <>
-              <p className="text-muted-foreground text-sm">
+              <p className="text-muted-foreground text-base">
                 Take or choose up to 3 photos of one recipe, such as cookbook
                 pages or screenshots, or choose a PDF, a Word document, or a
                 text or Markdown file. The recipe is read into the form for you

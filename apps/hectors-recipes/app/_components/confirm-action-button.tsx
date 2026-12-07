@@ -53,7 +53,7 @@ export function ConfirmActionButton({
           {({ isPending }) => (
             <DialogFooter>
               <DialogClose
-                render={<Button variant="secondary" size="lg" type="button" />}
+                render={<Button variant="quiet" size="lg" type="button" />}
               >
                 Cancel
               </DialogClose>

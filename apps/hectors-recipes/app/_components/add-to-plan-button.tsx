@@ -84,7 +84,9 @@ export function AddToPlanButton({
         <div className="pb-safe-4 flex flex-col gap-3 overflow-y-auto px-4 pt-4">
           {added ? (
             <>
-              <p className="text-sm">Planned: {mealDaysText(added, today)}.</p>
+              <p className="text-base">
+                Planned: {mealDaysText(added, today)}.
+              </p>
               <Button
                 size="lg"
                 nativeButton={false}
@@ -123,7 +125,7 @@ export function AddToPlanButton({
                 {isPending ? "Adding…" : "Add"}
               </Button>
               <DrawerClose
-                render={<Button variant="secondary" size="lg" type="button" />}
+                render={<Button variant="quiet" size="lg" type="button" />}
               >
                 Cancel
               </DrawerClose>

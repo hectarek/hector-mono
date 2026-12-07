@@ -7,10 +7,11 @@ import {
   NativeSelectOption,
 } from "@repo/ui/components/native-select";
 import { cn } from "@repo/ui/lib/utils";
-import { CloudOff, Ellipsis } from "lucide-react";
+import { ChevronDown, CloudOff, Ellipsis } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import {
   type FormEvent,
+  type ReactNode,
   useActionState,
   useEffect,
   useOptimistic,
@@ -21,12 +22,17 @@ import {
 import { CheckRow } from "@/app/_components/check-row";
 import { CleanUpButton } from "@/app/_components/clean-up-button";
 import { GroceryItemSheet } from "@/app/_components/grocery-item-sheet";
+import { ProduceRow } from "@/app/_components/produce-art";
 import { callAction } from "@/app/_lib/call-action";
 import type { PendingWrite } from "@/app/_lib/pending-writes";
 import { usePendingWrites } from "@/app/_lib/use-pending-writes";
 import { addGroceryItem, clearCheckedItems } from "@/app/actions/grocery";
 import type { ActionState } from "@/app/actions/shared";
-import { groupByAisle, stackLikeItems } from "@/src/entities/aisles";
+import {
+  type Aisle,
+  groupByAisle,
+  stackLikeItems,
+} from "@/src/entities/aisles";
 import { groupByRecipe } from "@/src/entities/grocery-by-recipe";
 import { recipeTitles } from "@/src/entities/grocery-merge";
 import type { GroceryItem } from "@/src/entities/models/grocery-item.model";
@@ -66,6 +72,7 @@ function ItemRow({
   canEdit,
   queuedChecked,
   unsaved,
+  arrived,
   run,
   hold,
   release,
@@ -77,6 +84,8 @@ function ItemRow({
   // A check or uncheck made with no signal, waiting to be sent: shown as done meanwhile.
   queuedChecked: boolean | undefined;
   unsaved: boolean;
+  // Added after the list opened, so it drops in (D120).
+  arrived: boolean;
   // Sends a tap, or queues it with no signal; resolves to the server's error, if any.
   run: (write: PendingWrite) => Promise<string | undefined>;
   // Pin the item in the section it's shown in while it animates, then let it move.
@@ -143,7 +152,11 @@ function ItemRow({
   }
 
   return (
-    <li ref={rowRef} className="flex flex-col overflow-hidden">
+    <li
+      ref={rowRef}
+      data-arrived={arrived || undefined}
+      className="flex flex-col overflow-hidden"
+    >
       <div className="flex items-center gap-2">
         {/* The whole row checks the item off, and the ⋯ beside it stays a separate target. */}
         <CheckRow
@@ -166,7 +179,7 @@ function ItemRow({
               {text}
             </span>
             {forRecipes && (
-              <span className="text-muted-foreground truncate text-xs">
+              <span className="text-muted-foreground truncate text-sm">
                 for {forRecipes}
               </span>
             )}
@@ -198,7 +211,7 @@ function ItemRow({
         )}
       </div>
       {error && (
-        <p role="alert" className="text-destructive pl-10 text-xs">
+        <p role="alert" className="text-destructive pl-10 text-sm">
           {error}
         </p>
       )}
@@ -281,6 +294,8 @@ export function GroceryList({
   const [isClearing, startClearing] = useTransition();
   // Clean up is running (D107): the list waits until it's done.
   const [cleaning, setCleaning] = useState(false);
+  // The items there when the list opened: any other drops in as it arrives (D120).
+  const [opened] = useState(() => new Set(items.map((item) => item.id)));
   const [clearError, setClearError] = useState<string>();
   // By aisle or by recipe (D60), kept in the address in place, as the library's Sort and group is.
   const searchParams = useSearchParams();
@@ -344,6 +359,7 @@ export function GroceryList({
       canEdit={canEdit}
       queuedChecked={queuedChecked(item)}
       unsaved={queued.has(item.id)}
+      arrived={!opened.has(item.id)}
       run={run}
       hold={hold}
       release={release}
@@ -394,14 +410,12 @@ export function GroceryList({
                 aria-label={group.label}
                 className="flex flex-col"
               >
-                <h3
-                  className={
-                    group.recipeId
-                      ? "font-heading text-base"
-                      : "text-muted-foreground text-xs font-semibold tracking-wide uppercase"
-                  }
-                >
-                  {group.label}
+                <h3>
+                  <HeadingRow
+                    label={group.label}
+                    count={group.rows.length}
+                    recipe={group.recipeId !== null}
+                  />
                 </h3>
                 <ul className="flex flex-col divide-y">
                   {group.rows.map(({ item, text }) => row(item, text))}
@@ -417,8 +431,12 @@ export function GroceryList({
                 aria-label={group.label}
                 className="flex flex-col"
               >
-                <h3 className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
-                  {group.label}
+                <h3>
+                  <HeadingRow
+                    label={group.label}
+                    count={group.items.length}
+                    marker={<AisleDot aisle={group.aisle} />}
+                  />
                 </h3>
                 <ul className="flex flex-col divide-y">
                   {group.items.map((item) => row(item))}
@@ -431,19 +449,24 @@ export function GroceryList({
             {stacked.map((item) => row(item))}
           </ul>
         ) : (
-          <p className="text-muted-foreground py-6 text-center text-sm">
-            {got.length
-              ? "Everything's in the cart."
-              : canEdit
-                ? "Nothing in groceries yet. Add items above, or add a recipe or your planned meals."
-                : "Nothing in groceries yet."}
-          </p>
+          <div className="flex flex-col items-center gap-3 py-6">
+            {!got.length && (
+              <ProduceRow row={["carrot", "broccoli", "lemon"]} />
+            )}
+            <p className="text-muted-foreground text-center text-base">
+              {got.length
+                ? "Everything's in the cart."
+                : canEdit
+                  ? "Nothing in groceries yet. Add items above, or add a recipe or your planned meals."
+                  : "Nothing in groceries yet."}
+            </p>
+          </div>
         )}
 
         {got.length > 0 && (
-          <details className="rounded-xl border px-3 py-2">
-            <summary className="text-muted-foreground flex cursor-pointer items-center justify-between text-sm select-none">
-              <span>Got it ({got.length})</span>
+          <details className="group">
+            <summary className="cursor-pointer list-none select-none">
+              <HeadingRow label="Got it" count={got.length} opens />
             </summary>
             <ul className="flex flex-col divide-y">
               {got.map((item) => row(item))}
@@ -466,7 +489,7 @@ export function GroceryList({
               </Button>
             )}
             {clearError && (
-              <p role="alert" className="text-destructive mb-1 text-xs">
+              <p role="alert" className="text-destructive mb-1 text-sm">
                 {clearError}
               </p>
             )}
@@ -474,5 +497,75 @@ export function GroceryList({
         )}
       </div>
     </div>
+  );
+}
+
+// Groceries' one kind of heading (docs/ux-plan.md D116): the name on the left in capitals, or
+// a recipe's name in its serif (AGENTS.md's type roles), and the count on the right; an
+// aisle's dot before it, or Got it's arrow after.
+function HeadingRow({
+  label,
+  count,
+  marker,
+  recipe = false,
+  opens = false,
+}: {
+  label: string;
+  count: number;
+  marker?: ReactNode;
+  recipe?: boolean;
+  opens?: boolean;
+}) {
+  return (
+    <span className="flex items-center gap-2 py-1">
+      {marker}
+      <span
+        className={cn(
+          "min-w-0 flex-1 truncate",
+          recipe
+            ? "font-heading text-base"
+            : "text-xs font-semibold tracking-wide uppercase",
+        )}
+      >
+        {label}
+      </span>
+      <span className="text-muted-foreground text-sm tabular-nums">
+        {count}
+      </span>
+      {opens && (
+        <ChevronDown
+          aria-hidden
+          className="text-muted-foreground size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+        />
+      )}
+    </span>
+  );
+}
+
+// Each aisle's colour (D116): the fresh aisles in the produce colours, the shelf aisles a
+// shared tan, and Other a grey ring.
+const AISLE_DOT: Record<Aisle, string> = {
+  produce: "bg-chart-4",
+  "meat-and-seafood": "bg-chart-1",
+  "dairy-and-eggs": "bg-chart-3",
+  bakery: "bg-chart-2",
+  frozen: "bg-chart-5",
+  pantry: "bg-produce-tan",
+  "canned-and-jarred": "bg-produce-tan",
+  baking: "bg-produce-tan",
+  "spices-and-seasonings": "bg-produce-tan",
+  "condiments-and-sauces": "bg-produce-tan",
+  drinks: "bg-produce-tan",
+};
+
+function AisleDot({ aisle }: { aisle: Aisle | null }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "size-2 shrink-0 rounded-full",
+        aisle ? AISLE_DOT[aisle] : "ring-input ring-2 ring-inset",
+      )}
+    />
   );
 }

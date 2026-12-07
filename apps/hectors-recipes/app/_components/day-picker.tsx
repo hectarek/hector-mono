@@ -34,7 +34,7 @@ export function DayPicker({
               key={day.date}
               type="button"
               size="lg"
-              variant={selected ? "default" : "secondary"}
+              variant={selected ? "default" : "bordered"}
               aria-pressed={selected}
               onClick={() => {
                 setOther(false);
@@ -48,7 +48,7 @@ export function DayPicker({
         <Button
           type="button"
           size="lg"
-          variant={other ? "default" : "secondary"}
+          variant={other ? "default" : "bordered"}
           aria-pressed={other}
           onClick={() => setOther(true)}
         >

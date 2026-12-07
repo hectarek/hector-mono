@@ -107,7 +107,7 @@ function WakeLockIcon({
       type="button"
       aria-label="The screen may lock. Show why"
       onClick={onShowWarning}
-      className="bg-warning text-warning-foreground flex size-9 shrink-0 items-center justify-center rounded-full"
+      className="bg-muted text-muted-foreground flex size-9 shrink-0 items-center justify-center rounded-full"
     >
       <SunDim className="size-5" aria-hidden />
     </button>
@@ -124,13 +124,14 @@ function WakeLockWarning({
   return (
     <div
       role="status"
-      className="bg-warning text-warning-foreground flex items-center gap-1.5 rounded-lg py-1 ps-3 pe-1 text-xs"
+      // The quiet note style every small notice shares (docs/ux-plan.md D117), as the
+      // install hint's.
+      className="bg-muted text-muted-foreground flex items-center gap-2 rounded-xl py-1 ps-3 pe-1 text-sm"
     >
-      <SunDim className="size-3.5 shrink-0" aria-hidden />
-      <p className="flex-1">{WAKE_LOCK_TEXT[status]}</p>
-      {/* Ghost keeps the warning's own colour; quiet would mute it on the yellow. */}
+      <SunDim className="size-4 shrink-0" aria-hidden />
+      <p className="flex-1 leading-snug">{WAKE_LOCK_TEXT[status]}</p>
       <Button
-        variant="ghost"
+        variant="quiet"
         size="icon-lg"
         aria-label="Dismiss"
         onClick={onDismiss}
@@ -454,7 +455,7 @@ function CookModeContent({
               />
             )}
             <Button
-              variant="secondary"
+              variant="quiet"
               size="lg"
               nativeButton={false}
               render={
@@ -487,7 +488,7 @@ function CookModeContent({
           </ul>
         )}
         {soundNeedsTap && (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-muted-foreground text-base">
             Tap anywhere to turn the timer&apos;s sound back on.
           </p>
         )}
@@ -528,6 +529,7 @@ function CookModeContent({
         {step ? (
           <StepScreen
             step={step}
+            number={index + 1}
             uses={stepIngredients(step.text, lines).map((line) => (
               <li key={line.position}>{ingredient(line)}</li>
             ))}
@@ -652,7 +654,7 @@ function IngredientList({
         {yieldServings !== null && (
           <fieldset className="flex items-center gap-1" aria-label="Servings">
             <Button
-              variant="secondary"
+              variant="bordered"
               size="icon-lg"
               aria-label="Fewer servings"
               disabled={servings <= 1}
@@ -667,7 +669,7 @@ function IngredientList({
               {servings}
             </span>
             <Button
-              variant="secondary"
+              variant="bordered"
               size="icon-lg"
               aria-label="More servings"
               onClick={() => setServings((value) => value + 1)}
@@ -682,7 +684,7 @@ function IngredientList({
         {lines.map((line, index) => (
           <li key={line.position} className="flex flex-col">
             {line.section && line.section !== lines[index - 1]?.section && (
-              <span className="text-muted-foreground mt-4 mb-1 text-sm font-semibold tracking-wide uppercase">
+              <span className="text-muted-foreground mt-4 mb-1 text-xs font-semibold tracking-wide uppercase">
                 {line.section}
               </span>
             )}
@@ -709,7 +711,7 @@ function GatherScreen({
       <IngredientList
         heading={<h2 className="font-heading text-xl">Ingredients</h2>}
         hint={
-          <p className="text-muted-foreground text-sm">
+          <p className="text-muted-foreground text-base">
             Check off each ingredient as you get it out.
           </p>
         }
@@ -749,7 +751,7 @@ function StepsSheet({
           {stepGroups(steps).map((group) => (
             <div key={group.first} className="flex flex-col">
               {group.section && (
-                <h3 className="text-muted-foreground mt-2 mb-1 text-sm font-semibold tracking-wide uppercase">
+                <h3 className="text-muted-foreground mt-2 mb-1 text-xs font-semibold tracking-wide uppercase">
                   {group.section}
                 </h3>
               )}
@@ -814,11 +816,7 @@ function IngredientsSheet({
     <Drawer key={sheetKey} open={open} onOpenChange={setOpen} showSwipeHandle>
       <DrawerTrigger
         render={
-          <Button
-            variant="secondary"
-            size="icon-lg"
-            aria-label="All ingredients"
-          />
+          <Button variant="ghost" size="icon-lg" aria-label="All ingredients" />
         }
       >
         <List />
@@ -840,23 +838,36 @@ function IngredientsSheet({
 // it uses (D65), and its timer.
 function StepScreen({
   step,
+  number,
   uses,
   timer,
 }: {
   step: Step;
+  number: number;
   uses: ReactNode[];
   timer: ReactNode;
 }) {
   return (
     <section className="flex flex-col gap-5">
       {step.section && (
-        <p className="text-muted-foreground text-sm font-semibold tracking-wide uppercase">
+        <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
           {step.section}
         </p>
       )}
-      <p className="text-2xl leading-relaxed">
-        <InlineMarkdown>{step.text}</InlineMarkdown>
-      </p>
+      <div className="flex flex-col gap-1">
+        {/* The step's number, as the recipe page marks its steps (docs/ux-plan.md D119). The
+            header already says "Step 2 of 4", so this is for the eye only. */}
+        <span
+          aria-hidden
+          className="font-heading text-primary text-5xl leading-none"
+        >
+          {/* With its period, as the recipe page's markers: the serif's 1 alone reads as I. */}
+          {number}.
+        </span>
+        <p className="text-2xl leading-relaxed">
+          <InlineMarkdown>{step.text}</InlineMarkdown>
+        </p>
+      </div>
       {uses.length > 0 && (
         <div className="flex flex-col gap-1">
           <h2 className="text-muted-foreground text-sm">This step uses</h2>

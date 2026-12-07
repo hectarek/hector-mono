@@ -30,7 +30,7 @@ export function ActionForm({
       ))}
       {children({ isPending })}
       {state?.error && (
-        <p role="alert" className="text-destructive text-xs">
+        <p role="alert" className="text-destructive text-sm">
           {state.error}
         </p>
       )}

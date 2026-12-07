@@ -237,3 +237,28 @@ html[data-ready] [data-page-wait] {
     transform: translateY(-0.5rem) rotate(-8deg);
   }
 }
+
+/* Motion within a screen (docs/ux-plan.md D120), not a bold moment (D75). A check mark fills
+   in with a small bounce, the same on Groceries, cook mode and Meal plan (CheckRow and the
+   plan's cooked check), and an item added to Groceries after the list opened drops in. Under
+   400 ms, and with reduced motion nothing moves. */
+[data-check-mark] {
+  transition: scale 220ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+[data-arrived] {
+  animation: 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both list-arrive;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-check-mark] {
+    transition: none;
+  }
+  [data-arrived] {
+    animation: none;
+  }
+}
+@keyframes list-arrive {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}

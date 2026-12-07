@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useRef } from "react";
 import { ProduceArt } from "@/app/_components/produce-art";
-import type { Produce } from "@/app/_components/produce-tile";
+import type { Produce } from "@/src/entities/produce";
 
 const ROW: Produce[] = ["tomato", "carrot", "lemon", "basil", "plum"];
 
@@ -54,7 +54,7 @@ export function ReadingWait({ children }: { children: ReactNode }) {
           <ProduceArt key={produce} produce={produce} className="size-10" />
         ))}
       </div>
-      <p className="text-muted-foreground text-center text-sm">{children}</p>
+      <p className="text-muted-foreground text-center text-base">{children}</p>
     </div>
   );
 }

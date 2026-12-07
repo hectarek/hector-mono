@@ -60,7 +60,7 @@ export function ClearMealPlanButton({
     <div className="rounded-xl border p-3">
       <fieldset className="flex flex-col gap-3">
         <legend className="mb-3 font-medium">Clear the meal plan?</legend>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-muted-foreground text-base">
           This removes every meal, in every week, for everyone in the meal plan.
           Groceries stay as they are.
         </p>
@@ -71,7 +71,7 @@ export function ClearMealPlanButton({
         )}
         <div className="grid grid-cols-2 gap-2">
           <Button
-            variant="secondary"
+            variant="quiet"
             size="lg"
             onClick={() => {
               setAsking(false);

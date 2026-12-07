@@ -7,7 +7,15 @@ import { notFound } from "next/navigation";
 import { AppearanceCard } from "@/app/_components/appearance-card";
 import { BackLink } from "@/app/_components/back-link";
 import { ReadyMark } from "@/app/_components/ready-mark";
+import { ACCOUNT_CARD } from "@/app/_lib/account-cards";
 import { ACCOUNT_PATHS, SIGN_OUT_HREF } from "@/app/_lib/auth-paths";
+
+// The kit's words where they read as a form's, in the app's (docs/ux-map.md's Words).
+const ACCOUNT_WORDS = {
+  NAME_DESCRIPTION: "Shown to people you share a book or a meal plan with.",
+  NAME_INSTRUCTIONS: "Up to 32 characters.",
+  EMAIL_DESCRIPTION: "The email you sign in with.",
+};
 
 export function generateStaticParams() {
   return ACCOUNT_PATHS.map((path) => ({ path }));
@@ -28,7 +36,11 @@ export default async function AccountPage({
       <ReadyMark />
       {/* The account menu opens from any tab, so this goes home rather than guessing. */}
       <BackLink href="/" label="Recipes" />
-      <AccountView path={path} />
+      <AccountView
+        path={path}
+        classNames={{ card: ACCOUNT_CARD }}
+        localization={ACCOUNT_WORDS}
+      />
       {path === accountViewPaths.SETTINGS && (
         // AccountView has no slot for extra cards. From md up, match its nav column
         // (w-48 lg:w-60, gap-12) so this card lines up under its cards.

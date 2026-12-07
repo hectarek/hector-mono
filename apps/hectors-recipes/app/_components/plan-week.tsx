@@ -81,7 +81,7 @@ function MealRow({
   return (
     <li className="flex flex-col py-1.5">
       <div className="flex items-center gap-2">
-        {/* The circle stays small, but the button around it is 45px, the size a thumb
+        {/* The box stays small, but the button around it is 45px, the size a thumb
             needs; the negative margin keeps the row's layout as it was. An eat-only row
             keeps the same space, so titles line up. */}
         {cooks ? (
@@ -95,18 +95,23 @@ function MealRow({
                 ? `Mark ${entry.title} not cooked`
                 : `Mark ${entry.title} cooked`
             }
-            className="-m-1.5 flex size-9 shrink-0 items-center justify-center rounded-full"
+            className="-m-1.5 flex size-9 shrink-0 items-center justify-center rounded-lg"
           >
+            {/* The box and check mark of every list you check off (CheckRow; D119, D120). */}
             <span
               className={cn(
-                "flex size-6 items-center justify-center rounded-full border transition-colors",
+                "flex size-6 items-center justify-center rounded-md border transition-colors duration-200",
                 cooked
                   ? "bg-primary text-primary-foreground border-primary"
                   : "border-input",
                 !canEdit && "opacity-60",
               )}
             >
-              {cooked && <Check className="size-3.5" aria-hidden />}
+              <Check
+                data-check-mark
+                className={cn("size-3.5", cooked ? "scale-100" : "scale-0")}
+                aria-hidden
+              />
             </span>
           </button>
         ) : (
@@ -119,8 +124,9 @@ function MealRow({
               href={`/recipes/${entry.recipeId}`}
               transitionTypes={["go-deeper"]}
               className={cn(
-                "font-heading truncate underline-offset-2 hover:underline",
+                "font-heading truncate underline-offset-2 transition-colors duration-300 hover:underline",
                 (!cooks || cooked || past) && "text-muted-foreground",
+                cooked && "line-through",
               )}
             >
               {entry.title}
@@ -135,7 +141,7 @@ function MealRow({
               {entry.title}
             </span>
           )}
-          <span className="text-muted-foreground flex items-center gap-1 text-xs">
+          <span className="text-muted-foreground flex items-center gap-1 text-sm">
             {cooks && <CookingPot className="size-3.5" aria-hidden />}
             {note}
             {/* Its ingredients are on the list (D41). */}
@@ -171,7 +177,7 @@ function MealRow({
         )}
       </div>
       {error && (
-        <p role="alert" className="text-destructive pl-8 text-xs">
+        <p role="alert" className="text-destructive pl-8 text-sm">
           {error}
         </p>
       )}
@@ -196,18 +202,24 @@ export function PlanWeek({
 }) {
   const show = usePlanShow();
   return (
-    <ol className="flex flex-col divide-y rounded-xl border">
+    <ol className="flex flex-col divide-y overflow-hidden rounded-xl border">
       {days.map((day) => {
         const meals = mealsOnDay(entries, day.date, show);
         return (
+          // A day with meals stands out and an empty one is a short grey line; today has a
+          // faint lemon band (docs/ux-plan.md D119).
           <li
             key={day.date}
-            className="flex min-h-12 flex-col justify-center px-3 py-2"
+            className={cn(
+              "flex flex-col justify-center px-3",
+              meals.length ? "min-h-12 py-2" : "py-1.5",
+              day.isToday && "bg-chart-3/20",
+            )}
           >
             <h2
               className={cn(
                 "flex items-center gap-2 text-sm",
-                day.isPast && "text-muted-foreground",
+                (day.isPast || !meals.length) && "text-muted-foreground",
               )}
             >
               {day.isToday && (
@@ -215,7 +227,9 @@ export function PlanWeek({
                   Today
                 </span>
               )}
-              <span className="font-semibold">{day.weekday}</span>
+              <span className={cn(meals.length > 0 && "font-semibold")}>
+                {day.weekday}
+              </span>
               <span className="text-muted-foreground">{day.label}</span>
             </h2>
             {meals.length > 0 && (
