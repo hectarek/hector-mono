@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { guessAisle } from "./aisle-guess";
 import { AISLES, type Aisle } from "./aisles";
 import { formatGroceryText } from "./grocery-merge";
 import type { Unit } from "./ingredient-line";
@@ -334,14 +335,15 @@ export function planCleanUp(
       splits = new Map([...splits].filter(([id]) => !stranded.has(id)));
       continue;
     }
+    // Sorted: moved to another aisle than the list showed, its own or the one guessed (D112).
     const knownById = new Map(known.map((f) => [f.id, f]));
-    const sorted = toBuy.filter(
-      (item) =>
-        !splits.has(item.id) &&
-        item.ingredientId !== null &&
-        (knownById.get(item.ingredientId)?.aisle ?? null) === null &&
-        (root(item.ingredientId)?.aisle ?? null) !== null,
-    ).length;
+    const sorted = toBuy.filter((item) => {
+      if (splits.has(item.id) || item.ingredientId === null) return false;
+      const learned = root(item.ingredientId)?.aisle ?? null;
+      const shown =
+        knownById.get(item.ingredientId)?.aisle ?? guessAisle(item.text);
+      return learned !== null && learned !== shown;
+    }).length;
     return { items, combined: toBuy.length - items.length, sorted };
   }
 }
