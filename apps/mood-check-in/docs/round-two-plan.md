@@ -4,12 +4,12 @@ The plan of record for the second round of work on the mood check-in, after Hect
 
 ## Status
 
-|                   |                                                                                                                       |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Phase             | 3 (more feelings) in progress on `feat/mood-check-in-more-feelings`; Phases 1 and 2 merged (hectarek/hector-mono#163) |
-| Next task         | P3.1's review, then P3.2                                                                                              |
-| Waiting on Hector | H4: a review of the 7 × 7 layout (`report.md` in the experiment)                                                      |
-| Last updated      | 2026-12-07                                                                                                            |
+|                   |                                                                                                                            |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Phase             | 3 (more feelings) done on `feat/mood-check-in-more-feelings`, not pushed; Phases 1 and 2 merged (hectarek/hector-mono#163) |
+| Next task         | Phase 3's PR                                                                                                               |
+| Waiting on Hector | H4: the 8 × 8 in the app                                                                                                   |
+| Last updated      | 2026-12-07                                                                                                                 |
 
 ## How to resume (read first in a new context window)
 
@@ -41,6 +41,8 @@ The plan of record for the second round of work on the mood check-in, after Hect
   - With no `@repo/ui` dependency, a change to the shared package no longer rebuilds this app, and a change to this app's style no longer rebuilds the other apps (Hector asked on 2026-12-07 that apps stay separate).
 - **D6 The style brief.** Clean, black and white, uncluttered. A neutral grotesk typeface (like Inter today), self-hosted. The four quadrant hues stay full-color on the tiles, with their shades tuned into one consistent set. Radius, padding, spacing and type sizes are chosen as tokens, and every component uses them. Reason: Hector's answers on 2026-12-07. The options are drawn before anything is built, each its own system, and the pick is his alone (a taste call).
 - **D7 "Need more feelings?"** A button at the top right grows each quadrant from 5 × 5 to 7 × 7 (196 words), and turns back. The 5 × 5 view stays the printed meter. The 7 × 7 view places all 196 words by the ratings from P3.1, so an original word may sit somewhere else there (Hector, 2026-12-07). Picks carry over when the view changes. A tile's color strength already follows its position, so it needs no change.
+
+  **Revised 2026-12-07: 8 × 8.** After seeing the 7 × 7, Hector asked for 8 × 8 per quadrant (256 words), so words near a line that the 7 × 7 left out could get in. That needs 156 new words, so 78 more candidates were written (246 in all), weighted to green, which had too few, and to everyday words (Great, Better, Upset, Mad, Confused). Every word was rated again in one run (run 2). The picture's small meter is the printed one while every pick is on it, the 8 × 8 otherwise.
 - **D8 New words are chosen for accuracy.** The 96 new words are the ones that best capture how people describe their feelings and moods, filling gaps the printed meter leaves. A current everyday word such as "meh" belongs when it's accurate for someone; there's no quota of slang. Reason: Hector, 2026-12-07: the goal is accuracy, not sounding current.
 - **D9 Placement is worked out once, offline, and shipped as data.** The model work runs outside the app, and the app ships the resulting positions in its word list. The site makes no model call, so it still makes no request beyond loading itself.
 - **D10 How words are placed: the starting proposal.** P3.1 tests it and records what it settles on.
@@ -91,23 +93,25 @@ One branch and PR. It touches only `apps/mood-check-in`, so only this app deploy
 
 ## Phase 3: More feelings
 
-- [~] **P3.1** Choose the 96 new words and place all 196 — C+H · D8, D9, D10 · needs H3, H4
+- [x] **P3.1** Choose the new words and place them all (156 and 256 since D7's revision) — C+H · D7, D8, D9, D10 · needs H3, H4
   - Its own task on Hector's board. A model experiment in `evals/experiments/mood-check-in/word-placement/`, following `evals/AGENTS.md`: the README states the question and what counts as good before the first run, and paid runs happen from Hector's terminal.
   - **Do (D10 as revised):** a candidate list wider than 96, chosen for coverage of the meter (D8); Opus's ratings of every word; its score against the printed meter; the 7 × 7 layout per quadrant by D10's assignment; the list of flags for Hector.
   - **Output:** Opus's score against the printed meter, and the 196 words with their ratings, quadrant and cell, ready for the word list.
   - **Evidence so far:** the experiment is `evals/experiments/mood-check-in/word-placement/`: 268 words (the printed 100 and 168 candidates written for the meter's gaps, D8), prompt v1, Opus 5.5 three times per word, and `place.mjs` (the score, the per-quadrant assignment and the report) with 17 tests, among them the assignment against brute force. An offline run with promptfoo's echo provider loaded every word and wrote an export `place.mjs` reads; on made-up ratings that match the printed meter it scored 100% and 1.00 and filled every quadrant 7 × 7. **Left:** H3, then the review (H4).
   - **Run 1 (2026-12-07):** at Hector's request the ratings came from Opus 5.5 in the Claude Code session, not through Zen (H3 no longer needs his terminal): three fresh subagents rated all 268 words blind, each in its own shuffled order. Against the printed meter: 94 of 100 in their printed quadrant (bar 95), Spearman 0.92 pleasantness and 0.89 energy (bar 0.8), positive within every quadrant. The layout keeps every printed word but drops common words such as Overwhelmed, Scared and Confident, because candidates compete on fit alone. The experiment's README has the full result; `report.md`, `layout.json` and `ratings.json` wait uncommitted for the review.
   - **The "how common" pass (2026-12-07):** Hector accepted 94 of 100 and asked that common words win close calls. Three more blind raters scored how often people use each word for their own feelings (they never differed by more than 1.4), and the assignment now gives a candidate 0.5 per point above 5. 27 new words changed: Overwhelmed, Scared, Sick, Good, Confident, Thankful and Safe came in; rarely used ones such as Expectant and Jubilant went out.
-- [ ] **P3.2** The "Need more feelings?" button — C · D7 · needs P3.1, P1.1
+  - **Run 2, 8 × 8 (2026-12-07):** 346 words (the printed 100 and 246 candidates) rated again by six blind Opus raters, three for pleasantness and energy and three for how common. The scores repeat run 1's: 94 of 100 in their printed quadrant, Spearman 0.92 and 0.89, the same six printed words across a line, and no word's three runs more than 2 apart. The 8 × 8 takes 156 of the 246 candidates: in came the edge words (Freaked out, Hyped, Afraid, Left out, Hangry) and everyday ones (Great, Better, Upset, Mad, Confused); the most common left out is Terrified (6.0 of 9), beside Scared and Frightened. `layout.json`, `ratings.json` and `report.md` are committed with it.
+- [x] **P3.2** The "Need more feelings?" button — C · D7 · needs P3.1, P1.1
   - **Do:** the word list holds both layouts. The button at the top right switches between them, and picks carry over. The picture and the shared text don't change.
   - **Verify:** the word-list tests cover both layouts' shape. At 7 × 7 the phone frame pans, opens centered, and keeps 44 × 44 px tiles; the desktop fits or pans by the same rule.
+  - **Evidence:** `feelings.ts` builds `printedMeter` and `fullMeter` (from `more-feelings.ts`, the experiment's 8 × 8 layout) and `meterFor`; `<Meter>` takes the meter to show and gets a `key` per meter, so a switch opens centered; the header's "Need more feelings?" / "Fewer feelings" button switches them, and the page is `max-w-7xl` so the 8 × 8 fits a 1280 px screen's width. The 8 × 8 tiles keep 12px text at every width (`lg:text-sm` made "Overstimulated" overflow its 69px desktop tile). The picture draws `meterFor(picks)`. Tests: 24 pass, among them the 8 × 8's shape, every printed word in its printed quadrant, the corners at strength 5, and `meterFor`. In the browser pane at 320, 375 and 1280 px: 100 and 256 tiles, at least 64 × 56 on phones, no word outside its tile, the 8 × 8 opening centered; Calm stayed picked across the switch, Hangry and Freaked out stayed in the bar after switching back, and the check-in's picture drew the 8 × 8 with them; no cookies, storage or outside requests.
 
 ## Needs from Hector
 
 - **H1** OK on this plan, D2 to D11. Given 2026-12-07.
 - **H2** A pick among P2.1's style options. Given 2026-12-07: D12.
-- **H3** The paid model runs for P3.1, from his terminal.
-- **H4** A review of the words P3.1 flags.
+- **H3** The paid model runs for P3.1, from his terminal. Not needed: the ratings came from Opus in the session (D10 revised).
+- **H4** A review of the words P3.1 flags. Hector asked for the 8 × 8 and the build before reviewing; the review happens in the app.
 
 ## Session log
 
@@ -115,3 +119,4 @@ One branch and PR. It touches only `apps/mood-check-in`, so only this app deploy
 - **2026-12-07.** Phase 1 done: P1.1 to P1.3, with a fix to where the meter opens. Checks pass: lint, typecheck, 19 tests, dead code; `vite build` gives 107 KB of JavaScript and 26 KB of CSS, gzipped. Not pushed. **Next:** Hector's OK to push and open Phase 1's PR, then P2.1.
 - **2026-12-07.** Hector asked for the next phase. P2.1's three options are on the canvas, and P2.2's move off `@repo/ui` is done with today's look, so the pick changes only values and shapes. Phases 1 and 2 will ship as one PR. **Next:** H2, then P2.2's restyle.
 - **2026-12-07.** Hector picked A's colors with B's everything else (D12); P2.2 restyled the app to it. Phase 2 done. **Next:** his OK to push Phases 1 and 2 and open the PR; Phase 3 starts with P3.1, its own task on his board.
+- **2026-12-07.** Hector chose to rate in the session rather than through Zen, accepted 94 of 100, asked for the "how common" pass, then for 8 × 8 and the build. Run 2 rated 346 words; P3.1 and P3.2 done. **Next:** Phase 3's PR, and his look at the 8 × 8 in the app (H4).
