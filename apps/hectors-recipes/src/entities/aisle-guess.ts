@@ -42,7 +42,11 @@ function aisleOfWords(words: string[]): Aisle | null {
     const word = words[end] ?? "";
     // Water from the tap isn't bought ("ice water", "water for sautéing").
     if (word === "water") return null;
-    const aisle = ENTRIES.get(word);
+    // A plural the parser leaves alone ("zucchinis", "chilis": it keeps words ending in
+    // "is") is tried without its "s" too.
+    const aisle =
+      ENTRIES.get(word) ??
+      (word.endsWith("s") ? ENTRIES.get(word.slice(0, -1)) : undefined);
     if (!aisle) continue;
     // A pepper or chile takes its kind from the word before it: "poblano pepper" is produce,
     // "ancho chile" a spice.

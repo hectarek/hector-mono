@@ -124,6 +124,13 @@ describe("guessAisle", () => {
     ).toEqual(["canned-and-jarred", "frozen", "frozen"]);
   });
 
+  it("reads a plural the parser leaves as it is", () => {
+    expect(guesses(["2 zucchinis", "3 chilis"])).toEqual([
+      "produce",
+      "produce",
+    ]);
+  });
+
   it("reads a count the parser took for a unit", () => {
     expect(guesses(["4 whole cloves", "4 garlic cloves"])).toEqual([
       "spices-and-seasonings",
