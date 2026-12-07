@@ -7,8 +7,8 @@ The plan of record for the second round of work on the mood check-in, after Hect
 |                   |                                                                                                                  |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------- |
 | Phase             | 5 (ready to share) on `feat/mood-check-in-ready-to-share`; Phases 1 to 4 merged (hectarek/hector-mono#163, #165) |
-| Next task         | Phase 5's PR                                                                                                     |
-| Waiting on Hector | H5: a domain from the shortlist                                                                                  |
+| Next task         | Merge Phase 5's PR (hectarek/hector-mono#167) once H6 is done and Vercel's daily limit has reset                 |
+| Waiting on Hector | H6: moodrightnow.org as the main address in Vercel, and Cloudflare's records left unproxied                      |
 | Last updated      | 2026-12-07                                                                                                       |
 
 ## How to resume (read first in a new context window)
@@ -62,11 +62,14 @@ The plan of record for the second round of work on the mood check-in, after Hect
 - **D12 The style: option A's colors with option B's everything else.** Hector, 2026-12-07, from P2.1's canvas: "I like the colors of A but everything else in B." So the meter takes A's five deeper steps per quadrant and its text rule (ink on 1 to 4; white on 5, except yellow), and the rest is B: Geist, 12px tiles with 6px gaps and 12px between quadrants, pill buttons and chips 44px tall, a 20px dialog, and a pick that fills with its quadrant's deep color and an ink ring. A's corner tiles are already about as dark as B's pick color, so the pick is a step darker than step 5 (yellow's is a deep amber with ink text, 5.5:1); otherwise a picked corner word would barely stand out.
 - **D13 Black text on every tile, white on every pick.** Hector, 2026-12-07: one text color on the meter, so step 5 of red, blue and green got lighter, to the deepest each hue can be with the ink at 4.76:1 (4.5:1 is the minimum); yellow's stays gold, since a yellow that deep turns olive. A pick fills a much darker color with white text (5.2:1 on yellow's ochre, 7:1 or more on the others).
 - **D14 The meter sits in the middle of a tall screen.** Hector, 2026-12-07: when the meter is shorter than the space between the header and the picks bar, it's centered there instead of hanging at the top.
-- **D15 The subtitle.** "Find up to three words for how you feel right now." (Hector, 2026-12-07, lightly shortened from his "Find up to three words to describe how you feel right now.")
+- **D15 The subtitle.** "Find up to three words for how you feel right now." (Hector, 2026-12-07, lightly shortened from his "Find up to three words to describe how you feel right now.") Revised by D20 to drop "right now".
 - **D16 An About and privacy note, no terms of service.** Hector, 2026-12-07: the site collects nothing, so terms would add little; the note says what it does with data, that it isn't medical care (with the 988 Lifeline), and credits RULER's mood meter.
 - **D17 Shares carry the site's address.** Hector, 2026-12-07, so whoever gets a check-in can open the site and its link preview shows.
 - **D18 A phone's height goes to the meter.** Hector, 2026-12-07: the header's button shares the title's row, the bar's buttons split its width, three picks stay on one row, and tiles widen to 76px.
 - **D19 Link previews from the production domain.** Hector, 2026-12-07: Open Graph tags with a 1200 × 630 picture; their URLs come from Vercel's production domain at build time, so they follow whichever domain he buys.
+- **D20 The site is Mood Right Now, at moodrightnow.org.** Hector bought the domain on 2026-12-07, after a search found no MOOD RIGHT NOW mark and no app or site by that name. The heading is his "What is your mood right now?", and the subtitle drops its own "right now" so the words don't repeat: "Find up to three words for how you feel." The tab, the link preview's site name and the About note's first line use the name.
+- **D21 The bare domain is the main address.** Hector, 2026-12-07: moodrightnow.org, not www, so the shared picture and text print the shorter address. www and the old mood-check-in-peach.vercel.app redirect to it.
+- **D22 Security headers.** Hector, 2026-12-07, from four offered additions (a not-affiliated line in About, security headers, a contact address, a home-screen manifest): only the headers. A content security policy lets the page load nothing but its own files, so the About note's "sends your picks nowhere" holds in the browser itself.
 
 ## Phase 1: Fixes
 
@@ -136,8 +139,10 @@ Hector, 2026-12-07, after Phases 3 and 4 merged.
   - **Evidence:** "Find up to three words for how you feel right now." with an About link; `about-dialog.tsx`; `checkInText(checkIn, locale, site)`, tested. axe found nothing on the printed meter, the 8 × 8 with three picks, or the About dialog.
 - [x] **P5.3** Link previews — C · D19
   - **Evidence:** Open Graph and Twitter tags; a build with `VERCEL_PROJECT_PRODUCTION_URL=mood-check-in-peach.vercel.app` wrote `https://mood-check-in-peach.vercel.app/` and `/link-preview.png` into them; the picture and the home-screen icon ship in `dist/`; the favicon takes the meter's new colors.
-- [ ] **P5.4** A domain — H · H5
-  - The shortlist is on Hector's board. Once bought in Vercel and set as the project's production domain, the next deployment's link previews use it with no code change.
+- [x] **P5.4** A domain — H · H5
+  - **Evidence:** Hector bought moodrightnow.org on Cloudflare and attached it, with www, to the mood-check-in project in Vercel (both verified on 2026-12-07; `.org` DNS hadn't resolved it yet).
+- [x] **P5.5** The new name, the main address and security headers — C · D20, D21, D22
+  - **Evidence:** a build with `VERCEL_PROJECT_PRODUCTION_URL=moodrightnow.org` writes `https://moodrightnow.org/` into the tags and has no inline script or style. Served locally with `vercel.json`'s headers, the page loads its font, a check-in draws and exports its picture, and About and the 8 × 8 open, with no policy violation. The heading balances onto two lines at 375px ("What is your / mood right now?") and the header stays 80px; at 320px it's 100px, and at 1280px one line. The link-preview picture is rendered again with the new words.
 
 ## Needs from Hector
 
@@ -145,7 +150,8 @@ Hector, 2026-12-07, after Phases 3 and 4 merged.
 - **H2** A pick among P2.1's style options. Given 2026-12-07: D12.
 - **H3** The paid model runs for P3.1, from his terminal. Not needed: the ratings came from Opus in the session (D10 revised).
 - **H4** A review of the words P3.1 flags. Hector asked for the 8 × 8 and the build before reviewing; the review happens in the app.
-- **H5** A domain: his pick from the shortlist, bought in Vercel.
+- **H5** A domain: his pick from the shortlist, bought in Vercel. Given 2026-12-07: moodrightnow.org, bought on Cloudflare (D20).
+- **H6** Make moodrightnow.org the main address in Vercel (www redirects to it, D21), and keep Cloudflare's records for it unproxied ("DNS only"): a proxied record puts Cloudflare between visitors and the site, which the About note doesn't mention, and its bot protection can set a cookie. Claude's Vercel connector can't change an attached domain's redirect, and the CLI here isn't signed in.
 
 ## Session log
 
@@ -156,3 +162,4 @@ Hector, 2026-12-07, after Phases 3 and 4 merged.
 - **2026-12-07.** Hector chose to rate in the session rather than through Zen, accepted 94 of 100, asked for the "how common" pass, then for 8 × 8 and the build. Run 2 rated 346 words; P3.1 and P3.2 done. **Next:** Phase 3's PR, and his look at the 8 × 8 in the app (H4).
 - **2026-12-07.** Hector asked for black text on every tile, the meter centered on tall screens, and an audit before sharing, all in Phase 3's PR (D13, D14, Phase 4). Done; axe and Lighthouse clean. **Next:** the PR and the preview's performance.
 - **2026-12-07.** Hector asked for a phone layout that gives the meter more room, a new subtitle, an About and privacy note, the site in shares, and link previews (D15 to D19). Done on `feat/mood-check-in-ready-to-share`. **Next:** the PR, and his pick of a domain (H5).
+- **2026-12-07.** Hector bought moodrightnow.org and asked for the new name across the app and for what else public use needs. He chose the heading, the bare domain and security headers (D20 to D22); P5.4 and P5.5 done, on the same branch as Phase 5. **Next:** H6, then merge #167 after Vercel's daily limit resets.
