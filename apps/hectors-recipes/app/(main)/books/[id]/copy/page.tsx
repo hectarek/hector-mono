@@ -39,8 +39,10 @@ export default async function CopyRecipesPage({
       <div className="flex flex-col gap-4">
         <BackLink href={`/?book=${source.id}`} label={source.name} />
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">Copy recipes</h1>
-          <p className="text-muted-foreground text-sm">
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Copy recipes
+          </h1>
+          <p className="text-muted-foreground text-base">
             From {source.name}. Copies are independent: editing one doesn&apos;t
             change the other.
           </p>

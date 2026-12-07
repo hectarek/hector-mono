@@ -94,10 +94,12 @@ export function TagPicker({
         aria-pressed={isChosen}
         onClick={() => onChosenChange(toggleTag(chosen, tag))}
         className={cn(
+          // A choice as the day pickers' (D114): picked fills with primary, the rest a chip
+          // with an edge.
           "flex h-9 items-center gap-1 rounded-full border px-3 text-sm font-medium transition-colors",
           isChosen
-            ? "bg-secondary text-secondary-foreground border-transparent"
-            : "hover:bg-muted",
+            ? "bg-primary text-primary-foreground border-transparent"
+            : "border-input bg-background hover:bg-muted",
         )}
       >
         {isChosen && <Check className="size-3.5" aria-hidden />}

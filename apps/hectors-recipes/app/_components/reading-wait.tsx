@@ -54,7 +54,7 @@ export function ReadingWait({ children }: { children: ReactNode }) {
           <ProduceArt key={produce} produce={produce} className="size-10" />
         ))}
       </div>
-      <p className="text-muted-foreground text-center text-sm">{children}</p>
+      <p className="text-muted-foreground text-center text-base">{children}</p>
     </div>
   );
 }

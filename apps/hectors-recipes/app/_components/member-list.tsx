@@ -43,7 +43,7 @@ export function MemberList({
                   )}
                 </span>
                 {member.name && member.email && (
-                  <span className="text-muted-foreground truncate text-xs">
+                  <span className="text-muted-foreground truncate text-sm">
                     {member.email}
                   </span>
                 )}

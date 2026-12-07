@@ -454,7 +454,7 @@ function CookModeContent({
               />
             )}
             <Button
-              variant="secondary"
+              variant="quiet"
               size="lg"
               nativeButton={false}
               render={
@@ -487,7 +487,7 @@ function CookModeContent({
           </ul>
         )}
         {soundNeedsTap && (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-muted-foreground text-base">
             Tap anywhere to turn the timer&apos;s sound back on.
           </p>
         )}
@@ -652,7 +652,7 @@ function IngredientList({
         {yieldServings !== null && (
           <fieldset className="flex items-center gap-1" aria-label="Servings">
             <Button
-              variant="secondary"
+              variant="bordered"
               size="icon-lg"
               aria-label="Fewer servings"
               disabled={servings <= 1}
@@ -667,7 +667,7 @@ function IngredientList({
               {servings}
             </span>
             <Button
-              variant="secondary"
+              variant="bordered"
               size="icon-lg"
               aria-label="More servings"
               onClick={() => setServings((value) => value + 1)}
@@ -682,7 +682,7 @@ function IngredientList({
         {lines.map((line, index) => (
           <li key={line.position} className="flex flex-col">
             {line.section && line.section !== lines[index - 1]?.section && (
-              <span className="text-muted-foreground mt-4 mb-1 text-sm font-semibold tracking-wide uppercase">
+              <span className="text-muted-foreground mt-4 mb-1 text-xs font-semibold tracking-wide uppercase">
                 {line.section}
               </span>
             )}
@@ -709,7 +709,7 @@ function GatherScreen({
       <IngredientList
         heading={<h2 className="font-heading text-xl">Ingredients</h2>}
         hint={
-          <p className="text-muted-foreground text-sm">
+          <p className="text-muted-foreground text-base">
             Check off each ingredient as you get it out.
           </p>
         }
@@ -749,7 +749,7 @@ function StepsSheet({
           {stepGroups(steps).map((group) => (
             <div key={group.first} className="flex flex-col">
               {group.section && (
-                <h3 className="text-muted-foreground mt-2 mb-1 text-sm font-semibold tracking-wide uppercase">
+                <h3 className="text-muted-foreground mt-2 mb-1 text-xs font-semibold tracking-wide uppercase">
                   {group.section}
                 </h3>
               )}
@@ -814,11 +814,7 @@ function IngredientsSheet({
     <Drawer key={sheetKey} open={open} onOpenChange={setOpen} showSwipeHandle>
       <DrawerTrigger
         render={
-          <Button
-            variant="secondary"
-            size="icon-lg"
-            aria-label="All ingredients"
-          />
+          <Button variant="ghost" size="icon-lg" aria-label="All ingredients" />
         }
       >
         <List />
@@ -850,7 +846,7 @@ function StepScreen({
   return (
     <section className="flex flex-col gap-5">
       {step.section && (
-        <p className="text-muted-foreground text-sm font-semibold tracking-wide uppercase">
+        <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
           {step.section}
         </p>
       )}

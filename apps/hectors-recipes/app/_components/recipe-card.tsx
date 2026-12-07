@@ -49,7 +49,7 @@ export function RecipeCard({
     <Link
       href={`/recipes/${recipe.id}`}
       transitionTypes={["go-deeper"]}
-      className="bg-card text-card-foreground ring-border hover:bg-muted/50 relative flex h-full flex-col overflow-hidden rounded-xl ring-1 transition-colors"
+      className="bg-card text-card-foreground ring-border hover:bg-muted/50 relative flex h-full flex-col overflow-hidden rounded-xl ring-1 transition active:scale-98 motion-reduce:active:scale-100"
     >
       {saved && (
         <span
@@ -71,7 +71,7 @@ export function RecipeCard({
           {recipe.title}
         </span>
         {bookName && (
-          <span className="text-muted-foreground truncate text-xs">
+          <span className="text-muted-foreground truncate text-sm">
             {bookName}
           </span>
         )}

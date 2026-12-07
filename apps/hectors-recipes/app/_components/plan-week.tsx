@@ -135,7 +135,7 @@ function MealRow({
               {entry.title}
             </span>
           )}
-          <span className="text-muted-foreground flex items-center gap-1 text-xs">
+          <span className="text-muted-foreground flex items-center gap-1 text-sm">
             {cooks && <CookingPot className="size-3.5" aria-hidden />}
             {note}
             {/* Its ingredients are on the list (D41). */}
@@ -171,7 +171,7 @@ function MealRow({
         )}
       </div>
       {error && (
-        <p role="alert" className="text-destructive pl-8 text-xs">
+        <p role="alert" className="text-destructive pl-8 text-sm">
           {error}
         </p>
       )}

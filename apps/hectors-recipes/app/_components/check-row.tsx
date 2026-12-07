@@ -23,7 +23,8 @@ export function CheckRow({
   return (
     <label
       className={cn(
-        "flex min-w-0 flex-1 items-center gap-3 select-none",
+        // Tinted while pressed (D120), as the row is the thing you tap.
+        "active:bg-muted flex min-w-0 flex-1 items-center gap-3 rounded-lg transition-colors select-none",
         !disabled && "cursor-pointer",
         className,
       )}

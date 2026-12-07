@@ -62,7 +62,7 @@ export default async function SpaceSettingsPage({
 
         <section className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-semibold tracking-tight">
+            <h1 className="text-2xl font-semibold tracking-tight">
               {space.name}
             </h1>
             <RoleBadge role={role} />
@@ -72,7 +72,7 @@ export default async function SpaceSettingsPage({
 
         {isOwner && (
           <section className="flex flex-col gap-2">
-            <h2 className="text-base font-semibold">Invite links</h2>
+            <h2 className="text-lg font-semibold">Invite links</h2>
             <InviteLinks
               spaceId={space.id}
               spaceName={space.name}
@@ -82,9 +82,7 @@ export default async function SpaceSettingsPage({
         )}
 
         <section className="flex flex-col gap-2">
-          <h2 className="text-base font-semibold">
-            Members ({members.length})
-          </h2>
+          <h2 className="text-lg font-semibold">Members ({members.length})</h2>
           <MemberList
             spaceId={space.id}
             spaceName={space.name}
@@ -97,7 +95,7 @@ export default async function SpaceSettingsPage({
 
         {isOwner && (
           <section className="flex flex-col items-start gap-2 border-t pt-6">
-            <h2 className="text-base font-semibold">Delete {typeLabel}</h2>
+            <h2 className="text-lg font-semibold">Delete {typeLabel}</h2>
             <DeleteSpaceButton
               spaceId={space.id}
               name={space.name}

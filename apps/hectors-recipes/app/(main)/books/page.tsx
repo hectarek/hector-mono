@@ -23,8 +23,10 @@ export default async function BooksPage() {
       <div className="flex flex-col gap-6">
         <BackLink href="/" label="Recipes" />
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">Recipe books</h1>
-          <p className="text-muted-foreground text-sm">
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Recipe books
+          </h1>
+          <p className="text-muted-foreground text-base">
             Invite people from a book&apos;s Members to cook from the same
             recipes. Everyone in a book sees the same recipes; editors can
             change them.
@@ -70,8 +72,8 @@ export default async function BooksPage() {
         </ul>
 
         <section className="flex flex-col gap-2">
-          <h2 className="text-sm font-medium">Join someone&apos;s book</h2>
-          <p className="text-muted-foreground text-sm">
+          <h2 className="text-lg font-semibold">Join someone&apos;s book</h2>
+          <p className="text-muted-foreground text-base">
             Paste the invite link they sent you. A plan&apos;s link works here
             too.
           </p>
@@ -79,7 +81,7 @@ export default async function BooksPage() {
         </section>
 
         <section className="flex flex-col gap-2">
-          <h2 className="text-sm font-medium">New book</h2>
+          <h2 className="text-lg font-semibold">New book</h2>
           <NewBookForm />
         </section>
       </div>

@@ -31,7 +31,7 @@ export function ScaledIngredients({ lines }: { lines: Line[] }) {
         {yieldServings !== null && (
           <fieldset className="flex items-center gap-1" aria-label="Servings">
             <Button
-              variant="secondary"
+              variant="bordered"
               size="icon-lg"
               aria-label="Fewer servings"
               disabled={servings <= 1}
@@ -46,7 +46,7 @@ export function ScaledIngredients({ lines }: { lines: Line[] }) {
               {servings} serving{servings === 1 ? "" : "s"}
             </span>
             <Button
-              variant="secondary"
+              variant="bordered"
               size="icon-lg"
               aria-label="More servings"
               onClick={() => setServings((value) => value + 1)}

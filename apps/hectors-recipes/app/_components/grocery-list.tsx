@@ -166,7 +166,7 @@ function ItemRow({
               {text}
             </span>
             {forRecipes && (
-              <span className="text-muted-foreground truncate text-xs">
+              <span className="text-muted-foreground truncate text-sm">
                 for {forRecipes}
               </span>
             )}
@@ -198,7 +198,7 @@ function ItemRow({
         )}
       </div>
       {error && (
-        <p role="alert" className="text-destructive pl-10 text-xs">
+        <p role="alert" className="text-destructive pl-10 text-sm">
           {error}
         </p>
       )}
@@ -431,7 +431,7 @@ export function GroceryList({
             {stacked.map((item) => row(item))}
           </ul>
         ) : (
-          <p className="text-muted-foreground py-6 text-center text-sm">
+          <p className="text-muted-foreground py-6 text-center text-base">
             {got.length
               ? "Everything's in the cart."
               : canEdit
@@ -466,7 +466,7 @@ export function GroceryList({
               </Button>
             )}
             {clearError && (
-              <p role="alert" className="text-destructive mb-1 text-xs">
+              <p role="alert" className="text-destructive mb-1 text-sm">
                 {clearError}
               </p>
             )}

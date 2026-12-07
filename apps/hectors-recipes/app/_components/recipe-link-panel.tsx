@@ -65,14 +65,14 @@ export function RecipeLinkPanel({
           <legend className="mb-3 font-medium">
             Turn off the view-only link?
           </legend>
-          <p className="text-muted-foreground text-sm">
+          <p className="text-muted-foreground text-base">
             It stops working for everyone who has it. Turning it on again makes
             a new link.
           </p>
           {failure}
           <div className="grid grid-cols-2 gap-2">
             <Button
-              variant="secondary"
+              variant="quiet"
               size="lg"
               onClick={() => {
                 setAsking(false);
