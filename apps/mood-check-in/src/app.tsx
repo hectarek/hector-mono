@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AboutDialog } from "./components/about-dialog";
 import { Button } from "./components/button";
 import { CheckInDialog } from "./components/check-in-dialog";
 import { Meter } from "./components/meter";
@@ -14,6 +15,7 @@ export function App() {
   const [checkIn, setCheckIn] = useState<CheckIn | null>(null);
   // "Need more feelings?" swaps the printed meter for the fuller one; picks stay either way.
   const [more, setMore] = useState(false);
+  const [about, setAbout] = useState(false);
 
   function press(feeling: Feeling) {
     const next = togglePick(picks, feeling);
@@ -41,19 +43,29 @@ export function App() {
         Skip to check in
       </a>
       <main className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col gap-4 px-4 pt-6 pb-3 md:gap-5 md:pt-8">
-        <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-          <div className="flex min-w-0 flex-1 basis-72 flex-col gap-1">
-            <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
+        <header className="flex flex-col gap-1">
+          {/* The button sits in the title's row, so on a phone it takes no height of its own. */}
+          <div className="flex items-center justify-between gap-3">
+            <h1 className="min-w-0 text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl">
               How are you feeling?
             </h1>
-            <p className="text-sm text-muted-foreground md:text-base">
-              Pick up to three words. Nothing here asks who you are, and nothing
-              is saved.
-            </p>
+            <Button look="compact" onClick={() => setMore(!more)}>
+              {more ? (
+                "Fewer feelings"
+              ) : (
+                <>
+                  <span className="md:hidden">More feelings</span>
+                  <span className="hidden md:inline">Need more feelings?</span>
+                </>
+              )}
+            </Button>
           </div>
-          <Button look="secondary" onClick={() => setMore(!more)}>
-            {more ? "Fewer feelings" : "Need more feelings?"}
-          </Button>
+          <p className="text-sm text-muted-foreground md:text-base">
+            Find up to three words for how you feel right now.{" "}
+            <Button look="link" onClick={() => setAbout(true)}>
+              About
+            </Button>
+          </p>
         </header>
 
         <Meter
@@ -72,6 +84,8 @@ export function App() {
         onStartOver={startOver}
         onCheckIn={() => setCheckIn({ feelings: picks, at: new Date() })}
       />
+
+      <AboutDialog open={about} onClose={() => setAbout(false)} />
 
       <CheckInDialog
         checkIn={checkIn}

@@ -58,7 +58,9 @@ export function CheckInDialog({
     if (!checkIn && element.open) element.close();
   }, [checkIn]);
 
-  const text = checkIn ? checkInText(checkIn) : "";
+  // What's shared ends with the site's address; the picture's description doesn't need it.
+  const text = checkIn ? checkInText(checkIn, undefined, location.origin) : "";
+  const description = checkIn ? checkInText(checkIn) : "";
 
   async function onShare() {
     if (!image) return;
@@ -128,7 +130,7 @@ export function CheckInDialog({
             <canvas
               ref={drawInto}
               role="img"
-              aria-label={text}
+              aria-label={description}
               className="aspect-3/2 h-auto w-full rounded-tile border border-border bg-muted"
             />
             <div className="flex flex-wrap gap-2">

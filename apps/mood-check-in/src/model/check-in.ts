@@ -15,13 +15,20 @@ export function formatTime(at: Date, locale?: string): string {
 }
 
 /**
- * "I'm feeling calm, hopeful, and tired." with the time on the next line. The sentence is
+ * "I'm feeling calm, hopeful, and tired." with the time on the next line, and the site's address
+ * after it when one is given, so whoever gets the check-in can try it too. The sentence is
  * English, so its list is too; the time follows the visitor's locale.
  */
-export function checkInText(checkIn: CheckIn, locale?: string): string {
+export function checkInText(
+  checkIn: CheckIn,
+  locale?: string,
+  site?: string,
+): string {
   const words = checkIn.feelings.map((feeling) => feeling.word.toLowerCase());
   const list = new Intl.ListFormat("en", { type: "conjunction" }).format(words);
-  return `I'm feeling ${list}.\n${formatTime(checkIn.at, locale)}`;
+  const lines = [`I'm feeling ${list}.`, formatTime(checkIn.at, locale)];
+  if (site) lines.push(site);
+  return lines.join("\n");
 }
 
 /** "check-in-2026-12-06-1441.png", in local time. */
