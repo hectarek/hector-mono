@@ -24,14 +24,14 @@ Simple app: no DI, no layers.
 index.html               page shell, data-theme="mood-check-in"
 src/
   main.tsx               createRoot(…).render(<App />)
-  app.tsx                the state: picks, the quadrant a phone shows, the notice, the check-in
+  app.tsx                the state: picks, the notice, the check-in
   model/                 plain TypeScript, tested with bun test
     feelings.ts          the word list, and each word's quadrant and strength
     picks.ts             togglePick: at most three
     check-in.ts          the shared text, the time and the picture's file name
   card.ts                draws the check-in on a canvas (the preview) and returns its PNG
   share.ts               share sheet, clipboard, download
-  components/            meter, quadrant map (phones), picks tray, check-in dialog, axes
+  components/            meter (the frame that pans), picks tray, check-in dialog, axes
 tests/model/             one test file per model file
 ```
 
@@ -39,11 +39,15 @@ tests/model/             one test file per model file
 
 `src/model/feelings.ts` holds the words, one list of rows per quadrant, the most energy first, each row from the least pleasant word to the most. Add a whole row or column at a time: side-by-side quadrants keep the same row count and stacked ones the same column count, or `tests/model/feelings.test.ts` fails. A word's color strength (1 next to the center, 5 in the corner) follows from its position.
 
-Tiles on a 320px phone are about 54px wide, so a word longer than about eight letters marks its syllables with `·` ("Dis·ap·point·ed"). The tile gets soft hyphens there and breaks onto two lines only when it has to; the shared text and ids drop the marks. Don't rely on `hyphens: auto` alone: the desktop app's browser pane hyphenated nothing with it, and `overflow-wrap: anywhere` as a fallback split even nine-letter words mid-syllable ([lesson](../../docs/solutions/ui-bugs/tight-tiles-need-soft-hyphens-not-hyphens-auto.md)).
+A tile is never narrower than 4rem (64px), so a word longer than about eight letters marks its syllables with `·` ("Dis·ap·point·ed"). The tile gets soft hyphens there and breaks onto two lines only when it has to; the shared text and ids drop the marks. Don't rely on `hyphens: auto` alone: the desktop app's browser pane hyphenated nothing with it, and `overflow-wrap: anywhere` as a fallback split even nine-letter words mid-syllable ([lesson](../../docs/solutions/ui-bugs/tight-tiles-need-soft-hyphens-not-hyphens-auto.md)).
+
+## The meter pans
+
+`meter.tsx` puts the whole meter in one frame at every width. Tiles have a minimum width (`min-w-16`) and the quadrants can't shrink below their tiles, so the meter has a minimum width; on a narrower screen the frame (`overflow-auto`) scrolls both ways, and the page itself doesn't scroll (`h-dvh` on the root). The frame opens centered on the point where the quadrants meet. There is no per-quadrant view on phones (Hector, 2026-12-07: people should scroll around the whole list).
 
 ## Colors
 
-All color lives in `packages/ui/src/styles/themes/mood-check-in.css`, reached through attributes, never classes: `data-quadrant` on a quadrant or chip, `data-strength` on a tile (`aria-pressed="true"` makes it the solid pick), `data-region` on a phone map button, `data-swatch` on a dot. Its header lists them and the contrast ratios. `card.ts` reads the same custom properties from `<html>`, so the picture follows the theme.
+All color lives in `packages/ui/src/styles/themes/mood-check-in.css`, reached through attributes, never classes: `data-quadrant` on a quadrant or chip, `data-strength` on a tile (`aria-pressed="true"` makes it the solid pick), `data-swatch` on a dot. The theme still styles `data-region`, which only the phone's quadrant map used; it goes when the theme moves into the app (round-two plan, P2.2). Its header lists them and the contrast ratios. `card.ts` reads the same custom properties from `<html>`, so the picture follows the theme.
 
 ## The preview is a canvas
 

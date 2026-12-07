@@ -12,7 +12,7 @@ type AxesProps = {
 export function Axes({ children, labels = "always" }: AxesProps) {
   const shown = labels === "wide-only" ? "hidden md:flex" : "flex";
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
       <p
         className={cn(
           "items-center gap-1 text-xs font-medium text-muted-foreground",
