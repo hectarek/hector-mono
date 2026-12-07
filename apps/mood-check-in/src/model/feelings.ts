@@ -1,6 +1,8 @@
 // The meter: feeling words placed by energy (up) and pleasantness (right), in four quadrants.
+// There are two: the printed meter below, 5 x 5 per quadrant, and the fuller one "Need more
+// feelings?" shows, 8 x 8, in more-feelings.ts.
 //
-// To add words, edit `words` below. Each quadrant is a list of rows, the most energy first,
+// To add words to the printed meter, edit `printedWords` below. Each quadrant is a list of rows, the most energy first,
 // and each row runs from the least pleasant word to the most. Add a whole row or column at a
 // time: quadrants side by side keep the same number of rows, and quadrants above and below
 // each other the same number of columns, so the meter stays one grid
@@ -9,6 +11,8 @@
 // A tile is never narrower than 64px, so a word longer than about eight letters marks where it
 // may break across two lines, with "·" between syllables: "Dis·ap·point·ed". The tile shows a
 // hyphen there only if the word doesn't fit; shared text and ids never have the marks.
+
+import { moreWords } from "./more-feelings";
 
 export type Quadrant = "red" | "yellow" | "blue" | "green";
 
@@ -35,7 +39,9 @@ export type MeterQuadrant = {
   rows: readonly (readonly Feeling[])[];
 };
 
-const words: Record<Quadrant, readonly (readonly string[])[]> = {
+type Words = Record<Quadrant, readonly (readonly string[])[]>;
+
+const printedWords: Words = {
   red: [
     ["Enraged", "Panicked", "Stressed", "Jittery", "Shocked"],
     ["Livid", "Furious", "Frus·trat·ed", "Tense", "Stunned"],
@@ -97,8 +103,10 @@ function strengthAt(
 
 const toId = (word: string) => word.toLowerCase().replaceAll(" ", "-");
 
-function buildQuadrant(quadrant: Quadrant): MeterQuadrant {
-  const grid = words[quadrant];
+function buildQuadrant(
+  quadrant: Quadrant,
+  grid: Words[Quadrant],
+): MeterQuadrant {
   const energy = isTop(quadrant) ? "High energy" : "Low energy";
   const pleasantness = isLeft(quadrant) ? "Unpleasant" : "Pleasant";
   return {
@@ -128,6 +136,26 @@ function buildQuadrant(quadrant: Quadrant): MeterQuadrant {
 }
 
 /** The four quadrants in reading order: red and yellow on top, blue and green below. */
-export const meter: readonly MeterQuadrant[] = (
-  ["red", "yellow", "blue", "green"] as const
-).map(buildQuadrant);
+export type Meter = readonly MeterQuadrant[];
+
+const buildMeter = (words: Words): Meter =>
+  (["red", "yellow", "blue", "green"] as const).map((quadrant) =>
+    buildQuadrant(quadrant, words[quadrant]),
+  );
+
+/** The printed meter's 100 feelings. */
+export const printedMeter = buildMeter(printedWords);
+
+/** The fuller meter "Need more feelings?" shows: the printed 100 and more, placed by rating. */
+export const fullMeter = buildMeter(moreWords);
+
+const printedIds = new Set(
+  printedMeter.flatMap((quadrant) => quadrant.rows.flat()).map((f) => f.id),
+);
+
+/** The smaller meter that holds every one of these feelings: the printed one when it can. */
+export function meterFor(feelings: readonly Feeling[]): Meter {
+  return feelings.every((feeling) => printedIds.has(feeling.id))
+    ? printedMeter
+    : fullMeter;
+}

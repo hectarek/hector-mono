@@ -23,7 +23,7 @@ export function PicksTray({
 }: PicksTrayProps) {
   return (
     <div className="sticky bottom-0 border-t border-border bg-background pb-safe">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
         <div className="flex min-w-0 flex-1 basis-56 flex-col gap-1">
           {picks.length === 0 ? (
             <p className="text-sm text-muted-foreground">Nothing picked yet.</p>

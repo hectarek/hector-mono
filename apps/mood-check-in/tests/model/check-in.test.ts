@@ -4,9 +4,9 @@ import {
   formatTime,
   imageFileName,
 } from "../../src/model/check-in";
-import { meter } from "../../src/model/feelings";
+import { printedMeter } from "../../src/model/feelings";
 
-const feelings = meter.flatMap((quadrant) => quadrant.rows.flat());
+const feelings = printedMeter.flatMap((quadrant) => quadrant.rows.flat());
 const pick = (...words: string[]) =>
   words.map((word) => {
     const feeling = feelings.find((f) => f.word === word);

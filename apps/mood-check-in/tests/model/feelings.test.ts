@@ -1,6 +1,8 @@
 import { describe, expect, it } from "bun:test";
-import { meter } from "../../src/model/feelings";
+import type { Meter } from "../../src/model/feelings";
+import { fullMeter, meterFor, printedMeter } from "../../src/model/feelings";
 
+const meter = printedMeter;
 const [red, yellow, blue, green] = meter;
 const rowCount = (q: typeof red) => q?.rows.length ?? 0;
 const columnCount = (q: typeof red) => q?.rows[0]?.length ?? 0;
@@ -83,5 +85,65 @@ describe("strength", () => {
     expect(strengthOf("Uneasy")).toBe(2);
     expect(strengthOf("Irritated")).toBe(2);
     expect(strengthOf("Angry")).toBe(3);
+  });
+});
+
+describe("the fuller meter", () => {
+  const feelingsOf = (m: Meter) =>
+    m.flatMap((quadrant) => quadrant.rows.flat());
+  const full = feelingsOf(fullMeter);
+
+  it("is four quadrants of 8 x 8 in reading order", () => {
+    expect(fullMeter.map((quadrant) => quadrant.quadrant)).toEqual([
+      "red",
+      "yellow",
+      "blue",
+      "green",
+    ]);
+    for (const quadrant of fullMeter) {
+      expect(quadrant.rows).toHaveLength(8);
+      for (const row of quadrant.rows) expect(row).toHaveLength(8);
+    }
+  });
+
+  it("has every feeling once, its break marks only in the tile's text", () => {
+    expect(new Set(full.map((feeling) => feeling.id)).size).toBe(256);
+    for (const feeling of full) {
+      expect(feeling.word).not.toMatch(/[·\u00ad]/);
+      expect(feeling.breakable.replaceAll("\u00ad", "")).toBe(feeling.word);
+    }
+  });
+
+  it("keeps every printed feeling, in its printed quadrant", () => {
+    const quadrantOf = new Map(full.map((f) => [f.id, f.quadrant]));
+    for (const feeling of all) {
+      expect({ id: feeling.id, quadrant: quadrantOf.get(feeling.id) }).toEqual({
+        id: feeling.id,
+        quadrant: feeling.quadrant,
+      });
+    }
+  });
+
+  it("is strength 5 in its four corners", () => {
+    for (const quadrant of fullMeter) {
+      const corner =
+        quadrant.quadrant === "red" || quadrant.quadrant === "blue" ? 0 : 7;
+      const row =
+        quadrant.quadrant === "red" || quadrant.quadrant === "yellow" ? 0 : 7;
+      expect(quadrant.rows[row]?.[corner]?.strength).toBe(5);
+    }
+  });
+});
+
+describe("meterFor", () => {
+  it("is the printed meter while every pick is on it, the fuller one otherwise", () => {
+    const printed = all.slice(0, 2);
+    const onlyFull = fullMeter
+      .flatMap((quadrant) => quadrant.rows.flat())
+      .find((feeling) => !all.some((f) => f.id === feeling.id));
+    expect(meterFor(printed)).toBe(printedMeter);
+    expect(meterFor([])).toBe(printedMeter);
+    expect(onlyFull).toBeDefined();
+    if (onlyFull) expect(meterFor([...printed, onlyFull])).toBe(fullMeter);
   });
 });
