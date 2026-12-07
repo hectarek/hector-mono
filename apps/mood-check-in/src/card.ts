@@ -1,6 +1,6 @@
 import type { CheckIn } from "./model/check-in";
 import { formatTime } from "./model/check-in";
-import { meter } from "./model/feelings";
+import { meterFor } from "./model/feelings";
 
 // The check-in as a picture: the picks, where they sit on the meter, and the time. One canvas
 // is the preview, and its PNG is the shared file and the download, so what people see is what
@@ -63,9 +63,13 @@ function drawPills(ctx: CanvasRenderingContext2D, checkIn: CheckIn): void {
   });
 }
 
-/** The whole meter in small squares, the picks filled with their solid color. */
+/**
+ * The whole meter in small squares, the picks filled with their solid color: the printed meter
+ * when every pick is on it, the fuller one when a pick is a word only it has.
+ */
 function drawMeter(ctx: CanvasRenderingContext2D, checkIn: CheckIn): void {
   const picked = new Set(checkIn.feelings.map((feeling) => feeling.id));
+  const meter = meterFor(checkIn.feelings);
   const [topLeft, , bottomLeft] = meter;
   const leftColumns = topLeft?.rows[0]?.length ?? 0;
   const rightColumns = meter[1]?.rows[0]?.length ?? 0;

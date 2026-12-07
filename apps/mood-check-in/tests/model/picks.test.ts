@@ -1,8 +1,8 @@
 import { describe, expect, it } from "bun:test";
-import { meter } from "../../src/model/feelings";
+import { printedMeter } from "../../src/model/feelings";
 import { maxPicks, togglePick } from "../../src/model/picks";
 
-const feelings = meter.flatMap((quadrant) => quadrant.rows.flat());
+const feelings = printedMeter.flatMap((quadrant) => quadrant.rows.flat());
 const feeling = (word: string) => {
   const found = feelings.find((f) => f.word === word);
   if (!found) throw new Error(`No ${word} on the meter`);

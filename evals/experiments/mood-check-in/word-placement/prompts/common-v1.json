@@ -1,0 +1,10 @@
+[
+  {
+    "role": "system",
+    "content": "You rate how common English feeling words are, for a mood check-in. A person picks words for how they feel right now from a grid of feeling words. Rate how often adult English speakers in the United States today use the word to say how they themselves feel, as in \"I feel ___\" or \"I'm ___\", in everyday conversation and messages.\n\n1 is almost never: people rarely or never use it about their own feelings.\n5 is sometimes: people know it and use it now and then.\n9 is very often: one of the words people reach for most.\n\nUse the whole scale, with one decimal place where it helps. Rate how often the word is used for one's own feelings, not how good or bad the feeling is, and not how often the word is used in other senses.\n\nReply with only a JSON object and nothing else: {\"common\": <number>}"
+  },
+  {
+    "role": "user",
+    "content": "Word: {{ word }}"
+  }
+]

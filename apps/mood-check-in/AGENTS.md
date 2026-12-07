@@ -27,7 +27,8 @@ src/
   main.tsx               createRoot(…).render(<App />)
   app.tsx                the state: picks, the notice, the check-in
   model/                 plain TypeScript, tested with bun test
-    feelings.ts          the word list, and each word's quadrant and strength
+    feelings.ts          the printed meter's words, both meters, and each word's quadrant and strength
+    more-feelings.ts     the fuller meter's words, 8 x 8 per quadrant, copied from the word-placement experiment
     picks.ts             togglePick: at most three
     check-in.ts          the shared text, the time and the picture's file name
   card.ts                draws the check-in on a canvas (the preview) and returns its PNG
@@ -39,17 +40,19 @@ tests/model/             one test file per model file
 
 ## The word list
 
-`src/model/feelings.ts` holds the words, one list of rows per quadrant, the most energy first, each row from the least pleasant word to the most. Add a whole row or column at a time: side-by-side quadrants keep the same row count and stacked ones the same column count, or `tests/model/feelings.test.ts` fails. A word's color strength (1 next to the center, 5 in the corner) follows from its position.
+There are two meters. The printed one, 5 x 5 per quadrant, is the default; "Need more feelings?" (top right) swaps in a fuller one, 8 x 8 per quadrant, and picks stay either way. The fuller one's words and their places come from Opus's ratings in `evals/experiments/mood-check-in/word-placement` (round-two plan, D7 and D10): `src/model/more-feelings.ts` is a copy of that experiment's `layout.json`, so change the experiment and copy its layout again rather than editing the file. Every printed word is in the fuller meter, in its printed quadrant. The app gives each meter its own `key` on `<Meter>`, so switching mounts a new frame that opens centered. The fuller meter's tiles keep the phone's small text at every width, since 16 columns leave them narrow even on a desktop. The shared picture draws the printed meter when every pick is on it and the fuller one otherwise (`meterFor`).
+
+`src/model/feelings.ts` holds the printed meter's words, one list of rows per quadrant, the most energy first, each row from the least pleasant word to the most. Add a whole row or column at a time: side-by-side quadrants keep the same row count and stacked ones the same column count, or `tests/model/feelings.test.ts` fails. A word's color strength (1 next to the center, 5 in the corner) follows from its position.
 
 A tile is never narrower than 4rem (64px), so a word longer than about eight letters marks its syllables with `·` ("Dis·ap·point·ed"). The tile gets soft hyphens there and breaks onto two lines only when it has to; the shared text and ids drop the marks. Don't rely on `hyphens: auto` alone: the desktop app's browser pane hyphenated nothing with it, and `overflow-wrap: anywhere` as a fallback split even nine-letter words mid-syllable ([lesson](../../docs/solutions/ui-bugs/tight-tiles-need-soft-hyphens-not-hyphens-auto.md)).
 
 ## The meter pans
 
-`meter.tsx` puts the whole meter in one frame at every width. Tiles have a minimum width (`min-w-16`) and the quadrants can't shrink below their tiles, so the meter has a minimum width; on a narrower screen the frame (`overflow-auto`) scrolls both ways, and the page itself doesn't scroll (`h-dvh` on the root). The frame opens centered on the point where the quadrants meet. The axes (`axes.tsx`) run the meter's full height and width, as on the printed meter, and are `sticky` to the frame's left and bottom edges; each label sits on a zero-size sticky anchor held at the frame's middle (`top-1/2 bottom-1/2`, `left-1/2 right-1/2`), so both labels stay in view wherever the meter is panned. The frame's scroll padding keeps a tile that keyboard focus scrolls to clear of them. There is no per-quadrant view on phones (Hector, 2026-12-07: people should scroll around the whole list).
+`meter.tsx` puts the whole meter in one frame at every width. Tiles have a minimum width (`min-w-16`) and the quadrants can't shrink below their tiles, so the meter has a minimum width; on a narrower screen the frame (`overflow-auto`) scrolls both ways, and the page itself doesn't scroll (`h-dvh` on the root). The frame opens centered on the point where the quadrants meet. The axes (`axes.tsx`) run the meter's full height and width, as on the printed meter, and are `sticky` to the frame's left and bottom edges; each label sits on a zero-size sticky anchor held at the frame's middle (`top-1/2 bottom-1/2`, `left-1/2 right-1/2`), so both labels stay in view wherever the meter is panned. The frame's scroll padding keeps a tile that keyboard focus scrolls to clear of them. The frame is a flex column and the meter has auto margins, so a meter shorter than its frame (a tall screen) sits in its middle and a taller one starts at the top and scrolls. A "Skip to check in" link, shown on focus, jumps keyboard users past the meter's buttons to the picks bar (`#check-in`, a labeled section). There is no per-quadrant view on phones (Hector, 2026-12-07: people should scroll around the whole list).
 
 ## Colors
 
-All color lives in `src/styles.css`. The meter's colors are reached through attributes, never classes: `data-quadrant` on a quadrant or chip, `data-strength` on a tile (`aria-pressed="true"` makes it the solid pick), `data-swatch` on a dot. Its header lists them and the contrast ratios. `card.ts` reads the same custom properties from `<html>`, so the picture follows the theme.
+All color lives in `src/styles.css`. The meter's colors are reached through attributes, never classes: `data-quadrant` on a quadrant or chip, `data-strength` on a tile (`aria-pressed="true"` makes it the solid pick), `data-swatch` on a dot. Its header lists them and the contrast ratios. Every tile's text is the ink and every picked tile's is white (Hector, 2026-12-07): step 5 of red, blue and green is the deepest each hue gets with the ink at 4.5:1 or more, so a deeper tile needs a new text rule first. `card.ts` reads the same custom properties from `<html>`, so the picture follows the theme.
 
 ## The check-in dialog
 

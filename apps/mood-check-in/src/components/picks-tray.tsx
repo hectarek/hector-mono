@@ -22,8 +22,13 @@ export function PicksTray({
   onCheckIn,
 }: PicksTrayProps) {
   return (
-    <div className="sticky bottom-0 border-t border-border bg-background pb-safe">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
+    <section
+      id="check-in"
+      tabIndex={-1}
+      aria-label="Your check-in"
+      className="sticky bottom-0 border-t border-border bg-background pb-safe outline-none"
+    >
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
         <div className="flex min-w-0 flex-1 basis-56 flex-col gap-1">
           {picks.length === 0 ? (
             <p className="text-sm text-muted-foreground">Nothing picked yet.</p>
@@ -35,7 +40,7 @@ export function PicksTray({
                     type="button"
                     aria-label={`Remove ${pick.word}`}
                     onClick={() => onRemove(pick)}
-                    className="flex h-8.5 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-muted px-3 text-sm font-medium outline-none hover:bg-border focus-visible:ring-2 focus-visible:ring-ring"
+                    className="flex h-8.5 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-muted px-3 text-sm font-medium outline-none hover:bg-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   >
                     <span data-swatch className="size-2.5 rounded-full" />
                     {pick.word}
@@ -47,7 +52,7 @@ export function PicksTray({
           )}
           <p
             role="status"
-            className="text-xs text-muted-foreground empty:hidden"
+            className="text-sm text-muted-foreground empty:hidden"
           >
             {notice}
           </p>
@@ -63,6 +68,6 @@ export function PicksTray({
           </Button>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,0 +1,1018 @@
+{
+  "printed": {
+    "red": [
+      ["Enraged", "Panicked", "Stressed", "Jittery", "Shocked"],
+      ["Livid", "Furious", "Frus·trat·ed", "Tense", "Stunned"],
+      ["Fuming", "Fright·ened", "Angry", "Nervous", "Restless"],
+      ["Anxious", "Ap·pre·hen·sive", "Worried", "Ir·ri·tat·ed", "Annoyed"],
+      ["Repulsed", "Troubled", "Con·cerned", "Uneasy", "Peeved"]
+    ],
+    "yellow": [
+      ["Sur·prised", "Upbeat", "Festive", "Ex·hil·a·rat·ed", "Ecstatic"],
+      ["Hyper", "Cheerful", "Mo·ti·vat·ed", "Inspired", "Elated"],
+      ["En·er·gized", "Lively", "En·thu·si·as·tic", "Op·ti·mis·tic", "Excited"],
+      ["Pleased", "Happy", "Focused", "Proud", "Thrilled"],
+      ["Pleasant", "Joyful", "Hopeful", "Playful", "Blissful"]
+    ],
+    "blue": [
+      ["Dis·gust·ed", "Glum", "Dis·ap·point·ed", "Down", "Ap·a·thet·ic"],
+      ["Pes·si·mis·tic", "Morose", "Dis·cour·aged", "Sad", "Bored"],
+      ["Al·ien·at·ed", "Mis·er·a·ble", "Lonely", "Dis·heart·ened", "Tired"],
+      ["De·spond·ent", "De·pressed", "Sullen", "Ex·haust·ed", "Fatigued"],
+      ["Despair", "Hopeless", "Desolate", "Spent", "Drained"]
+    ],
+    "green": [
+      ["At ease", "Easy·go·ing", "Content", "Loving", "Ful·filled"],
+      ["Calm", "Secure", "Sat·is·fied", "Grateful", "Touched"],
+      ["Relaxed", "Chill", "Restful", "Blessed", "Balanced"],
+      ["Mellow", "Thought·ful", "Peaceful", "Comfy", "Carefree"],
+      ["Sleepy", "Com·pla·cent", "Tranquil", "Cozy", "Serene"]
+    ]
+  },
+  "candidates": [
+    {
+      "word": "Over·whelmed",
+      "aim": "red"
+    },
+    {
+      "word": "Scared",
+      "aim": "red"
+    },
+    {
+      "word": "Ter·ri·fied",
+      "aim": "red"
+    },
+    {
+      "word": "Afraid",
+      "aim": "red"
+    },
+    {
+      "word": "Agitated",
+      "aim": "red"
+    },
+    {
+      "word": "On edge",
+      "aim": "red"
+    },
+    {
+      "word": "Jealous",
+      "aim": "red"
+    },
+    {
+      "word": "Envious",
+      "aim": "red"
+    },
+    {
+      "word": "Em·bar·rassed",
+      "aim": "red"
+    },
+    {
+      "word": "De·fen·sive",
+      "aim": "red"
+    },
+    {
+      "word": "Re·sent·ful",
+      "aim": "red"
+    },
+    {
+      "word": "Hostile",
+      "aim": "red"
+    },
+    {
+      "word": "Outraged",
+      "aim": "red"
+    },
+    {
+      "word": "Betrayed",
+      "aim": "red"
+    },
+    {
+      "word": "Pres·sured",
+      "aim": "red"
+    },
+    {
+      "word": "Rushed",
+      "aim": "red"
+    },
+    {
+      "word": "Frazzled",
+      "aim": "red"
+    },
+    {
+      "word": "Flus·tered",
+      "aim": "red"
+    },
+    {
+      "word": "Over·stim·u·lat·ed",
+      "aim": "red"
+    },
+    {
+      "word": "Antsy",
+      "aim": "red"
+    },
+    {
+      "word": "Alarmed",
+      "aim": "red"
+    },
+    {
+      "word": "Startled",
+      "aim": "red"
+    },
+    {
+      "word": "Dis·tressed",
+      "aim": "red"
+    },
+    {
+      "word": "Des·per·ate",
+      "aim": "red"
+    },
+    {
+      "word": "Paranoid",
+      "aim": "red"
+    },
+    {
+      "word": "Self-con·scious",
+      "aim": "red"
+    },
+    {
+      "word": "Awkward",
+      "aim": "red"
+    },
+    {
+      "word": "Im·pa·tient",
+      "aim": "red"
+    },
+    {
+      "word": "Cranky",
+      "aim": "red"
+    },
+    {
+      "word": "Grumpy",
+      "aim": "red"
+    },
+    {
+      "word": "Ex·as·per·at·ed",
+      "aim": "red"
+    },
+    {
+      "word": "Insulted",
+      "aim": "red"
+    },
+    {
+      "word": "Offended",
+      "aim": "red"
+    },
+    {
+      "word": "Dis·grun·tled",
+      "aim": "red"
+    },
+    {
+      "word": "Fed up",
+      "aim": "red"
+    },
+    {
+      "word": "Salty",
+      "aim": "red"
+    },
+    {
+      "word": "Freaked out",
+      "aim": "red"
+    },
+    {
+      "word": "Wired",
+      "aim": "red"
+    },
+    {
+      "word": "Shaken",
+      "aim": "red"
+    },
+    {
+      "word": "Hangry",
+      "aim": "red"
+    },
+    {
+      "word": "Over·worked",
+      "aim": "red"
+    },
+    {
+      "word": "Bitter",
+      "aim": "red"
+    },
+    {
+      "word": "Amazed",
+      "aim": "yellow"
+    },
+    {
+      "word": "Awe·struck",
+      "aim": "yellow"
+    },
+    {
+      "word": "De·light·ed",
+      "aim": "yellow"
+    },
+    {
+      "word": "Eager",
+      "aim": "yellow"
+    },
+    {
+      "word": "Curious",
+      "aim": "yellow"
+    },
+    {
+      "word": "Con·fi·dent",
+      "aim": "yellow"
+    },
+    {
+      "word": "De·ter·mined",
+      "aim": "yellow"
+    },
+    {
+      "word": "Em·pow·ered",
+      "aim": "yellow"
+    },
+    {
+      "word": "Ac·com·plished",
+      "aim": "yellow"
+    },
+    {
+      "word": "Amused",
+      "aim": "yellow"
+    },
+    {
+      "word": "Giddy",
+      "aim": "yellow"
+    },
+    {
+      "word": "Jubilant",
+      "aim": "yellow"
+    },
+    {
+      "word": "Euphoric",
+      "aim": "yellow"
+    },
+    {
+      "word": "En·er·get·ic",
+      "aim": "yellow"
+    },
+    {
+      "word": "Silly",
+      "aim": "yellow"
+    },
+    {
+      "word": "Ad·ven·tur·ous",
+      "aim": "yellow"
+    },
+    {
+      "word": "Bold",
+      "aim": "yellow"
+    },
+    {
+      "word": "Brave",
+      "aim": "yellow"
+    },
+    {
+      "word": "Fas·ci·nat·ed",
+      "aim": "yellow"
+    },
+    {
+      "word": "In·trigued",
+      "aim": "yellow"
+    },
+    {
+      "word": "Pas·sion·ate",
+      "aim": "yellow"
+    },
+    {
+      "word": "Creative",
+      "aim": "yellow"
+    },
+    {
+      "word": "Pro·duc·tive",
+      "aim": "yellow"
+    },
+    {
+      "word": "Glad",
+      "aim": "yellow"
+    },
+    {
+      "word": "Hyped",
+      "aim": "yellow"
+    },
+    {
+      "word": "Pumped",
+      "aim": "yellow"
+    },
+    {
+      "word": "Stoked",
+      "aim": "yellow"
+    },
+    {
+      "word": "Psyched",
+      "aim": "yellow"
+    },
+    {
+      "word": "Fired up",
+      "aim": "yellow"
+    },
+    {
+      "word": "Charmed",
+      "aim": "yellow"
+    },
+    {
+      "word": "Flat·tered",
+      "aim": "yellow"
+    },
+    {
+      "word": "Ap·pre·ci·at·ed",
+      "aim": "yellow"
+    },
+    {
+      "word": "Val·i·dat·ed",
+      "aim": "yellow"
+    },
+    {
+      "word": "Alive",
+      "aim": "yellow"
+    },
+    {
+      "word": "Tri·um·phant",
+      "aim": "yellow"
+    },
+    {
+      "word": "Bubbly",
+      "aim": "yellow"
+    },
+    {
+      "word": "Talk·a·tive",
+      "aim": "yellow"
+    },
+    {
+      "word": "Ready",
+      "aim": "yellow"
+    },
+    {
+      "word": "Amped",
+      "aim": "yellow"
+    },
+    {
+      "word": "Glowing",
+      "aim": "yellow"
+    },
+    {
+      "word": "Ex·pect·ant",
+      "aim": "yellow"
+    },
+    {
+      "word": "Meh",
+      "aim": "blue"
+    },
+    {
+      "word": "Numb",
+      "aim": "blue"
+    },
+    {
+      "word": "Empty",
+      "aim": "blue"
+    },
+    {
+      "word": "Hurt",
+      "aim": "blue"
+    },
+    {
+      "word": "Heart·bro·ken",
+      "aim": "blue"
+    },
+    {
+      "word": "Grieving",
+      "aim": "blue"
+    },
+    {
+      "word": "Lost",
+      "aim": "blue"
+    },
+    {
+      "word": "Insecure",
+      "aim": "blue"
+    },
+    {
+      "word": "Guilty",
+      "aim": "blue"
+    },
+    {
+      "word": "Ashamed",
+      "aim": "blue"
+    },
+    {
+      "word": "Re·gret·ful",
+      "aim": "blue"
+    },
+    {
+      "word": "Defeated",
+      "aim": "blue"
+    },
+    {
+      "word": "Helpless",
+      "aim": "blue"
+    },
+    {
+      "word": "Pow·er·less",
+      "aim": "blue"
+    },
+    {
+      "word": "Worth·less",
+      "aim": "blue"
+    },
+    {
+      "word": "Left out",
+      "aim": "blue"
+    },
+    {
+      "word": "Ignored",
+      "aim": "blue"
+    },
+    {
+      "word": "Isolated",
+      "aim": "blue"
+    },
+    {
+      "word": "Homesick",
+      "aim": "blue"
+    },
+    {
+      "word": "Mel·an·chol·y",
+      "aim": "blue"
+    },
+    {
+      "word": "Gloomy",
+      "aim": "blue"
+    },
+    {
+      "word": "Blue",
+      "aim": "blue"
+    },
+    {
+      "word": "Weary",
+      "aim": "blue"
+    },
+    {
+      "word": "Sluggish",
+      "aim": "blue"
+    },
+    {
+      "word": "Le·thar·gic",
+      "aim": "blue"
+    },
+    {
+      "word": "Burned out",
+      "aim": "blue"
+    },
+    {
+      "word": "Over·looked",
+      "aim": "blue"
+    },
+    {
+      "word": "Un·mo·ti·vat·ed",
+      "aim": "blue"
+    },
+    {
+      "word": "Stuck",
+      "aim": "blue"
+    },
+    {
+      "word": "Un·in·spired",
+      "aim": "blue"
+    },
+    {
+      "word": "In·dif·fer·ent",
+      "aim": "blue"
+    },
+    {
+      "word": "Foggy",
+      "aim": "blue"
+    },
+    {
+      "word": "Sick",
+      "aim": "blue"
+    },
+    {
+      "word": "Unwell",
+      "aim": "blue"
+    },
+    {
+      "word": "Achy",
+      "aim": "blue"
+    },
+    {
+      "word": "Bummed",
+      "aim": "blue"
+    },
+    {
+      "word": "Low",
+      "aim": "blue"
+    },
+    {
+      "word": "Moody",
+      "aim": "blue"
+    },
+    {
+      "word": "Vul·ner·a·ble",
+      "aim": "blue"
+    },
+    {
+      "word": "Rejected",
+      "aim": "blue"
+    },
+    {
+      "word": "Mis·un·der·stood",
+      "aim": "blue"
+    },
+    {
+      "word": "Hollow",
+      "aim": "blue"
+    },
+    {
+      "word": "Safe",
+      "aim": "green"
+    },
+    {
+      "word": "Com·fort·a·ble",
+      "aim": "green"
+    },
+    {
+      "word": "Rested",
+      "aim": "green"
+    },
+    {
+      "word": "Re·freshed",
+      "aim": "green"
+    },
+    {
+      "word": "Soothed",
+      "aim": "green"
+    },
+    {
+      "word": "Relieved",
+      "aim": "green"
+    },
+    {
+      "word": "Settled",
+      "aim": "green"
+    },
+    {
+      "word": "Grounded",
+      "aim": "green"
+    },
+    {
+      "word": "Centered",
+      "aim": "green"
+    },
+    {
+      "word": "Present",
+      "aim": "green"
+    },
+    {
+      "word": "Mindful",
+      "aim": "green"
+    },
+    {
+      "word": "Patient",
+      "aim": "green"
+    },
+    {
+      "word": "Ac·cept·ing",
+      "aim": "green"
+    },
+    {
+      "word": "Ap·pre·ci·a·tive",
+      "aim": "green"
+    },
+    {
+      "word": "Thankful",
+      "aim": "green"
+    },
+    {
+      "word": "Loved",
+      "aim": "green"
+    },
+    {
+      "word": "Cared for",
+      "aim": "green"
+    },
+    {
+      "word": "Un·der·stood",
+      "aim": "green"
+    },
+    {
+      "word": "Sup·port·ed",
+      "aim": "green"
+    },
+    {
+      "word": "Con·nect·ed",
+      "aim": "green"
+    },
+    {
+      "word": "Tender",
+      "aim": "green"
+    },
+    {
+      "word": "Gentle",
+      "aim": "green"
+    },
+    {
+      "word": "Warm",
+      "aim": "green"
+    },
+    {
+      "word": "Snug",
+      "aim": "green"
+    },
+    {
+      "word": "Drowsy",
+      "aim": "green"
+    },
+    {
+      "word": "Dreamy",
+      "aim": "green"
+    },
+    {
+      "word": "Lazy",
+      "aim": "green"
+    },
+    {
+      "word": "Un·hur·ried",
+      "aim": "green"
+    },
+    {
+      "word": "Un·both·ered",
+      "aim": "green"
+    },
+    {
+      "word": "Zen",
+      "aim": "green"
+    },
+    {
+      "word": "Vibing",
+      "aim": "green"
+    },
+    {
+      "word": "Laid-back",
+      "aim": "green"
+    },
+    {
+      "word": "Quiet",
+      "aim": "green"
+    },
+    {
+      "word": "Still",
+      "aim": "green"
+    },
+    {
+      "word": "Re·flec·tive",
+      "aim": "green"
+    },
+    {
+      "word": "Nos·tal·gic",
+      "aim": "green"
+    },
+    {
+      "word": "Sen·ti·men·tal",
+      "aim": "green"
+    },
+    {
+      "word": "Fine",
+      "aim": "green"
+    },
+    {
+      "word": "Okay",
+      "aim": "green"
+    },
+    {
+      "word": "Good",
+      "aim": "green"
+    },
+    {
+      "word": "Light",
+      "aim": "green"
+    },
+    {
+      "word": "Whole",
+      "aim": "green"
+    },
+    {
+      "word": "Free",
+      "aim": "green"
+    },
+    {
+      "word": "Mad",
+      "aim": "red"
+    },
+    {
+      "word": "Upset",
+      "aim": "red"
+    },
+    {
+      "word": "Irked",
+      "aim": "red"
+    },
+    {
+      "word": "Bothered",
+      "aim": "red"
+    },
+    {
+      "word": "Heated",
+      "aim": "red"
+    },
+    {
+      "word": "Ticked off",
+      "aim": "red"
+    },
+    {
+      "word": "Un·com·fort·a·ble",
+      "aim": "red"
+    },
+    {
+      "word": "Threat·ened",
+      "aim": "red"
+    },
+    {
+      "word": "Trapped",
+      "aim": "red"
+    },
+    {
+      "word": "Spooked",
+      "aim": "red"
+    },
+    {
+      "word": "Hor·ri·fied",
+      "aim": "red"
+    },
+    {
+      "word": "Mor·ti·fied",
+      "aim": "red"
+    },
+    {
+      "word": "Hu·mil·i·at·ed",
+      "aim": "red"
+    },
+    {
+      "word": "Con·flict·ed",
+      "aim": "red"
+    },
+    {
+      "word": "Confused",
+      "aim": "red"
+    },
+    {
+      "word": "Un·set·tled",
+      "aim": "red"
+    },
+    {
+      "word": "Frantic",
+      "aim": "red"
+    },
+    {
+      "word": "Worked up",
+      "aim": "red"
+    },
+    {
+      "word": "Swamped",
+      "aim": "red"
+    },
+    {
+      "word": "Sus·pi·cious",
+      "aim": "red"
+    },
+    {
+      "word": "Great",
+      "aim": "yellow"
+    },
+    {
+      "word": "Awesome",
+      "aim": "yellow"
+    },
+    {
+      "word": "Fan·tas·tic",
+      "aim": "yellow"
+    },
+    {
+      "word": "Over·joyed",
+      "aim": "yellow"
+    },
+    {
+      "word": "Romantic",
+      "aim": "yellow"
+    },
+    {
+      "word": "Flirty",
+      "aim": "yellow"
+    },
+    {
+      "word": "En·cour·aged",
+      "aim": "yellow"
+    },
+    {
+      "word": "Uplifted",
+      "aim": "yellow"
+    },
+    {
+      "word": "In·ter·est·ed",
+      "aim": "yellow"
+    },
+    {
+      "word": "Lucky",
+      "aim": "yellow"
+    },
+    {
+      "word": "Strong",
+      "aim": "yellow"
+    },
+    {
+      "word": "Capable",
+      "aim": "yellow"
+    },
+    {
+      "word": "Powerful",
+      "aim": "yellow"
+    },
+    {
+      "word": "Goofy",
+      "aim": "yellow"
+    },
+    {
+      "word": "In·vig·or·at·ed",
+      "aim": "yellow"
+    },
+    {
+      "word": "Im·pressed",
+      "aim": "yellow"
+    },
+    {
+      "word": "Dis·con·nect·ed",
+      "aim": "blue"
+    },
+    {
+      "word": "Detached",
+      "aim": "blue"
+    },
+    {
+      "word": "With·drawn",
+      "aim": "blue"
+    },
+    {
+      "word": "Unloved",
+      "aim": "blue"
+    },
+    {
+      "word": "Unwanted",
+      "aim": "blue"
+    },
+    {
+      "word": "A·ban·doned",
+      "aim": "blue"
+    },
+    {
+      "word": "In·vis·i·ble",
+      "aim": "blue"
+    },
+    {
+      "word": "Dis·il·lu·sioned",
+      "aim": "blue"
+    },
+    {
+      "word": "Resigned",
+      "aim": "blue"
+    },
+    {
+      "word": "Worn out",
+      "aim": "blue"
+    },
+    {
+      "word": "Run down",
+      "aim": "blue"
+    },
+    {
+      "word": "Hungover",
+      "aim": "blue"
+    },
+    {
+      "word": "Groggy",
+      "aim": "blue"
+    },
+    {
+      "word": "Blah",
+      "aim": "blue"
+    },
+    {
+      "word": "Flat",
+      "aim": "blue"
+    },
+    {
+      "word": "In·ad·e·quate",
+      "aim": "blue"
+    },
+    {
+      "word": "Sorry",
+      "aim": "blue"
+    },
+    {
+      "word": "Jaded",
+      "aim": "blue"
+    },
+    {
+      "word": "At peace",
+      "aim": "green"
+    },
+    {
+      "word": "Light·heart·ed",
+      "aim": "green"
+    },
+    {
+      "word": "Re·as·sured",
+      "aim": "green"
+    },
+    {
+      "word": "Com·fort·ed",
+      "aim": "green"
+    },
+    {
+      "word": "Nurtured",
+      "aim": "green"
+    },
+    {
+      "word": "Pro·tect·ed",
+      "aim": "green"
+    },
+    {
+      "word": "Humble",
+      "aim": "green"
+    },
+    {
+      "word": "Af·fec·tion·ate",
+      "aim": "green"
+    },
+    {
+      "word": "Close",
+      "aim": "green"
+    },
+    {
+      "word": "Open",
+      "aim": "green"
+    },
+    {
+      "word": "Con·tem·pla·tive",
+      "aim": "green"
+    },
+    {
+      "word": "Pensive",
+      "aim": "green"
+    },
+    {
+      "word": "Wistful",
+      "aim": "green"
+    },
+    {
+      "word": "Cuddly",
+      "aim": "green"
+    },
+    {
+      "word": "Re·charged",
+      "aim": "green"
+    },
+    {
+      "word": "Restored",
+      "aim": "green"
+    },
+    {
+      "word": "Steady",
+      "aim": "green"
+    },
+    {
+      "word": "Alright",
+      "aim": "green"
+    },
+    {
+      "word": "Better",
+      "aim": "green"
+    },
+    {
+      "word": "Normal",
+      "aim": "green"
+    },
+    {
+      "word": "Accepted",
+      "aim": "green"
+    },
+    {
+      "word": "Included",
+      "aim": "green"
+    },
+    {
+      "word": "Valued",
+      "aim": "green"
+    },
+    {
+      "word": "Re·spect·ed",
+      "aim": "green"
+    }
+  ]
+}

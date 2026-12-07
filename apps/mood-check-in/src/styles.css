@@ -13,21 +13,21 @@
    - Neutrals: white paper, zinc ink (#18181b), muted text #5c5c5c (6.7:1 on white).
 
    The meter's colors are --mood-* custom properties, five OKLCH steps per quadrant (red,
-   yellow, blue, green), deeper toward the corners as on the printed chart:
-   - --mood-<q>-1 to -5: from next to the meter's center (1) to its far corner (5). Ink on
-     1 to 4 (5.1:1 or more). On 5, --mood-<q>-on-5: white on red, blue and green (4.6:1 or
-     more), ink on yellow (9.7:1).
-   - --mood-<q>: a picked feeling, a step darker than 5, so a pick in the corner still stands
-     out. --mood-<q>-on: its text, white on red, blue and green (7.6:1 or more), ink on
-     yellow (5.5:1).
+   yellow, blue, green), deeper toward the corners as on the printed chart. Every tile's text
+   is the ink, and every picked tile's is white (Hector, 2026-12-07):
+   - --mood-<q>-1 to -5: from next to the meter's center (1) to its far corner (5). Step 5 of
+     red, blue and green is the deepest each hue gets with the ink still at 4.76:1 (4.5:1 is
+     the minimum); yellow's stays gold (9.4:1), since a yellow that deep turns olive.
+   - --mood-<q>: a picked feeling, much darker than step 5, with --mood-<q>-on, white, on it:
+     8.0:1 on red, 7.6:1 on blue, 7.0:1 on green, 5.2:1 on yellow's ochre.
    card.ts reads them, and --background, --foreground and --muted-foreground, from <html>,
    so a change here changes the shared picture too.
 
    Components reach them only through attributes, never a class:
-   - data-quadrant="red|yellow|blue|green": scopes --mood-tint-1 to -5, --mood-on-tint-5,
-     --mood-solid and --mood-on-solid to that quadrant.
-   - data-strength="1" to "5" inside a quadrant: that step as the background, with its text
-     color. With aria-pressed="true" it takes the solid, its text and an ink ring instead.
+   - data-quadrant="red|yellow|blue|green": scopes --mood-tint-1 to -5, --mood-solid and
+     --mood-on-solid to that quadrant.
+   - data-strength="1" to "5" inside a quadrant: that step as the background, with ink text.
+     With aria-pressed="true" it takes the solid, white text and an ink ring instead.
    - data-swatch inside a quadrant: a dot in the quadrant's solid color.
    ========================================================================== */
 
@@ -44,40 +44,36 @@
   --border: #e4e4e7;
   --ring: #18181b;
 
-  --mood-red-1: #ffd6d1;
-  --mood-red-2: #fdb1a8;
-  --mood-red-3: #f2897e;
-  --mood-red-4: #e06257;
-  --mood-red-5: #c53732;
-  --mood-red-on-5: #ffffff;
-  --mood-red: #941617;
+  --mood-red-1: #ffe0db;
+  --mood-red-2: #febdb5;
+  --mood-red-3: #f59d93;
+  --mood-red-4: #eb7c71;
+  --mood-red-5: #df584f;
+  --mood-red: #9b1f1d;
   --mood-red-on: #ffffff;
 
-  --mood-yellow-1: #fff1cf;
-  --mood-yellow-2: #ffe4a1;
-  --mood-yellow-3: #fcd679;
-  --mood-yellow-4: #f5c84e;
-  --mood-yellow-5: #ecb91e;
-  --mood-yellow-on-5: #18181b;
-  --mood-yellow: #c68100;
-  --mood-yellow-on: #18181b;
+  --mood-yellow-1: #fff3d5;
+  --mood-yellow-2: #fbe4ab;
+  --mood-yellow-3: #f5d585;
+  --mood-yellow-4: #efc65b;
+  --mood-yellow-5: #e8b616;
+  --mood-yellow: #9b5f00;
+  --mood-yellow-on: #ffffff;
 
-  --mood-blue-1: #cee3ff;
-  --mood-blue-2: #a2caff;
-  --mood-blue-3: #70adfb;
-  --mood-blue-4: #4390ee;
-  --mood-blue-5: #026fd7;
-  --mood-blue-on-5: #ffffff;
-  --mood-blue: #004e9b;
+  --mood-blue-1: #d9eaff;
+  --mood-blue-2: #aed1ff;
+  --mood-blue-3: #86b8f9;
+  --mood-blue-4: #5e9ff1;
+  --mood-blue-5: #3085e8;
+  --mood-blue: #0053a5;
   --mood-blue-on: #ffffff;
 
-  --mood-green-1: #caebd1;
-  --mood-green-2: #9bd9ab;
-  --mood-green-3: #65c281;
-  --mood-green-4: #23aa5b;
-  --mood-green-5: #008844;
-  --mood-green-on-5: #ffffff;
-  --mood-green: #00612e;
+  --mood-green-1: #d3f1d9;
+  --mood-green-2: #a8dcb4;
+  --mood-green-3: #7cc690;
+  --mood-green-4: #49b06c;
+  --mood-green-5: #00994d;
+  --mood-green: #006732;
   --mood-green-on: #ffffff;
 }
 
@@ -117,7 +113,6 @@
   --mood-tint-3: var(--mood-red-3);
   --mood-tint-4: var(--mood-red-4);
   --mood-tint-5: var(--mood-red-5);
-  --mood-on-tint-5: var(--mood-red-on-5);
   --mood-solid: var(--mood-red);
   --mood-on-solid: var(--mood-red-on);
 }
@@ -128,7 +123,6 @@
   --mood-tint-3: var(--mood-yellow-3);
   --mood-tint-4: var(--mood-yellow-4);
   --mood-tint-5: var(--mood-yellow-5);
-  --mood-on-tint-5: var(--mood-yellow-on-5);
   --mood-solid: var(--mood-yellow);
   --mood-on-solid: var(--mood-yellow-on);
 }
@@ -139,7 +133,6 @@
   --mood-tint-3: var(--mood-blue-3);
   --mood-tint-4: var(--mood-blue-4);
   --mood-tint-5: var(--mood-blue-5);
-  --mood-on-tint-5: var(--mood-blue-on-5);
   --mood-solid: var(--mood-blue);
   --mood-on-solid: var(--mood-blue-on);
 }
@@ -150,7 +143,6 @@
   --mood-tint-3: var(--mood-green-3);
   --mood-tint-4: var(--mood-green-4);
   --mood-tint-5: var(--mood-green-5);
-  --mood-on-tint-5: var(--mood-green-on-5);
   --mood-solid: var(--mood-green);
   --mood-on-solid: var(--mood-green-on);
 }
@@ -177,7 +169,6 @@
 
 [data-strength="5"] {
   background-color: var(--mood-tint-5);
-  color: var(--mood-on-tint-5);
 }
 
 [data-strength][aria-pressed="true"] {
