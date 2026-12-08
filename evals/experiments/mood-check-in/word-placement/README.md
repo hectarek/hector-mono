@@ -148,4 +148,6 @@ bun raters.mjs results/$(date +%F)-ratings.json results/$(date +%F)-common.json 
 
 ## Verdict
 
+**Frozen 2026-12-08:** `layouts.json` holds the five sizes, 4 × 4 to 8 × 8, placed by anchors from six raters' average (`ratings-averaged.json`), Hector's pick after reviewing them side by side. `excluded.json` lists the 72 candidates kept off and why: the four rated at the meter's center, and 68 the feel/be test calls clear non-states. The 5 × 5 is the printed meter; the 8 × 8 has it in place, with 156 words around it. What it claims is each new word's quadrant, neighborhood and rough order, not its exact cell. The app still shows run 2's `layout.json` until the feeling-words plan's P4.3 copies the new one in. The earlier verdict, for run 2:
+
 Opus 5.5's ratings place the fuller meter: run 2's `layout.json`, 8 × 8 per quadrant, is in the app since 2026-12-07. They keep the printed meter's order (Spearman 0.92 for pleasantness, 0.89 for energy, against a bar of 0.8) and put 94 of the 100 printed words in their printed quadrant, one short of the bar of 95. Hector accepted that: the six are words the printed meter itself puts beside a line, and a prompt tuned to agree with it would have bent the new words too. Run 2 repeated run 1's scores exactly, so the ratings are stable from one run to the next. Hector's review of the words happens in the app.
