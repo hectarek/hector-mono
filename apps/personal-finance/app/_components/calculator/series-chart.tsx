@@ -3,6 +3,7 @@
 import { type ChartConfig, ChartContainer } from "@repo/ui/components/chart";
 import { useEffect } from "react";
 import {
+  Area,
   Bar,
   CartesianGrid,
   ComposedChart,
@@ -40,16 +41,18 @@ const amount = (row: Record<string, string | number>, key: string) => {
 
 // A ResultChart's picture (U16), in a file of its own so recharts (about 146 KB compressed) loads
 // only once the page's fields are working: a bar for each year, its series stacked (the design
-// system's CompareBars), and lines with a point a year, a large one on a scale of its own on the
-// right whose marks fall on the left scale's gridlines. The year a reader picked is shaded, and
-// from 1024px its numbers show in a tooltip beside it. For the eye only: hidden from screen
-// readers, with no focus stop (recharts 3.11 turns its keyboard layer on by default) and no
-// animation, since a calculator redraws on every keystroke.
+// system's CompareBars), or stacked bands (the walkthrough's growth slides), and lines with a
+// point a year, a large one on a scale of its own on the right whose marks fall on the left
+// scale's gridlines. The year a reader picked is shaded, and from 1024px its numbers show in a
+// tooltip beside it. For the eye only: hidden from screen readers, with no focus stop (recharts
+// 3.11 turns its keyboard layer on by default) and no animation, since a calculator redraws on
+// every keystroke.
 export function SeriesChart({
   config,
   data,
   series,
   marks = [],
+  xTicks,
   active,
   readout,
   onPlot,
@@ -60,15 +63,19 @@ export function SeriesChart({
   // Points on the x-axis to mark with a dashed ink line and a word, such as the stay a reader
   // picked. The sentence or a table says the same.
   marks?: readonly ChartMark[];
+  // The only x-axis labels to show, each with an upright gridline, such as a slide's ages.
+  xTicks?: readonly string[];
   active: number | null;
   readout: (index: number) => Readout;
   onPlot: (area: PlotArea) => void;
 }) {
   const bars = series.filter((s) => s.kind === "bar");
+  const areas = series.filter((s) => s.kind === "area");
   const leftLines = series.filter((s) => s.kind === "line" && !s.right);
   const rightLines = series.filter((s) => s.kind === "line" && s.right);
   const leftValues = data.flatMap((row) => [
     bars.reduce((sum, s) => sum + amount(row, s.key), 0),
+    areas.reduce((sum, s) => sum + amount(row, s.key), 0),
     ...leftLines.map((s) => amount(row, s.key)),
   ]);
   const ceiling = chartCeiling(Math.max(0, ...leftValues));
@@ -108,11 +115,12 @@ export function SeriesChart({
           left: 0,
         }}
       >
-        <CartesianGrid vertical={false} fill="var(--pf-glass)" />
+        <CartesianGrid vertical={xTicks !== undefined} fill="var(--pf-glass)" />
         <XAxis
           dataKey="label"
           tickLine={false}
-          interval="preserveStartEnd"
+          ticks={xTicks ? [...xTicks] : undefined}
+          interval={xTicks ? 0 : "preserveStartEnd"}
           minTickGap={12}
           axisLine={{ stroke: "var(--foreground)", strokeWidth: 3 }}
         />
@@ -148,6 +156,22 @@ export function SeriesChart({
             fill={`var(--color-${s.key})`}
             stroke="var(--card)"
             strokeWidth={1}
+            isAnimationActive={false}
+          />
+        ))}
+        {areas.map((s) => (
+          <Area
+            key={s.key}
+            dataKey={s.key}
+            yAxisId="left"
+            stackId="area"
+            type="linear"
+            fill={`var(--color-${s.key})`}
+            fillOpacity={1}
+            stroke="var(--foreground)"
+            strokeWidth={2}
+            dot={false}
+            activeDot={false}
             isAnimationActive={false}
           />
         ))}
@@ -243,6 +267,16 @@ export function SeriesChart({
             axis="left"
           />
         )}
+        {areas.length > 0 && (
+          <Points
+            active={active}
+            count={data.length}
+            data={data}
+            lines={areas}
+            axis="left"
+            stacked
+          />
+        )}
         <YearTooltip
           active={active}
           count={data.length}
@@ -288,30 +322,38 @@ function Shade({
   );
 }
 
-// The picked year's points, drawn larger.
+// The picked year's points, drawn larger: on each line, or on the top of each stacked band.
 function Points({
   active,
   count,
   data,
   lines,
   axis,
+  stacked = false,
 }: {
   active: number | null;
   count: number;
   data: Data;
   lines: readonly Series[];
   axis: "left" | "right";
+  stacked?: boolean;
 }) {
   const area = usePlotArea();
   const scale = useYAxisScale(axis);
   const row = active === null ? undefined : data[active];
   if (!area || !scale || !row || active === null) return null;
   const cx = area.x + (area.width / count) * (active + 0.5);
+  const height = (index: number) =>
+    stacked
+      ? lines
+          .slice(0, index + 1)
+          .reduce((sum, s) => sum + amount(row, s.key), 0)
+      : amount(row, lines[index]?.key ?? "");
   // In front of the lines (400).
   return (
     <ZIndexLayer zIndex={450}>
-      {lines.map((s) => {
-        const cy = scale(amount(row, s.key));
+      {lines.map((s, index) => {
+        const cy = scale(height(index));
         return cy === undefined ? null : (
           <circle
             key={s.key}

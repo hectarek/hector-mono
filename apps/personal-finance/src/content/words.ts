@@ -9,8 +9,9 @@ type WordEntry = {
 
 // The money words the site uses, one plain definition each (R19). A page marks a word's first
 // use with <Word slug="…">, so a slug missing here fails the typecheck. Hector reviews the
-// definitions before they ship (H6). "asset" and "liability" follow his talk: what you own and
-// owe, and the good kind of asset puts money in your pocket.
+// definitions before they ship (H6). "asset" and "liability" follow his talk: an asset puts money
+// in your pocket, so a house still being paid for is a liability until it's paid off. Net worth
+// counts that house's paid-off part all the same (H11).
 export const WORDS = {
   amortization: {
     word: "Amortization",
@@ -21,13 +22,12 @@ export const WORDS = {
   asset: {
     word: "Asset",
     definition:
-      "Something you own that's worth money, like savings or stocks. The best ones put money in your pocket.",
+      "Something you own that puts money in your pocket, like savings or stocks. A house or car still being paid for takes money out every month, so it becomes an asset once it's paid off.",
     topics: ["basics"],
   },
   "balance-sheet": {
     word: "Balance sheet",
-    definition:
-      "A list of what you own and what you owe, at one moment. The difference is your net worth.",
+    definition: "A list of what you own and what you owe, at one moment.",
     topics: ["basics"],
   },
   budget: {
@@ -138,7 +138,8 @@ export const WORDS = {
   },
   "net-worth": {
     word: "Net worth",
-    definition: "What you own, minus what you owe.",
+    definition:
+      "What everything you own is worth, minus everything you owe. A house still being paid for counts for the part you've paid off: its value minus what's left on the loan.",
     topics: ["basics"],
   },
   "opportunity-cost": {

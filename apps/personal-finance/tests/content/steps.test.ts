@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { PAGES } from "@/src/content/pages";
-import { STEPS, wordMarks } from "@/src/content/steps";
+import { PARTS, STEPS, wordMarks } from "@/src/content/steps";
 import { TOPICS } from "@/src/content/topics";
 import { WORDS } from "@/src/content/words";
 
@@ -14,12 +14,48 @@ describe("the walkthrough's steps", () => {
       expect(slug).toMatch(/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/);
   });
 
-  it("keeps every step to a title and at most three things on screen", () => {
+  it("keeps every step to a title and at most three things on screen: its picture and two blocks of words", () => {
     for (const step of STEPS) {
       expect(step.title.length).toBeGreaterThan(0);
       expect(step.blocks.length).toBeGreaterThan(0);
-      expect(step.blocks.length).toBeLessThanOrEqual(3);
+      expect(step.blocks.length).toBeLessThanOrEqual(2);
     }
+  });
+
+  it("follows the deck: a step a slide, the title and the list of parts first, then the four parts in order", () => {
+    expect(STEPS).toHaveLength(22);
+    expect(PARTS).toHaveLength(4);
+    expect(STEPS.slice(0, 2).map((step) => step.part)).toEqual([null, null]);
+    const parts = STEPS.slice(2).map((step) => step.part ?? 0);
+    expect(parts[0]).toBe(1);
+    expect(parts.at(-1)).toBe(4);
+    parts.forEach((part, index) => {
+      expect(part).toBeGreaterThanOrEqual(parts[index - 1] ?? 1);
+    });
+  });
+
+  it("keeps every link people may have been sent before the walkthrough followed the deck", () => {
+    const slugs = new Set(STEPS.map((step) => step.slug));
+    for (const slug of [
+      "why-money-matters",
+      "start-with-goals",
+      "what-you-own-and-owe",
+      "where-money-goes",
+      "the-work-and-spend-loop",
+      "think-like-an-investor",
+      "the-lazy-way-out",
+      "a-hundred-dollars-for-two-years",
+      "starting-at-35",
+      "start-early-then-stop",
+      "a-little-every-month",
+      "the-way-out",
+      "what-puts-money-in-your-pocket",
+      "where-to-begin",
+      "know-where-it-goes",
+      "pay-yourself-first",
+      "where-to-next",
+    ])
+      expect(slugs.has(slug)).toBe(true);
   });
 
   it("marks only words the glossary defines, each once per step", () => {

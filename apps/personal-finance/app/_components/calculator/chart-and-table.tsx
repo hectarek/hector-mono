@@ -52,6 +52,7 @@ export function ResultChart({
   series,
   rows,
   marks,
+  xTicks,
   readout,
   pickLabel,
 }: {
@@ -59,6 +60,8 @@ export function ResultChart({
   rows: readonly Row[];
   // Rows to mark with a dashed line and a word.
   marks?: readonly ChartMark[];
+  // The only row labels the x-axis shows, each with an upright gridline.
+  xTicks?: readonly string[];
   readout: (index: number) => Readout;
   // The range input's name, such as "Read a year's numbers".
   pickLabel: string;
@@ -125,6 +128,7 @@ export function ResultChart({
             data={data}
             series={series}
             marks={marks}
+            xTicks={xTicks}
             active={shown}
             readout={readout}
             onPlot={(area) => {
