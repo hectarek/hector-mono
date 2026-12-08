@@ -17,6 +17,19 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 export const MIDDLE = 2.5;
 
 /**
+ * The two confidences in an answer, for scoring: the answer as the prompt asks for it, or the
+ * JSON object an answer ends with when a rater reasons aloud first (Sonnet did on 242 of 391
+ * words on 2026-12-08). The run's shape check still counts those as not in the asked-for shape.
+ * @param {string} output
+ */
+export function readFeelBe(output) {
+  const strict = parseFeelBe(output);
+  if (strict) return strict;
+  const last = /\{[^{}]*\}\s*(?:```)?\s*$/.exec(output);
+  return last ? parseFeelBe(last[0].replace(/```/g, "")) : null;
+}
+
+/**
  * The class two confidences give a word, after Clore, Ortony and Foss's predictions: a state when
  * both phrases refer to an emotion or mood; "feeling only" when "feeling ___" does and "being ___"
  * doesn't (their external conditions: feeling ignored, being ignored); otherwise neither.
@@ -82,7 +95,7 @@ if (import.meta.main) {
         results: exports.flatMap((exported) => exported.results?.results ?? []),
       },
     },
-    parseFeelBe,
+    readFeelBe,
   );
   const labels = [...raters.keys()].sort();
   const all = confidences(raters, labels);

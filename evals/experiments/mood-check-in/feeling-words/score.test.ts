@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { feelBeShape, kindShape, parseFeelBe, parseKind } from "./checks.mjs";
-import { classOf, confidences, separation } from "./feel-be.mjs";
+import { classOf, confidences, readFeelBe, separation } from "./feel-be.mjs";
 import { centerMargin, disputes, judge, settled } from "./score.mjs";
 
 describe("parseKind and kindShape", () => {
@@ -116,5 +116,18 @@ describe("the feel/be test", () => {
       being: 2,
       raters: 2,
     });
+  });
+
+  it("recovers the answer a rater gives after reasoning aloud", () => {
+    expect(
+      readFeelBe(
+        '"Feeling loved" is an emotion.\n\n{"feeling": 4, "being": 2}',
+      ),
+    ).toEqual({ feeling: 4, being: 2 });
+    expect(readFeelBe('{"feeling": 3, "being": 3}')).toEqual({
+      feeling: 3,
+      being: 3,
+    });
+    expect(readFeelBe("It is an emotion.")).toBeNull();
   });
 });
