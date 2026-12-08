@@ -33,10 +33,10 @@ export function PicksTray({
           {picks.length === 0 ? (
             <p className="text-sm text-muted-foreground">Nothing picked yet.</p>
           ) : (
-            // One row on a phone, whatever the words: 12px text and no x there, which fits any
-            // three words at 375px (the three longest, 86, 84 and 79px, plus 26px of padding, dot
-            // and border each); narrower than that, a long word ends in "…" rather than wrapping.
-            // Tapping a chip removes it.
+            // One row on a phone, whatever the words: 12px text, and the quadrant's dot doubles as
+            // the remove mark, which fits any three words at 375px (the three longest, 86, 84 and
+            // 79px, plus 28px of padding, mark and border each); narrower than that, a long word
+            // ends in "…" rather than wrapping. Tapping a chip removes it.
             <ul
               aria-label="Your picks"
               className="flex gap-1 sm:flex-wrap sm:gap-1.5"
@@ -51,17 +51,19 @@ export function PicksTray({
                     type="button"
                     aria-label={`Remove ${pick.word}`}
                     onClick={() => onRemove(pick)}
-                    className="flex h-8 min-w-0 cursor-pointer items-center gap-1 rounded-full border border-border bg-muted px-1.5 text-xs font-medium outline-none hover:bg-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:h-8.5 sm:gap-1.5 sm:px-3 sm:text-sm"
+                    className="flex h-8 min-w-0 cursor-pointer items-center gap-0.5 rounded-full border border-border bg-muted pr-1 pl-1.5 text-xs font-medium outline-none hover:bg-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:h-8.5 sm:gap-1.5 sm:pr-1.5 sm:pl-3 sm:text-sm"
                   >
+                    <span className="truncate">{pick.word}</span>
                     <span
                       data-swatch
-                      className="size-2 shrink-0 rounded-full sm:size-2.5"
-                    />
-                    <span className="truncate">{pick.word}</span>
-                    <X
-                      aria-hidden
-                      className="hidden size-3.5 shrink-0 opacity-60 sm:block"
-                    />
+                      className="flex size-3.5 shrink-0 items-center justify-center rounded-full sm:size-5"
+                    >
+                      <X
+                        aria-hidden
+                        strokeWidth={3}
+                        className="size-2.5 sm:size-3"
+                      />
+                    </span>
                   </button>
                 </li>
               ))}

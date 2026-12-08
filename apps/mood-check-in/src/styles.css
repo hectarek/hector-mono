@@ -28,7 +28,8 @@
      --mood-on-solid to that quadrant.
    - data-strength="1" to "5" inside a quadrant: that step as the background, with ink text.
      With aria-pressed="true" it takes the solid, white text and an ink ring instead.
-   - data-swatch inside a quadrant: a dot in the quadrant's solid color.
+   - data-swatch inside a quadrant: a dot in the quadrant's solid color, with anything drawn
+     in it (a pick's remove mark) in the color made for text on that solid.
    ========================================================================== */
 
 @import "tailwindcss";
@@ -181,4 +182,5 @@
 
 [data-swatch] {
   background-color: var(--mood-solid);
+  color: var(--mood-on-solid);
 }
