@@ -4,12 +4,12 @@ The plan of record for the second round of work on the mood check-in, after Hect
 
 ## Status
 
-|                   |                                                                                                            |
-| ----------------- | ---------------------------------------------------------------------------------------------------------- |
-| Phase             | 6 (after sharing) in hectarek/hector-mono#168; Phases 1 to 5 merged (hectarek/hector-mono#163, #165, #167) |
-| Next task         | Merge hectarek/hector-mono#168                                                                             |
-| Waiting on Hector | A look at Phase 6 on #168's preview, and his OK to merge #168                                              |
-| Last updated      | 2026-12-08                                                                                                 |
+|                   |                                                                         |
+| ----------------- | ----------------------------------------------------------------------- |
+| Phase             | Done: Phases 1 to 6 merged (hectarek/hector-mono#163, #165, #167, #168) |
+| Next task         | None                                                                    |
+| Waiting on Hector | Nothing                                                                 |
+| Last updated      | 2026-12-08                                                              |
 
 ## How to resume (read first in a new context window)
 
@@ -182,3 +182,4 @@ Hector, 2026-12-08, after Phase 5 merged. Shipped in hectarek/hector-mono#168, t
 - **2026-12-07.** Hector bought moodrightnow.org and asked for the new name across the app and for what else public use needs. He chose the heading, the bare domain and security headers (D20 to D22); P5.4 and P5.5 done, on the same branch as Phase 5. **Next:** H6, then merge #167 after Vercel's daily limit resets.
 - **2026-12-07.** Hector made moodrightnow.org the main address in Vercel and set Cloudflare's records to DNS only (H6, checked). **Next:** merge #167 once Vercel's daily limit resets, then check the headers and a link preview on the live site.
 - **2026-12-08.** #167 merged and deployed. Hector asked for three changes and a separate review of how words are placed (D23 to D25; P6.1 to P6.4). P6.1 to P6.3 done and pushed to hectarek/hector-mono#168 with the monorepo's rebuild fixes, at Hector's request, so there's one rebuild. Checks pass: lint, typecheck, 25 tests, dead code. **Next:** Hector's look at the preview, then merge #168.
+- **2026-12-08.** #168 merged with Phase 6 and the feeling-words plan's new 8 × 8 (P6.4). Round two is done.

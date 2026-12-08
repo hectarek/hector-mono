@@ -6,9 +6,9 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 
 |                   |                                                                                                              |
 | ----------------- | ------------------------------------------------------------------------------------------------------------ |
-| Phase             | 4 (distill)                                                                                                  |
-| Next task         | P3.2, the counselor's answers, then P4.1's last choices                                                      |
-| Waiting on Hector | The counselor's calls on the middle band (H4); merging hectarek/hector-mono#168                              |
+| Phase             | Done: merged in hectarek/hector-mono#168 on 2026-12-08                                                       |
+| Next task         | None                                                                                                         |
+| Waiting on Hector | Nothing                                                                                                      |
 | Branch            | hectarek/hector-mono#168's branch while #168 is open (Hector, 2026-12-08), so the work and #168 rebuild once |
 | Last updated      | 2026-12-08                                                                                                   |
 
@@ -151,11 +151,12 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 - [x] **P3.1** The paid runs — H · H3 · needs P2.4
   - **Do:** from `evals/`, the "Run it" steps of the word-placement README (ratings, then how common) and of the feeling-words README (kinds), each first with `-n 3`, then the whole run saved to `results/`. Then `raters.mjs`, `score.mjs` and `anchors.mjs` on the exports, which Claude can run.
   - **Evidence:** Hector ran all three on 2026-12-08, after Claude checked the setup on the three-word runs' real answers: 5,190 answers each, ratings and how common complete, the kind test missing three to server errors. About $6.50 in all at Zen's prices ($2.04, $1.66, $2.80), against $5.50 estimated: Sonnet thought more on the kind test than in its check. Each experiment's README has the run's row.
-- [ ] **P3.2** The counselor's answer key — H · H4 · needs P3.1, which finds the words the lists and the raters disagree on
+- [-] **P3.2** The counselor's answer key — H · H4 · needs P3.1, which finds the words the lists and the raters disagree on
+  - **Dropped:** the counselor's review was one callout, not a standing step (Hector, 2026-12-08). The feel/be test's check against its paper stands in for an answer key, and Hector picked what stays off (P4.2). To take a word off later, add it to the word-placement experiment's `excluded.json`, freeze and copy the layout again.
 
 ## Phase 4: Distill and ship
 
-- [~] **P4.1** The scorecard and the choices — C · D6 · needs P3.1, P3.2
+- [x] **P4.1** The scorecard and the choices — C · D6 · needs P3.1, P3.2
   - **Found so far (2026-12-08):**
     - The raters: all six agree with people about equally, 0.88 to 0.90 on pleasantness and 0.71 to 0.78 on energy, Jev and Haiku as well as Opus and Sonnet. The larger models buy nothing on ratings. On how common, Jev is the outlier (0.77 with the others, against 0.88 to 0.92), and on kinds it agrees least (84%).
     - D2's second part: at a margin of 1, the five Zen raters' average removes Fine, Okay, Alright and Normal, and keeps Meh, as Opus's alone did; any margin from 1 to 1.25 gives the same four.
@@ -191,3 +192,4 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 - **2026-12-08.** Hector ran the three short runs, about $1.50. The feel/be test passes its check against the paper (0.94, every rater alone 0.87 or more), but its 2.5 line is too strict to cut at: 22 printed words fall under it. It ranks words: 68 candidates are clear non-states (under 1.6), and the band from 1.6 to 2.5 is the counselor's. With the 45 pool words rated, every quadrant fills 8 × 8 even with those 68 off. The five sizes, both ways, are in the word-placement experiment's `results/review.html` for Hector's review (H5). **Next:** his pick of what stays off, then the frozen layout.
 - **2026-12-08.** Hector picked the layout with the clearest non-states off; frozen (P4.2). **Next:** P4.3, the app, on his OK.
 - **2026-12-08.** The app takes the frozen 8 × 8 (P4.3), on Hector's OK. **Next:** the counselor's calls on the 56 words between 1.6 and 2.5 (H4); a ruling goes in `excluded.json`, then freeze and copy again.
+- **2026-12-08.** hectarek/hector-mono#168 merged. The counselor's answer key is dropped (P3.2); with the raters' average, the feel/be test and Hector's pick in place, P4.1 is done. The effort is closed.
