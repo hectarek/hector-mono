@@ -16,7 +16,7 @@ Experiments that compare models and prompts, run with [promptfoo](https://www.pr
 - Keys live only in `evals/.env`, listed in `.env.example`. Paid runs happen from Hector's terminal: agents can't read `.env` files, and the sandbox blocks the providers.
 - Models go by a neutral label (A, B, C) so the viewer's columns ("[A] v1") don't name them while Hector rates. The experiment's README keeps the key, folded away.
 - Run promptfoo through the package scripts (`bun run eval`, `bun run view`). They set `PROMPTFOO_DISABLE_TELEMETRY`, `PROMPTFOO_DISABLE_UPDATE` and `PROMPTFOO_DISABLE_SHARING`, and every config sets `sharing: false`. `eval` also sets `PROMPTFOO_PASS_RATE_THRESHOLD=0`: a failed check is a result, so the run ends normally, and only a provider error ends it with an error code. Even so, promptfoo sends one event per run ([lesson](../docs/solutions/developer-experience/promptfoo-telemetry-switch-still-sends-an-event.md)). Never run `promptfoo share`.
-- Checks and test generators are `.mjs`: promptfoo loads them by path (`file://checks.mjs:copiedWords`) and can't load TypeScript. Their tests run with `bun test`. The root `.fallowrc.json` lists `evals/experiments/**/*.mjs` as entries, since nothing imports them.
+- Checks and test generators are `.mjs`: promptfoo loads them by path (`file://checks.mjs:copiedWords`) and can't load TypeScript. Their tests run with `bun test`. The root `.fallowrc.json` lists `evals/experiments/**/*.mjs` as entries, since nothing imports them. A shared file in `evals/providers/` isn't under that pattern, so its test, which imports it, is what keeps Fallow from calling it unused: give each one a test.
 - CI lints and tests this package. It never runs a paid eval.
 
 ## Checking a config without keys (agents)
