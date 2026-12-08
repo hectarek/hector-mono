@@ -6,9 +6,9 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 
 |                   |                                                                                                              |
 | ----------------- | ------------------------------------------------------------------------------------------------------------ |
-| Phase             | 3 (the runs)                                                                                                 |
-| Next task         | P3.1                                                                                                         |
-| Waiting on Hector | The paid runs from his terminal (H3)                                                                         |
+| Phase             | 4 (distill)                                                                                                  |
+| Next task         | P3.2 and P4.1                                                                                                |
+| Waiting on Hector | His call on how to set the words, then the counselor's answers (H4)                                         |
 | Branch            | hectarek/hector-mono#168's branch while #168 is open (Hector, 2026-12-08), so the work and #168 rebuild once |
 | Last updated      | 2026-12-08                                                                                                   |
 
@@ -148,13 +148,20 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 
 ## Phase 3: The runs
 
-- [ ] **P3.1** The paid runs — H · H3 · needs P2.4
+- [x] **P3.1** The paid runs — H · H3 · needs P2.4
   - **Do:** from `evals/`, the "Run it" steps of the word-placement README (ratings, then how common) and of the feeling-words README (kinds), each first with `-n 3`, then the whole run saved to `results/`. Then `raters.mjs`, `score.mjs` and `anchors.mjs` on the exports, which Claude can run.
+  - **Evidence:** Hector ran all three on 2026-12-08, after Claude checked the setup on the three-word runs' real answers: 5,190 answers each, ratings and how common complete, the kind test missing three to server errors. About $6.50 in all at Zen's prices ($2.04, $1.66, $2.80), against $5.50 estimated: Sonnet thought more on the kind test than in its check. Each experiment's README has the run's row.
 - [ ] **P3.2** The counselor's answer key — H · H4 · needs P3.1, which finds the words the lists and the raters disagree on
 
 ## Phase 4: Distill and ship
 
-- [ ] **P4.1** The scorecard and the choices — C · D6 · needs P3.1, P3.2
+- [~] **P4.1** The scorecard and the choices — C · D6 · needs P3.1, P3.2
+  - **Found so far (2026-12-08):**
+    - The raters: all six agree with people about equally, 0.88 to 0.90 on pleasantness and 0.71 to 0.78 on energy, Jev and Haiku as well as Opus and Sonnet. The larger models buy nothing on ratings. On how common, Jev is the outlier (0.77 with the others, against 0.88 to 0.92), and on kinds it agrees least (84%).
+    - D2's second part: at a margin of 1, the five Zen raters' average removes Fine, Okay, Alright and Normal, and keeps Meh, as Opus's alone did; any margin from 1 to 1.25 gives the same four.
+    - D2's first part: every rater calls Meh a verdict, against the counselor, so the kind test as worded can't separate verdicts from moods. Prompt kind-v1's verdict example "so-so" is close to "meh".
+    - Placement: anchors hold every printed word at every size from the average too. A new word's cell depends on who rated it, by about one cell (three raters against the other three: most new words move a cell or more, 88% of orders kept), so averaging all raters is the steadiest choice.
+    - Filling: if every candidate that fails D2 as measured leaves, green keeps 56 words, too few for 8 × 8 (64) and enough for 7 × 7 (49); the other quadrants fill 8 × 8. Most of green's losses are claims about others (Loved, Supported, Understood and nine more).
 - [ ] **P4.2** Hector's review of the five sizes (test 17) — H · H5 · needs P4.1
 - [ ] **P4.3** The app takes the new 8 × 8 — C · needs P4.2
   - **Do:** copy the chosen layout into `src/model/more-feelings.ts`, add the permanent placement rules to the app's word-list tests, and note round two's D7 and D10 as revised by this plan.
@@ -177,3 +184,4 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 - **2026-12-08.** Hector OK'd the plan and both downloads (H1, H2). Phases 1 and 2 done: the pool of five published lists and people's ratings (P1.1, P1.2), the kind test (P2.1), seven raters with Jev through promptfoo's HTTP provider (P2.2), placement by anchors at every size (P2.3), and a dry run (P2.4). On run 2's Opus ratings, anchors keep every printed word in place at every size, where today's 8 × 8 keeps 11 of 100. Checks pass: lint, 68 evals tests, dead code. **Next:** the paid runs (H3).
 - **2026-12-08.** Hector ran the three-word checks: all three configs passed, every rater in the right shape. Scaled up, the full runs would have cost about $37, about $23 of it Gemini 4 Neon's thinking, so he dropped Neon (D5, revised). **Next:** the full runs (H3).
 - **2026-12-08.** Before the full runs, Claude checked the setup on the three-word runs' real answers (the scoring scripts read them; one bug in the kind report fixed) and broke down the cost: about $13, $7.90 of it Opus's. Hector took Opus out; run 2's session passes stand in as rater A for ratings and how common (D5, revised). **Next:** the full runs (H3).
+- **2026-12-08.** The full runs done (P3.1), about $6.50. Claude analyzed them (P4.1's findings so far): the raters agree with people about equally, the center test removes Fine, Okay, Alright and Normal, the kind test calls Meh a verdict, and green can't fill 8 × 8 if claims about others leave. **Next:** Hector's call on how to set the words, and the counselor's answers.

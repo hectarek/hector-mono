@@ -32,6 +32,12 @@ bun experiments/mood-check-in/feeling-words/score.mjs experiments/mood-check-in/
 
 `score.mjs` writes `results/feelings-report.md`: each rater's agreement with the others and with the answer key, the words that fail each part of D2 at the margin (`--margin`, 1 by default), and the table for the counselor, with Clore, Ortony and Foss's classes beside each word. `results/` is git-ignored.
 
+## Runs
+
+| Date | Commit | Prompt | Result |
+| --- | --- | --- | --- |
+| 2026-12-08 | f6fa934 | kind-v1, five raters through Zen | 5,187 kinds of 5,190; three calls failed (two "Bad Gateway", one empty answer from Jev), each leaving that rater two of three answers for the word. About $2.80 at Zen's prices. The raters agree on 235 words, 4 of 5 on 61, 3 of 5 on 42; each agrees with the others' kind on 90 to 92% of words, Jev on 84%. The center test at a margin of 1 removes Fine, Okay, Alright and Normal, the same four from 1 to 1.25. Every rater calls Meh a verdict, against the counselor's call, likely because the prompt's verdict example "so-so" is close to it, so the kind test doesn't separate verdicts from moods. They call 5 printed words something other than a state (Focused, Easygoing, Comfy, Cozy, Complacent), and among the candidates 23 claims about others, 16 traits or behaviors, 12 verdicts and 8 body states. |
+
 ## The pool
 
 `pool.json` lists the meter's 346 words, the printed meter's 100 and the 246 candidates from the word-placement experiment (`../word-placement/tests/words.json`), each with the published lists that include it. Each list keeps its own spelling: a bare word is the same word, and `~` marks another form of it ("Amused" is `~amusement` in Parrott's tree). `build-pool.mjs` writes it from the copies in `.cache/`.
