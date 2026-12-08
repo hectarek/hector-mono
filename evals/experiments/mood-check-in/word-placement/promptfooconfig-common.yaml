@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
-# How often do people use each feeling word for their own feelings? The same seven raters as
+# How often do people use each feeling word for their own feelings? The same six raters as
 # promptfooconfig.yaml, with prompt common-v1; place.mjs and anchors.mjs use the scores to break
 # close calls, and raters.mjs scores the raters' agreement. README.md has the rest.
-description: How common each feeling word is, rated by seven raters through OpenCode Zen
+description: How common each feeling word is, rated by six raters through OpenCode Zen
 
 prompts:
   - id: file://prompts/common-v1.json
@@ -21,9 +21,6 @@ providers:
     config: *zen
   - id: openai:chat:gpt-6-luna
     label: C
-    config: *zen
-  - id: openai:chat:gemini-4-neon
-    label: D
     config: *zen
   - id: openai:chat:claude-sonnet-5-5
     label: E

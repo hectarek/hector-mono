@@ -22,24 +22,24 @@ A word longer than about eight letters carries the app's syllable marks ("Over·
 
 **Model.** Claude Opus 5.5 (label A), Hector's choice. Each word three times; `place.mjs` averages the three and flags a word whose runs spread more than 2 on an axis.
 
-**Seven raters, since 2026-12-08.** The feeling-words plan (`apps/mood-check-in/docs/feeling-words-plan.md`, D5) adds five of Hector's picks and Jev 1.14 as a cheap floor, each by a letter so the viewer doesn't name it. `promptfooconfig.yaml` asks for pleasantness and energy with prompt v1, `promptfooconfig-common.yaml` for how common with prompt common-v1, each word three times. Jev doesn't take a prompt: it answers typed questions, so its scores restate each prompt's scale in nine levels, and `../../../providers/jev.mjs` turns its answers into the same JSON. The chat models get 4,096 tokens, room for a model's thinking as well as the short answer. The plan's D5 asked for low reasoning effort on Neon and Sol, but Zen's docs don't say it passes that setting on, and an unknown setting could fail the paid run, so both keep their defaults.
+**Six raters, since 2026-12-08.** The feeling-words plan (`apps/mood-check-in/docs/feeling-words-plan.md`, D5) adds four of Hector's picks and Jev 1.14 as a cheap floor, each by a letter so the viewer doesn't name it. `promptfooconfig.yaml` asks for pleasantness and energy with prompt v1, `promptfooconfig-common.yaml` for how common with prompt common-v1, each word three times. Jev doesn't take a prompt: it answers typed questions, so its scores restate each prompt's scale in nine levels, and `../../../providers/jev.mjs` turns its answers into the same JSON. The chat models get 4,096 tokens, room for a model's thinking as well as the short answer. Gemini 4 Neon (D) was a fifth pick, dropped before the full run for its cost (Hector, 2026-12-08): in the three-word checks it thought for about 430 tokens an answer, which would have made it about $23 of the three runs' $37. The other letters stay as they were. GPT-6.1 Sol keeps its default reasoning effort: Zen's docs don't say it passes a lower setting on.
 
 <details>
 <summary>Which rater is which</summary>
 
-| Label | Rater             | Zen id                                        |
-| ----- | ----------------- | --------------------------------------------- |
-| A     | Claude Opus 5.5   | `claude-opus-5-5`                             |
-| B     | Claude Haiku 5.5  | `claude-haiku-5-5`                            |
-| C     | GPT-6 Luna        | `gpt-6-luna`                                  |
-| D     | Gemini 4 Neon     | `gemini-4-neon`                               |
-| E     | Claude Sonnet 5.5 | `claude-sonnet-5-5`                           |
-| F     | GPT-6.1 Sol       | `gpt-6.1-sol`                                 |
-| G     | Jev 1.14          | `jev-1.14`, through Zen's System One endpoint |
+| Label | Rater                               | Zen id                                        |
+| ----- | ----------------------------------- | --------------------------------------------- |
+| A     | Claude Opus 5.5                     | `claude-opus-5-5`                             |
+| B     | Claude Haiku 5.5                    | `claude-haiku-5-5`                            |
+| C     | GPT-6 Luna                          | `gpt-6-luna`                                  |
+| D     | Gemini 4 Neon, dropped for its cost | `gemini-4-neon`                               |
+| E     | Claude Sonnet 5.5                   | `claude-sonnet-5-5`                           |
+| F     | GPT-6.1 Sol                         | `gpt-6.1-sol`                                 |
+| G     | Jev 1.14                            | `jev-1.14`, through Zen's System One endpoint |
 
 </details>
 
-**What counts as good for each rater**, set on 2026-12-08 before the seven-rater run (the plan's tests 1 to 8; `raters.mjs` scores them):
+**What counts as good for each rater**, set on 2026-12-08 before the run with several raters (the plan's tests 1 to 8; `raters.mjs` scores them):
 
 1. Every answer is a rating on the scale.
 2. At least 95% of words have their three ratings within 2 points.
@@ -113,7 +113,7 @@ bun run eval -c experiments/mood-check-in/word-placement/promptfooconfig.yaml -n
 bun run eval -c experiments/mood-check-in/word-placement/promptfooconfig-common.yaml -n 3
 ```
 
-Then every word, saved for the record: 346 words, three times, seven raters, for each config. The plan's D5 estimates $10 to $15 for the six chat models across both configs and the feeling-words experiment; models that think before answering cost more. Jev's part is well under a cent.
+Then every word, saved for the record: 346 words, three times, six raters, for each config. Scaled up from the three-word checks at Zen's prices of 2026-12-08, that's about $4 for the ratings, $4 for how common and $6 for the feeling-words experiment's kind test, about $13 in all, most of it Opus's. Jev's part is well under a cent.
 
 ```bash
 bun run eval -c experiments/mood-check-in/word-placement/promptfooconfig.yaml -o experiments/mood-check-in/word-placement/results/$(date +%F)-ratings.json

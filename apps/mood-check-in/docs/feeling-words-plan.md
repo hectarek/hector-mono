@@ -63,11 +63,12 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 
   Fetched source text stays in the experiment's `.cache/`, which git ignores (the evals rules). The committed pool holds only the words and which lists include each, and the README credits each list. P1.1 records which lists it could get, and from where.
 - **D4 Human ratings are a check, never shipped.** The [NRC VAD Lexicon v2](https://arxiv.org/abs/2503.23547) and [Warriner, Kuperman and Brysbaert (2013)](https://doi.org/10.3758/s13428-012-0314-x) rate the pleasantness (valence) and energy (arousal) of many English words. Here they score each model's ratings (test 7) on the words they share. Their files stay in `.cache/`, uncommitted, and no place the app ships comes from them. Reason: NRC's terms allow non-commercial research and education only and forbid redistribution, which is why round two's D10 kept it out of the app.
-- **D5 Seven raters.** Hector's six, through OpenCode Zen: Haiku 5.5 (`claude-haiku-5-5`), GPT-6 Luna (`gpt-6-luna`), Gemini 4 Neon (`gemini-4-neon`), Opus 5.5 (`claude-opus-5-5`), Sonnet 5.5 (`claude-sonnet-5-5`) and GPT-6.1 Sol (`gpt-6.1-sol`). Plus Jev 1.14 (`jev-1.14`) as a cheap floor (Hector, 2026-12-08).
+- **D5 The raters.** Hector's six, through OpenCode Zen: Haiku 5.5 (`claude-haiku-5-5`), GPT-6 Luna (`gpt-6-luna`), Gemini 4 Neon (`gemini-4-neon`), Opus 5.5 (`claude-opus-5-5`), Sonnet 5.5 (`claude-sonnet-5-5`) and GPT-6.1 Sol (`gpt-6.1-sol`). Plus Jev 1.14 (`jev-1.14`) as a cheap floor (Hector, 2026-12-08).
   - Jev is a "System One" model on Zen ([docs](https://opencode.ai/docs/zen/)). It answers typed questions (yes or no, a choice, a score on a defined scale) with a probability for each answer, at $0.042 per million tokens in and nothing out. It isn't on Zen's chat endpoint, so promptfoo calls it through a custom provider (`.mjs`). Any question where the six don't beat Jev can run on Jev from then on.
   - Neon and Sol reason before they answer; their reasoning effort is set low for these short answers.
   - The models go by neutral labels, A to G, as the evals rules ask.
   - Estimated cost: $10 to $15 for the six, three questions per word, three times each. It's an estimate, and the reasoning models may cost more.
+  - **Revised 2026-12-08: six raters.** Hector dropped Gemini 4 Neon before the full run, for its cost. In the three-word checks it thought for about 430 tokens an answer, which would have made it about $23 of the three runs' $37. Without it the runs come to about $13. The letters stay as they were, so D is unused.
 - **D6 Test everything, then distill.** Hector, 2026-12-08. Every test below runs on every rater and every size before anything is chosen, each with its bar written in its experiment's README before the first run. P4.1 then keeps what the findings support.
 
 ## The tests
@@ -75,7 +76,7 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 **Feelings tests** (D2, D3), on every word in the pool that's on the meter or a candidate for it:
 
 - **F1 Sources:** how many of D3's lists include the word.
-- **F2 Kind:** each of the seven raters sorts the word into one of seven kinds: feeling, mood, energy, body state, verdict, claim about others, or trait or behavior. The plan first had six, with energy and body states as one; P2.1 split them so the counselor's call on body symptoms (H4) can be applied.
+- **F2 Kind:** each rater sorts the word into one of seven kinds: feeling, mood, energy, body state, verdict, claim about others, or trait or behavior. The plan first had six, with energy and body states as one; P2.1 split them so the counselor's call on body symptoms (H4) can be applied.
 - **F3 Center margin:** how far the word's averaged ratings sit from the center on each axis (D2's second part).
 - **F4 Answer key:** the counselor's call on the words where the lists and the raters disagree. Every rater's F2 answers are scored against it.
 
@@ -133,7 +134,7 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 - [x] **P2.2** Seven raters for the ratings — C · D5
   - **Do:** the word-placement experiment takes the six models and Jev, with prompt v1 unchanged (a recorded run used it) and its README's bars for tests 5 to 8 written before any run. Jev's custom provider, and checks for tests 5 to 8.
   - **Evidence:** `promptfooconfig.yaml` (prompt v1) and the new `promptfooconfig-common.yaml` (prompt common-v1) each have the seven raters, A to G, the key folded away in the README with the bars for tests 1 to 8. Jev goes through promptfoo's HTTP provider with `evals/providers/jev.mjs` as its response transform, since promptfoo's JavaScript provider needs a default export. With a placeholder key it built the request, and the sandbox stopped it. `raters.mjs` scores tests 1 to 8 for each rater and their average. 15 more tests.
-  - **Changed from D5:** Neon and Sol keep their default reasoning effort, with 4,096 tokens of room: Zen's docs don't say it passes the setting on, and an unknown setting could fail the paid run.
+  - **Changed from D5:** Neon and Sol keep their default reasoning effort, with 4,096 tokens of room: Zen's docs don't say it passes the setting on, and an unknown setting could fail the paid run. Neon was dropped after the three-word checks (D5, revised).
   - **Found:** scored as three raters, run 2's three Opus passes agree with people at 0.87 to 0.89 on pleasantness and 0.76 on energy (bars 0.8 and 0.6), and 0.99 with each other.
 - [x] **P2.3** Placement by anchors at every size — C · D1
   - **Do:** build 4 × 4 to 8 × 8 by D1, with tests 9 to 16, keeping today's method beside it for comparison. It runs first on run 2's Opus ratings, which are already in `ratings.json`, so the method can be seen before any paid run.
@@ -165,7 +166,7 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
   - `13428_2012_314_MOESM1_ESM.zip`, 1.1 MB, the supplementary file of [Warriner et al. (2013)](https://doi.org/10.3758/s13428-012-0314-x) on Springer's file server. Its license isn't stated anywhere checked so far.
 
   Given 2026-12-08.
-- **H3** The paid runs, from his terminal (D5's estimate: $10 to $15).
+- **H3** The paid runs, from his terminal: about $13 for the three, from the three-word checks (D5, revised). The checks passed on 2026-12-08: every rater answered all 63 cases of each config in the right shape.
 - **H4** The counselor's call on the disputed words (F4), including whether body symptoms count (D2).
 - **H5** A review of the five sizes and the flagged words (test 17).
 
@@ -173,3 +174,4 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 
 - **2026-12-08.** Hector asked for a review of how words are placed (round two's P6.4). The review measured how far printed words move; he chose anchors (D1), all the tests before distilling (D6), the seven raters (D5) and a pool of published sources (D3). After a counselor's review he asked what the sources say about fine and meh, then chose the two-part rule (D2). Plan written. **Next:** H1 and H2, then P1.1.
 - **2026-12-08.** Hector OK'd the plan and both downloads (H1, H2). Phases 1 and 2 done: the pool of five published lists and people's ratings (P1.1, P1.2), the kind test (P2.1), seven raters with Jev through promptfoo's HTTP provider (P2.2), placement by anchors at every size (P2.3), and a dry run (P2.4). On run 2's Opus ratings, anchors keep every printed word in place at every size, where today's 8 × 8 keeps 11 of 100. Checks pass: lint, 68 evals tests, dead code. **Next:** the paid runs (H3).
+- **2026-12-08.** Hector ran the three-word checks: all three configs passed, every rater in the right shape. Scaled up, the full runs would have cost about $37, about $23 of it Gemini 4 Neon's thinking, so he dropped Neon (D5, revised). **Next:** the full runs (H3).

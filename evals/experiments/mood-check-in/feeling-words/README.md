@@ -7,7 +7,7 @@
 Set on 2026-12-08, before the first run. The plan's D2 lets a word onto the meter when both hold: it names the person's own state, and its ratings sit away from the center. This experiment measures both, beside the published lists:
 
 - **F1 Sources:** how many published lists include the word (the pool, below).
-- **F2 Kind:** each of seven raters sorts every word into one of seven kinds, three times: feeling, mood, energy, body-state, verdict, claim-about-others, or trait-or-behavior. The first three name a state (D2's first part). The plan named six kinds; energy and body states are apart here so the counselor's call on body symptoms (the plan's H4) can be applied. A rater's kind for a word is the one it gives most often, and the raters' kind is the one most of them give.
+- **F2 Kind:** each of six raters sorts every word into one of seven kinds, three times: feeling, mood, energy, body-state, verdict, claim-about-others, or trait-or-behavior. The first three name a state (D2's first part). The plan named six kinds; energy and body states are apart here so the counselor's call on body symptoms (the plan's H4) can be applied. A rater's kind for a word is the one it gives most often, and the raters' kind is the one most of them give.
   - Every answer is one of the seven kinds (`checks.mjs`).
   - The rater chosen for the kind question matches the answer key on at least 90% of the keyed words. Jev is chosen if it gets there, being the cheapest.
 - **F3 Center margin:** how far the word's averaged ratings sit from the center, 5, on the axis where they sit farthest. The plan's P4.1 sets D2's margin as the one that best separates the answer key's states from the rest.

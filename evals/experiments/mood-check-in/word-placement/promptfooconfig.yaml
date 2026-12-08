@@ -1,20 +1,21 @@
 # yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
-# Where on the mood meter does each feeling word belong? Seven raters rate every word's
+# Where on the mood meter does each feeling word belong? Six raters rate every word's
 # pleasantness and energy; place.mjs and anchors.mjs turn the ratings into the meter, and
 # raters.mjs scores the raters. README.md has the question, the words, how to run it and the
 # results.
-description: Pleasantness and energy of feeling words, rated by seven raters through OpenCode Zen
+description: Pleasantness and energy of feeling words, rated by six raters through OpenCode Zen
 
 prompts:
   - id: file://prompts/v1.json
     label: v1
 
-# Seven raters (the feeling-words plan's D5, Hector, 2026-12-08), each a letter so the viewer
+# Six raters (the feeling-words plan's D5, Hector, 2026-12-08), each a letter so the viewer
 # doesn't name it while Hector looks; the README's key, folded away, says which is which. A was
-# run 1 and run 2's only rater. The six chat models go through OpenCode Zen's OpenAI-compatible
-# endpoint, with room for a model's thinking as well as the short JSON answer. G is Jev, which
-# answers typed questions instead of a prompt: its questions restate v1's scales, and
-# ../../../providers/jev.mjs turns its answers into the same JSON object.
+# run 1 and run 2's only rater. D, Gemini 4 Neon, was dropped for its cost before the full run
+# (Hector, 2026-12-08); the other letters stay as they were. The five chat models go through
+# OpenCode Zen's OpenAI-compatible endpoint, with room for a model's thinking as well as the
+# short JSON answer. G is Jev, which answers typed questions instead of a prompt: its questions
+# restate v1's scales, and ../../../providers/jev.mjs turns its answers into the same JSON object.
 providers:
   - id: openai:chat:claude-opus-5-5
     label: A
@@ -27,9 +28,6 @@ providers:
     config: *zen
   - id: openai:chat:gpt-6-luna
     label: C
-    config: *zen
-  - id: openai:chat:gemini-4-neon
-    label: D
     config: *zen
   - id: openai:chat:claude-sonnet-5-5
     label: E
