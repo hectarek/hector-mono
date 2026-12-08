@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Which of the meter's words name a feeling? Seven raters sort every word into one of seven kinds
+# (the feeling-words plan's F2); score.mjs puts their answers beside the published lists and the
+# ratings' distance from the meter's center. README.md has the question, the bars and how to run it.
+description: The kind of state each of the meter's words names, sorted by seven raters through OpenCode Zen
+
+prompts:
+  - id: file://prompts/kind-v1.json
+    label: kind-v1
+
+# The same raters and labels as the word-placement experiment, whose README keeps the key. G is
+# Jev, which answers a choice among the same seven kinds instead of the prompt.
+providers:
+  - id: openai:chat:claude-opus-5-5
+    label: A
+    config: &zen
+      apiBaseUrl: https://opencode.ai/inference/openai/v1
+      apiKeyEnvar: OPENCODE_API_KEY
+      max_tokens: 4096
+  - id: openai:chat:claude-haiku-5-5
+    label: B
+    config: *zen
+  - id: openai:chat:gpt-6-luna
+    label: C
+    config: *zen
+  - id: openai:chat:gemini-4-neon
+    label: D
+    config: *zen
+  - id: openai:chat:claude-sonnet-5-5
+    label: E
+    config: *zen
+  - id: openai:chat:gpt-6.1-sol
+    label: F
+    config: *zen
+  - id: https://opencode.ai/inference/systemone/v1/systemone
+    label: G
+    config:
+      method: POST
+      headers:
+        Authorization: "Bearer {{ env.OPENCODE_API_KEY }}"
+        Content-Type: application/json
+      body:
+        model: jev-1.14
+        state: "{{ word }}"
+        questions:
+          kind:
+            type: choice
+            instructions: What does this word mostly say when a person says "I feel ___" or "I'm ___" about themselves right now, the way most adult English speakers in the United States mean it today? If it could be more than one kind, choose the one it most often says about oneself right now.
+            criteria:
+              feeling: An emotion the person is having, usually about something (remorseful, indignant, smitten)
+              mood: A state of mind that colors everything for a while, often without a clear cause (crabby, sulky, out of sorts)
+              energy: How much energy the person has, high or low (zonked, keyed up)
+              body-state: A physical sensation or condition of the body (nauseous, feverish, thirsty)
+              verdict: An overall judgment that things are or aren't all right, without saying what the person feels (so-so, not bad, peachy)
+              claim-about-others: What someone else did to the person or how they were treated (cheated, snubbed, patronized)
+              trait-or-behavior: What the person is like or how they act, not how they feel (stubborn, punctual, chatty)
+      transformResponse: file://../../../providers/jev.mjs:jevOutput
+
+# The meter's 346 words, the same cases as the word-placement experiment's
+tests: file://../word-placement/tests/load-words.mjs:loadWords
+
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://checks.mjs:kindShape
+      metric: kind shape
+
+evaluateOptions:
+  maxConcurrency: 4
+  # Each word three times, so score.mjs can tell a rater's settled answer from a coin toss.
+  repeat: 3
+
+sharing: false

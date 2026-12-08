@@ -75,7 +75,7 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 **Feelings tests** (D2, D3), on every word in the pool that's on the meter or a candidate for it:
 
 - **F1 Sources:** how many of D3's lists include the word.
-- **F2 Kind:** each of the seven raters sorts the word into one of six kinds: feeling, mood, energy or body state, verdict, claim about others, or trait or behavior.
+- **F2 Kind:** each of the seven raters sorts the word into one of seven kinds: feeling, mood, energy, body state, verdict, claim about others, or trait or behavior. The plan first had six, with energy and body states as one; P2.1 split them so the counselor's call on body symptoms (H4) can be applied.
 - **F3 Center margin:** how far the word's averaged ratings sit from the center on each axis (D2's second part).
 - **F4 Answer key:** the counselor's call on the words where the lists and the raters disagree. Every rater's F2 answers are scored against it.
 
@@ -127,8 +127,9 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 
 ## Phase 2: The tests, run free
 
-- [ ] **P2.1** The feelings experiment — C · D2, D5 · needs P1.1
+- [x] **P2.1** The feelings experiment — C · D2, D5 · needs P1.1
   - **Do:** a new experiment, `evals/experiments/mood-check-in/feeling-words/`, since it asks a new question: its README with the question and the bars, written before any run; a prompt for the kind question; checks for F1 to F3; the seven raters.
+  - **Evidence:** in `evals/experiments/mood-check-in/feeling-words/`: prompt `kind-v1`, whose examples are words the meter doesn't use; `promptfooconfig.yaml` with the seven raters, Jev answering a choice among the same kinds; `checks.mjs` for the answer's shape; and `score.mjs`, which puts F1 to F3 side by side for each word, applies D2 at a margin, lists the words for the counselor with Clore, Ortony and Foss's classes beside them (in `results/`, not committed), and scores each rater against `answer-key.json` once it exists. The README has the bars. 7 more tests.
 - [x] **P2.2** Seven raters for the ratings — C · D5
   - **Do:** the word-placement experiment takes the six models and Jev, with prompt v1 unchanged (a recorded run used it) and its README's bars for tests 5 to 8 written before any run. Jev's custom provider, and checks for tests 5 to 8.
   - **Evidence:** `promptfooconfig.yaml` (prompt v1) and the new `promptfooconfig-common.yaml` (prompt common-v1) each have the seven raters, A to G, the key folded away in the README with the bars for tests 1 to 8. Jev goes through promptfoo's HTTP provider with `evals/providers/jev.mjs` as its response transform, since promptfoo's JavaScript provider needs a default export. With a placeholder key it built the request, and the sandbox stopped it. `raters.mjs` scores tests 1 to 8 for each rater and their average. 15 more tests.
