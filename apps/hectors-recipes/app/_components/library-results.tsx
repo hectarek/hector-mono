@@ -8,12 +8,11 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@repo/ui/components/empty";
-import { BookOpen } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { type ReactNode, useState } from "react";
 import { LibraryFilters } from "@/app/_components/library-filters";
-import { ProduceTile } from "@/app/_components/produce-tile";
+import { ProduceRow } from "@/app/_components/produce-art";
 import { RecipeCard } from "@/app/_components/recipe-card";
 import { libraryHref } from "@/app/_lib/library-href";
 import {
@@ -188,12 +187,7 @@ export function LibraryResults({
       ) : (
         <Empty className="my-6">
           <EmptyHeader>
-            <ProduceTile
-              produce="tomato"
-              className="size-12 -rotate-4 items-center justify-center rounded-xl"
-            >
-              <BookOpen className="size-6" />
-            </ProduceTile>
+            <ProduceRow />
             <EmptyTitle>No recipes match</EmptyTitle>
             <EmptyDescription>
               Try a different search, or clear the tag or Saved.

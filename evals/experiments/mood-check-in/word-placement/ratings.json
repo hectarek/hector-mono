@@ -1,0 +1,2424 @@
+{
+  "Abandoned": {
+    "pleasantness": 1.5,
+    "energy": 3.533333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.166666666666667
+  },
+  "Accepted": {
+    "pleasantness": 7.766666666666667,
+    "energy": 4.666666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.9333333333333336
+  },
+  "Accepting": {
+    "pleasantness": 6.533333333333334,
+    "energy": 3.4,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 2.3333333333333335
+  },
+  "Accomplished": {
+    "pleasantness": 8.133333333333333,
+    "energy": 5.8,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 5.833333333333333
+  },
+  "Achy": {
+    "pleasantness": 2.9333333333333336,
+    "energy": 2.733333333333333,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 4.466666666666667
+  },
+  "Adventurous": {
+    "pleasantness": 7.8,
+    "energy": 7.466666666666666,
+    "spread": 0.5,
+    "runs": 3,
+    "common": 4.066666666666666
+  },
+  "Affectionate": {
+    "pleasantness": 7.866666666666667,
+    "energy": 4.933333333333334,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.0666666666666664
+  },
+  "Afraid": {
+    "pleasantness": 1.9333333333333333,
+    "energy": 7.133333333333333,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 5.633333333333333
+  },
+  "Agitated": {
+    "pleasantness": 2.5,
+    "energy": 7.599999999999999,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 4.433333333333334
+  },
+  "Alarmed": {
+    "pleasantness": 2.466666666666667,
+    "energy": 7.8999999999999995,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3
+  },
+  "Alienated": {
+    "pleasantness": 2.1,
+    "energy": 3.6,
+    "spread": 0.2999999999999998,
+    "runs": 3,
+    "common": 3.4
+  },
+  "Alive": {
+    "pleasantness": 8.266666666666667,
+    "energy": 7.5,
+    "spread": 0.20000000000000107,
+    "runs": 3,
+    "common": 5.133333333333334
+  },
+  "Alright": {
+    "pleasantness": 5.900000000000001,
+    "energy": 4.6,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 7.066666666666666
+  },
+  "Amazed": {
+    "pleasantness": 8,
+    "energy": 7.533333333333334,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 4.7
+  },
+  "Amped": {
+    "pleasantness": 7.833333333333333,
+    "energy": 8.6,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4.266666666666667
+  },
+  "Amused": {
+    "pleasantness": 7.666666666666667,
+    "energy": 6.133333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.1000000000000005
+  },
+  "Angry": {
+    "pleasantness": 2,
+    "energy": 7.866666666666667,
+    "spread": 0.40000000000000013,
+    "runs": 3,
+    "common": 7.333333333333333
+  },
+  "Annoyed": {
+    "pleasantness": 3,
+    "energy": 6.166666666666667,
+    "spread": 0.2999999999999998,
+    "runs": 3,
+    "common": 7.933333333333334
+  },
+  "Antsy": {
+    "pleasantness": 3.6,
+    "energy": 7.3999999999999995,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 4.933333333333334
+  },
+  "Anxious": {
+    "pleasantness": 2.3333333333333335,
+    "energy": 7.533333333333334,
+    "spread": 0.19999999999999973,
+    "runs": 3,
+    "common": 8
+  },
+  "Apathetic": {
+    "pleasantness": 3.533333333333333,
+    "energy": 1.9333333333333333,
+    "spread": 0.40000000000000013,
+    "runs": 3,
+    "common": 3.3000000000000003
+  },
+  "Appreciated": {
+    "pleasantness": 8.066666666666666,
+    "energy": 5,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 5.366666666666667
+  },
+  "Appreciative": {
+    "pleasantness": 7.733333333333333,
+    "energy": 4.533333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.3
+  },
+  "Apprehensive": {
+    "pleasantness": 3.1333333333333333,
+    "energy": 6.133333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.8666666666666667
+  },
+  "Ashamed": {
+    "pleasantness": 1.7666666666666666,
+    "energy": 4.266666666666667,
+    "spread": 0.5999999999999996,
+    "runs": 3,
+    "common": 5.166666666666667
+  },
+  "At ease": {
+    "pleasantness": 7.599999999999999,
+    "energy": 2.733333333333333,
+    "spread": 0.19999999999999973,
+    "runs": 3,
+    "common": 3.9333333333333336
+  },
+  "At peace": {
+    "pleasantness": 8.133333333333333,
+    "energy": 2.1,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4.766666666666667
+  },
+  "Awesome": {
+    "pleasantness": 8.6,
+    "energy": 7.2,
+    "spread": 0,
+    "runs": 3,
+    "common": 6.366666666666667
+  },
+  "Awestruck": {
+    "pleasantness": 8,
+    "energy": 7.066666666666666,
+    "spread": 0.6000000000000005,
+    "runs": 3,
+    "common": 2.1333333333333333
+  },
+  "Awkward": {
+    "pleasantness": 3.3333333333333335,
+    "energy": 5.666666666666667,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 6.3
+  },
+  "Balanced": {
+    "pleasantness": 7.400000000000001,
+    "energy": 4.2,
+    "spread": 0,
+    "runs": 3,
+    "common": 3.6666666666666665
+  },
+  "Betrayed": {
+    "pleasantness": 1.5333333333333332,
+    "energy": 6.533333333333334,
+    "spread": 0.30000000000000004,
+    "runs": 3,
+    "common": 4.933333333333334
+  },
+  "Better": {
+    "pleasantness": 6.8,
+    "energy": 5.066666666666666,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 7.633333333333333
+  },
+  "Bitter": {
+    "pleasantness": 2.3333333333333335,
+    "energy": 5.2,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4.266666666666667
+  },
+  "Blah": {
+    "pleasantness": 3.733333333333333,
+    "energy": 2.4,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 5.2
+  },
+  "Blessed": {
+    "pleasantness": 8.2,
+    "energy": 4.866666666666666,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 6.533333333333334
+  },
+  "Blissful": {
+    "pleasantness": 8.833333333333334,
+    "energy": 4.466666666666667,
+    "spread": 0.7999999999999998,
+    "runs": 3,
+    "common": 2.8666666666666667
+  },
+  "Blue": {
+    "pleasantness": 2.733333333333333,
+    "energy": 2.6666666666666665,
+    "spread": 0.19999999999999973,
+    "runs": 3,
+    "common": 3.533333333333333
+  },
+  "Bold": {
+    "pleasantness": 7.366666666666667,
+    "energy": 7.333333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 2.8666666666666667
+  },
+  "Bored": {
+    "pleasantness": 3.466666666666667,
+    "energy": 2.2666666666666666,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 8.066666666666666
+  },
+  "Bothered": {
+    "pleasantness": 3.3333333333333335,
+    "energy": 5.666666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.533333333333333
+  },
+  "Brave": {
+    "pleasantness": 7.366666666666667,
+    "energy": 6.933333333333334,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.233333333333333
+  },
+  "Bubbly": {
+    "pleasantness": 7.933333333333334,
+    "energy": 7.466666666666666,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3
+  },
+  "Bummed": {
+    "pleasantness": 2.8666666666666667,
+    "energy": 3.1999999999999997,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 6.066666666666666
+  },
+  "Burned out": {
+    "pleasantness": 1.8333333333333333,
+    "energy": 1.5333333333333332,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 6.833333333333333
+  },
+  "Calm": {
+    "pleasantness": 7.400000000000001,
+    "energy": 2.1666666666666665,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 6.2
+  },
+  "Capable": {
+    "pleasantness": 7.533333333333334,
+    "energy": 5.933333333333334,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.5666666666666664
+  },
+  "Cared for": {
+    "pleasantness": 8.066666666666666,
+    "energy": 3.9333333333333336,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4
+  },
+  "Carefree": {
+    "pleasantness": 8.133333333333333,
+    "energy": 5.466666666666666,
+    "spread": 0.1999999999999993,
+    "runs": 3,
+    "common": 3.2000000000000006
+  },
+  "Centered": {
+    "pleasantness": 7.633333333333333,
+    "energy": 3.466666666666667,
+    "spread": 0.2999999999999998,
+    "runs": 3,
+    "common": 3.233333333333333
+  },
+  "Charmed": {
+    "pleasantness": 7.733333333333333,
+    "energy": 5.599999999999999,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 2.2333333333333334
+  },
+  "Cheerful": {
+    "pleasantness": 8,
+    "energy": 6.599999999999999,
+    "spread": 0,
+    "runs": 3,
+    "common": 3.8666666666666667
+  },
+  "Chill": {
+    "pleasantness": 7.366666666666667,
+    "energy": 2.466666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 6.3
+  },
+  "Close": {
+    "pleasantness": 7.566666666666666,
+    "energy": 4.466666666666666,
+    "spread": 0.5,
+    "runs": 3,
+    "common": 3.133333333333333
+  },
+  "Comfortable": {
+    "pleasantness": 7.400000000000001,
+    "energy": 3,
+    "spread": 0,
+    "runs": 3,
+    "common": 5.8
+  },
+  "Comforted": {
+    "pleasantness": 7.633333333333333,
+    "energy": 3.0666666666666664,
+    "spread": 0.2999999999999998,
+    "runs": 3,
+    "common": 3.533333333333333
+  },
+  "Comfy": {
+    "pleasantness": 7.666666666666667,
+    "energy": 2.3666666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.7
+  },
+  "Complacent": {
+    "pleasantness": 5.3,
+    "energy": 2.866666666666667,
+    "spread": 0.6000000000000001,
+    "runs": 3,
+    "common": 2.3666666666666667
+  },
+  "Concerned": {
+    "pleasantness": 3.3333333333333335,
+    "energy": 5.533333333333334,
+    "spread": 0.19999999999999973,
+    "runs": 3,
+    "common": 5.066666666666666
+  },
+  "Confident": {
+    "pleasantness": 7.833333333333333,
+    "energy": 6.333333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 6.166666666666667
+  },
+  "Conflicted": {
+    "pleasantness": 3.466666666666667,
+    "energy": 5.466666666666666,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 5.433333333333334
+  },
+  "Confused": {
+    "pleasantness": 3.466666666666667,
+    "energy": 5.3999999999999995,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 7.366666666666667
+  },
+  "Connected": {
+    "pleasantness": 7.766666666666667,
+    "energy": 5.066666666666666,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.633333333333333
+  },
+  "Contemplative": {
+    "pleasantness": 6,
+    "energy": 3.2000000000000006,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 2.2333333333333334
+  },
+  "Content": {
+    "pleasantness": 7.666666666666667,
+    "energy": 3.266666666666667,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 5.433333333333334
+  },
+  "Cozy": {
+    "pleasantness": 7.866666666666667,
+    "energy": 2.4,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 5.533333333333334
+  },
+  "Cranky": {
+    "pleasantness": 2.7999999999999994,
+    "energy": 5.533333333333334,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 5.166666666666667
+  },
+  "Creative": {
+    "pleasantness": 7.599999999999999,
+    "energy": 6.533333333333334,
+    "spread": 0.1999999999999993,
+    "runs": 3,
+    "common": 4.3999999999999995
+  },
+  "Cuddly": {
+    "pleasantness": 7.733333333333333,
+    "energy": 3.1333333333333333,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 3.3333333333333335
+  },
+  "Curious": {
+    "pleasantness": 7.033333333333334,
+    "energy": 6.133333333333333,
+    "spread": 0.2999999999999998,
+    "runs": 3,
+    "common": 5.233333333333333
+  },
+  "Defeated": {
+    "pleasantness": 1.8,
+    "energy": 2.3333333333333335,
+    "spread": 0.19999999999999973,
+    "runs": 3,
+    "common": 5.133333333333334
+  },
+  "Defensive": {
+    "pleasantness": 3,
+    "energy": 6.666666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.633333333333333
+  },
+  "Delighted": {
+    "pleasantness": 8.566666666666668,
+    "energy": 6.8,
+    "spread": 0.09999999999999964,
+    "runs": 3,
+    "common": 4.066666666666666
+  },
+  "Depressed": {
+    "pleasantness": 1.5333333333333332,
+    "energy": 1.8333333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 7.233333333333333
+  },
+  "Desolate": {
+    "pleasantness": 1.5,
+    "energy": 2.2,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 1.7333333333333334
+  },
+  "Despair": {
+    "pleasantness": 1.3,
+    "energy": 3.0666666666666664,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 2.533333333333333
+  },
+  "Desperate": {
+    "pleasantness": 1.7333333333333334,
+    "energy": 7.3999999999999995,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 4.366666666666667
+  },
+  "Despondent": {
+    "pleasantness": 1.7,
+    "energy": 2,
+    "spread": 0.19999999999999996,
+    "runs": 3,
+    "common": 2.1666666666666665
+  },
+  "Detached": {
+    "pleasantness": 3.533333333333333,
+    "energy": 2.733333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.066666666666666
+  },
+  "Determined": {
+    "pleasantness": 7,
+    "energy": 7.366666666666667,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 5
+  },
+  "Disappointed": {
+    "pleasantness": 2.6,
+    "energy": 3.733333333333333,
+    "spread": 0.19999999999999973,
+    "runs": 3,
+    "common": 6.933333333333334
+  },
+  "Disconnected": {
+    "pleasantness": 2.9333333333333336,
+    "energy": 3.1333333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.933333333333334
+  },
+  "Discouraged": {
+    "pleasantness": 2.533333333333333,
+    "energy": 3.0666666666666664,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 5.066666666666666
+  },
+  "Disgruntled": {
+    "pleasantness": 2.8666666666666667,
+    "energy": 5.666666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 2.8666666666666667
+  },
+  "Disgusted": {
+    "pleasantness": 1.7333333333333334,
+    "energy": 6.466666666666666,
+    "spread": 0.19999999999999996,
+    "runs": 3,
+    "common": 5.366666666666667
+  },
+  "Disheartened": {
+    "pleasantness": 2.466666666666667,
+    "energy": 2.9333333333333336,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.4
+  },
+  "Disillusioned": {
+    "pleasantness": 2.733333333333333,
+    "energy": 3.4333333333333336,
+    "spread": 0.30000000000000027,
+    "runs": 3,
+    "common": 3.0666666666666664
+  },
+  "Distressed": {
+    "pleasantness": 1.9333333333333333,
+    "energy": 7.133333333333333,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 3.533333333333333
+  },
+  "Down": {
+    "pleasantness": 2.6,
+    "energy": 2.533333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 6.466666666666666
+  },
+  "Drained": {
+    "pleasantness": 2.533333333333333,
+    "energy": 1.4666666666666668,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 6.666666666666667
+  },
+  "Dreamy": {
+    "pleasantness": 7.166666666666667,
+    "energy": 3,
+    "spread": 0.10000000000000053,
+    "runs": 3,
+    "common": 2.466666666666667
+  },
+  "Drowsy": {
+    "pleasantness": 4.533333333333333,
+    "energy": 1.5999999999999999,
+    "spread": 0.30000000000000004,
+    "runs": 3,
+    "common": 4.633333333333333
+  },
+  "Eager": {
+    "pleasantness": 7.466666666666666,
+    "energy": 7.2,
+    "spread": 0.1999999999999993,
+    "runs": 3,
+    "common": 3.9666666666666663
+  },
+  "Easygoing": {
+    "pleasantness": 7.333333333333333,
+    "energy": 3.1999999999999997,
+    "spread": 0.6000000000000001,
+    "runs": 3,
+    "common": 2.2333333333333334
+  },
+  "Ecstatic": {
+    "pleasantness": 8.9,
+    "energy": 8.733333333333333,
+    "spread": 0.20000000000000107,
+    "runs": 3,
+    "common": 4.566666666666666
+  },
+  "Elated": {
+    "pleasantness": 8.766666666666667,
+    "energy": 8,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 3.5666666666666664
+  },
+  "Embarrassed": {
+    "pleasantness": 2.533333333333333,
+    "energy": 6.333333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 7
+  },
+  "Empowered": {
+    "pleasantness": 8.1,
+    "energy": 7,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4.366666666666666
+  },
+  "Empty": {
+    "pleasantness": 1.8333333333333333,
+    "energy": 1.8666666666666665,
+    "spread": 0.19999999999999996,
+    "runs": 3,
+    "common": 5.533333333333334
+  },
+  "Encouraged": {
+    "pleasantness": 7.599999999999999,
+    "energy": 5.933333333333334,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.3999999999999995
+  },
+  "Energetic": {
+    "pleasantness": 7.733333333333333,
+    "energy": 8.233333333333334,
+    "spread": 0.5,
+    "runs": 3,
+    "common": 5.133333333333333
+  },
+  "Energized": {
+    "pleasantness": 8,
+    "energy": 8.2,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 5.166666666666667
+  },
+  "Enraged": {
+    "pleasantness": 1.3999999999999997,
+    "energy": 8.966666666666667,
+    "spread": 0.40000000000000013,
+    "runs": 3,
+    "common": 3
+  },
+  "Enthusiastic": {
+    "pleasantness": 8.133333333333333,
+    "energy": 7.733333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.066666666666666
+  },
+  "Envious": {
+    "pleasantness": 2.9333333333333336,
+    "energy": 5.766666666666667,
+    "spread": 0.3000000000000007,
+    "runs": 3,
+    "common": 3.5
+  },
+  "Euphoric": {
+    "pleasantness": 8.966666666666667,
+    "energy": 8.533333333333333,
+    "spread": 0.1999999999999993,
+    "runs": 3,
+    "common": 3
+  },
+  "Exasperated": {
+    "pleasantness": 2.466666666666667,
+    "energy": 6.8,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.7999999999999994
+  },
+  "Excited": {
+    "pleasantness": 8.233333333333333,
+    "energy": 8.133333333333333,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 8.466666666666667
+  },
+  "Exhausted": {
+    "pleasantness": 2.4,
+    "energy": 1.2,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 8.299999999999999
+  },
+  "Exhilarated": {
+    "pleasantness": 8.633333333333333,
+    "energy": 8.8,
+    "spread": 0.09999999999999964,
+    "runs": 3,
+    "common": 3.233333333333333
+  },
+  "Expectant": {
+    "pleasantness": 6.233333333333333,
+    "energy": 6.166666666666667,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 1.8
+  },
+  "Fantastic": {
+    "pleasantness": 8.7,
+    "energy": 7.366666666666667,
+    "spread": 0.20000000000000107,
+    "runs": 3,
+    "common": 5.6000000000000005
+  },
+  "Fascinated": {
+    "pleasantness": 7.7,
+    "energy": 6.733333333333333,
+    "spread": 0.3000000000000007,
+    "runs": 3,
+    "common": 3.6999999999999997
+  },
+  "Fatigued": {
+    "pleasantness": 3,
+    "energy": 1.7,
+    "spread": 0.19999999999999996,
+    "runs": 3,
+    "common": 4
+  },
+  "Fed up": {
+    "pleasantness": 2.2,
+    "energy": 6.666666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 6
+  },
+  "Festive": {
+    "pleasantness": 8.033333333333333,
+    "energy": 7.233333333333333,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4
+  },
+  "Fine": {
+    "pleasantness": 5.866666666666667,
+    "energy": 4.466666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 8.633333333333335
+  },
+  "Fired up": {
+    "pleasantness": 7.466666666666666,
+    "energy": 8.666666666666666,
+    "spread": 0.20000000000000107,
+    "runs": 3,
+    "common": 4.8
+  },
+  "Flat": {
+    "pleasantness": 3.5666666666666664,
+    "energy": 2.1333333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 2.9333333333333336
+  },
+  "Flattered": {
+    "pleasantness": 7.666666666666667,
+    "energy": 5.733333333333333,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 5.366666666666667
+  },
+  "Flirty": {
+    "pleasantness": 7.533333333333334,
+    "energy": 6.8,
+    "spread": 0.1999999999999993,
+    "runs": 3,
+    "common": 3.6999999999999997
+  },
+  "Flustered": {
+    "pleasantness": 3.1999999999999997,
+    "energy": 6.866666666666667,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 4.333333333333333
+  },
+  "Focused": {
+    "pleasantness": 7,
+    "energy": 6.266666666666667,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 5.533333333333334
+  },
+  "Foggy": {
+    "pleasantness": 3.466666666666667,
+    "energy": 2.3333333333333335,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.133333333333334
+  },
+  "Frantic": {
+    "pleasantness": 2.033333333333333,
+    "energy": 8.833333333333334,
+    "spread": 0.4999999999999998,
+    "runs": 3,
+    "common": 3.4
+  },
+  "Frazzled": {
+    "pleasantness": 2.466666666666667,
+    "energy": 7.466666666666666,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 4.3
+  },
+  "Freaked out": {
+    "pleasantness": 1.9333333333333333,
+    "energy": 8.533333333333333,
+    "spread": 0.19999999999999996,
+    "runs": 3,
+    "common": 5.866666666666667
+  },
+  "Free": {
+    "pleasantness": 8.266666666666667,
+    "energy": 6,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4.766666666666667
+  },
+  "Frightened": {
+    "pleasantness": 1.8,
+    "energy": 7.8,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 3.9333333333333336
+  },
+  "Frustrated": {
+    "pleasantness": 2.466666666666667,
+    "energy": 6.933333333333334,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 8.066666666666666
+  },
+  "Fulfilled": {
+    "pleasantness": 8.3,
+    "energy": 4.666666666666667,
+    "spread": 0.5999999999999996,
+    "runs": 3,
+    "common": 4.633333333333333
+  },
+  "Fuming": {
+    "pleasantness": 1.5333333333333332,
+    "energy": 8.666666666666666,
+    "spread": 0.20000000000000107,
+    "runs": 3,
+    "common": 4.133333333333333
+  },
+  "Furious": {
+    "pleasantness": 1.5333333333333332,
+    "energy": 8.866666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 5.633333333333333
+  },
+  "Gentle": {
+    "pleasantness": 6.866666666666667,
+    "energy": 2.7999999999999994,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 2
+  },
+  "Giddy": {
+    "pleasantness": 8,
+    "energy": 7.866666666666667,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 4.066666666666666
+  },
+  "Glad": {
+    "pleasantness": 7.533333333333334,
+    "energy": 5.2,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 6.3999999999999995
+  },
+  "Gloomy": {
+    "pleasantness": 2.533333333333333,
+    "energy": 2.466666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.533333333333333
+  },
+  "Glowing": {
+    "pleasantness": 8.333333333333334,
+    "energy": 6.266666666666667,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 2.5
+  },
+  "Glum": {
+    "pleasantness": 2.6666666666666665,
+    "energy": 2.6,
+    "spread": 0.19999999999999973,
+    "runs": 3,
+    "common": 2.3333333333333335
+  },
+  "Good": {
+    "pleasantness": 7.333333333333333,
+    "energy": 5.266666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 9
+  },
+  "Goofy": {
+    "pleasantness": 7.266666666666667,
+    "energy": 6.8,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 3.633333333333333
+  },
+  "Grateful": {
+    "pleasantness": 8.2,
+    "energy": 4.666666666666666,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 7.300000000000001
+  },
+  "Great": {
+    "pleasantness": 8.266666666666666,
+    "energy": 6.533333333333334,
+    "spread": 0.5999999999999996,
+    "runs": 3,
+    "common": 8.466666666666667
+  },
+  "Grieving": {
+    "pleasantness": 1.6000000000000003,
+    "energy": 3.0666666666666664,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.133333333333333
+  },
+  "Groggy": {
+    "pleasantness": 3.3333333333333335,
+    "energy": 1.8666666666666665,
+    "spread": 0.19999999999999996,
+    "runs": 3,
+    "common": 5.133333333333334
+  },
+  "Grounded": {
+    "pleasantness": 7.366666666666667,
+    "energy": 3.6,
+    "spread": 0.10000000000000053,
+    "runs": 3,
+    "common": 3.9333333333333336
+  },
+  "Grumpy": {
+    "pleasantness": 2.9333333333333336,
+    "energy": 4.8,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 5.7
+  },
+  "Guilty": {
+    "pleasantness": 2.2333333333333334,
+    "energy": 4.933333333333334,
+    "spread": 0.6000000000000005,
+    "runs": 3,
+    "common": 6.533333333333334
+  },
+  "Hangry": {
+    "pleasantness": 2.733333333333333,
+    "energy": 6.733333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 5.3
+  },
+  "Happy": {
+    "pleasantness": 8.4,
+    "energy": 6.2,
+    "spread": 0,
+    "runs": 3,
+    "common": 9
+  },
+  "Heartbroken": {
+    "pleasantness": 1.2999999999999998,
+    "energy": 3.5,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 5.833333333333333
+  },
+  "Heated": {
+    "pleasantness": 2.466666666666667,
+    "energy": 8,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 3.9333333333333336
+  },
+  "Helpless": {
+    "pleasantness": 1.7333333333333334,
+    "energy": 3.8000000000000003,
+    "spread": 1.0000000000000004,
+    "runs": 3,
+    "common": 5.333333333333333
+  },
+  "Hollow": {
+    "pleasantness": 2,
+    "energy": 2.066666666666667,
+    "spread": 0.40000000000000013,
+    "runs": 3,
+    "common": 3
+  },
+  "Homesick": {
+    "pleasantness": 3,
+    "energy": 3.4000000000000004,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4.833333333333333
+  },
+  "Hopeful": {
+    "pleasantness": 7.466666666666666,
+    "energy": 5.366666666666667,
+    "spread": 0.1999999999999993,
+    "runs": 3,
+    "common": 6.133333333333333
+  },
+  "Hopeless": {
+    "pleasantness": 1.3666666666666665,
+    "energy": 2.266666666666667,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 5.6000000000000005
+  },
+  "Horrified": {
+    "pleasantness": 1.4666666666666668,
+    "energy": 8.266666666666666,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4.333333333333333
+  },
+  "Hostile": {
+    "pleasantness": 2,
+    "energy": 7.833333333333333,
+    "spread": 0.10000000000000053,
+    "runs": 3,
+    "common": 2.066666666666667
+  },
+  "Humble": {
+    "pleasantness": 6.333333333333333,
+    "energy": 3.533333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.1
+  },
+  "Humiliated": {
+    "pleasantness": 1.5333333333333332,
+    "energy": 6.533333333333334,
+    "spread": 0.1999999999999993,
+    "runs": 3,
+    "common": 4.633333333333333
+  },
+  "Hungover": {
+    "pleasantness": 2.4000000000000004,
+    "energy": 2.266666666666667,
+    "spread": 0.6000000000000001,
+    "runs": 3,
+    "common": 5.533333333333334
+  },
+  "Hurt": {
+    "pleasantness": 2,
+    "energy": 4.6,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 7
+  },
+  "Hyped": {
+    "pleasantness": 8.066666666666666,
+    "energy": 8.533333333333333,
+    "spread": 0.1999999999999993,
+    "runs": 3,
+    "common": 5.533333333333334
+  },
+  "Hyper": {
+    "pleasantness": 6.2,
+    "energy": 8.799999999999999,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4.533333333333333
+  },
+  "Ignored": {
+    "pleasantness": 2.2666666666666666,
+    "energy": 3.8666666666666667,
+    "spread": 0.6000000000000001,
+    "runs": 3,
+    "common": 5.233333333333333
+  },
+  "Impatient": {
+    "pleasantness": 3.1333333333333333,
+    "energy": 6.966666666666666,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.733333333333333
+  },
+  "Impressed": {
+    "pleasantness": 7.466666666666666,
+    "energy": 6.066666666666666,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 5.166666666666667
+  },
+  "Inadequate": {
+    "pleasantness": 2.1999999999999997,
+    "energy": 3.533333333333333,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 3.9333333333333336
+  },
+  "Included": {
+    "pleasantness": 7.533333333333334,
+    "energy": 5.066666666666666,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.4
+  },
+  "Indifferent": {
+    "pleasantness": 4.6,
+    "energy": 2.8666666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.8666666666666667
+  },
+  "Insecure": {
+    "pleasantness": 2.5666666666666664,
+    "energy": 4.933333333333334,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 6
+  },
+  "Inspired": {
+    "pleasantness": 8.166666666666666,
+    "energy": 7.066666666666666,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 5.633333333333333
+  },
+  "Insulted": {
+    "pleasantness": 2.066666666666667,
+    "energy": 6.666666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.566666666666666
+  },
+  "Interested": {
+    "pleasantness": 6.8999999999999995,
+    "energy": 5.866666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.366666666666666
+  },
+  "Intrigued": {
+    "pleasantness": 7.133333333333333,
+    "energy": 6.2,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4.1000000000000005
+  },
+  "Invigorated": {
+    "pleasantness": 8.066666666666666,
+    "energy": 7.8,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 2.9333333333333336
+  },
+  "Invisible": {
+    "pleasantness": 2.2666666666666666,
+    "energy": 2.9333333333333336,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.633333333333333
+  },
+  "Irked": {
+    "pleasantness": 3.1333333333333333,
+    "energy": 5.866666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.1333333333333333
+  },
+  "Irritated": {
+    "pleasantness": 2.766666666666667,
+    "energy": 6.599999999999999,
+    "spread": 0.2999999999999998,
+    "runs": 3,
+    "common": 6.533333333333334
+  },
+  "Isolated": {
+    "pleasantness": 2.233333333333333,
+    "energy": 3,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 5.066666666666666
+  },
+  "Jaded": {
+    "pleasantness": 3.1333333333333333,
+    "energy": 3.0666666666666664,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.6999999999999997
+  },
+  "Jealous": {
+    "pleasantness": 2.466666666666667,
+    "energy": 6.266666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 6.133333333333333
+  },
+  "Jittery": {
+    "pleasantness": 3.266666666666667,
+    "energy": 7.933333333333334,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.066666666666666
+  },
+  "Joyful": {
+    "pleasantness": 8.766666666666667,
+    "energy": 7,
+    "spread": 0.10000000000000142,
+    "runs": 3,
+    "common": 3.633333333333333
+  },
+  "Jubilant": {
+    "pleasantness": 8.766666666666667,
+    "energy": 8.233333333333333,
+    "spread": 0.3000000000000007,
+    "runs": 3,
+    "common": 1.7
+  },
+  "Laid-back": {
+    "pleasantness": 7.233333333333334,
+    "energy": 2.6,
+    "spread": 0.3000000000000007,
+    "runs": 3,
+    "common": 3.266666666666667
+  },
+  "Lazy": {
+    "pleasantness": 4.8,
+    "energy": 1.8,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 7
+  },
+  "Left out": {
+    "pleasantness": 2.266666666666667,
+    "energy": 3.733333333333333,
+    "spread": 0.19999999999999973,
+    "runs": 3,
+    "common": 5.566666666666666
+  },
+  "Lethargic": {
+    "pleasantness": 3.1333333333333333,
+    "energy": 1.3666666666666665,
+    "spread": 0.30000000000000004,
+    "runs": 3,
+    "common": 3.9333333333333336
+  },
+  "Light": {
+    "pleasantness": 7.599999999999999,
+    "energy": 5.2,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 3.466666666666667
+  },
+  "Lighthearted": {
+    "pleasantness": 7.8,
+    "energy": 5.599999999999999,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 2.8666666666666667
+  },
+  "Lively": {
+    "pleasantness": 7.866666666666667,
+    "energy": 7.666666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 2.9333333333333336
+  },
+  "Livid": {
+    "pleasantness": 1.4333333333333333,
+    "energy": 8.933333333333334,
+    "spread": 0.19999999999999996,
+    "runs": 3,
+    "common": 4.066666666666666
+  },
+  "Lonely": {
+    "pleasantness": 2,
+    "energy": 2.7999999999999994,
+    "spread": 0.40000000000000013,
+    "runs": 3,
+    "common": 7.066666666666666
+  },
+  "Lost": {
+    "pleasantness": 2.533333333333333,
+    "energy": 4.2,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 6.133333333333333
+  },
+  "Loved": {
+    "pleasantness": 8.666666666666666,
+    "energy": 5,
+    "spread": 0.20000000000000107,
+    "runs": 3,
+    "common": 6.066666666666666
+  },
+  "Loving": {
+    "pleasantness": 8.3,
+    "energy": 5.266666666666667,
+    "spread": 0.20000000000000107,
+    "runs": 3,
+    "common": 3.233333333333333
+  },
+  "Low": {
+    "pleasantness": 2.4,
+    "energy": 2.066666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 5
+  },
+  "Lucky": {
+    "pleasantness": 8.066666666666666,
+    "energy": 6.066666666666666,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 6.233333333333333
+  },
+  "Mad": {
+    "pleasantness": 2.1666666666666665,
+    "energy": 7.566666666666666,
+    "spread": 0.2999999999999998,
+    "runs": 3,
+    "common": 7.233333333333333
+  },
+  "Meh": {
+    "pleasantness": 4.4,
+    "energy": 2.8333333333333335,
+    "spread": 0.10000000000000009,
+    "runs": 3,
+    "common": 5.933333333333334
+  },
+  "Melancholy": {
+    "pleasantness": 3,
+    "energy": 2.6,
+    "spread": 0,
+    "runs": 3,
+    "common": 3.1
+  },
+  "Mellow": {
+    "pleasantness": 6.933333333333334,
+    "energy": 2.533333333333333,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 4.133333333333333
+  },
+  "Mindful": {
+    "pleasantness": 6.966666666666666,
+    "energy": 3.8000000000000003,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 2.8666666666666667
+  },
+  "Miserable": {
+    "pleasantness": 1.4333333333333333,
+    "energy": 3.033333333333333,
+    "spread": 0.5,
+    "runs": 3,
+    "common": 6
+  },
+  "Misunderstood": {
+    "pleasantness": 2.533333333333333,
+    "energy": 4.6,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.466666666666666
+  },
+  "Moody": {
+    "pleasantness": 3.4333333333333336,
+    "energy": 5.133333333333334,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4.866666666666667
+  },
+  "Morose": {
+    "pleasantness": 2.1,
+    "energy": 2.4,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 1.7333333333333334
+  },
+  "Mortified": {
+    "pleasantness": 1.6333333333333335,
+    "energy": 7.066666666666666,
+    "spread": 0.30000000000000004,
+    "runs": 3,
+    "common": 4.7
+  },
+  "Motivated": {
+    "pleasantness": 7.733333333333333,
+    "energy": 7.133333333333334,
+    "spread": 0.6000000000000005,
+    "runs": 3,
+    "common": 6.066666666666666
+  },
+  "Nervous": {
+    "pleasantness": 2.8666666666666667,
+    "energy": 7.133333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 7.866666666666667
+  },
+  "Normal": {
+    "pleasantness": 5.599999999999999,
+    "energy": 4.6,
+    "spread": 0,
+    "runs": 3,
+    "common": 5.366666666666667
+  },
+  "Nostalgic": {
+    "pleasantness": 5.933333333333334,
+    "energy": 3.6666666666666665,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 5.766666666666667
+  },
+  "Numb": {
+    "pleasantness": 2.8666666666666667,
+    "energy": 1.6666666666666667,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 5.166666666666667
+  },
+  "Nurtured": {
+    "pleasantness": 7.8,
+    "energy": 3.6,
+    "spread": 0,
+    "runs": 3,
+    "common": 2.3000000000000003
+  },
+  "Offended": {
+    "pleasantness": 2.4,
+    "energy": 6.400000000000001,
+    "spread": 0,
+    "runs": 3,
+    "common": 5.3
+  },
+  "Okay": {
+    "pleasantness": 5.733333333333333,
+    "energy": 4.4,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 8.633333333333335
+  },
+  "On edge": {
+    "pleasantness": 2.6,
+    "energy": 7.666666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 5.466666666666666
+  },
+  "Open": {
+    "pleasantness": 6.933333333333334,
+    "energy": 4.8,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 2.9333333333333336
+  },
+  "Optimistic": {
+    "pleasantness": 7.666666666666667,
+    "energy": 5.866666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 5.3999999999999995
+  },
+  "Outraged": {
+    "pleasantness": 1.6666666666666667,
+    "energy": 8.700000000000001,
+    "spread": 0.40000000000000013,
+    "runs": 3,
+    "common": 3.6
+  },
+  "Overjoyed": {
+    "pleasantness": 8.933333333333334,
+    "energy": 8.266666666666667,
+    "spread": 0.20000000000000107,
+    "runs": 3,
+    "common": 3.8666666666666667
+  },
+  "Overlooked": {
+    "pleasantness": 2.6666666666666665,
+    "energy": 3.733333333333333,
+    "spread": 0.19999999999999973,
+    "runs": 3,
+    "common": 3.8666666666666667
+  },
+  "Overstimulated": {
+    "pleasantness": 2.6666666666666665,
+    "energy": 8.066666666666666,
+    "spread": 0.19999999999999973,
+    "runs": 3,
+    "common": 4.7
+  },
+  "Overwhelmed": {
+    "pleasantness": 2.066666666666667,
+    "energy": 7.3999999999999995,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 8.133333333333333
+  },
+  "Overworked": {
+    "pleasantness": 2.4333333333333336,
+    "energy": 4.8,
+    "spread": 1.7999999999999998,
+    "runs": 3,
+    "common": 4.833333333333333
+  },
+  "Panicked": {
+    "pleasantness": 1.6000000000000003,
+    "energy": 8.766666666666667,
+    "spread": 0.3000000000000007,
+    "runs": 3,
+    "common": 4.866666666666667
+  },
+  "Paranoid": {
+    "pleasantness": 2.1333333333333333,
+    "energy": 7.466666666666666,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.933333333333334
+  },
+  "Passionate": {
+    "pleasantness": 7.733333333333333,
+    "energy": 7.8,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.9333333333333336
+  },
+  "Patient": {
+    "pleasantness": 6.5,
+    "energy": 3.266666666666667,
+    "spread": 0.19999999999999973,
+    "runs": 3,
+    "common": 3
+  },
+  "Peaceful": {
+    "pleasantness": 8.066666666666666,
+    "energy": 2.1333333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.833333333333333
+  },
+  "Peeved": {
+    "pleasantness": 3.2000000000000006,
+    "energy": 5.8,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 3.3666666666666667
+  },
+  "Pensive": {
+    "pleasantness": 5.133333333333333,
+    "energy": 3.1333333333333333,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 2.033333333333333
+  },
+  "Pessimistic": {
+    "pleasantness": 2.9333333333333336,
+    "energy": 3.6666666666666665,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.466666666666667
+  },
+  "Playful": {
+    "pleasantness": 7.933333333333334,
+    "energy": 7,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.5666666666666664
+  },
+  "Pleasant": {
+    "pleasantness": 7.2,
+    "energy": 4.266666666666667,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 2.566666666666667
+  },
+  "Pleased": {
+    "pleasantness": 7.599999999999999,
+    "energy": 5,
+    "spread": 0,
+    "runs": 3,
+    "common": 4.866666666666666
+  },
+  "Powerful": {
+    "pleasantness": 7.866666666666667,
+    "energy": 7.466666666666666,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 3.8000000000000003
+  },
+  "Powerless": {
+    "pleasantness": 1.8333333333333333,
+    "energy": 3.3333333333333335,
+    "spread": 0.6000000000000001,
+    "runs": 3,
+    "common": 4.066666666666666
+  },
+  "Present": {
+    "pleasantness": 7.066666666666666,
+    "energy": 4.6,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.1
+  },
+  "Pressured": {
+    "pleasantness": 2.733333333333333,
+    "energy": 7,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4.533333333333333
+  },
+  "Productive": {
+    "pleasantness": 7.666666666666667,
+    "energy": 6.599999999999999,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 6
+  },
+  "Protected": {
+    "pleasantness": 7.266666666666667,
+    "energy": 3.5666666666666664,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 3.4
+  },
+  "Proud": {
+    "pleasantness": 8.133333333333333,
+    "energy": 6.2,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 6.766666666666667
+  },
+  "Psyched": {
+    "pleasantness": 8.299999999999999,
+    "energy": 8.166666666666666,
+    "spread": 0.20000000000000107,
+    "runs": 3,
+    "common": 4.933333333333334
+  },
+  "Pumped": {
+    "pleasantness": 8.166666666666666,
+    "energy": 8.433333333333332,
+    "spread": 0.3000000000000007,
+    "runs": 3,
+    "common": 5.866666666666667
+  },
+  "Quiet": {
+    "pleasantness": 5.666666666666667,
+    "energy": 2.3333333333333335,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.3333333333333335
+  },
+  "Ready": {
+    "pleasantness": 7.2,
+    "energy": 6.8,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 6.3
+  },
+  "Reassured": {
+    "pleasantness": 7.333333333333333,
+    "energy": 3.6666666666666665,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4
+  },
+  "Recharged": {
+    "pleasantness": 7.8999999999999995,
+    "energy": 6.666666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.133333333333333
+  },
+  "Reflective": {
+    "pleasantness": 5.866666666666667,
+    "energy": 3.2999999999999994,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.5666666666666664
+  },
+  "Refreshed": {
+    "pleasantness": 7.8999999999999995,
+    "energy": 5.933333333333334,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 5.7
+  },
+  "Regretful": {
+    "pleasantness": 2.466666666666667,
+    "energy": 3.733333333333333,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 3.6999999999999997
+  },
+  "Rejected": {
+    "pleasantness": 1.6333333333333335,
+    "energy": 4,
+    "spread": 0.09999999999999987,
+    "runs": 3,
+    "common": 5.333333333333333
+  },
+  "Relaxed": {
+    "pleasantness": 7.766666666666667,
+    "energy": 2.3666666666666667,
+    "spread": 0.10000000000000009,
+    "runs": 3,
+    "common": 6.866666666666667
+  },
+  "Relieved": {
+    "pleasantness": 7.666666666666667,
+    "energy": 3.6,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 7
+  },
+  "Repulsed": {
+    "pleasantness": 1.7333333333333334,
+    "energy": 6.466666666666666,
+    "spread": 0.19999999999999996,
+    "runs": 3,
+    "common": 3.1333333333333333
+  },
+  "Resentful": {
+    "pleasantness": 2.2,
+    "energy": 5.8,
+    "spread": 0,
+    "runs": 3,
+    "common": 4
+  },
+  "Resigned": {
+    "pleasantness": 3.5,
+    "energy": 2.533333333333333,
+    "spread": 0.30000000000000027,
+    "runs": 3,
+    "common": 2.6666666666666665
+  },
+  "Respected": {
+    "pleasantness": 7.833333333333333,
+    "energy": 5.066666666666666,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4.066666666666666
+  },
+  "Rested": {
+    "pleasantness": 7.566666666666666,
+    "energy": 4.2,
+    "spread": 1,
+    "runs": 3,
+    "common": 5.6000000000000005
+  },
+  "Restful": {
+    "pleasantness": 7.3999999999999995,
+    "energy": 2,
+    "spread": 0.40000000000000013,
+    "runs": 3,
+    "common": 2.2666666666666666
+  },
+  "Restless": {
+    "pleasantness": 3.4,
+    "energy": 6.8999999999999995,
+    "spread": 0.5,
+    "runs": 3,
+    "common": 5.433333333333334
+  },
+  "Restored": {
+    "pleasantness": 7.733333333333333,
+    "energy": 4.933333333333333,
+    "spread": 0.8000000000000007,
+    "runs": 3,
+    "common": 2.9333333333333336
+  },
+  "Romantic": {
+    "pleasantness": 7.933333333333334,
+    "energy": 5.8,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 3.733333333333333
+  },
+  "Run down": {
+    "pleasantness": 2.6666666666666665,
+    "energy": 1.7333333333333334,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 5.133333333333334
+  },
+  "Rushed": {
+    "pleasantness": 2.9333333333333336,
+    "energy": 7.633333333333333,
+    "spread": 0.2999999999999998,
+    "runs": 3,
+    "common": 4.866666666666666
+  },
+  "Sad": {
+    "pleasantness": 2.1333333333333333,
+    "energy": 2.733333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 8.333333333333332
+  },
+  "Safe": {
+    "pleasantness": 7.533333333333334,
+    "energy": 3.1333333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 5.533333333333334
+  },
+  "Salty": {
+    "pleasantness": 3.1333333333333333,
+    "energy": 5.866666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.133333333333334
+  },
+  "Satisfied": {
+    "pleasantness": 7.833333333333333,
+    "energy": 4.266666666666667,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 5.2
+  },
+  "Scared": {
+    "pleasantness": 2,
+    "energy": 7.466666666666666,
+    "spread": 0.40000000000000013,
+    "runs": 3,
+    "common": 7.3
+  },
+  "Secure": {
+    "pleasantness": 7.5,
+    "energy": 3.733333333333333,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 4.066666666666666
+  },
+  "Self-conscious": {
+    "pleasantness": 3.1333333333333333,
+    "energy": 5.666666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 5.333333333333333
+  },
+  "Sentimental": {
+    "pleasantness": 6.133333333333333,
+    "energy": 3.7999999999999994,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 4.433333333333334
+  },
+  "Serene": {
+    "pleasantness": 8.066666666666666,
+    "energy": 1.8666666666666665,
+    "spread": 0.19999999999999996,
+    "runs": 3,
+    "common": 2.466666666666667
+  },
+  "Settled": {
+    "pleasantness": 7.066666666666666,
+    "energy": 3.0666666666666664,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.8000000000000003
+  },
+  "Shaken": {
+    "pleasantness": 2.3333333333333335,
+    "energy": 6.733333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.433333333333334
+  },
+  "Shocked": {
+    "pleasantness": 3.4000000000000004,
+    "energy": 8,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 6
+  },
+  "Sick": {
+    "pleasantness": 2,
+    "energy": 2.3333333333333335,
+    "spread": 0.40000000000000013,
+    "runs": 3,
+    "common": 7.566666666666666
+  },
+  "Silly": {
+    "pleasantness": 7.033333333333334,
+    "energy": 6.7,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4.566666666666666
+  },
+  "Sleepy": {
+    "pleasantness": 4.8,
+    "energy": 1.3999999999999997,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 7.066666666666666
+  },
+  "Sluggish": {
+    "pleasantness": 3.266666666666667,
+    "energy": 1.7666666666666668,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 4.833333333333333
+  },
+  "Snug": {
+    "pleasantness": 7.599999999999999,
+    "energy": 2.3666666666666667,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 2.533333333333333
+  },
+  "Soothed": {
+    "pleasantness": 7.666666666666667,
+    "energy": 2.4,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 2.3000000000000003
+  },
+  "Sorry": {
+    "pleasantness": 3.0666666666666664,
+    "energy": 4,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 6.166666666666667
+  },
+  "Spent": {
+    "pleasantness": 3.1333333333333333,
+    "energy": 1.4666666666666668,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.166666666666667
+  },
+  "Spooked": {
+    "pleasantness": 2.9333333333333336,
+    "energy": 7.333333333333333,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 3.9333333333333336
+  },
+  "Startled": {
+    "pleasantness": 3.5999999999999996,
+    "energy": 7.866666666666667,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 3.0666666666666664
+  },
+  "Steady": {
+    "pleasantness": 6.8,
+    "energy": 4.066666666666666,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 2.9333333333333336
+  },
+  "Still": {
+    "pleasantness": 6.266666666666667,
+    "energy": 1.6666666666666667,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 1.8666666666666665
+  },
+  "Stoked": {
+    "pleasantness": 8.4,
+    "energy": 8,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 5.433333333333334
+  },
+  "Stressed": {
+    "pleasantness": 2.266666666666667,
+    "energy": 7.466666666666666,
+    "spread": 0.19999999999999973,
+    "runs": 3,
+    "common": 8.8
+  },
+  "Strong": {
+    "pleasantness": 7.666666666666667,
+    "energy": 6.733333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 5.266666666666667
+  },
+  "Stuck": {
+    "pleasantness": 2.6,
+    "energy": 3.6666666666666665,
+    "spread": 0.19999999999999973,
+    "runs": 3,
+    "common": 6.333333333333333
+  },
+  "Stunned": {
+    "pleasantness": 4.066666666666666,
+    "energy": 6.7,
+    "spread": 0.5,
+    "runs": 3,
+    "common": 4.3999999999999995
+  },
+  "Sullen": {
+    "pleasantness": 2.733333333333333,
+    "energy": 3.0666666666666664,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 1.7333333333333334
+  },
+  "Supported": {
+    "pleasantness": 7.8,
+    "energy": 4.466666666666667,
+    "spread": 0.1999999999999993,
+    "runs": 3,
+    "common": 4.866666666666667
+  },
+  "Surprised": {
+    "pleasantness": 6.066666666666666,
+    "energy": 7.466666666666666,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 6.033333333333334
+  },
+  "Suspicious": {
+    "pleasantness": 3.3333333333333335,
+    "energy": 6,
+    "spread": 0.19999999999999973,
+    "runs": 3,
+    "common": 3.5
+  },
+  "Swamped": {
+    "pleasantness": 2.6666666666666665,
+    "energy": 7,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 5.466666666666666
+  },
+  "Talkative": {
+    "pleasantness": 6.866666666666667,
+    "energy": 6.933333333333334,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 2.9333333333333336
+  },
+  "Tender": {
+    "pleasantness": 6.666666666666667,
+    "energy": 3.466666666666667,
+    "spread": 0.7999999999999998,
+    "runs": 3,
+    "common": 2.3333333333333335
+  },
+  "Tense": {
+    "pleasantness": 2.733333333333333,
+    "energy": 7.2,
+    "spread": 0.19999999999999973,
+    "runs": 3,
+    "common": 4.933333333333334
+  },
+  "Terrified": {
+    "pleasantness": 1.2666666666666666,
+    "energy": 8.8,
+    "spread": 0.10000000000000009,
+    "runs": 3,
+    "common": 6
+  },
+  "Thankful": {
+    "pleasantness": 8,
+    "energy": 4.666666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 6.533333333333334
+  },
+  "Thoughtful": {
+    "pleasantness": 6.466666666666666,
+    "energy": 3.7999999999999994,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 2.6999999999999997
+  },
+  "Threatened": {
+    "pleasantness": 1.8666666666666665,
+    "energy": 7.466666666666666,
+    "spread": 0.19999999999999996,
+    "runs": 3,
+    "common": 4
+  },
+  "Thrilled": {
+    "pleasantness": 8.633333333333333,
+    "energy": 8.333333333333334,
+    "spread": 0.20000000000000107,
+    "runs": 3,
+    "common": 5.533333333333334
+  },
+  "Ticked off": {
+    "pleasantness": 2.466666666666667,
+    "energy": 7.2,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4.233333333333333
+  },
+  "Tired": {
+    "pleasantness": 3.533333333333333,
+    "energy": 1.7333333333333334,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 9
+  },
+  "Touched": {
+    "pleasantness": 7.666666666666667,
+    "energy": 4.866666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.8
+  },
+  "Tranquil": {
+    "pleasantness": 7.933333333333334,
+    "energy": 1.8333333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 2
+  },
+  "Trapped": {
+    "pleasantness": 1.8,
+    "energy": 6.333333333333333,
+    "spread": 0.5999999999999996,
+    "runs": 3,
+    "common": 5
+  },
+  "Triumphant": {
+    "pleasantness": 8.6,
+    "energy": 7.8,
+    "spread": 0,
+    "runs": 3,
+    "common": 2.3000000000000003
+  },
+  "Troubled": {
+    "pleasantness": 2.533333333333333,
+    "energy": 5.133333333333334,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 3.5666666666666664
+  },
+  "Unbothered": {
+    "pleasantness": 6.8,
+    "energy": 2.8000000000000003,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 3.8666666666666667
+  },
+  "Uncomfortable": {
+    "pleasantness": 2.9333333333333336,
+    "energy": 5.333333333333333,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 6.233333333333333
+  },
+  "Understood": {
+    "pleasantness": 7.666666666666667,
+    "energy": 4.4,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 4.133333333333334
+  },
+  "Uneasy": {
+    "pleasantness": 3.0666666666666664,
+    "energy": 5.866666666666667,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4.566666666666666
+  },
+  "Unhurried": {
+    "pleasantness": 7,
+    "energy": 2.4,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 1.4666666666666668
+  },
+  "Uninspired": {
+    "pleasantness": 3.466666666666667,
+    "energy": 2.6,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.8666666666666667
+  },
+  "Unloved": {
+    "pleasantness": 1.5999999999999999,
+    "energy": 2.7999999999999994,
+    "spread": 0.30000000000000004,
+    "runs": 3,
+    "common": 4.066666666666666
+  },
+  "Unmotivated": {
+    "pleasantness": 3.2000000000000006,
+    "energy": 2.0666666666666664,
+    "spread": 0.5999999999999999,
+    "runs": 3,
+    "common": 5.766666666666667
+  },
+  "Unsettled": {
+    "pleasantness": 2.9333333333333336,
+    "energy": 5.866666666666667,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.3999999999999995
+  },
+  "Unwanted": {
+    "pleasantness": 1.7,
+    "energy": 3.233333333333333,
+    "spread": 0.2999999999999998,
+    "runs": 3,
+    "common": 4.1000000000000005
+  },
+  "Unwell": {
+    "pleasantness": 2.4000000000000004,
+    "energy": 2.466666666666667,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 4.266666666666667
+  },
+  "Upbeat": {
+    "pleasantness": 7.933333333333334,
+    "energy": 6.8,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 3.4333333333333336
+  },
+  "Uplifted": {
+    "pleasantness": 8,
+    "energy": 6.066666666666666,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 3.533333333333333
+  },
+  "Upset": {
+    "pleasantness": 2.2666666666666666,
+    "energy": 6.400000000000001,
+    "spread": 0.19999999999999973,
+    "runs": 3,
+    "common": 7.533333333333334
+  },
+  "Validated": {
+    "pleasantness": 7.733333333333333,
+    "energy": 5.066666666666666,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.866666666666666
+  },
+  "Valued": {
+    "pleasantness": 7.966666666666666,
+    "energy": 4.966666666666666,
+    "spread": 0.2999999999999998,
+    "runs": 3,
+    "common": 4.233333333333333
+  },
+  "Vibing": {
+    "pleasantness": 7.8,
+    "energy": 5.6000000000000005,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4.866666666666667
+  },
+  "Vulnerable": {
+    "pleasantness": 3.2999999999999994,
+    "energy": 5,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 5.066666666666666
+  },
+  "Warm": {
+    "pleasantness": 7.599999999999999,
+    "energy": 4.066666666666666,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.3000000000000003
+  },
+  "Weary": {
+    "pleasantness": 3.0666666666666664,
+    "energy": 1.9000000000000001,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 3.2000000000000006
+  },
+  "Whole": {
+    "pleasantness": 8,
+    "energy": 4.466666666666667,
+    "spread": 0.39999999999999947,
+    "runs": 3,
+    "common": 2.8000000000000003
+  },
+  "Wired": {
+    "pleasantness": 5.133333333333334,
+    "energy": 8.600000000000001,
+    "spread": 0.40000000000000036,
+    "runs": 3,
+    "common": 4.3
+  },
+  "Wistful": {
+    "pleasantness": 4.533333333333333,
+    "energy": 3.1,
+    "spread": 0.5,
+    "runs": 3,
+    "common": 2.3666666666666667
+  },
+  "Withdrawn": {
+    "pleasantness": 3,
+    "energy": 2.4,
+    "spread": 0,
+    "runs": 3,
+    "common": 3.0666666666666664
+  },
+  "Worked up": {
+    "pleasantness": 2.733333333333333,
+    "energy": 7.966666666666666,
+    "spread": 0.3999999999999999,
+    "runs": 3,
+    "common": 4.433333333333334
+  },
+  "Worn out": {
+    "pleasantness": 2.6666666666666665,
+    "energy": 1.4666666666666668,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 6.133333333333333
+  },
+  "Worried": {
+    "pleasantness": 2.533333333333333,
+    "energy": 6.466666666666666,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 7.766666666666667
+  },
+  "Worthless": {
+    "pleasantness": 1.3999999999999997,
+    "energy": 2.4,
+    "spread": 0,
+    "runs": 3,
+    "common": 4.366666666666666
+  },
+  "Zen": {
+    "pleasantness": 7.8999999999999995,
+    "energy": 1.8666666666666665,
+    "spread": 0.20000000000000018,
+    "runs": 3,
+    "common": 4.066666666666666
+  }
+}

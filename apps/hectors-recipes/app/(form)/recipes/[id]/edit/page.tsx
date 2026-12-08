@@ -8,6 +8,7 @@ import {
 } from "@repo/ui/components/empty";
 import Link from "next/link";
 import { FreshEachVisit } from "@/app/_components/fresh-each-visit";
+import { ProduceRow } from "@/app/_components/produce-art";
 import { ReadyMark } from "@/app/_components/ready-mark";
 import { RecipeForm } from "@/app/_components/recipe-form";
 import { getCurrentUserId } from "@/app/_lib/current-user";
@@ -30,6 +31,7 @@ export default async function EditRecipePage({
       <Empty className="my-8">
         <ReadyMark />
         <EmptyHeader>
+          <ProduceRow />
           <EmptyTitle>You can view this recipe but not edit it</EmptyTitle>
           <EmptyDescription>
             Only editors of the book it belongs to can change it.

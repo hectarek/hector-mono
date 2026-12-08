@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Where on the mood meter does each feeling word belong? Claude Opus 5.5 rates every word's
+# pleasantness and energy; place.mjs turns the ratings into the 7 x 7 meter. README.md has the
+# question, the words, how to run it and the results.
+description: Pleasantness and energy of feeling words, rated by Claude Opus 5.5 through OpenCode Zen
+
+prompts:
+  - id: file://prompts/v1.json
+    label: v1
+
+# One model, Hector's choice (2026-12-07). Labeled A like the other experiments' models.
+providers:
+  - id: openai:chat:claude-opus-5-5
+    label: A
+    config:
+      apiBaseUrl: https://opencode.ai/inference/openai/v1
+      apiKeyEnvar: OPENCODE_API_KEY
+      # The answer is a short JSON object.
+      max_tokens: 200
+
+tests: file://tests/load-words.mjs:loadWords
+
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://checks.mjs:ratingShape
+      metric: rating shape
+
+evaluateOptions:
+  maxConcurrency: 4
+  # Each word three times, so place.mjs can average the ratings and flag a word they disagree on.
+  repeat: 3
+
+sharing: false

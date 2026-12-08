@@ -18,7 +18,7 @@ export function Header() {
         {/* A plain link, not Neon's menu, so Neon's sign-in kit stays off every other page
             (D102). Not prefetched: the account page is rare, and it's where the kit loads. */}
         <Button
-          variant="secondary"
+          variant="ghost"
           size="icon-lg"
           aria-label="Account"
           nativeButton={false}

@@ -1,7 +1,7 @@
 import { Bookmark, Clock, Users } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-import { ProduceTile, produceFor } from "@/app/_components/produce-tile";
+import { ProduceTile } from "@/app/_components/produce-tile";
+import { RecipePhoto } from "@/app/_components/recipe-photo";
 import { RecipePicture } from "@/app/_components/recipe-picture";
 import type { Recipe } from "@/src/entities/models/recipe.model";
 import { videoThumbnail } from "@/src/entities/video-link";
@@ -25,31 +25,24 @@ export function RecipeCard({
   const photo =
     recipe.imageUrl ??
     (recipe.videoUrl ? videoThumbnail(recipe.videoUrl, "medium") : null);
+  const tile = <ProduceTile recipe={recipe} size="card" />;
   const picture = photo ? (
-    // Unoptimized: photos come from any recipe site, served as they are (no remotePatterns,
-    // no image-optimization quota).
-    <Image
+    <RecipePhoto
       src={photo}
-      alt=""
       width={400}
       height={300}
-      unoptimized
       className="bg-muted aspect-4/3 h-auto w-full object-cover"
+      fallback={tile}
     />
   ) : (
-    <ProduceTile
-      produce={produceFor(recipe.id)}
-      className="font-heading aspect-4/3 items-end p-3 text-5xl leading-none"
-    >
-      {recipe.title.charAt(0).toUpperCase()}
-    </ProduceTile>
+    tile
   );
 
   return (
     <Link
       href={`/recipes/${recipe.id}`}
       transitionTypes={["go-deeper"]}
-      className="bg-card text-card-foreground ring-border hover:bg-muted/50 relative flex h-full flex-col overflow-hidden rounded-xl ring-1 transition-colors"
+      className="bg-card text-card-foreground ring-border hover:bg-muted/50 relative flex h-full flex-col overflow-hidden rounded-xl ring-1 transition active:scale-98 motion-reduce:active:scale-100"
     >
       {saved && (
         <span
@@ -71,7 +64,7 @@ export function RecipeCard({
           {recipe.title}
         </span>
         {bookName && (
-          <span className="text-muted-foreground truncate text-xs">
+          <span className="text-muted-foreground truncate text-sm">
             {bookName}
           </span>
         )}

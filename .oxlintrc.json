@@ -51,6 +51,7 @@
         "apps/hectors-recipes/**",
         "apps/hectors-tools/**",
         "apps/job-search/**",
+        "apps/mood-check-in/**",
         "apps/personal-finance/**",
         "apps/relationship-meter/**",
         "apps/seating-chart/**",

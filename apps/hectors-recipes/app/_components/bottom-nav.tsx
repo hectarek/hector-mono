@@ -67,7 +67,7 @@ function TabBar({ pathname }: { pathname: string | null }) {
                 transitionTypes={["switch-tab"]}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex h-full flex-col items-center justify-center gap-1 text-xs font-medium transition-colors",
+                  "flex h-full flex-col items-center justify-center gap-1 text-sm font-medium transition-colors",
                   active
                     ? "text-foreground font-semibold"
                     : "text-muted-foreground hover:text-foreground",

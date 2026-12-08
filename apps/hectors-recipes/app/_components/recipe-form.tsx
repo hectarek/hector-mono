@@ -346,7 +346,7 @@ export function RecipeForm(props: Props) {
         className="flex flex-col gap-6"
       >
         {props.note && (
-          <p className="text-muted-foreground -mt-3 text-sm">{props.note}</p>
+          <p className="text-muted-foreground -mt-3 text-base">{props.note}</p>
         )}
         {/* A message not about one field (a failed save, an expired session); field
           messages show under their fields instead. */}
@@ -579,8 +579,8 @@ export function RecipeForm(props: Props) {
           would otherwise also reach this one (React events bubble through portals). */}
       {props.mode === "edit" && (
         <section className="mt-2 flex flex-col items-start gap-2 border-t pt-6">
-          <h2 className="text-base font-semibold">Delete recipe</h2>
-          <p className="text-muted-foreground text-sm">
+          <h2 className="text-lg font-semibold">Delete recipe</h2>
+          <p className="text-muted-foreground text-base">
             It&apos;s removed from the book for everyone who shares it.
           </p>
           <DeleteRecipeButton recipeId={props.recipeId} title={values.title} />

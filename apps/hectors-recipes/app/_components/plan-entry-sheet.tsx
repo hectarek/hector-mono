@@ -152,7 +152,7 @@ export function PlanEntrySheet({
               </Button>
               <Button
                 size="lg"
-                variant="secondary"
+                variant="quiet"
                 onClick={() => {
                   setChanging(false);
                   setDays(planned);
@@ -192,7 +192,7 @@ export function PlanEntrySheet({
                 </Button>
               )}
               {listed && (
-                <p className="text-muted-foreground text-sm">{listed}</p>
+                <p className="text-muted-foreground text-base">{listed}</p>
               )}
               {error && (
                 <p role="alert" className="text-destructive text-sm">

@@ -116,7 +116,10 @@ describe("Groceries", () => {
     await waitFor(async () => expect((await items())[0]?.checked).toBe(true));
     // Plan's refresh after the change.
     view.rerender(await page(ownPlan));
-    await view.findByText("Got it (1)");
+    // The heading row: its name, then how many are in it (D116).
+    expect(
+      (await view.findByText("Got it")).closest("summary")?.textContent,
+    ).toBe("Got it1");
     view.getByText("Everything's in the cart.");
 
     await user.click(view.getByRole("button", { name: "Clear checked" }));
@@ -209,14 +212,14 @@ describe("Groceries", () => {
 
     await user.click(view.getByRole("checkbox", { name: /Milk/ }));
     await view.findByText("Not saved yet");
-    await view.findByText("Got it (1)");
+    await view.findByText("Got it");
     expect((await items())[0]?.checked).toBe(false);
 
     // A reload while still offline.
     view.unmount();
     const again = render(await page(ownPlan));
     await again.findByText("Not saved yet");
-    again.getByText("Got it (1)");
+    again.getByText("Got it");
 
     online = true;
     visibility = "visible";
@@ -226,7 +229,7 @@ describe("Groceries", () => {
     await waitFor(async () => expect((await items())[0]?.checked).toBe(true));
     again.rerender(await page(ownPlan));
     await waitFor(() => expect(again.queryByText("Not saved yet")).toBe(null));
-    again.getByText("Got it (1)");
+    again.getByText("Got it");
   });
 
   // D61: garlic in two units sits together, though the onion was added between them.

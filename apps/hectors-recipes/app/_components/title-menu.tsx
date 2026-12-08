@@ -49,7 +49,7 @@ export function TitleMenu({
       <DrawerTrigger
         render={
           <Button
-            variant="secondary"
+            variant="ghost"
             size="icon-lg"
             aria-label={`More for ${name}`}
           />

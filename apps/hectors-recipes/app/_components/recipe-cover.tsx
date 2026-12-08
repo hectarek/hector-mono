@@ -1,5 +1,5 @@
-import Image from "next/image";
-import { ProduceTile, produceFor } from "@/app/_components/produce-tile";
+import { ProduceTile } from "@/app/_components/produce-tile";
+import { RecipePhoto } from "@/app/_components/recipe-photo";
 import { RecipePicture } from "@/app/_components/recipe-picture";
 import { RecipeVideo } from "@/app/_components/recipe-video";
 import type { Recipe } from "@/src/entities/models/recipe.model";
@@ -19,22 +19,16 @@ export function RecipeCover({
   const picture = (
     <RecipePicture recipeId={recipe.id}>
       {photo ? (
-        <Image
+        <RecipePhoto
           src={photo}
-          alt=""
           width={1280}
           height={720}
-          unoptimized
-          loading="eager"
+          eager
           className="bg-muted aspect-video h-auto w-full rounded-xl object-cover"
+          fallback={<ProduceTile recipe={recipe} size="cover" />}
         />
       ) : (
-        <ProduceTile
-          produce={produceFor(recipe.id)}
-          className="font-heading aspect-video items-end rounded-xl p-5 text-8xl leading-none"
-        >
-          {recipe.title.charAt(0).toUpperCase()}
-        </ProduceTile>
+        <ProduceTile recipe={recipe} size="cover" />
       )}
     </RecipePicture>
   );

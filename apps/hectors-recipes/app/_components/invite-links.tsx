@@ -21,7 +21,7 @@ export function InviteLinks({
 }) {
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-muted-foreground text-sm">
+      <p className="text-muted-foreground text-base">
         Anyone who opens a link while signed in can join. Turn a link off to
         stop new people joining with it; people already in stay in.
       </p>
@@ -35,7 +35,7 @@ export function InviteLinks({
             >
               <Link2 className="text-muted-foreground size-4" aria-hidden />
               <RoleBadge role={invite.role} />
-              <span className="text-muted-foreground flex-1 text-xs">
+              <span className="text-muted-foreground flex-1 text-sm">
                 Created{" "}
                 {invite.createdAt.toLocaleDateString("en-US", {
                   // Fixed, so the server's render matches the phone's (no hydration mismatch).

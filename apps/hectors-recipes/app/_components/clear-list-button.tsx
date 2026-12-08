@@ -60,7 +60,7 @@ export function ClearListButton({
     <div className="rounded-xl border p-3">
       <fieldset className="flex flex-col gap-3">
         <legend className="mb-3 font-medium">Clear all groceries?</legend>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-muted-foreground text-base">
           This removes {count === 1 ? "the 1 item" : `all ${count} items`},
           checked or not, for everyone in the plan. Planned meals can be added
           again from Meal plan.
@@ -72,7 +72,7 @@ export function ClearListButton({
         )}
         <div className="grid grid-cols-2 gap-2">
           <Button
-            variant="secondary"
+            variant="quiet"
             size="lg"
             onClick={() => {
               setAsking(false);

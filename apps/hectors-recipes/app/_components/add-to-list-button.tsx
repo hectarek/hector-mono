@@ -112,20 +112,20 @@ export function AddToListButton({
           {done && !changedList(done) ? (
             // Its items are still unchecked on the list: adding again sums into them.
             <>
-              <p className="text-sm">
+              <p className="text-base">
                 It&apos;s already in groceries. Adding it again doubles its
                 amounts.
               </p>
               <Button size="lg" disabled={isPending} onClick={() => send(true)}>
                 {isPending ? "Adding…" : "Add again"}
               </Button>
-              <DrawerClose render={<Button variant="secondary" size="lg" />}>
+              <DrawerClose render={<Button variant="quiet" size="lg" />}>
                 Cancel
               </DrawerClose>
             </>
           ) : done ? (
             <>
-              <p className="text-sm">{describeAddResult(done)}</p>
+              <p className="text-base">{describeAddResult(done)}</p>
               <Button
                 size="lg"
                 nativeButton={false}
@@ -174,7 +174,7 @@ export function AddToListButton({
                 {isPending ? "Adding…" : "Add"}
               </Button>
               <DrawerClose
-                render={<Button variant="secondary" size="lg" type="button" />}
+                render={<Button variant="quiet" size="lg" type="button" />}
               >
                 Cancel
               </DrawerClose>

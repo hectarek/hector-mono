@@ -60,6 +60,12 @@
       "port": 3104
     },
     {
+      "name": "mood-check-in",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["run", "--cwd", "apps/mood-check-in", "dev"],
+      "port": 3105
+    },
+    {
       "name": "hector-portfolio-prod",
       "runtimeExecutable": "bun",
       "runtimeArgs": [

@@ -47,6 +47,11 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
   --color-chart-foreground: var(--chart-foreground);
+  --color-produce-cream: var(--produce-cream);
+  --color-produce-tan: var(--produce-tan);
+  --color-produce-aubergine: var(--produce-aubergine);
+  --color-produce-avocado: var(--produce-avocado);
+  --color-produce-pit: var(--produce-pit);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);

@@ -52,14 +52,14 @@ export function MealDaysPicker({
         aria-labelledby={cookId}
         className="flex min-w-0 flex-col gap-2"
       >
-        <p id={cookId} className="text-sm font-medium">
+        <p id={cookId} className="text-base font-medium">
           Cook on
         </p>
         <DayPicker today={today} value={value.cookDate} onChange={cookOn} />
       </fieldset>
 
       <fieldset aria-labelledby={eatId} className="flex min-w-0 flex-col gap-2">
-        <p id={eatId} className="text-sm font-medium">
+        <p id={eatId} className="text-base font-medium">
           Eat on
         </p>
         <div
@@ -75,7 +75,7 @@ export function MealDaysPicker({
                 key={date}
                 type="button"
                 size="lg"
-                variant={selected ? "default" : "secondary"}
+                variant={selected ? "default" : "bordered"}
                 aria-pressed={selected}
                 onClick={() => toggle(date)}
               >
@@ -86,7 +86,7 @@ export function MealDaysPicker({
           <Button
             type="button"
             size="lg"
-            variant={other ? "default" : "secondary"}
+            variant={other ? "default" : "bordered"}
             aria-pressed={other}
             onClick={() => setOther(!other)}
           >
@@ -109,7 +109,7 @@ export function MealDaysPicker({
           />
         )}
         {value.eatDates.length === 0 && (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-muted-foreground text-base">
             Pick at least one day to eat it.
           </p>
         )}

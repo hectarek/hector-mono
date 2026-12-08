@@ -6,13 +6,13 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Logo } from "@/app/_components/logo";
 import { ProduceArt } from "@/app/_components/produce-art";
-import type { Produce } from "@/app/_components/produce-tile";
 import { ReadyMark } from "@/app/_components/ready-mark";
 import { safeRedirect } from "@/app/_lib/safe-redirect";
 import { SPACE_TYPE_CONTENTS } from "@/app/_lib/space-href";
 import { getInjection } from "@/di/container";
 import { InputParseError, NotFoundError } from "@/src/entities/errors/common";
 import type { InvitePreview } from "@/src/entities/models/space.model";
+import type { Produce } from "@/src/entities/produce";
 
 // The screen's one bold moment: the produce row, each drawing tilted a few degrees.
 const PRODUCE_ROW: { produce: Produce; tilt: string }[] = [

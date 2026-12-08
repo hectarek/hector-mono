@@ -1,0 +1,82 @@
+# Word placement: where each feeling goes on the 8 × 8 meter
+
+**Question.** Where on the mood meter does each feeling word belong, by how pleasant it is and how much energy it carries? The answer fills the mood check-in's "Need more feelings?" view: each quadrant grows from the printed meter's 5 × 5 to 8 × 8, so 256 words where the printed meter has 100. (The plan first had 7 × 7, 196 words; Hector asked for 8 × 8 after seeing it, so words near a line could get in.) The method is the round-two plan's D10 as revised on 2026-12-07 (`apps/mood-check-in/docs/round-two-plan.md`): one model, Claude Opus 5.5, rates every word; no human ratings and no embeddings.
+
+**Words.** `tests/words.json` holds 346:
+
+- The printed meter's 100, with their rows and columns, copied from `apps/mood-check-in/src/model/feelings.ts`. Opus rates them too: they're how its ratings are checked, and the fuller view places every word by rating (Hector, 2026-12-07).
+- 246 candidates for 156 places: 168 written first, for the 7 × 7, and 78 added for the 8 × 8, weighted to green, which had too few, and to the everyday words people say (great, better, upset, mad, confused). They're chosen for accuracy, not to sound current (D8). They fill what the printed meter leaves out: fear (scared, terrified), shame and guilt, hurt and grief, belonging (left out, appreciated, supported), body states (hangry, achy, sick), rest and relief (rested, relieved, settled), and the everyday answers people give (fine, okay, meh). Each one's `aim` is the quadrant it was written for; where it lands comes from its ratings.
+
+A word longer than about eight letters carries the app's syllable marks ("Over·whelmed"); the prompt gets it without them.
+
+**What counts as good**, set before the first run:
+
+- Every answer is a `{"pleasantness", "energy"}` object on 1 to 9 (`checks.mjs`).
+- Against the printed meter, which was laid out by people:
+  - at least 95 of the 100 printed words rated into their printed quadrant;
+  - Spearman's rank correlation of at least 0.8 across the meter, between pleasantness and the printed column and between energy and the printed row;
+  - a positive correlation on both axes within every quadrant.
+
+  The printed columns and rows are coarse, five steps with many ties, so a perfect score isn't expected. If Opus falls short, the next prompt is a new file (`prompts/v2.json`); the bar doesn't move.
+- The layout keeps every printed word and fills each quadrant's cells, and Hector reviews the layout and the flagged words.
+
+**Model.** Claude Opus 5.5 (label A), Hector's choice. Each word three times; `place.mjs` averages the three and flags a word whose runs spread more than 2 on an axis.
+
+Hector asked for the ratings to come from Opus in the Claude Code session rather than through Zen (2026-12-07), so run 1 was made there: three Opus 5.5 subagents, each starting fresh, rated all 268 words with prompt v1's rules. Each saw only those rules and the words, without syllable marks and in its own shuffled order. None saw which words are printed, where they sit, or which quadrant a candidate was written for, so the check against the printed meter stays blind. Their three passes stand in for promptfoo's three repeats. The one difference from `promptfooconfig.yaml` is that a subagent rates the whole list in one go, where promptfoo sends one word per request. The config stays for a later run through Zen, with Opus or other models; promptfoo keys each repeat's cache entry separately (`:repeat1`, `:repeat2`), so its three repeats are three answers.
+
+## From ratings to the meter
+
+`place.mjs` reads a run's export and, per D10:
+
+1. Averages each word's three ratings.
+2. Scores the printed words against the printed meter (the criteria above).
+3. Puts each candidate in the quadrant its ratings fall in (exactly 5 counts as pleasant, or high energy). A printed word stays in its printed quadrant even when its ratings cross a line, and the report names it.
+4. In each quadrant, spreads the words' pleasantness over the 8 columns and their energy over the 8 rows, by rank, and fills the 64 cells with one optimal assignment (the Hungarian method). Its 25 printed words always get a cell; the candidates compete for the other 39, and the ones left over are dropped. A candidate's cost falls by 0.5 for each point it scores above 5 on "how common" (and rises below), so of two words that fit about equally well, the one people use more wins (Hector, 2026-12-07, after run 1 dropped Overwhelmed, Scared and Confident on fit alone).
+5. Writes `layout.json` (the 8 × 8 grids, which `apps/mood-check-in/src/model/more-feelings.ts` copies), `ratings.json` (every word's averaged ratings and spread) and `report.md` (the scores, the grids, and the words to review: wide spreads, new words near a line, the dropped candidates).
+
+## Run it
+
+### In a Claude Code session (run 1)
+
+1. Write every word without syllable marks, three times, each in its own shuffled order (Python's `random.Random(seed).shuffle`: seeds 101, 202 and 303 for run 1's 268 words, 404, 505 and 606 for run 2's 346), to `words-1.txt`, `words-2.txt` and `words-3.txt`.
+2. Start three Opus 5.5 subagents at once. Give each prompt v1's rules, one list, and an output path, and tell it to read nothing else and to rate each word on its own. Each writes a JSON array of `{"word", "pleasantness", "energy"}` objects, one per word, and checks it has every word on the 1 to 9 scale.
+3. The "how common" pass: three more fresh Opus 5.5 subagents, each with `prompts/common-v1.json`'s rules and one of the same lists, write `{"word", "common"}` objects the same way.
+4. Copy the six files into `results/` (git-ignored) and lay out the meter from them:
+
+```bash
+bun experiments/mood-check-in/word-placement/place.mjs experiments/mood-check-in/word-placement/results/2026-12-07-session-1.json experiments/mood-check-in/word-placement/results/2026-12-07-session-2.json experiments/mood-check-in/word-placement/results/2026-12-07-session-3.json experiments/mood-check-in/word-placement/results/2026-12-07-common-1.json experiments/mood-check-in/word-placement/results/2026-12-07-common-2.json experiments/mood-check-in/word-placement/results/2026-12-07-common-3.json
+```
+
+### Through OpenCode Zen
+
+From `evals/`, with `OPENCODE_API_KEY` in `evals/.env`. First three words, three times each, for about a cent, to see Opus answer in the right shape:
+
+```bash
+bun run eval -c experiments/mood-check-in/word-placement/promptfooconfig.yaml -n 3
+```
+
+Then every word, saved for the record. That's 804 requests of about 270 tokens in and 20 out, so about $1.20 at Zen's Opus price ($4 in, $20 out per million tokens):
+
+```bash
+bun run eval -c experiments/mood-check-in/word-placement/promptfooconfig.yaml -o experiments/mood-check-in/word-placement/results/$(date +%F).json
+```
+
+Then the meter, from the export:
+
+```bash
+bun experiments/mood-check-in/word-placement/place.mjs experiments/mood-check-in/word-placement/results/$(date +%F).json
+```
+
+`results/` is git-ignored. `layout.json`, `ratings.json` and `report.md` are committed once Hector has reviewed them.
+
+## Runs
+
+| Date       | Commit  | Prompt                                      | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ---------- | ------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-07 | 9242ccc | v1, three session raters                    | Every rating on the scale; no word's three runs spread more than 2. Printed words in their printed quadrant: 94 of 100, one short of the bar (Pleasant and Blissful rated green, Disgusted red, Loving and Carefree yellow, Sleepy blue). Spearman across the meter: 0.92 pleasantness, 0.89 energy (bar 0.8); within quadrants 0.45 to 0.82, all positive. The layout drops common words such as Overwhelmed, Scared and Confident, since it chooses candidates by fit alone. Hector accepted 94 of 100 and asked for a "how common" pass.                     |
+| 2026-12-07 | 8eef371 | v1 and common-v1, three session raters each | Run 1's ratings with the "how common" pass, whose three raters never differed by more than 1.4 on a word. 27 of the 96 new words changed: in came Overwhelmed (7.9), Scared, Sick, Good, Confident, Thankful, Safe and Jealous; out went words people rarely use about themselves, such as Expectant and Jubilant (1.5). The most common words still left out score 5.5 or less (Freaked out, Terrified, Hyped, Afraid, Left out); the least common placed are Still (1.7) and Snug (2.0), which fill cells no commoner candidate fits. Hector asked for 8 × 8. |
+| 2026-12-07 | 27a9574 | v1 and common-v1, six session raters        | Run 2, for the 8 × 8: all 346 words rated again in one run, three raters for pleasantness and energy and three for how common. The same scores as run 1: 94 of 100 in their printed quadrant, Spearman 0.92 and 0.89, the same six printed words across a line, no word's runs more than 2 apart. The 8 × 8 takes 156 of 246 candidates, the edge words Freaked out, Hyped, Afraid, Left out and Hangry among them; the most common left out is Terrified (6.0), beside Scared and Frightened. Its layout is in the app.                                        |
+
+## Verdict
+
+Opus 5.5's ratings place the fuller meter: run 2's `layout.json`, 8 × 8 per quadrant, is in the app since 2026-12-07. They keep the printed meter's order (Spearman 0.92 for pleasantness, 0.89 for energy, against a bar of 0.8) and put 94 of the 100 printed words in their printed quadrant, one short of the bar of 95. Hector accepted that: the six are words the printed meter itself puts beside a line, and a prompt tuned to agree with it would have bent the new words too. Run 2 repeated run 1's scores exactly, so the ratings are stable from one run to the next. Hector's review of the words happens in the app.

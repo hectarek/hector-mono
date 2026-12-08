@@ -24,7 +24,7 @@ Context is part of the deliverable — keep it lean, layered, and current. See [
 
 ## Do
 - use `bun` for everything (never npm/yarn); the exception is `apps/clippy-friday`, a Rust app built with `cargo`
-- use `@repo/ui` components before creating new ones
+- use `@repo/ui` components before creating new ones; `apps/mood-check-in` is the exception, with its own small style system (Hector, 2026-12-07)
 - use kebab-case for all file and folder names. Exceptions: `AGENTS.md`, `README.md`, `SECURITY.md`, `LICENSE`, `SKILL.md` (the name Claude Code requires), `.github/pull_request_template.md`, generated Drizzle migrations (`db/migrations/`), Next.js route syntax such as `(main)`, `[id]` and `_components`, and the names Rust requires in `apps/clippy-friday` (`Cargo.toml`, `Cargo.lock`, snake_case module files)
 - use named exports over default exports
 - use async/await over `.then()` chains
@@ -130,6 +130,7 @@ apps/
   community-game-library/  # Friends' board-game library: loans and game nights (Next.js + Neon + Drizzle + auth + object storage) — clean arch on recipes' pattern
   seating-chart/       # Wedding seating chart: tables on a grid, guests, saved in localStorage (Solid 2.0 + Vite, no backend)
   personal-finance/    # Personal finance explainers and calculators to text to anyone, all in the browser (Next.js, fully static, no backend)
+  mood-check-in/       # Public, anonymous mood check-in: pick up to three feelings on the meter, share them with the time (React + Vite, static, nothing saved; its own styles, not @repo/ui)
   clippy-friday/       # Friday, a desktop helper for Windows and macOS (Rust + eframe, built with cargo) — its own CI workflow, no Vercel project
 
 packages/
@@ -144,7 +145,7 @@ evals/                 # promptfoo experiments comparing models and prompts, one
 
 Choose the simplest pattern that solves the problem.
 
-**Simple apps (portfolio, relationship-meter, seating-chart, personal-finance)**:
+**Simple apps (portfolio, relationship-meter, seating-chart, personal-finance, mood-check-in)**:
 - Direct data imports or client state
 - No DI containers, no domain error classes
 - Server Components for static data

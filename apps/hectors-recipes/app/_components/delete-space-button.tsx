@@ -51,7 +51,7 @@ export function DeleteSpaceButton({
           <input type="hidden" name="spaceId" value={spaceId} />
           <DialogFooter>
             <DialogClose
-              render={<Button variant="secondary" size="lg" type="button" />}
+              render={<Button variant="quiet" size="lg" type="button" />}
             >
               Cancel
             </DialogClose>
