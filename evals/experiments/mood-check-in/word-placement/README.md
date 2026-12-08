@@ -34,6 +34,35 @@ Hector asked for the ratings to come from Opus in the Claude Code session rather
 4. In each quadrant, spreads the words' pleasantness over the 8 columns and their energy over the 8 rows, by rank, and fills the 64 cells with one optimal assignment (the Hungarian method). Its 25 printed words always get a cell; the candidates compete for the other 39, and the ones left over are dropped. A candidate's cost falls by 0.5 for each point it scores above 5 on "how common" (and rises below), so of two words that fit about equally well, the one people use more wins (Hector, 2026-12-07, after run 1 dropped Overwhelmed, Scared and Confident on fit alone).
 5. Writes `layout.json` (the 8 × 8 grids, which `apps/mood-check-in/src/model/more-feelings.ts` copies), `ratings.json` (every word's averaged ratings and spread) and `report.md` (the scores, the grids, and the words to review: wide spreads, new words near a line, the dropped candidates).
 
+## Placement by anchors, at every size
+
+Since 2026-12-08 the method under test is the feeling-words plan's D1 (`apps/mood-check-in/docs/feeling-words-plan.md`): the printed words keep their printed cells at every size, and the other words go between them. `place.mjs` stays for comparison. `anchors.mjs`:
+
+1. Gives every word one point in its quadrant, as fractions of the quadrant's width and height. A printed word's point is the center of its printed cell. Any other word's comes from its ratings, through the isotonic fit of its quadrant's printed words' places on their ratings (pleasantness to the column, energy to the row), so a word rated like a printed word sits near it.
+2. Places 8 × 8, then 7 × 7, 6 × 6, 5 × 5 and 4 × 4, each by one assignment per quadrant (the Hungarian method, as in `place.mjs`) that puts words in the cells nearest their points, a more common candidate winning a close call. Each size takes its words from the size before it, so a word on one size is on every larger one. From 5 × 5 up every printed word stays in the cell or cells its point touches, so the 5 × 5 is the printed meter; the 4 × 4 holds the 16 printed words nearest its cells.
+3. Scores the plan's tests 9 to 16 for its layouts and for today's (the printed 5 × 5 and `layout.json`'s 8 × 8), and writes the five sizes to `results/anchors-layouts.json` and the scores to `results/anchors-report.md`.
+
+From `evals/`, with each rater's results files for test 16:
+
+```bash
+bun experiments/mood-check-in/word-placement/anchors.mjs experiments/mood-check-in/word-placement/results/2026-12-07-run2-ratings-{1,2,3}.json
+```
+
+On run 2's Opus ratings (2026-12-08):
+
+|                                                                                        | Today's method         | By anchors                |
+| -------------------------------------------------------------------------------------- | ---------------------- | ------------------------- |
+| Printed words in their scaled cell on the 8 × 8 (test 9)                               | 11 of 100              | 100 of 100, at every size |
+| Printed words' move from the 5 × 5 to the 8 × 8, in cells of the 5 × 5 (test 11)       | median 1.42, most 3.94 | median 0.27, most 0.44    |
+| Printed pairs keeping their order, 5 × 5 to 8 × 8 (test 12)                            | 71%                    | 100%                      |
+| Pairs keeping their order, 6 × 6 to 7 × 7 and 7 × 7 to 8 × 8                           |                        | 91% and 94%               |
+| A new word and a printed word the wrong way round on the 8 × 8 (test 13)               | 13%                    | 1%                        |
+| Words in different 8 × 8 cells when one Opus run's ratings replace another's (test 16) |                        | 110 to 119 of about 235   |
+
+- New words still move between the larger sizes: from 7 × 7 to 8 × 8 the median is 0.44 cells and the most 3.52.
+- The test 11 bar of half a cell can't hold for every pair of sizes even with each word in the cell nearest its point, since a 4 × 4's cells and a 6 × 6's don't line up. The plan's P4.1 sets it from the runs.
+- One Opus run against another moves half the 8 × 8's words, so the layout depends on rating noise. The average of the runs, or of several models, is steadier (the plan's P4.1).
+
 ## Run it
 
 ### In a Claude Code session (run 1)

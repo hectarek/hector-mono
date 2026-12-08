@@ -24,10 +24,10 @@ const SPREAD_LIMIT = 2;
 // A placed candidate is close to a line when an axis is within this of the middle, 5.
 const LINE_MARGIN = 0.5;
 // Subtracted from a printed word's costs, so every assignment keeps it.
-const KEEP = 1e6;
+export const KEEP = 1e6;
 // A candidate one point more common on the 1 to 9 scale outweighs fitting half a squared cell
 // worse, so a common word wins a close call (Hector, 2026-12-07).
-const COMMON_WEIGHT = 0.5;
+export const COMMON_WEIGHT = 0.5;
 
 /** @typedef {import("./tests/load-words.mjs").Quadrant} Quadrant */
 /** @typedef {import("./checks.mjs").Rating} Rating */

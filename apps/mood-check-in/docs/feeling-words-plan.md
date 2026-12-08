@@ -131,8 +131,10 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
   - **Do:** a new experiment, `evals/experiments/mood-check-in/feeling-words/`, since it asks a new question: its README with the question and the bars, written before any run; a prompt for the kind question; checks for F1 to F3; the seven raters.
 - [ ] **P2.2** Seven raters for the ratings — C · D5
   - **Do:** the word-placement experiment takes the six models and Jev, with prompt v1 unchanged (a recorded run used it) and its README's bars for tests 5 to 8 written before any run. Jev's custom provider, and checks for tests 5 to 8.
-- [ ] **P2.3** Placement by anchors at every size — C · D1
+- [x] **P2.3** Placement by anchors at every size — C · D1
   - **Do:** build 4 × 4 to 8 × 8 by D1, with tests 9 to 16, keeping today's method beside it for comparison. It runs first on run 2's Opus ratings, which are already in `ratings.json`, so the method can be seen before any paid run.
+  - **Evidence:** `anchors.mjs` in the word-placement experiment, with 8 tests; its README has the method and the table. On run 2's Opus ratings, every printed word stays in its scaled cell at every size (today's 8 × 8: 11 of 100), and they move a median 0.27 cells of the 5 × 5 to the 8 × 8 (today: 1.42), keeping every order (today: 71%). Every size is full, each nests in the next, and the 4 × 4 keeps the 16 printed words nearest its cells.
+  - **Found:** new words still move between the larger sizes (7 × 7 to 8 × 8 keeps 94% of orders; the most a word moves is 3.5 cells). Test 11's half-cell bar can't hold for every pair of sizes, since their cells don't line up, so P4.1 sets it. One Opus run's ratings in place of another's moves about half the 8 × 8's words, so the layout should come from averaged ratings.
 - [ ] **P2.4** A dry run of everything — C · needs P2.1 to P2.3
   - **Do:** both configs through promptfoo's echo provider, as `evals/AGENTS.md` describes.
   - **Verify:** the prompts render, the tests load, the checks run, and the placement script reads the export.
