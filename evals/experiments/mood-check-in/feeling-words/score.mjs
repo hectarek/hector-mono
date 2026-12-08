@@ -176,20 +176,26 @@ if (import.meta.main) {
   labels.forEach((label, i) => {
     const mine = rows.map((row) => row.raterKinds[i]);
     const answered = mine.filter((kind) => kind !== null).length;
-    const withOthers = rows.filter((row) => {
-      const others = settled(
-        row.raterKinds
-          .filter((_, j) => j !== i)
-          .filter((kind) => kind !== null),
-      );
-      return others !== null && row.raterKinds[i] === others;
-    }).length;
+    // Over the words this rater settled and the others settled too
+    const compared = rows
+      .map((row) => ({
+        mine: row.raterKinds[i],
+        others: settled(
+          row.raterKinds
+            .filter((_, j) => j !== i)
+            .filter((kind) => kind !== null),
+        ),
+      }))
+      .filter(({ mine, others }) => mine !== null && others !== null);
+    const withOthers = compared.filter(
+      ({ mine, others }) => mine === others,
+    ).length;
     const keyed = rows.filter((row) => key[row.word]);
     const right = keyed.filter(
       (row) => row.raterKinds[i] === key[row.word],
     ).length;
     out.push(
-      `| ${label} | ${answered}/${rows.length} | ${Math.round((withOthers / rows.length) * 100)}% | ${keyed.length ? `${Math.round((right / keyed.length) * 100)}%` : "–"} |`,
+      `| ${label} | ${answered}/${rows.length} | ${compared.length ? `${Math.round((withOthers / compared.length) * 100)}%` : "–"} | ${keyed.length ? `${Math.round((right / keyed.length) * 100)}%` : "–"} |`,
     );
   });
   const fails = (/** @type {(row: (typeof rows)[number]) => boolean} */ test) =>
