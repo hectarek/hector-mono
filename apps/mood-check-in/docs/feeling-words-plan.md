@@ -114,9 +114,11 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 
 ## Phase 1: The source pool
 
-- [ ] **P1.1** Gather the feeling lists into one pool — C · D3 · needs H1
+- [x] **P1.1** Gather the feeling lists into one pool — C · D3 · needs H1
   - **Do:** fetch each list D3 names that can be had, into `.cache/`. Match words across lists (case, spelling, "left out" and "left-out"), and write the pool: every word, the lists that include it, and whether it's printed, a candidate or neither. Where it lives is the first thing the experiment's README records.
   - **Verify:** every printed word and every candidate is in the pool; each list's word count matches its source; the README credits each list and says which couldn't be had.
+  - **Evidence:** the new experiment `evals/experiments/mood-check-in/feeling-words/`. `pool.json` gives each of the 346 words the lists that include it, as the same word or another form of it (Porter's stemmer: Amused is "amusement" in Parrott's tree). The five lists: the NVC inventory (256 words), the Feeling Wheel (78), Shaver et al.'s tree as Parrott lays it out (136; Shaver's paper isn't open), Clore, Ortony and Foss's Appendix A (580) and Cowen and Keltner's categories (34). The build stops if a list's count differs from what its source states, Clore's Appendix B included (564 words: 307, 134, 37 and 86). 19 printed words and 97 candidates are in no list but the printed meter. 13 tests.
+  - **Found:** Clore, Ortony and Foss's appendix classes each word before and after their study. They class Fine, Good, Safe and Lucky, and the printed Pleasant, as descriptions of a situation, not emotions; Sick and Drowsy as body states, and so the printed Tired, Sleepy, Exhausted, Fatigued and Jittery. D2's first part allows energy states, so those classes go to the answer key with the body symptoms (H4).
 - [ ] **P1.2** Human ratings for the check — C · D4 · needs H2
   - **Do:** download the two files (H2) into `.cache/` and join them to the pool by word.
   - **Verify:** nothing from either file is committed; the README says how many of the pool's words each one rates.
