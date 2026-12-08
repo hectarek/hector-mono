@@ -6,9 +6,9 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 
 |                   |                                                                                                              |
 | ----------------- | ------------------------------------------------------------------------------------------------------------ |
-| Phase             | 2 (the tests, run free)                                                                                      |
-| Next task         | P2.1                                                                                                         |
-| Waiting on Hector | Nothing until P3.1                                                                                           |
+| Phase             | 3 (the runs)                                                                                                 |
+| Next task         | P3.1                                                                                                         |
+| Waiting on Hector | The paid runs from his terminal (H3)                                                                         |
 | Branch            | hectarek/hector-mono#168's branch while #168 is open (Hector, 2026-12-08), so the work and #168 rebuild once |
 | Last updated      | 2026-12-08                                                                                                   |
 
@@ -139,13 +139,15 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
   - **Do:** build 4 × 4 to 8 × 8 by D1, with tests 9 to 16, keeping today's method beside it for comparison. It runs first on run 2's Opus ratings, which are already in `ratings.json`, so the method can be seen before any paid run.
   - **Evidence:** `anchors.mjs` in the word-placement experiment, with 8 tests; its README has the method and the table. On run 2's Opus ratings, every printed word stays in its scaled cell at every size (today's 8 × 8: 11 of 100), and they move a median 0.27 cells of the 5 × 5 to the 8 × 8 (today: 1.42), keeping every order (today: 71%). Every size is full, each nests in the next, and the 4 × 4 keeps the 16 printed words nearest its cells.
   - **Found:** new words still move between the larger sizes (7 × 7 to 8 × 8 keeps 94% of orders; the most a word moves is 3.5 cells). Test 11's half-cell bar can't hold for every pair of sizes, since their cells don't line up, so P4.1 sets it. One Opus run's ratings in place of another's moves about half the 8 × 8's words, so the layout should come from averaged ratings.
-- [ ] **P2.4** A dry run of everything — C · needs P2.1 to P2.3
+- [x] **P2.4** A dry run of everything — C · needs P2.1 to P2.3
   - **Do:** both configs through promptfoo's echo provider, as `evals/AGENTS.md` describes.
   - **Verify:** the prompts render, the tests load, the checks run, and the placement script reads the export.
+  - **Evidence:** the three configs (word-placement's ratings and how common, feeling-words' kinds) through the echo provider: 1,038 rows each, 346 words three times, every prompt rendered with its word, every check run, no errors. `raters.mjs` and `score.mjs` read the exports. One word through the real ratings config loaded all seven raters under their labels, and the sandbox stopped every request, so nothing was sent.
 
 ## Phase 3: The runs
 
 - [ ] **P3.1** The paid runs — H · H3 · needs P2.4
+  - **Do:** from `evals/`, the "Run it" steps of the word-placement README (ratings, then how common) and of the feeling-words README (kinds), each first with `-n 3`, then the whole run saved to `results/`. Then `raters.mjs`, `score.mjs` and `anchors.mjs` on the exports, which Claude can run.
 - [ ] **P3.2** The counselor's answer key — H · H4 · needs P3.1, which finds the words the lists and the raters disagree on
 
 ## Phase 4: Distill and ship
@@ -169,4 +171,5 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 
 ## Session log
 
-- **2026-12-08.** Hector asked for a review of how words are placed (round two's P6.4). The review measured how far printed words move; he chose anchors (D1), all the tests before distilling (D6), the seven raters (D5) and a pool of published sources (D3). After a counselor's review he asked what the sources say about fine and meh, then chose the two-part rule (D2). Plan written, not committed. **Next:** H1 and H2, then P1.1.
+- **2026-12-08.** Hector asked for a review of how words are placed (round two's P6.4). The review measured how far printed words move; he chose anchors (D1), all the tests before distilling (D6), the seven raters (D5) and a pool of published sources (D3). After a counselor's review he asked what the sources say about fine and meh, then chose the two-part rule (D2). Plan written. **Next:** H1 and H2, then P1.1.
+- **2026-12-08.** Hector OK'd the plan and both downloads (H1, H2). Phases 1 and 2 done: the pool of five published lists and people's ratings (P1.1, P1.2), the kind test (P2.1), seven raters with Jev through promptfoo's HTTP provider (P2.2), placement by anchors at every size (P2.3), and a dry run (P2.4). On run 2's Opus ratings, anchors keep every printed word in place at every size, where today's 8 × 8 keeps 11 of 100. Checks pass: lint, 68 evals tests, dead code. **Next:** the paid runs (H3).
