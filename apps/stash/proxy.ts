@@ -19,9 +19,7 @@ const SESSION_DATA_COOKIE = "__Secure-neon-auth.local.session_data";
  * @see https://www.better-auth.com/docs/integrations/next (getSessionCookie pattern)
  * @see docs/proxy-auth-research.md for full context
  */
-export default async function proxy(
-  request: NextRequest,
-): Promise<NextResponse> {
+export async function proxy(request: NextRequest): Promise<NextResponse> {
   if (!request.cookies.has(SESSION_COOKIE)) {
     return toSignIn(request);
   }

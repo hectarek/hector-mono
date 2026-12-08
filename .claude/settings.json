@@ -22,7 +22,9 @@
     ],
     "deny": [
       "Read(.env*)",
-      "Read(!.env.example)"
+      "Read(!.env.example)",
+      "Bash(npm *)",
+      "Bash(yarn *)"
     ]
   },
   "hooks": {

@@ -4,7 +4,7 @@ import { LazyMotion } from "framer-motion";
 import type * as React from "react";
 
 const loadFeatures = () =>
-  import("./motion-features").then((mod) => mod.domAnimation);
+  import("./motion-features").then((mod) => mod.features);
 
 // Components use `m.*`, not `motion.*`: the render shell ships with the page and the
 // animation features load after it, which keeps them off the critical path. `strict`

@@ -40,9 +40,7 @@ const OAUTH_VERIFIER_PARAM = "neon_auth_session_verifier";
  * @see https://www.better-auth.com/docs/integrations/next (getSessionCookie pattern)
  * @see docs/proxy-auth-research.md for full context
  */
-export default async function proxy(
-  request: NextRequest,
-): Promise<NextResponse> {
+export async function proxy(request: NextRequest): Promise<NextResponse> {
   // Back from Google, with no session cookie yet: the check below would send them to the welcome
   // screen with the verifier unused, and a Google sign-in would never finish (2026-11-23).
   if (request.nextUrl.searchParams.has(OAUTH_VERIFIER_PARAM)) {
