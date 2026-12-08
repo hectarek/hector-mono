@@ -1,12 +1,14 @@
 // Builds the pool of feeling words from the cached copies of the published lists (README.md):
 //   bun experiments/mood-check-in/feeling-words/build-pool.mjs
 // It writes pool.json, committed: each of the meter's words and candidates with the lists that
-// include it. And .cache/pool-full.json, not committed: every word of every list, with Clore,
-// Ortony and Foss's classes, for the review.
+// include it. And, not committed: .cache/pool-full.json, every word of every list, with Clore,
+// Ortony and Foss's classes, for the review; and .cache/human-ratings.json, people's ratings of
+// the meter's words from the NRC VAD Lexicon and Warriner et al., for the raters' test 7.
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractText, getDocumentProxy } from "unpdf";
+import { readNrcVad, readWarriner } from "./human-ratings.mjs";
 import {
   readCloreClasses,
   readCloreWords,
@@ -181,3 +183,28 @@ console.log(
   inNone.map((entry) => entry.word).join(", "),
 );
 console.log("Every word of every list:", full.size, "in .cache/pool-full.json");
+
+// People's ratings of the meter's words, where the two sets have them
+const nrc = readNrcVad(
+  await cachedText("nrc-vad/NRC-VAD-Lexicon-v2.1/NRC-VAD-Lexicon-v2.1.txt"),
+);
+const warriner = readWarriner(await cachedText("warriner/BRM-emot-submit.csv"));
+const human = meter.map(({ word, on }) => ({
+  word,
+  on,
+  nrc: nrc.get(normalize(word)) ?? null,
+  warriner: warriner.get(normalize(word)) ?? null,
+}));
+await writeFile(
+  join(CACHE, "human-ratings.json"),
+  `${JSON.stringify(human, null, 2)}\n`,
+);
+for (const on of ["printed", "candidate"]) {
+  const group = human.filter((entry) => entry.on === on);
+  const count = (/** @type {"nrc" | "warriner"} */ set) =>
+    group.filter((entry) => entry[set]).length;
+  const neither = group.filter((entry) => !entry.nrc && !entry.warriner);
+  console.log(
+    `People's ratings, ${on} (${group.length}): NRC VAD ${count("nrc")}, Warriner ${count("warriner")}; neither ${neither.length}: ${neither.map((entry) => entry.word).join(", ")}`,
+  );
+}

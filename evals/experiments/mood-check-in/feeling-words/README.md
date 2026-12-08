@@ -2,7 +2,7 @@
 
 **Question.** Which of the mood check-in's words name a feeling, and which name something else: a verdict ("fine"), a claim about what someone else did ("betrayed"), a trait, or a body state? A licensed counselor told Hector on 2026-12-08 that some of the meter's words aren't feelings, "fine" among them, while "meh" is ([feedback](../../../../apps/mood-check-in/docs/feedback/2026-12-08-counselor-review.md)). The plan of record is `apps/mood-check-in/docs/feeling-words-plan.md`: its D2 is the rule a word has to pass, and D3 says the words come from published lists.
 
-This README holds the pool of published words (P1.1) for now. The question's bars, the prompt and the raters (P2.1) are written here before the first run.
+This README holds the pool of published words (P1.1) and people's ratings of them (P1.2) for now. The question's bars, the prompt and the raters (P2.1) are written here before the first run.
 
 ## The pool
 
@@ -41,9 +41,24 @@ How words match:
 - The 19 printed words no other list has are Fuming, Upbeat, Festive, Hyper, Motivated, Energized, Focused, Down, Morose, Sullen, Desolate, Spent, Drained, Easygoing, Chill, Blessed, Balanced, Comfy and Cozy.
 - The 97 candidates no list has include Meh, Okay, Alright, Normal, Great, Awesome, Betrayed, Supported, Understood, Hangry, Achy, Hungover, Productive and Talkative. Being in no list doesn't drop a word (the plan's D3): it goes to the kind test, and to the counselor where the results disagree.
 
+## People's ratings
+
+Two published sets of people's ratings check the models' ratings of how pleasant each word is and how much energy it carries (the plan's test 7). `build-pool.mjs` puts them on the meter's 1-to-9 scale and writes them to `.cache/human-ratings.json`.
+
+- **NRC VAD Lexicon v2.1:** Mohammad, S. M. (2025). [NRC VAD Lexicon v2: Norms for Valence, Arousal, and Dominance for over 55k English Terms](https://arxiv.org/abs/2503.23547), created at the National Research Council Canada ([home page](https://saifmohammad.com/WebPages/nrc-vad.html)). Its scores run from -1 to 1, so a score x becomes 5 + 4x. Its terms allow non-commercial research and education only and forbid redistributing the data, so no rating from it leaves `.cache/`.
+- **Warriner et al.:** Warriner, A. B., Kuperman, V., & Brysbaert, M. (2013). [Norms of valence, arousal, and dominance for 13,915 English lemmas](https://doi.org/10.3758/s13428-012-0314-x). _Behavior Research Methods_, 45, 1191–1207: the means of `V.Mean.Sum` and `A.Mean.Sum`, already on 1 to 9. Its supplementary file states no license, so it's treated as the NRC lexicon is.
+
+| Rated by        | Printed words | Candidates |
+| --------------- | ------------- | ---------- |
+| NRC VAD         | 97 of 100     | 222 of 246 |
+| Warriner et al. | 76 of 100     | 135 of 246 |
+| Neither         | 3             | 24         |
+
+Both rate words out of context, so a word with several senses gets one rating for all of them ("fine" is also a quality).
+
 ## What stays out of the repo
 
-The copies of the lists, their text, and anything per word that comes from them other than which lists include the word stay in `.cache/`, which git ignores. That includes Clore, Ortony and Foss's classes, which `build-pool.mjs` writes with every list's words to `.cache/pool-full.json` for the review. Wikipedia's text is CC BY-SA, and the papers are their publishers'.
+The copies of the lists and of the two rating sets, their text, and anything per word that comes from them other than which lists include the word stay in `.cache/`, which git ignores. That includes Clore, Ortony and Foss's classes, which `build-pool.mjs` writes with every list's words to `.cache/pool-full.json` for the review. Wikipedia's text is CC BY-SA, and the papers are their publishers'.
 
 ## Filling .cache/
 
@@ -55,6 +70,11 @@ curl -fsSL -o .cache/nvc/feelings-inventory.pdf https://casra.org/cms/upload/eve
 curl -fsSL -o .cache/feeling-wheel/the-feeling-wheel.pdf https://www.dietvsdisease.org/wp-content/uploads/2023/01/The-Feeling-Wheel.pdf
 curl -fsSL -o .cache/parrott/emotion-classification.wikitext "https://en.wikipedia.org/w/index.php?title=Emotion_classification&action=raw"
 curl -fsSL -A "Mozilla/5.0" -o .cache/cowen-keltner/PMC5617253.html https://pmc.ncbi.nlm.nih.gov/articles/PMC5617253/
+mkdir -p .cache/nrc-vad .cache/warriner
+curl -fsSL -o .cache/nrc-vad/NRC-VAD-Lexicon-v2.1.zip https://saifmohammad.com/WebDocs/Lexicons/NRC-VAD-Lexicon-v2.1.zip
+curl -fsSL -o .cache/warriner/13428_2012_314_MOESM1_ESM.zip "https://static-content.springer.com/esm/art%3A10.3758%2Fs13428-012-0314-x/MediaObjects/13428_2012_314_MOESM1_ESM.zip"
+(cd .cache/nrc-vad && unzip -q NRC-VAD-Lexicon-v2.1.zip "NRC-VAD-Lexicon-v2.1/NRC-VAD-Lexicon-v2.1.txt")
+(cd .cache/warriner && unzip -q 13428_2012_314_MOESM1_ESM.zip)
 ```
 
 - The NVC copy is the CNVC's 2005 inventory, with its copyright line, hosted by a conference site; CNVC's own copy sits behind a download form.

@@ -6,8 +6,8 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 
 |                   |                                                                                                              |
 | ----------------- | ------------------------------------------------------------------------------------------------------------ |
-| Phase             | 1 (the source pool)                                                                                          |
-| Next task         | P1.1                                                                                                         |
+| Phase             | 2 (the tests, run free)                                                                                      |
+| Next task         | P2.1                                                                                                         |
 | Waiting on Hector | Nothing until P3.1                                                                                           |
 | Branch            | hectarek/hector-mono#168's branch while #168 is open (Hector, 2026-12-08), so the work and #168 rebuild once |
 | Last updated      | 2026-12-08                                                                                                   |
@@ -119,9 +119,11 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
   - **Verify:** every printed word and every candidate is in the pool; each list's word count matches its source; the README credits each list and says which couldn't be had.
   - **Evidence:** the new experiment `evals/experiments/mood-check-in/feeling-words/`. `pool.json` gives each of the 346 words the lists that include it, as the same word or another form of it (Porter's stemmer: Amused is "amusement" in Parrott's tree). The five lists: the NVC inventory (256 words), the Feeling Wheel (78), Shaver et al.'s tree as Parrott lays it out (136; Shaver's paper isn't open), Clore, Ortony and Foss's Appendix A (580) and Cowen and Keltner's categories (34). The build stops if a list's count differs from what its source states, Clore's Appendix B included (564 words: 307, 134, 37 and 86). 19 printed words and 97 candidates are in no list but the printed meter. 13 tests.
   - **Found:** Clore, Ortony and Foss's appendix classes each word before and after their study. They class Fine, Good, Safe and Lucky, and the printed Pleasant, as descriptions of a situation, not emotions; Sick and Drowsy as body states, and so the printed Tired, Sleepy, Exhausted, Fatigued and Jittery. D2's first part allows energy states, so those classes go to the answer key with the body symptoms (H4).
-- [ ] **P1.2** Human ratings for the check — C · D4 · needs H2
+- [x] **P1.2** Human ratings for the check — C · D4 · needs H2
   - **Do:** download the two files (H2) into `.cache/` and join them to the pool by word.
   - **Verify:** nothing from either file is committed; the README says how many of the pool's words each one rates.
+  - **Evidence:** `human-ratings.mjs` reads both sets onto the meter's 1-to-9 scale, and `build-pool.mjs` writes the meter's words' ratings to `.cache/human-ratings.json`, which git ignores. The NRC lexicon rates 97 of the 100 printed words and 222 of the 246 candidates; Warriner et al. rate 76 and 135; 3 and 24 have neither. 2 more tests.
+  - **Found:** neither set puts Fine near the center, where Opus did: both rate it pleasant and low in energy. They rate words out of context, where "fine" is also a quality, so D2's second part may depend on who rates. Test 7 and the answer key (F4) settle it.
 
 ## Phase 2: The tests, run free
 
