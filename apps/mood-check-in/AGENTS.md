@@ -8,7 +8,7 @@ Mood Right Now (moodrightnow.org; the folder and the Vercel project keep the nam
 
 It must stay anonymous (Hector's brief, 2026-12-06): no name or any other input about the person, no cookies, no storage, no analytics, and no request beyond loading the site. Fonts are self-hosted through Fontsource. Don't add any of those without his OK.
 
-Work in progress runs from [docs/round-two-plan.md](docs/round-two-plan.md): phone panning, full-length axes, its own style system, and more feelings. Read its Status block first.
+Work in progress runs from [docs/round-two-plan.md](docs/round-two-plan.md): phone panning, full-length axes, its own style system, and more feelings. Which words count as feelings, and how they're placed at every meter size, runs from [docs/feeling-words-plan.md](docs/feeling-words-plan.md). Read the Status block of the plan you're working from first. Feedback from people using the app is filed in `docs/feedback/`, one file per round, with nothing that identifies anyone.
 
 ## Stack
 

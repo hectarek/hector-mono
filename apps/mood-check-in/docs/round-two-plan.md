@@ -159,6 +159,7 @@ Hector, 2026-12-08, after Phase 5 merged. Shipped in hectarek/hector-mono#168, t
   - **Evidence:** the info button (`icon` look, 44px, labeled "About Mood Right Now") opens the About note, and closing it puts focus back on the button. The header stays 80px at 375px; at 320px the heading takes three lines and the header grows from 100 to 108px. The `link` look had no other use and is gone.
 - [ ] **P6.4** A placement method that holds across meter sizes — C · its own effort
   - **Found:** Hector, 2026-12-08: words shared by the 5 × 5 and the 8 × 8 sit in very different relative places, so the 8 × 8 doesn't read as an expansion of the printed meter. He asked for a review of how words are placed, so that a 4 × 4 to 8 × 8 would follow one method. Tracked as its own task, apart from this phase.
+  - **Plan:** [feeling-words-plan.md](feeling-words-plan.md), which also takes in a counselor's review of which words are feelings.
 
 ## Needs from Hector
 
