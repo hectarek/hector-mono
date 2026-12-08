@@ -129,8 +129,11 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 
 - [ ] **P2.1** The feelings experiment — C · D2, D5 · needs P1.1
   - **Do:** a new experiment, `evals/experiments/mood-check-in/feeling-words/`, since it asks a new question: its README with the question and the bars, written before any run; a prompt for the kind question; checks for F1 to F3; the seven raters.
-- [ ] **P2.2** Seven raters for the ratings — C · D5
+- [x] **P2.2** Seven raters for the ratings — C · D5
   - **Do:** the word-placement experiment takes the six models and Jev, with prompt v1 unchanged (a recorded run used it) and its README's bars for tests 5 to 8 written before any run. Jev's custom provider, and checks for tests 5 to 8.
+  - **Evidence:** `promptfooconfig.yaml` (prompt v1) and the new `promptfooconfig-common.yaml` (prompt common-v1) each have the seven raters, A to G, the key folded away in the README with the bars for tests 1 to 8. Jev goes through promptfoo's HTTP provider with `evals/providers/jev.mjs` as its response transform, since promptfoo's JavaScript provider needs a default export. With a placeholder key it built the request, and the sandbox stopped it. `raters.mjs` scores tests 1 to 8 for each rater and their average. 15 more tests.
+  - **Changed from D5:** Neon and Sol keep their default reasoning effort, with 4,096 tokens of room: Zen's docs don't say it passes the setting on, and an unknown setting could fail the paid run.
+  - **Found:** scored as three raters, run 2's three Opus passes agree with people at 0.87 to 0.89 on pleasantness and 0.76 on energy (bars 0.8 and 0.6), and 0.99 with each other.
 - [x] **P2.3** Placement by anchors at every size — C · D1
   - **Do:** build 4 × 4 to 8 × 8 by D1, with tests 9 to 16, keeping today's method beside it for comparison. It runs first on run 2's Opus ratings, which are already in `ratings.json`, so the method can be seen before any paid run.
   - **Evidence:** `anchors.mjs` in the word-placement experiment, with 8 tests; its README has the method and the table. On run 2's Opus ratings, every printed word stays in its scaled cell at every size (today's 8 × 8: 11 of 100), and they move a median 0.27 cells of the 5 × 5 to the 8 × 8 (today: 1.42), keeping every order (today: 71%). Every size is full, each nests in the next, and the 4 × 4 keeps the 16 printed words nearest its cells.

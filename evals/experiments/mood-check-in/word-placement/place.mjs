@@ -20,7 +20,7 @@ const QUADRANTS = ["red", "yellow", "blue", "green"];
 const TOP = new Set(["red", "yellow"]);
 const LEFT = new Set(["red", "blue"]);
 // A word's ratings disagree when one axis spreads more than this across the runs.
-const SPREAD_LIMIT = 2;
+export const SPREAD_LIMIT = 2;
 // A placed candidate is close to a line when an axis is within this of the middle, 5.
 const LINE_MARGIN = 0.5;
 // Subtracted from a printed word's costs, so every assignment keeps it.

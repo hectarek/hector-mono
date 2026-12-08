@@ -22,6 +22,34 @@ A word longer than about eight letters carries the app's syllable marks ("Over·
 
 **Model.** Claude Opus 5.5 (label A), Hector's choice. Each word three times; `place.mjs` averages the three and flags a word whose runs spread more than 2 on an axis.
 
+**Seven raters, since 2026-12-08.** The feeling-words plan (`apps/mood-check-in/docs/feeling-words-plan.md`, D5) adds five of Hector's picks and Jev 1.14 as a cheap floor, each by a letter so the viewer doesn't name it. `promptfooconfig.yaml` asks for pleasantness and energy with prompt v1, `promptfooconfig-common.yaml` for how common with prompt common-v1, each word three times. Jev doesn't take a prompt: it answers typed questions, so its scores restate each prompt's scale in nine levels, and `../../../providers/jev.mjs` turns its answers into the same JSON. The chat models get 4,096 tokens, room for a model's thinking as well as the short answer. The plan's D5 asked for low reasoning effort on Neon and Sol, but Zen's docs don't say it passes that setting on, and an unknown setting could fail the paid run, so both keep their defaults.
+
+<details>
+<summary>Which rater is which</summary>
+
+| Label | Rater             | Zen id                                        |
+| ----- | ----------------- | --------------------------------------------- |
+| A     | Claude Opus 5.5   | `claude-opus-5-5`                             |
+| B     | Claude Haiku 5.5  | `claude-haiku-5-5`                            |
+| C     | GPT-6 Luna        | `gpt-6-luna`                                  |
+| D     | Gemini 4 Neon     | `gemini-4-neon`                               |
+| E     | Claude Sonnet 5.5 | `claude-sonnet-5-5`                           |
+| F     | GPT-6.1 Sol       | `gpt-6.1-sol`                                 |
+| G     | Jev 1.14          | `jev-1.14`, through Zen's System One endpoint |
+
+</details>
+
+**What counts as good for each rater**, set on 2026-12-08 before the seven-rater run (the plan's tests 1 to 8; `raters.mjs` scores them):
+
+1. Every answer is a rating on the scale.
+2. At least 95% of words have their three ratings within 2 points.
+3. At least 95 of the 100 printed words rated into their printed quadrant, as above.
+4. Spearman's 0.8 or more across the meter, both axes, as above.
+5. At least 75% of the printed pairs within a quadrant in the printed order, both axes. Opus scored 81% and 75%.
+6. A median Spearman's of 0.8 or more with the other raters, both axes.
+7. Spearman's 0.8 or more with people's ratings for pleasantness and 0.6 for energy, with each set (the feeling-words experiment's NRC VAD Lexicon and Warriner et al.). People agree less on energy than on pleasantness, which is why its bar is lower. Opus's run 2 scores 0.87 to 0.89 and 0.76.
+8. A median Spearman's of 0.7 or more with the other raters on how common a word is.
+
 Hector asked for the ratings to come from Opus in the Claude Code session rather than through Zen (2026-12-07), so run 1 was made there: three Opus 5.5 subagents, each starting fresh, rated all 268 words with prompt v1's rules. Each saw only those rules and the words, without syllable marks and in its own shuffled order. None saw which words are printed, where they sit, or which quadrant a candidate was written for, so the check against the printed meter stays blind. Their three passes stand in for promptfoo's three repeats. The one difference from `promptfooconfig.yaml` is that a subagent rates the whole list in one go, where promptfoo sends one word per request. The config stays for a later run through Zen, with Opus or other models; promptfoo keys each repeat's cache entry separately (`:repeat1`, `:repeat2`), so its three repeats are three answers.
 
 ## From ratings to the meter
@@ -78,22 +106,24 @@ bun experiments/mood-check-in/word-placement/place.mjs experiments/mood-check-in
 
 ### Through OpenCode Zen
 
-From `evals/`, with `OPENCODE_API_KEY` in `evals/.env`. First three words, three times each, for about a cent, to see Opus answer in the right shape:
+From `evals/`, with `OPENCODE_API_KEY` in `evals/.env`. First three words, three times each, to see every rater answer in the right shape for a few cents:
 
 ```bash
 bun run eval -c experiments/mood-check-in/word-placement/promptfooconfig.yaml -n 3
+bun run eval -c experiments/mood-check-in/word-placement/promptfooconfig-common.yaml -n 3
 ```
 
-Then every word, saved for the record. That's 804 requests of about 270 tokens in and 20 out, so about $1.20 at Zen's Opus price ($4 in, $20 out per million tokens):
+Then every word, saved for the record: 346 words, three times, seven raters, for each config. The plan's D5 estimates $10 to $15 for the six chat models across both configs and the feeling-words experiment; models that think before answering cost more. Jev's part is well under a cent.
 
 ```bash
-bun run eval -c experiments/mood-check-in/word-placement/promptfooconfig.yaml -o experiments/mood-check-in/word-placement/results/$(date +%F).json
+bun run eval -c experiments/mood-check-in/word-placement/promptfooconfig.yaml -o experiments/mood-check-in/word-placement/results/$(date +%F)-ratings.json
+bun run eval -c experiments/mood-check-in/word-placement/promptfooconfig-common.yaml -o experiments/mood-check-in/word-placement/results/$(date +%F)-common.json
 ```
 
-Then the meter, from the export:
+Then the raters' scorecard, after the feeling-words experiment's `build-pool.mjs` has written people's ratings:
 
 ```bash
-bun experiments/mood-check-in/word-placement/place.mjs experiments/mood-check-in/word-placement/results/$(date +%F).json
+bun experiments/mood-check-in/word-placement/raters.mjs experiments/mood-check-in/word-placement/results/$(date +%F)-ratings.json experiments/mood-check-in/word-placement/results/$(date +%F)-common.json
 ```
 
 `results/` is git-ignored. `layout.json`, `ratings.json` and `report.md` are committed once Hector has reviewed them.
