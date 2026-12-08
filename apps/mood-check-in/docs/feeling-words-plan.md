@@ -69,6 +69,7 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
   - The models go by neutral labels, A to G, as the evals rules ask.
   - Estimated cost: $10 to $15 for the six, three questions per word, three times each. It's an estimate, and the reasoning models may cost more.
   - **Revised 2026-12-08: six raters.** Hector dropped Gemini 4 Neon before the full run, for its cost. In the three-word checks it thought for about 430 tokens an answer, which would have made it about $23 of the three runs' $37. Without it the runs come to about $13. The letters stay as they were, so D is unused.
+  - **Revised 2026-12-08: Opus from run 2.** Hector also took Opus out of the paid runs, after the cost breakdown: run 2's three session passes already give its ratings and how-common scores for all 346 words, so the scorecard reads them as rater A, and Opus sorts no kinds. Sonnet stays as the stronger model, and Sol as the check from outside Anthropic. The runs come to about $5.50.
 - **D6 Test everything, then distill.** Hector, 2026-12-08. Every test below runs on every rater and every size before anything is chosen, each with its bar written in its experiment's README before the first run. P4.1 then keeps what the findings support.
 
 ## The tests
@@ -166,7 +167,7 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
   - `13428_2012_314_MOESM1_ESM.zip`, 1.1 MB, the supplementary file of [Warriner et al. (2013)](https://doi.org/10.3758/s13428-012-0314-x) on Springer's file server. Its license isn't stated anywhere checked so far.
 
   Given 2026-12-08.
-- **H3** The paid runs, from his terminal: about $13 for the three, from the three-word checks (D5, revised). The checks passed on 2026-12-08: every rater answered all 63 cases of each config in the right shape.
+- **H3** The paid runs, from his terminal: about $5.50 for the three, from the three-word checks (D5, revised twice). The checks passed on 2026-12-08: every rater answered all 63 cases of each config in the right shape.
 - **H4** The counselor's call on the disputed words (F4), including whether body symptoms count (D2).
 - **H5** A review of the five sizes and the flagged words (test 17).
 
@@ -175,3 +176,4 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 - **2026-12-08.** Hector asked for a review of how words are placed (round two's P6.4). The review measured how far printed words move; he chose anchors (D1), all the tests before distilling (D6), the seven raters (D5) and a pool of published sources (D3). After a counselor's review he asked what the sources say about fine and meh, then chose the two-part rule (D2). Plan written. **Next:** H1 and H2, then P1.1.
 - **2026-12-08.** Hector OK'd the plan and both downloads (H1, H2). Phases 1 and 2 done: the pool of five published lists and people's ratings (P1.1, P1.2), the kind test (P2.1), seven raters with Jev through promptfoo's HTTP provider (P2.2), placement by anchors at every size (P2.3), and a dry run (P2.4). On run 2's Opus ratings, anchors keep every printed word in place at every size, where today's 8 × 8 keeps 11 of 100. Checks pass: lint, 68 evals tests, dead code. **Next:** the paid runs (H3).
 - **2026-12-08.** Hector ran the three-word checks: all three configs passed, every rater in the right shape. Scaled up, the full runs would have cost about $37, about $23 of it Gemini 4 Neon's thinking, so he dropped Neon (D5, revised). **Next:** the full runs (H3).
+- **2026-12-08.** Before the full runs, Claude checked the setup on the three-word runs' real answers (the scoring scripts read them; one bug in the kind report fixed) and broke down the cost: about $13, $7.90 of it Opus's. Hector took Opus out; run 2's session passes stand in as rater A for ratings and how common (D5, revised). **Next:** the full runs (H3).

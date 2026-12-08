@@ -1,12 +1,15 @@
 // Scores each rater, and the raters' average, on the feeling-words plan's tests 1 to 8
-// (apps/mood-check-in/docs/feeling-words-plan.md) from a run's promptfoo exports:
+// (apps/mood-check-in/docs/feeling-words-plan.md) from a run's promptfoo exports, and a session
+// rater's files under its own label (rater A, Opus, is run 2's three session passes):
 //   bun experiments/mood-check-in/word-placement/raters.mjs <ratings export> [<common export>]
+//     [--session-ratings <file> ...] [--session-common <file> ...] [--session-label A]
 // People's ratings for test 7 come from the feeling-words experiment's .cache/human-ratings.json,
 // which its build-pool.mjs writes. The scorecard goes to results/raters-report.md.
 import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 import { parseCommon, parseRating } from "./checks.mjs";
 import { SPREAD_LIMIT, scorePrinted, spearman, summarize } from "./place.mjs";
 import { plain, readWords } from "./tests/load-words.mjs";
@@ -112,6 +115,23 @@ export function agreement(a, b) {
       shared.map((word) => /** @type {number} */ (b.get(word))),
     ),
   };
+}
+
+/**
+ * A session rater's files as export rows under one label, so the scorecard puts them beside a
+ * promptfoo run: lists of {"word", "pleasantness", "energy"} or {"word", "common"} objects, each
+ * word as the rater got it.
+ * @param {string} label
+ * @param {{ word: unknown }[][]} files
+ */
+export function sessionRows(label, files) {
+  return files.flatMap((file) =>
+    file.map(({ word, ...answer }) => ({
+      provider: { label },
+      vars: { word: String(word) },
+      response: { output: JSON.stringify(answer) },
+    })),
+  );
 }
 
 /** @param {number[]} xs */
@@ -308,23 +328,53 @@ export function scorecard(words, ratingsExport, commonExport, people) {
 }
 
 if (import.meta.main) {
-  const [ratingsPath, commonPath] = process.argv.slice(2);
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: {
+      "session-ratings": { type: "string", multiple: true, default: [] },
+      "session-common": { type: "string", multiple: true, default: [] },
+      "session-label": { type: "string", default: "A" },
+    },
+  });
+  const [ratingsPath, commonPath] = positionals;
   if (!ratingsPath)
     throw new Error(
       "Give a ratings export, and a common export if there is one",
     );
+  const label = values["session-label"];
+  const read = async (/** @type {string} */ path) =>
+    JSON.parse(await readFile(path, "utf8"));
+  /**
+   * The export with the session rater's rows added
+   * @param {Export | null} exported
+   * @param {string[]} files
+   * @returns {Promise<Export | null>}
+   */
+  const withSession = async (exported, files) => {
+    if (files.length === 0) return exported;
+    const rows = sessionRows(label, await Promise.all(files.map(read)));
+    return {
+      results: { results: [...(exported?.results?.results ?? []), ...rows] },
+    };
+  };
   const words = await readWords();
   const peoplePath = join(HERE, "../feeling-words/.cache/human-ratings.json");
-  const people = existsSync(peoplePath)
-    ? JSON.parse(await readFile(peoplePath, "utf8"))
-    : [];
+  const people = existsSync(peoplePath) ? await read(peoplePath) : [];
   const table = scorecard(
     words,
-    JSON.parse(await readFile(ratingsPath, "utf8")),
-    commonPath ? JSON.parse(await readFile(commonPath, "utf8")) : null,
+    /** @type {Export} */ (
+      await withSession(await read(ratingsPath), values["session-ratings"])
+    ),
+    await withSession(
+      commonPath ? await read(commonPath) : null,
+      values["session-common"],
+    ),
     people,
   );
-  const report = `# Raters' scorecard\n\nPleasantness / energy where a test has both. ${people.length ? "" : "No people's ratings: run the feeling-words build-pool.mjs first. "}Each rater's key is in README.md.\n\n${table}\n`;
+  const session = values["session-ratings"].length
+    ? `${label} is a session rater's ${values["session-ratings"].length} passes, each over the whole list, not one word per request. `
+    : "";
+  const report = `# Raters' scorecard\n\nPleasantness / energy where a test has both. ${session}${people.length ? "" : "No people's ratings: run the feeling-words build-pool.mjs first. "}Each rater's key is in README.md.\n\n${table}\n`;
   await writeFile(join(HERE, "results/raters-report.md"), report);
   console.log(report);
 }

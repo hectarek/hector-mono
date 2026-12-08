@@ -1,6 +1,11 @@
 import { describe, expect, it } from "bun:test";
 import { parseRating } from "./checks.mjs";
-import { agreement, byRater, orderWithinQuadrants } from "./raters.mjs";
+import {
+  agreement,
+  byRater,
+  orderWithinQuadrants,
+  sessionRows,
+} from "./raters.mjs";
 
 describe("byRater", () => {
   it("groups answers by rater and word, counting the ones that aren't ratings", () => {
@@ -87,5 +92,31 @@ describe("agreement", () => {
       ).rho,
     ).toBeCloseTo(-1);
     expect(Number.isNaN(agreement(a, new Map([["x", 1]])).rho)).toBe(true);
+  });
+});
+
+describe("sessionRows", () => {
+  it("turns a session rater's files into export rows under its label", () => {
+    const rows = sessionRows("A", [
+      [{ word: "Calm", pleasantness: 7, energy: 2 }],
+      [{ word: "Calm", common: 6.5 }],
+    ]);
+    expect(rows).toEqual([
+      {
+        provider: { label: "A" },
+        vars: { word: "Calm" },
+        response: { output: '{"pleasantness":7,"energy":2}' },
+      },
+      {
+        provider: { label: "A" },
+        vars: { word: "Calm" },
+        response: { output: '{"common":6.5}' },
+      },
+    ]);
+    expect(
+      byRater({ results: { results: rows } }, parseRating)
+        .get("A")
+        ?.values.get("Calm"),
+    ).toEqual([{ pleasantness: 7, energy: 2 }]);
   });
 });

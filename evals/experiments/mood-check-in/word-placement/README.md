@@ -22,20 +22,20 @@ A word longer than about eight letters carries the app's syllable marks ("Over·
 
 **Model.** Claude Opus 5.5 (label A), Hector's choice. Each word three times; `place.mjs` averages the three and flags a word whose runs spread more than 2 on an axis.
 
-**Six raters, since 2026-12-08.** The feeling-words plan (`apps/mood-check-in/docs/feeling-words-plan.md`, D5) adds four of Hector's picks and Jev 1.14 as a cheap floor, each by a letter so the viewer doesn't name it. `promptfooconfig.yaml` asks for pleasantness and energy with prompt v1, `promptfooconfig-common.yaml` for how common with prompt common-v1, each word three times. Jev doesn't take a prompt: it answers typed questions, so its scores restate each prompt's scale in nine levels, and `../../../providers/jev.mjs` turns its answers into the same JSON. The chat models get 4,096 tokens, room for a model's thinking as well as the short answer. Gemini 4 Neon (D) was a fifth pick, dropped before the full run for its cost (Hector, 2026-12-08): in the three-word checks it thought for about 430 tokens an answer, which would have made it about $23 of the three runs' $37. The other letters stay as they were. GPT-6.1 Sol keeps its default reasoning effort: Zen's docs don't say it passes a lower setting on.
+**Six raters, since 2026-12-08.** The feeling-words plan (`apps/mood-check-in/docs/feeling-words-plan.md`, D5) adds four of Hector's picks and Jev 1.14 as a cheap floor beside Opus, each by a letter so the viewer doesn't name it. Opus (A) isn't in the paid runs: its ratings and how-common scores are run 2's three session passes, which `raters.mjs` reads as A, so only the other five go through Zen (Hector, 2026-12-08, to save about $8). The session passes each rated the whole list in one go, where the runs ask one word per request. `promptfooconfig.yaml` asks for pleasantness and energy with prompt v1, `promptfooconfig-common.yaml` for how common with prompt common-v1, each word three times. Jev doesn't take a prompt: it answers typed questions, so its scores restate each prompt's scale in nine levels, and `../../../providers/jev.mjs` turns its answers into the same JSON. The chat models get 4,096 tokens, room for a model's thinking as well as the short answer. Gemini 4 Neon (D) was a fifth pick, dropped before the full run for its cost (Hector, 2026-12-08): in the three-word checks it thought for about 430 tokens an answer, which would have made it about $23 of the three runs' $37. The other letters stay as they were. GPT-6.1 Sol keeps its default reasoning effort: Zen's docs don't say it passes a lower setting on.
 
 <details>
 <summary>Which rater is which</summary>
 
-| Label | Rater                               | Zen id                                        |
-| ----- | ----------------------------------- | --------------------------------------------- |
-| A     | Claude Opus 5.5                     | `claude-opus-5-5`                             |
-| B     | Claude Haiku 5.5                    | `claude-haiku-5-5`                            |
-| C     | GPT-6 Luna                          | `gpt-6-luna`                                  |
-| D     | Gemini 4 Neon, dropped for its cost | `gemini-4-neon`                               |
-| E     | Claude Sonnet 5.5                   | `claude-sonnet-5-5`                           |
-| F     | GPT-6.1 Sol                         | `gpt-6.1-sol`                                 |
-| G     | Jev 1.14                            | `jev-1.14`, through Zen's System One endpoint |
+| Label | Rater                                   | Zen id                                        |
+| ----- | --------------------------------------- | --------------------------------------------- |
+| A     | Claude Opus 5.5, run 2's session passes | `claude-opus-5-5`, not in the paid runs       |
+| B     | Claude Haiku 5.5                        | `claude-haiku-5-5`                            |
+| C     | GPT-6 Luna                              | `gpt-6-luna`                                  |
+| D     | Gemini 4 Neon, dropped for its cost     | `gemini-4-neon`                               |
+| E     | Claude Sonnet 5.5                       | `claude-sonnet-5-5`                           |
+| F     | GPT-6.1 Sol                             | `gpt-6.1-sol`                                 |
+| G     | Jev 1.14                                | `jev-1.14`, through Zen's System One endpoint |
 
 </details>
 
@@ -113,17 +113,20 @@ bun run eval -c experiments/mood-check-in/word-placement/promptfooconfig.yaml -n
 bun run eval -c experiments/mood-check-in/word-placement/promptfooconfig-common.yaml -n 3
 ```
 
-Then every word, saved for the record: 346 words, three times, six raters, for each config. Scaled up from the three-word checks at Zen's prices of 2026-12-08, that's about $4 for the ratings, $4 for how common and $6 for the feeling-words experiment's kind test, about $13 in all, most of it Opus's. Jev's part is well under a cent.
+Then every word, saved for the record: 346 words, three times, five raters, for each config. Scaled up from the three-word checks at Zen's prices of 2026-12-08, that's about $1.80 for the ratings, $1.60 for how common and $2.10 for the feeling-words experiment's kind test, about $5.50 in all, most of it Sonnet's and Sol's. Jev's part is well under a cent. promptfoo caches every answer, so a run that stops partway picks up where it left off without paying again.
 
 ```bash
 bun run eval -c experiments/mood-check-in/word-placement/promptfooconfig.yaml -o experiments/mood-check-in/word-placement/results/$(date +%F)-ratings.json
 bun run eval -c experiments/mood-check-in/word-placement/promptfooconfig-common.yaml -o experiments/mood-check-in/word-placement/results/$(date +%F)-common.json
 ```
 
-Then the raters' scorecard, after the feeling-words experiment's `build-pool.mjs` has written people's ratings:
+Then the raters' scorecard, after the feeling-words experiment's `build-pool.mjs` has written people's ratings, with run 2's session passes as rater A:
 
 ```bash
-bun experiments/mood-check-in/word-placement/raters.mjs experiments/mood-check-in/word-placement/results/$(date +%F)-ratings.json experiments/mood-check-in/word-placement/results/$(date +%F)-common.json
+cd experiments/mood-check-in/word-placement
+bun raters.mjs results/$(date +%F)-ratings.json results/$(date +%F)-common.json \
+  --session-ratings results/2026-12-07-run2-ratings-1.json --session-ratings results/2026-12-07-run2-ratings-2.json --session-ratings results/2026-12-07-run2-ratings-3.json \
+  --session-common results/2026-12-07-run2-common-1.json --session-common results/2026-12-07-run2-common-2.json --session-common results/2026-12-07-run2-common-3.json
 ```
 
 `results/` is git-ignored. `layout.json`, `ratings.json` and `report.md` are committed once Hector has reviewed them.

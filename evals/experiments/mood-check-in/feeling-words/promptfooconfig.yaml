@@ -1,25 +1,23 @@
 # yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
-# Which of the meter's words name a feeling? Six raters sort every word into one of seven kinds
+# Which of the meter's words name a feeling? Five raters sort every word into one of seven kinds
 # (the feeling-words plan's F2); score.mjs puts their answers beside the published lists and the
 # ratings' distance from the meter's center. README.md has the question, the bars and how to run it.
-description: The kind of state each of the meter's words names, sorted by six raters through OpenCode Zen
+description: The kind of state each of the meter's words names, sorted by five raters through OpenCode Zen
 
 prompts:
   - id: file://prompts/kind-v1.json
     label: kind-v1
 
-# The same raters and labels as the word-placement experiment, whose README keeps the key. G is
+# The same raters and labels as the word-placement experiment, whose README keeps the key; A, Opus,
+# sorts no kinds, since it has no earlier run of this test (Hector, 2026-12-08). G is
 # Jev, which answers a choice among the same seven kinds instead of the prompt.
 providers:
-  - id: openai:chat:claude-opus-5-5
-    label: A
+  - id: openai:chat:claude-haiku-5-5
+    label: B
     config: &zen
       apiBaseUrl: https://opencode.ai/inference/openai/v1
       apiKeyEnvar: OPENCODE_API_KEY
       max_tokens: 4096
-  - id: openai:chat:claude-haiku-5-5
-    label: B
-    config: *zen
   - id: openai:chat:gpt-6-luna
     label: C
     config: *zen
