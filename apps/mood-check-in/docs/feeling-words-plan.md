@@ -7,8 +7,8 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 |                   |                                                                                                              |
 | ----------------- | ------------------------------------------------------------------------------------------------------------ |
 | Phase             | 4 (distill)                                                                                                  |
-| Next task         | P4.3                                                                                                         |
-| Waiting on Hector | His OK to put the frozen 8 × 8 in the app (P4.3); the counselor's calls on the middle band (H4)              |
+| Next task         | P3.2, the counselor's answers, then P4.1's last choices                                                      |
+| Waiting on Hector | The counselor's calls on the middle band (H4); merging hectarek/hector-mono#168                              |
 | Branch            | hectarek/hector-mono#168's branch while #168 is open (Hector, 2026-12-08), so the work and #168 rebuild once |
 | Last updated      | 2026-12-08                                                                                                   |
 
@@ -164,8 +164,9 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
     - Filling: if every candidate that fails D2 as measured leaves, green keeps 56 words, too few for 8 × 8 (64) and enough for 7 × 7 (49); the other quadrants fill 8 × 8. Most of green's losses are claims about others (Loved, Supported, Understood and nine more).
 - [x] **P4.2** Hector's review of the five sizes (test 17) — H · H5 · needs P4.1
   - **Evidence:** Hector reviewed the five sizes two ways on 2026-12-08 and picked the one with the 68 clearest non-states off as well as the four center words. Frozen as the word-placement experiment's `layouts.json`, with `excluded.json` and `ratings-averaged.json`: every size full, no word twice, none of the excluded words on any, and the 5 × 5 equal to the printed meter.
-- [ ] **P4.3** The app takes the new 8 × 8 — C · needs P4.2
+- [x] **P4.3** The app takes the new 8 × 8 — C · needs P4.2
   - **Do:** copy the chosen layout into `src/model/more-feelings.ts`, add the permanent placement rules to the app's word-list tests, and note round two's D7 and D10 as revised by this plan.
+  - **Evidence:** `src/model/more-feelings.ts` is the frozen "8x8" (Hector's OK, 2026-12-08). Two new word-list tests: every printed feeling sits where its printed cell scales to, in the printed order, and the four center words are off. 27 tests pass. In the browser pane the fuller meter shows 256 tiles with no word outside its tile at 375px and at the pane's width, and no console errors. The app's AGENTS.md says where the layout comes from and what it claims.
 
 ## Needs from Hector
 
@@ -189,3 +190,4 @@ The plan of record for the round-two plan's P6.4, its own task on Hector's board
 - **2026-12-08.** Hector asked for an independent review. A reviewer given the files and not our conclusions, and Claude's own check inside quadrants, agreed: nothing needs redoing, but the claims were too precise. Within a quadrant the raters agree with people at about 0.55, near people's own 0.6; people's ratings barely support the printed order; a new word's cell moves by about a cell with the raters averaged; several placement tests couldn't fail; and the kind test steered its answers. Hector asked for the fixes, a second feeling test and candidates from the published lists. Done: `anchors.mjs` averages every rater, ranks how common, lets a word near a quadrant line go either side, scores only tests that can fail, keeps `excluded.json`'s four center words off, and freezes one layout on request; the stemmer no longer takes "loving" for "loved"; 45 adjectives from two or more published lists are candidates; and the feel/be test of Clore, Ortony and Foss replaces the kind test, checked against that paper's own classes. Both READMEs say what the placement can claim. **Next:** Hector's three short runs (the new words' ratings and how common, and the feel/be test), then the frozen layout for his review.
 - **2026-12-08.** Hector ran the three short runs, about $1.50. The feel/be test passes its check against the paper (0.94, every rater alone 0.87 or more), but its 2.5 line is too strict to cut at: 22 printed words fall under it. It ranks words: 68 candidates are clear non-states (under 1.6), and the band from 1.6 to 2.5 is the counselor's. With the 45 pool words rated, every quadrant fills 8 × 8 even with those 68 off. The five sizes, both ways, are in the word-placement experiment's `results/review.html` for Hector's review (H5). **Next:** his pick of what stays off, then the frozen layout.
 - **2026-12-08.** Hector picked the layout with the clearest non-states off; frozen (P4.2). **Next:** P4.3, the app, on his OK.
+- **2026-12-08.** The app takes the frozen 8 × 8 (P4.3), on Hector's OK. **Next:** the counselor's calls on the 56 words between 1.6 and 2.5 (H4); a ruling goes in `excluded.json`, then freeze and copy again.

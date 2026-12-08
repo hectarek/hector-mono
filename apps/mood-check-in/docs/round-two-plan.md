@@ -157,9 +157,9 @@ Hector, 2026-12-08, after Phase 5 merged. Shipped in hectarek/hector-mono#168, t
   - **Evidence:** at 375px, Overstimulated, Uncomfortable and Accomplished stay on one row in full: chips 114, 112 and 108px, 341 of the row's 343px. At 320px they end in "…" on one row, as before. The ink on each chip's tint is 11.1:1 or more (11.1 red, 14.2 yellow, 11.3 blue, 11.4 green), and 8.5:1 or more on hover.
 - [x] **P6.3** About as an info button — C · D25
   - **Evidence:** the info button (`icon` look, 44px, labeled "About Mood Right Now") opens the About note, and closing it puts focus back on the button. The header stays 80px at 375px; at 320px the heading takes three lines and the header grows from 100 to 108px. The `link` look had no other use and is gone.
-- [ ] **P6.4** A placement method that holds across meter sizes — C · its own effort
+- [x] **P6.4** A placement method that holds across meter sizes — C · its own effort
   - **Found:** Hector, 2026-12-08: words shared by the 5 × 5 and the 8 × 8 sit in very different relative places, so the 8 × 8 doesn't read as an expansion of the printed meter. He asked for a review of how words are placed, so that a 4 × 4 to 8 × 8 would follow one method. Tracked as its own task, apart from this phase.
-  - **Plan:** [feeling-words-plan.md](feeling-words-plan.md), which also takes in a counselor's review of which words are feelings.
+  - **Plan:** [feeling-words-plan.md](feeling-words-plan.md), which also takes in a counselor's review of which words are feelings. It revises D7 and D10: since 2026-12-08 the 8 × 8 keeps each printed word where its printed cell scales to, and places the rest by six raters' average.
 
 ## Needs from Hector
 
