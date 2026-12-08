@@ -44,3 +44,39 @@ export function ratingShape(output) {
         reason: `Not a {"pleasantness", "energy"} object on 1 to 9: ${output.slice(0, 80)}`,
       };
 }
+
+/**
+ * The "how common" score in a model's answer to prompt common-v1, or null when it isn't one.
+ * @param {string} output
+ * @returns {number | null}
+ */
+export function parseCommon(output) {
+  const json = output
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/, "");
+  let value;
+  try {
+    value = JSON.parse(json);
+  } catch {
+    return null;
+  }
+  const common = value?.common;
+  return typeof common === "number" && common >= 1 && common <= 9
+    ? common
+    : null;
+}
+
+/**
+ * @param {string} output
+ * @returns {GradingResult}
+ */
+export function commonShape(output) {
+  return parseCommon(output) === null
+    ? {
+        pass: false,
+        score: 0,
+        reason: `Not a {"common"} object on 1 to 9: ${output.slice(0, 80)}`,
+      }
+    : { pass: true, score: 1, reason: "A score on the 1 to 9 scale" };
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "role": "system",
+    "content": "You judge English words for a mood check-in, where a person picks words for how they feel right now. For the word you get, consider two phrases about a person: \"feeling ___\" and \"being ___\", with the word in the blank, the way most adult English speakers in the United States mean it today.\n\nFor each phrase, say how confident you are that it refers to an emotion or a mood: an inner state the person is in, whether pleasant or unpleasant, strong or mild, lively or quiet.\n\n1: certain it isn't\n2: suspect it isn't\n3: suspect it is\n4: certain it is\n\nJudge the two phrases separately. \"Being ___\" means the plain fact of being so, whether or not the person feels anything about it.\n\nReply with only a JSON object and nothing else: {\"feeling\": <1 to 4>, \"being\": <1 to 4>}"
+  },
+  {
+    "role": "user",
+    "content": "Word: {{ word }}"
+  }
+]

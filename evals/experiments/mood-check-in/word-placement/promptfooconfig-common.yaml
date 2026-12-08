@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# How often do people use each feeling word for their own feelings? The same five raters as
+# promptfooconfig.yaml, with prompt common-v1; place.mjs and anchors.mjs use the scores to break
+# close calls, and raters.mjs scores the raters' agreement. README.md has the rest.
+description: How common each feeling word is, rated by five raters through OpenCode Zen
+
+prompts:
+  - id: file://prompts/common-v1.json
+    label: common-v1
+
+# The same raters and labels as promptfooconfig.yaml, so A's scores are run 2's session passes,
+# which raters.mjs reads; G's question restates common-v1's scale.
+providers:
+  - id: openai:chat:claude-haiku-5-5
+    label: B
+    config: &zen
+      apiBaseUrl: https://opencode.ai/inference/openai/v1
+      apiKeyEnvar: OPENCODE_API_KEY
+      max_tokens: 4096
+  - id: openai:chat:gpt-6-luna
+    label: C
+    config: *zen
+  - id: openai:chat:claude-sonnet-5-5
+    label: E
+    config: *zen
+  - id: openai:chat:gpt-6.1-sol
+    label: F
+    config: *zen
+  - id: https://opencode.ai/inference/systemone/v1/systemone
+    label: G
+    config:
+      method: POST
+      headers:
+        Authorization: "Bearer {{ env.OPENCODE_API_KEY }}"
+        Content-Type: application/json
+      body:
+        model: jev-1.14
+        state: "{{ word }}"
+        questions:
+          common:
+            type: score
+            instructions: How often do adult English speakers in the United States today use this word to say how they themselves feel, as in "I feel ___" or "I'm ___", in everyday conversation and messages? Rate how often it is used for one's own feelings, not how good or bad the feeling is, and not how often the word is used in other senses.
+            criteria:
+              - Almost never: people rarely or never use it about their own feelings
+              - Very rarely
+              - Rarely
+              - Now and then
+              - Sometimes: people know it and use it now and then
+              - Fairly often
+              - Often
+              - Very often
+              - Very often: one of the words people reach for most
+      transformResponse: file://../../../providers/jev.mjs:jevOutput
+
+tests: file://tests/load-words.mjs:loadWords
+
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://checks.mjs:commonShape
+      metric: common shape
+
+evaluateOptions:
+  maxConcurrency: 4
+  # Each word three times, as in the session passes, so the scores can be averaged.
+  repeat: 3
+
+sharing: false

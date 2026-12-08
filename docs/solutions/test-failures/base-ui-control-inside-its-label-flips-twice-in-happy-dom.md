@@ -92,5 +92,5 @@ Base UI's `useAriaLabelledBy` handles both layouts: it finds the input's label, 
 
 ## Related Issues
 
-- `apps/community-game-library/AGENTS.md`, Testing: the app's rule, beside its other notes on Base UI in happy-dom.
+- `apps/community-game-library/docs/testing.md`: the app's rule, beside its other notes on Base UI in happy-dom.
 - `docs/solutions/ui-bugs/button-retyped-during-its-click-submits-the-form.md`: the reverse case, a bug only a browser shows, which also turns on when the browser runs a click's activation behavior.

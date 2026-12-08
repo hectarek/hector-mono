@@ -1,0 +1,2348 @@
+{
+  "Abandoned": {
+    "pleasantness": 1.71,
+    "energy": 3.37,
+    "common": 3.96,
+    "raters": 6
+  },
+  "Accepted": {
+    "pleasantness": 7.64,
+    "energy": 4.11,
+    "common": 4.16,
+    "raters": 6
+  },
+  "Accepting": {
+    "pleasantness": 6.64,
+    "energy": 3.38,
+    "common": 2.02,
+    "raters": 6
+  },
+  "Accomplished": {
+    "pleasantness": 7.94,
+    "energy": 5.49,
+    "common": 6.08,
+    "raters": 6
+  },
+  "Achy": {
+    "pleasantness": 2.84,
+    "energy": 2.97,
+    "common": 4.67,
+    "raters": 6
+  },
+  "Adventurous": {
+    "pleasantness": 7.57,
+    "energy": 7.07,
+    "common": 3.71,
+    "raters": 6
+  },
+  "Affectionate": {
+    "pleasantness": 7.93,
+    "energy": 4.53,
+    "common": 3.1,
+    "raters": 6
+  },
+  "Afraid": {
+    "pleasantness": 2.07,
+    "energy": 7.01,
+    "common": 7.78,
+    "raters": 6
+  },
+  "Aggravated": {
+    "pleasantness": 2.4,
+    "energy": 6.87,
+    "common": 5.48,
+    "raters": 5
+  },
+  "Agitated": {
+    "pleasantness": 2.4,
+    "energy": 7.76,
+    "common": 4.27,
+    "raters": 6
+  },
+  "Alarmed": {
+    "pleasantness": 2.3,
+    "energy": 7.69,
+    "common": 3.24,
+    "raters": 6
+  },
+  "Alert": {
+    "pleasantness": 6,
+    "energy": 6.76,
+    "common": 3.96,
+    "raters": 5
+  },
+  "Alienated": {
+    "pleasantness": 2.27,
+    "energy": 3.46,
+    "common": 2.83,
+    "raters": 6
+  },
+  "Alive": {
+    "pleasantness": 7.87,
+    "energy": 7.1,
+    "common": 4.95,
+    "raters": 6
+  },
+  "Aloof": {
+    "pleasantness": 4.05,
+    "energy": 3.33,
+    "common": 1.25,
+    "raters": 5
+  },
+  "Alright": {
+    "pleasantness": 5.79,
+    "energy": 4.21,
+    "common": 8.16,
+    "raters": 6
+  },
+  "Amazed": {
+    "pleasantness": 7.85,
+    "energy": 7.1,
+    "common": 6.09,
+    "raters": 6
+  },
+  "Amped": {
+    "pleasantness": 7.55,
+    "energy": 8.57,
+    "common": 5.48,
+    "raters": 6
+  },
+  "Amused": {
+    "pleasantness": 7.37,
+    "energy": 5.35,
+    "common": 5.09,
+    "raters": 6
+  },
+  "Angry": {
+    "pleasantness": 2.1,
+    "energy": 7.72,
+    "common": 8.59,
+    "raters": 6
+  },
+  "Anguished": {
+    "pleasantness": 1.27,
+    "energy": 7.13,
+    "common": 1.38,
+    "raters": 5
+  },
+  "Annoyed": {
+    "pleasantness": 2.92,
+    "energy": 6.01,
+    "common": 8.61,
+    "raters": 6
+  },
+  "Antsy": {
+    "pleasantness": 3.47,
+    "energy": 6.99,
+    "common": 6.34,
+    "raters": 6
+  },
+  "Anxious": {
+    "pleasantness": 2.34,
+    "energy": 7.2,
+    "common": 8.68,
+    "raters": 6
+  },
+  "Apathetic": {
+    "pleasantness": 3.3,
+    "energy": 2.03,
+    "common": 2.97,
+    "raters": 6
+  },
+  "Appreciated": {
+    "pleasantness": 7.87,
+    "energy": 4.31,
+    "common": 6.82,
+    "raters": 6
+  },
+  "Appreciative": {
+    "pleasantness": 7.81,
+    "energy": 4.3,
+    "common": 4.81,
+    "raters": 6
+  },
+  "Apprehensive": {
+    "pleasantness": 3.06,
+    "energy": 6.06,
+    "common": 4,
+    "raters": 6
+  },
+  "Aroused": {
+    "pleasantness": 6.93,
+    "energy": 7.41,
+    "common": 1.74,
+    "raters": 5
+  },
+  "Ashamed": {
+    "pleasantness": 1.86,
+    "energy": 3.95,
+    "common": 6.12,
+    "raters": 6
+  },
+  "Astonished": {
+    "pleasantness": 5.88,
+    "energy": 7.55,
+    "common": 2.85,
+    "raters": 5
+  },
+  "At ease": {
+    "pleasantness": 7.52,
+    "energy": 2.78,
+    "common": 3.99,
+    "raters": 6
+  },
+  "At peace": {
+    "pleasantness": 8.23,
+    "energy": 2.14,
+    "common": 5.48,
+    "raters": 6
+  },
+  "Aware": {
+    "pleasantness": 5.6,
+    "energy": 5.04,
+    "common": 1.9,
+    "raters": 5
+  },
+  "Awesome": {
+    "pleasantness": 8.59,
+    "energy": 6.95,
+    "common": 7.27,
+    "raters": 6
+  },
+  "Awestruck": {
+    "pleasantness": 7.75,
+    "energy": 6.38,
+    "common": 1.88,
+    "raters": 6
+  },
+  "Awkward": {
+    "pleasantness": 3.18,
+    "energy": 5.12,
+    "common": 7.77,
+    "raters": 6
+  },
+  "Baffled": {
+    "pleasantness": 3.5,
+    "energy": 4.81,
+    "common": 4.66,
+    "raters": 5
+  },
+  "Balanced": {
+    "pleasantness": 7.06,
+    "energy": 4.12,
+    "common": 3.87,
+    "raters": 6
+  },
+  "Betrayed": {
+    "pleasantness": 1.65,
+    "energy": 6.33,
+    "common": 5.67,
+    "raters": 6
+  },
+  "Better": {
+    "pleasantness": 6.86,
+    "energy": 4.96,
+    "common": 8.72,
+    "raters": 6
+  },
+  "Bewildered": {
+    "pleasantness": 3.21,
+    "energy": 5.23,
+    "common": 3.04,
+    "raters": 5
+  },
+  "Bitter": {
+    "pleasantness": 2.23,
+    "energy": 4.71,
+    "common": 4.2,
+    "raters": 6
+  },
+  "Blah": {
+    "pleasantness": 3.52,
+    "energy": 2.63,
+    "common": 6.68,
+    "raters": 6
+  },
+  "Blessed": {
+    "pleasantness": 8.3,
+    "energy": 4.28,
+    "common": 7.07,
+    "raters": 6
+  },
+  "Blissful": {
+    "pleasantness": 8.88,
+    "energy": 4.08,
+    "common": 2.18,
+    "raters": 6
+  },
+  "Blue": {
+    "pleasantness": 3.02,
+    "energy": 2.89,
+    "common": 3.52,
+    "raters": 6
+  },
+  "Bold": {
+    "pleasantness": 7.08,
+    "energy": 6.86,
+    "common": 2.54,
+    "raters": 6
+  },
+  "Bored": {
+    "pleasantness": 3.22,
+    "energy": 2.64,
+    "common": 8.77,
+    "raters": 6
+  },
+  "Bothered": {
+    "pleasantness": 3.18,
+    "energy": 5.28,
+    "common": 6.47,
+    "raters": 6
+  },
+  "Brave": {
+    "pleasantness": 7.19,
+    "energy": 6.46,
+    "common": 3.15,
+    "raters": 6
+  },
+  "Bubbly": {
+    "pleasantness": 7.97,
+    "energy": 7.22,
+    "common": 2.69,
+    "raters": 6
+  },
+  "Bummed": {
+    "pleasantness": 2.88,
+    "energy": 3.22,
+    "common": 7.73,
+    "raters": 6
+  },
+  "Burned out": {
+    "pleasantness": 1.97,
+    "energy": 1.84,
+    "common": 8.33,
+    "raters": 6
+  },
+  "Calm": {
+    "pleasantness": 7.5,
+    "energy": 2.4,
+    "common": 8.18,
+    "raters": 6
+  },
+  "Capable": {
+    "pleasantness": 7.22,
+    "energy": 5.56,
+    "common": 3.58,
+    "raters": 6
+  },
+  "Cared for": {
+    "pleasantness": 8.12,
+    "energy": 3.42,
+    "common": 4.45,
+    "raters": 6
+  },
+  "Carefree": {
+    "pleasantness": 8,
+    "energy": 4.61,
+    "common": 3.21,
+    "raters": 6
+  },
+  "Centered": {
+    "pleasantness": 7.41,
+    "energy": 3.52,
+    "common": 3.16,
+    "raters": 6
+  },
+  "Charmed": {
+    "pleasantness": 7.78,
+    "energy": 5.09,
+    "common": 1.39,
+    "raters": 6
+  },
+  "Cheerful": {
+    "pleasantness": 8.01,
+    "energy": 6.23,
+    "common": 5.09,
+    "raters": 6
+  },
+  "Chill": {
+    "pleasantness": 7.3,
+    "energy": 2.71,
+    "common": 7.69,
+    "raters": 6
+  },
+  "Close": {
+    "pleasantness": 6.92,
+    "energy": 3.94,
+    "common": 2.44,
+    "raters": 6
+  },
+  "Comfortable": {
+    "pleasantness": 7.42,
+    "energy": 2.98,
+    "common": 8.04,
+    "raters": 6
+  },
+  "Comforted": {
+    "pleasantness": 7.58,
+    "energy": 3.02,
+    "common": 3.63,
+    "raters": 6
+  },
+  "Comfy": {
+    "pleasantness": 7.82,
+    "energy": 2.52,
+    "common": 6.58,
+    "raters": 6
+  },
+  "Compassionate": {
+    "pleasantness": 7.32,
+    "energy": 4.28,
+    "common": 2.02,
+    "raters": 5
+  },
+  "Complacent": {
+    "pleasantness": 5.6,
+    "energy": 2.89,
+    "common": 1.49,
+    "raters": 6
+  },
+  "Concerned": {
+    "pleasantness": 3.4,
+    "energy": 5.39,
+    "common": 7.25,
+    "raters": 6
+  },
+  "Confident": {
+    "pleasantness": 7.72,
+    "energy": 6.07,
+    "common": 7.99,
+    "raters": 6
+  },
+  "Conflicted": {
+    "pleasantness": 3.4,
+    "energy": 5.36,
+    "common": 6.76,
+    "raters": 6
+  },
+  "Confused": {
+    "pleasantness": 3.37,
+    "energy": 4.94,
+    "common": 8.56,
+    "raters": 6
+  },
+  "Connected": {
+    "pleasantness": 7.68,
+    "energy": 4.8,
+    "common": 5.74,
+    "raters": 6
+  },
+  "Contemplative": {
+    "pleasantness": 6.06,
+    "energy": 3.23,
+    "common": 1.91,
+    "raters": 6
+  },
+  "Content": {
+    "pleasantness": 7.47,
+    "energy": 3.23,
+    "common": 5.82,
+    "raters": 6
+  },
+  "Cozy": {
+    "pleasantness": 8.04,
+    "energy": 2.53,
+    "common": 6.59,
+    "raters": 6
+  },
+  "Cranky": {
+    "pleasantness": 2.79,
+    "energy": 5.48,
+    "common": 7.19,
+    "raters": 6
+  },
+  "Creative": {
+    "pleasantness": 7.45,
+    "energy": 6.22,
+    "common": 4.13,
+    "raters": 6
+  },
+  "Critical": {
+    "pleasantness": 3.13,
+    "energy": 5.68,
+    "common": 1.11,
+    "raters": 5
+  },
+  "Cuddly": {
+    "pleasantness": 7.79,
+    "energy": 3.22,
+    "common": 1.97,
+    "raters": 6
+  },
+  "Curious": {
+    "pleasantness": 6.83,
+    "energy": 5.85,
+    "common": 7.62,
+    "raters": 6
+  },
+  "Daring": {
+    "pleasantness": 6.94,
+    "energy": 7.05,
+    "common": 1.68,
+    "raters": 5
+  },
+  "Dazed": {
+    "pleasantness": 3.44,
+    "energy": 3.01,
+    "common": 3.07,
+    "raters": 5
+  },
+  "Defeated": {
+    "pleasantness": 1.86,
+    "energy": 2.36,
+    "common": 5.71,
+    "raters": 6
+  },
+  "Defensive": {
+    "pleasantness": 3.13,
+    "energy": 6.3,
+    "common": 4.75,
+    "raters": 6
+  },
+  "Dejected": {
+    "pleasantness": 2.09,
+    "energy": 2.55,
+    "common": 2.24,
+    "raters": 5
+  },
+  "Delighted": {
+    "pleasantness": 8.51,
+    "energy": 6.74,
+    "common": 4.9,
+    "raters": 6
+  },
+  "Depressed": {
+    "pleasantness": 1.55,
+    "energy": 2.08,
+    "common": 8.2,
+    "raters": 6
+  },
+  "Desolate": {
+    "pleasantness": 1.49,
+    "energy": 2.34,
+    "common": 1.24,
+    "raters": 6
+  },
+  "Despair": {
+    "pleasantness": 1.2,
+    "energy": 2.57,
+    "common": 1.85,
+    "raters": 6
+  },
+  "Desperate": {
+    "pleasantness": 1.67,
+    "energy": 7.65,
+    "common": 5.57,
+    "raters": 6
+  },
+  "Despondent": {
+    "pleasantness": 1.63,
+    "energy": 2.15,
+    "common": 1.54,
+    "raters": 6
+  },
+  "Detached": {
+    "pleasantness": 3.71,
+    "energy": 2.82,
+    "common": 3.9,
+    "raters": 6
+  },
+  "Determined": {
+    "pleasantness": 6.81,
+    "energy": 6.81,
+    "common": 6.56,
+    "raters": 6
+  },
+  "Disappointed": {
+    "pleasantness": 2.69,
+    "energy": 3.49,
+    "common": 8.41,
+    "raters": 6
+  },
+  "Disconnected": {
+    "pleasantness": 2.94,
+    "energy": 3.02,
+    "common": 5.99,
+    "raters": 6
+  },
+  "Discouraged": {
+    "pleasantness": 2.55,
+    "energy": 3,
+    "common": 6.49,
+    "raters": 6
+  },
+  "Disgruntled": {
+    "pleasantness": 2.76,
+    "energy": 5.16,
+    "common": 2.03,
+    "raters": 6
+  },
+  "Disgusted": {
+    "pleasantness": 1.78,
+    "energy": 6.07,
+    "common": 6.58,
+    "raters": 6
+  },
+  "Disheartened": {
+    "pleasantness": 2.44,
+    "energy": 2.89,
+    "common": 3.04,
+    "raters": 6
+  },
+  "Disillusioned": {
+    "pleasantness": 2.69,
+    "energy": 3.35,
+    "common": 3.05,
+    "raters": 6
+  },
+  "Dismayed": {
+    "pleasantness": 2.34,
+    "energy": 4.91,
+    "common": 2.2,
+    "raters": 5
+  },
+  "Displeased": {
+    "pleasantness": 2.96,
+    "energy": 4.62,
+    "common": 2.1,
+    "raters": 5
+  },
+  "Distant": {
+    "pleasantness": 3.54,
+    "energy": 3.02,
+    "common": 3.79,
+    "raters": 5
+  },
+  "Distressed": {
+    "pleasantness": 1.96,
+    "energy": 7.07,
+    "common": 3.52,
+    "raters": 6
+  },
+  "Disturbed": {
+    "pleasantness": 2.45,
+    "energy": 6.31,
+    "common": 3.36,
+    "raters": 5
+  },
+  "Down": {
+    "pleasantness": 2.67,
+    "energy": 2.76,
+    "common": 7.94,
+    "raters": 6
+  },
+  "Drained": {
+    "pleasantness": 2.4,
+    "energy": 1.38,
+    "common": 8.15,
+    "raters": 6
+  },
+  "Dreamy": {
+    "pleasantness": 7.19,
+    "energy": 2.91,
+    "common": 1.8,
+    "raters": 6
+  },
+  "Drowsy": {
+    "pleasantness": 4.73,
+    "energy": 1.79,
+    "common": 5.13,
+    "raters": 6
+  },
+  "Eager": {
+    "pleasantness": 7.5,
+    "energy": 7.14,
+    "common": 5.26,
+    "raters": 6
+  },
+  "Easygoing": {
+    "pleasantness": 7.26,
+    "energy": 3.34,
+    "common": 2.39,
+    "raters": 6
+  },
+  "Ecstatic": {
+    "pleasantness": 8.92,
+    "energy": 8.61,
+    "common": 5.1,
+    "raters": 6
+  },
+  "Elated": {
+    "pleasantness": 8.77,
+    "energy": 7.9,
+    "common": 3.24,
+    "raters": 6
+  },
+  "Embarrassed": {
+    "pleasantness": 2.64,
+    "energy": 5.77,
+    "common": 8.3,
+    "raters": 6
+  },
+  "Empowered": {
+    "pleasantness": 8.01,
+    "energy": 6.85,
+    "common": 4.9,
+    "raters": 6
+  },
+  "Empty": {
+    "pleasantness": 2.24,
+    "energy": 2.07,
+    "common": 6.31,
+    "raters": 6
+  },
+  "Encouraged": {
+    "pleasantness": 7.48,
+    "energy": 5.81,
+    "common": 5.74,
+    "raters": 6
+  },
+  "Energetic": {
+    "pleasantness": 7.59,
+    "energy": 7.88,
+    "common": 6.58,
+    "raters": 6
+  },
+  "Energized": {
+    "pleasantness": 7.81,
+    "energy": 7.84,
+    "common": 6.84,
+    "raters": 6
+  },
+  "Enraged": {
+    "pleasantness": 1.28,
+    "energy": 8.9,
+    "common": 2.26,
+    "raters": 6
+  },
+  "Enthusiastic": {
+    "pleasantness": 8.15,
+    "energy": 7.56,
+    "common": 4.81,
+    "raters": 6
+  },
+  "Envious": {
+    "pleasantness": 2.75,
+    "energy": 5.62,
+    "common": 3.48,
+    "raters": 6
+  },
+  "Euphoric": {
+    "pleasantness": 8.92,
+    "energy": 8.33,
+    "common": 2.26,
+    "raters": 6
+  },
+  "Exasperated": {
+    "pleasantness": 2.39,
+    "energy": 6.71,
+    "common": 4.12,
+    "raters": 6
+  },
+  "Excited": {
+    "pleasantness": 8.12,
+    "energy": 7.93,
+    "common": 8.82,
+    "raters": 6
+  },
+  "Exhausted": {
+    "pleasantness": 2.28,
+    "energy": 1.27,
+    "common": 8.64,
+    "raters": 6
+  },
+  "Exhilarated": {
+    "pleasantness": 8.59,
+    "energy": 8.58,
+    "common": 3.23,
+    "raters": 6
+  },
+  "Expectant": {
+    "pleasantness": 6.51,
+    "energy": 5.96,
+    "common": 1.23,
+    "raters": 6
+  },
+  "Faithful": {
+    "pleasantness": 6.93,
+    "energy": 3.88,
+    "common": 1.02,
+    "raters": 5
+  },
+  "Fantastic": {
+    "pleasantness": 8.75,
+    "energy": 7.16,
+    "common": 7.14,
+    "raters": 6
+  },
+  "Fascinated": {
+    "pleasantness": 7.57,
+    "energy": 6.39,
+    "common": 4.84,
+    "raters": 6
+  },
+  "Fatigued": {
+    "pleasantness": 2.77,
+    "energy": 1.84,
+    "common": 3.47,
+    "raters": 6
+  },
+  "Fed up": {
+    "pleasantness": 2.28,
+    "energy": 6.13,
+    "common": 7.76,
+    "raters": 6
+  },
+  "Festive": {
+    "pleasantness": 8.03,
+    "energy": 6.95,
+    "common": 2.36,
+    "raters": 6
+  },
+  "Fine": {
+    "pleasantness": 5.74,
+    "energy": 4.28,
+    "common": 8.93,
+    "raters": 6
+  },
+  "Fired up": {
+    "pleasantness": 7.32,
+    "energy": 8.27,
+    "common": 6.23,
+    "raters": 6
+  },
+  "Flat": {
+    "pleasantness": 3.61,
+    "energy": 2.25,
+    "common": 2.9,
+    "raters": 6
+  },
+  "Flattered": {
+    "pleasantness": 7.6,
+    "energy": 5.29,
+    "common": 6.27,
+    "raters": 6
+  },
+  "Flirty": {
+    "pleasantness": 7.43,
+    "energy": 6.41,
+    "common": 3.83,
+    "raters": 6
+  },
+  "Flustered": {
+    "pleasantness": 3.21,
+    "energy": 6.66,
+    "common": 5.64,
+    "raters": 6
+  },
+  "Focused": {
+    "pleasantness": 6.69,
+    "energy": 5.77,
+    "common": 7.36,
+    "raters": 6
+  },
+  "Foggy": {
+    "pleasantness": 3.45,
+    "energy": 2.62,
+    "common": 4.43,
+    "raters": 6
+  },
+  "Frantic": {
+    "pleasantness": 1.94,
+    "energy": 8.68,
+    "common": 4.4,
+    "raters": 6
+  },
+  "Frazzled": {
+    "pleasantness": 2.47,
+    "energy": 6.99,
+    "common": 6.36,
+    "raters": 6
+  },
+  "Freaked out": {
+    "pleasantness": 1.97,
+    "energy": 8.29,
+    "common": 7.95,
+    "raters": 6
+  },
+  "Free": {
+    "pleasantness": 8.01,
+    "energy": 5.58,
+    "common": 4.76,
+    "raters": 6
+  },
+  "Friendly": {
+    "pleasantness": 7.57,
+    "energy": 5.25,
+    "common": 2.73,
+    "raters": 5
+  },
+  "Frightened": {
+    "pleasantness": 1.94,
+    "energy": 7.56,
+    "common": 5.26,
+    "raters": 6
+  },
+  "Frustrated": {
+    "pleasantness": 2.47,
+    "energy": 6.57,
+    "common": 8.7,
+    "raters": 6
+  },
+  "Fulfilled": {
+    "pleasantness": 8.2,
+    "energy": 4.31,
+    "common": 5.13,
+    "raters": 6
+  },
+  "Fuming": {
+    "pleasantness": 1.67,
+    "energy": 8.26,
+    "common": 4.55,
+    "raters": 6
+  },
+  "Furious": {
+    "pleasantness": 1.42,
+    "energy": 8.76,
+    "common": 6.63,
+    "raters": 6
+  },
+  "Gentle": {
+    "pleasantness": 7.13,
+    "energy": 2.85,
+    "common": 1.38,
+    "raters": 6
+  },
+  "Giddy": {
+    "pleasantness": 7.89,
+    "energy": 7.58,
+    "common": 4.35,
+    "raters": 6
+  },
+  "Glad": {
+    "pleasantness": 7.63,
+    "energy": 5.18,
+    "common": 8.3,
+    "raters": 6
+  },
+  "Gloomy": {
+    "pleasantness": 2.5,
+    "energy": 2.73,
+    "common": 3.6,
+    "raters": 6
+  },
+  "Glowing": {
+    "pleasantness": 8.23,
+    "energy": 6.09,
+    "common": 1.67,
+    "raters": 6
+  },
+  "Glum": {
+    "pleasantness": 2.62,
+    "energy": 2.74,
+    "common": 2.15,
+    "raters": 6
+  },
+  "Good": {
+    "pleasantness": 7.44,
+    "energy": 5.04,
+    "common": 8.95,
+    "raters": 6
+  },
+  "Goofy": {
+    "pleasantness": 7.19,
+    "energy": 6.38,
+    "common": 3.98,
+    "raters": 6
+  },
+  "Grateful": {
+    "pleasantness": 8.09,
+    "energy": 4.29,
+    "common": 8.4,
+    "raters": 6
+  },
+  "Great": {
+    "pleasantness": 8.23,
+    "energy": 6.38,
+    "common": 8.85,
+    "raters": 6
+  },
+  "Grieving": {
+    "pleasantness": 1.69,
+    "energy": 3.02,
+    "common": 3.91,
+    "raters": 6
+  },
+  "Groggy": {
+    "pleasantness": 3.18,
+    "energy": 1.97,
+    "common": 6.34,
+    "raters": 6
+  },
+  "Grouchy": {
+    "pleasantness": 2.76,
+    "energy": 4.82,
+    "common": 5.98,
+    "raters": 5
+  },
+  "Grounded": {
+    "pleasantness": 7.09,
+    "energy": 3.47,
+    "common": 4.62,
+    "raters": 6
+  },
+  "Grumpy": {
+    "pleasantness": 2.93,
+    "energy": 4.54,
+    "common": 7.67,
+    "raters": 6
+  },
+  "Guilty": {
+    "pleasantness": 2.27,
+    "energy": 4.82,
+    "common": 8.03,
+    "raters": 6
+  },
+  "Hangry": {
+    "pleasantness": 2.49,
+    "energy": 6.38,
+    "common": 6.73,
+    "raters": 6
+  },
+  "Happy": {
+    "pleasantness": 8.26,
+    "energy": 6.07,
+    "common": 8.98,
+    "raters": 6
+  },
+  "Hateful": {
+    "pleasantness": 1.52,
+    "energy": 7.24,
+    "common": 1.16,
+    "raters": 5
+  },
+  "Heartbroken": {
+    "pleasantness": 1.32,
+    "energy": 3.32,
+    "common": 6.49,
+    "raters": 6
+  },
+  "Heated": {
+    "pleasantness": 2.97,
+    "energy": 7.66,
+    "common": 2.95,
+    "raters": 6
+  },
+  "Heavy-hearted": {
+    "pleasantness": 2.26,
+    "energy": 2.73,
+    "common": 1.56,
+    "raters": 5
+  },
+  "Helpless": {
+    "pleasantness": 1.92,
+    "energy": 3.24,
+    "common": 6.44,
+    "raters": 6
+  },
+  "Hesitant": {
+    "pleasantness": 3.93,
+    "energy": 3.82,
+    "common": 5.51,
+    "raters": 5
+  },
+  "Hollow": {
+    "pleasantness": 2.25,
+    "energy": 2.3,
+    "common": 2.73,
+    "raters": 6
+  },
+  "Homesick": {
+    "pleasantness": 2.88,
+    "energy": 3.35,
+    "common": 4.88,
+    "raters": 6
+  },
+  "Hopeful": {
+    "pleasantness": 7.44,
+    "energy": 5.42,
+    "common": 7.39,
+    "raters": 6
+  },
+  "Hopeless": {
+    "pleasantness": 1.39,
+    "energy": 2.32,
+    "common": 6.47,
+    "raters": 6
+  },
+  "Horrified": {
+    "pleasantness": 1.32,
+    "energy": 8.18,
+    "common": 4.02,
+    "raters": 6
+  },
+  "Hostile": {
+    "pleasantness": 1.91,
+    "energy": 7.38,
+    "common": 1.65,
+    "raters": 6
+  },
+  "Humble": {
+    "pleasantness": 6.28,
+    "energy": 3.42,
+    "common": 2.34,
+    "raters": 6
+  },
+  "Humiliated": {
+    "pleasantness": 1.47,
+    "energy": 6.08,
+    "common": 4.56,
+    "raters": 6
+  },
+  "Hungover": {
+    "pleasantness": 2.05,
+    "energy": 2.39,
+    "common": 6.55,
+    "raters": 6
+  },
+  "Hurt": {
+    "pleasantness": 2.07,
+    "energy": 4.05,
+    "common": 7.99,
+    "raters": 6
+  },
+  "Hyped": {
+    "pleasantness": 7.92,
+    "energy": 8.44,
+    "common": 7.41,
+    "raters": 6
+  },
+  "Hyper": {
+    "pleasantness": 5.62,
+    "energy": 8.53,
+    "common": 5.38,
+    "raters": 6
+  },
+  "Ignored": {
+    "pleasantness": 2.35,
+    "energy": 3.83,
+    "common": 6.9,
+    "raters": 6
+  },
+  "Impatient": {
+    "pleasantness": 3.03,
+    "energy": 6.7,
+    "common": 6.97,
+    "raters": 6
+  },
+  "Impressed": {
+    "pleasantness": 7.41,
+    "energy": 5.68,
+    "common": 6.29,
+    "raters": 6
+  },
+  "Inadequate": {
+    "pleasantness": 2.25,
+    "energy": 3.54,
+    "common": 4.86,
+    "raters": 6
+  },
+  "Incensed": {
+    "pleasantness": 1.66,
+    "energy": 8.27,
+    "common": 1.53,
+    "raters": 5
+  },
+  "Included": {
+    "pleasantness": 7.43,
+    "energy": 4.55,
+    "common": 3.47,
+    "raters": 6
+  },
+  "Indifferent": {
+    "pleasantness": 4.62,
+    "energy": 2.83,
+    "common": 3.8,
+    "raters": 6
+  },
+  "Indignant": {
+    "pleasantness": 2.43,
+    "energy": 7.06,
+    "common": 1.99,
+    "raters": 5
+  },
+  "Inferior": {
+    "pleasantness": 2.21,
+    "energy": 3.34,
+    "common": 2.75,
+    "raters": 5
+  },
+  "Insecure": {
+    "pleasantness": 2.64,
+    "energy": 4.8,
+    "common": 7.63,
+    "raters": 6
+  },
+  "Inspired": {
+    "pleasantness": 8.13,
+    "energy": 6.94,
+    "common": 6.58,
+    "raters": 6
+  },
+  "Insulted": {
+    "pleasantness": 2.19,
+    "energy": 6.16,
+    "common": 5.11,
+    "raters": 6
+  },
+  "Interested": {
+    "pleasantness": 6.92,
+    "energy": 5.71,
+    "common": 6.61,
+    "raters": 6
+  },
+  "Intimate": {
+    "pleasantness": 7.35,
+    "energy": 4.04,
+    "common": 1.19,
+    "raters": 5
+  },
+  "Intrigued": {
+    "pleasantness": 6.98,
+    "energy": 5.96,
+    "common": 5.11,
+    "raters": 6
+  },
+  "Invigorated": {
+    "pleasantness": 7.99,
+    "energy": 7.54,
+    "common": 2.75,
+    "raters": 6
+  },
+  "Invisible": {
+    "pleasantness": 2.53,
+    "energy": 2.82,
+    "common": 4.79,
+    "raters": 6
+  },
+  "Irate": {
+    "pleasantness": 1.7,
+    "energy": 8.11,
+    "common": 1.48,
+    "raters": 5
+  },
+  "Irked": {
+    "pleasantness": 3.12,
+    "energy": 5.59,
+    "common": 2.76,
+    "raters": 6
+  },
+  "Irritated": {
+    "pleasantness": 2.75,
+    "energy": 6.28,
+    "common": 7.87,
+    "raters": 6
+  },
+  "Isolated": {
+    "pleasantness": 2.4,
+    "energy": 3.04,
+    "common": 6.28,
+    "raters": 6
+  },
+  "Jaded": {
+    "pleasantness": 3.02,
+    "energy": 2.97,
+    "common": 3.6,
+    "raters": 6
+  },
+  "Jealous": {
+    "pleasantness": 2.51,
+    "energy": 6.35,
+    "common": 7.84,
+    "raters": 6
+  },
+  "Jittery": {
+    "pleasantness": 3.05,
+    "energy": 7.65,
+    "common": 5.57,
+    "raters": 6
+  },
+  "Joyful": {
+    "pleasantness": 8.68,
+    "energy": 6.89,
+    "common": 4.34,
+    "raters": 6
+  },
+  "Jubilant": {
+    "pleasantness": 8.83,
+    "energy": 8.1,
+    "common": 1.52,
+    "raters": 6
+  },
+  "Laid-back": {
+    "pleasantness": 7.28,
+    "energy": 2.79,
+    "common": 4.78,
+    "raters": 6
+  },
+  "Lazy": {
+    "pleasantness": 4.29,
+    "energy": 2.16,
+    "common": 7.83,
+    "raters": 6
+  },
+  "Left out": {
+    "pleasantness": 2.3,
+    "energy": 3.65,
+    "common": 7.53,
+    "raters": 6
+  },
+  "Lethargic": {
+    "pleasantness": 2.94,
+    "energy": 1.58,
+    "common": 3.6,
+    "raters": 6
+  },
+  "Light": {
+    "pleasantness": 7.38,
+    "energy": 4.94,
+    "common": 1.94,
+    "raters": 6
+  },
+  "Lighthearted": {
+    "pleasantness": 7.76,
+    "energy": 5.41,
+    "common": 2.74,
+    "raters": 6
+  },
+  "Lively": {
+    "pleasantness": 7.73,
+    "energy": 7.41,
+    "common": 2.28,
+    "raters": 6
+  },
+  "Livid": {
+    "pleasantness": 1.49,
+    "energy": 8.45,
+    "common": 4.3,
+    "raters": 6
+  },
+  "Lonely": {
+    "pleasantness": 2.19,
+    "energy": 3.02,
+    "common": 8.43,
+    "raters": 6
+  },
+  "Lost": {
+    "pleasantness": 2.7,
+    "energy": 3.79,
+    "common": 7.78,
+    "raters": 6
+  },
+  "Loved": {
+    "pleasantness": 8.64,
+    "energy": 4.63,
+    "common": 7.38,
+    "raters": 6
+  },
+  "Loving": {
+    "pleasantness": 8.46,
+    "energy": 5.05,
+    "common": 3.19,
+    "raters": 6
+  },
+  "Low": {
+    "pleasantness": 2.74,
+    "energy": 2.47,
+    "common": 5.8,
+    "raters": 6
+  },
+  "Lucky": {
+    "pleasantness": 7.83,
+    "energy": 5.64,
+    "common": 6.88,
+    "raters": 6
+  },
+  "Mad": {
+    "pleasantness": 2.07,
+    "energy": 7.52,
+    "common": 8.59,
+    "raters": 6
+  },
+  "Meh": {
+    "pleasantness": 4.29,
+    "energy": 2.92,
+    "common": 7.31,
+    "raters": 6
+  },
+  "Melancholy": {
+    "pleasantness": 3.09,
+    "energy": 2.7,
+    "common": 2.31,
+    "raters": 6
+  },
+  "Mellow": {
+    "pleasantness": 7.22,
+    "energy": 2.79,
+    "common": 5.04,
+    "raters": 6
+  },
+  "Mindful": {
+    "pleasantness": 6.79,
+    "energy": 3.63,
+    "common": 1.93,
+    "raters": 6
+  },
+  "Miserable": {
+    "pleasantness": 1.37,
+    "energy": 2.99,
+    "common": 7.3,
+    "raters": 6
+  },
+  "Misunderstood": {
+    "pleasantness": 2.77,
+    "energy": 4.34,
+    "common": 5.63,
+    "raters": 6
+  },
+  "Moody": {
+    "pleasantness": 3.25,
+    "energy": 4.5,
+    "common": 6,
+    "raters": 6
+  },
+  "Morose": {
+    "pleasantness": 2.25,
+    "energy": 2.72,
+    "common": 1.18,
+    "raters": 6
+  },
+  "Mortified": {
+    "pleasantness": 1.8,
+    "energy": 6.69,
+    "common": 5.29,
+    "raters": 6
+  },
+  "Motivated": {
+    "pleasantness": 7.54,
+    "energy": 6.88,
+    "common": 7.43,
+    "raters": 6
+  },
+  "Moved": {
+    "pleasantness": 6.94,
+    "energy": 4.95,
+    "common": 3.5,
+    "raters": 5
+  },
+  "Nervous": {
+    "pleasantness": 2.91,
+    "energy": 6.88,
+    "common": 8.63,
+    "raters": 6
+  },
+  "Normal": {
+    "pleasantness": 5.47,
+    "energy": 4.61,
+    "common": 5.77,
+    "raters": 6
+  },
+  "Nostalgic": {
+    "pleasantness": 6.28,
+    "energy": 3.57,
+    "common": 6.09,
+    "raters": 6
+  },
+  "Numb": {
+    "pleasantness": 2.91,
+    "energy": 1.93,
+    "common": 6.43,
+    "raters": 6
+  },
+  "Nurtured": {
+    "pleasantness": 7.89,
+    "energy": 3.32,
+    "common": 2.06,
+    "raters": 6
+  },
+  "Offended": {
+    "pleasantness": 2.49,
+    "energy": 6.08,
+    "common": 6.24,
+    "raters": 6
+  },
+  "Okay": {
+    "pleasantness": 5.64,
+    "energy": 4.08,
+    "common": 8.83,
+    "raters": 6
+  },
+  "On edge": {
+    "pleasantness": 2.6,
+    "energy": 7.28,
+    "common": 7.53,
+    "raters": 6
+  },
+  "Open": {
+    "pleasantness": 6.78,
+    "energy": 4.79,
+    "common": 2.43,
+    "raters": 6
+  },
+  "Optimistic": {
+    "pleasantness": 7.69,
+    "energy": 5.82,
+    "common": 6.62,
+    "raters": 6
+  },
+  "Outraged": {
+    "pleasantness": 1.62,
+    "energy": 8.41,
+    "common": 3.85,
+    "raters": 6
+  },
+  "Overjoyed": {
+    "pleasantness": 8.92,
+    "energy": 8,
+    "common": 4.14,
+    "raters": 6
+  },
+  "Overlooked": {
+    "pleasantness": 2.61,
+    "energy": 3.57,
+    "common": 4.99,
+    "raters": 6
+  },
+  "Overstimulated": {
+    "pleasantness": 2.58,
+    "energy": 7.91,
+    "common": 5.87,
+    "raters": 6
+  },
+  "Overwhelmed": {
+    "pleasantness": 2.15,
+    "energy": 7.29,
+    "common": 8.67,
+    "raters": 6
+  },
+  "Overworked": {
+    "pleasantness": 2.36,
+    "energy": 3.98,
+    "common": 6.5,
+    "raters": 6
+  },
+  "Panicked": {
+    "pleasantness": 1.37,
+    "energy": 8.82,
+    "common": 6.04,
+    "raters": 6
+  },
+  "Paranoid": {
+    "pleasantness": 2.01,
+    "energy": 7.28,
+    "common": 6.76,
+    "raters": 6
+  },
+  "Passionate": {
+    "pleasantness": 7.65,
+    "energy": 7.74,
+    "common": 3.61,
+    "raters": 6
+  },
+  "Patient": {
+    "pleasantness": 5.97,
+    "energy": 3.19,
+    "common": 2.61,
+    "raters": 6
+  },
+  "Peaceful": {
+    "pleasantness": 8.11,
+    "energy": 2.22,
+    "common": 6,
+    "raters": 6
+  },
+  "Peeved": {
+    "pleasantness": 3.17,
+    "energy": 5.54,
+    "common": 2.61,
+    "raters": 6
+  },
+  "Pensive": {
+    "pleasantness": 4.89,
+    "energy": 3.19,
+    "common": 1.93,
+    "raters": 6
+  },
+  "Perplexed": {
+    "pleasantness": 3.7,
+    "energy": 4.92,
+    "common": 2.72,
+    "raters": 5
+  },
+  "Pessimistic": {
+    "pleasantness": 2.81,
+    "energy": 3.49,
+    "common": 3.62,
+    "raters": 6
+  },
+  "Petrified": {
+    "pleasantness": 1.4,
+    "energy": 7.07,
+    "common": 3.78,
+    "raters": 5
+  },
+  "Playful": {
+    "pleasantness": 7.9,
+    "energy": 6.7,
+    "common": 4.7,
+    "raters": 6
+  },
+  "Pleasant": {
+    "pleasantness": 7.19,
+    "energy": 4.05,
+    "common": 1.64,
+    "raters": 6
+  },
+  "Pleased": {
+    "pleasantness": 7.51,
+    "energy": 4.57,
+    "common": 6.02,
+    "raters": 6
+  },
+  "Powerful": {
+    "pleasantness": 7.66,
+    "energy": 7.16,
+    "common": 3.35,
+    "raters": 6
+  },
+  "Powerless": {
+    "pleasantness": 2.03,
+    "energy": 2.87,
+    "common": 4.54,
+    "raters": 6
+  },
+  "Present": {
+    "pleasantness": 6.64,
+    "energy": 4.34,
+    "common": 1.96,
+    "raters": 6
+  },
+  "Pressured": {
+    "pleasantness": 2.73,
+    "energy": 6.92,
+    "common": 6.03,
+    "raters": 6
+  },
+  "Productive": {
+    "pleasantness": 7.32,
+    "energy": 6.26,
+    "common": 6.04,
+    "raters": 6
+  },
+  "Protected": {
+    "pleasantness": 7.38,
+    "energy": 3.33,
+    "common": 2.82,
+    "raters": 6
+  },
+  "Proud": {
+    "pleasantness": 7.98,
+    "energy": 6,
+    "common": 8.17,
+    "raters": 6
+  },
+  "Psyched": {
+    "pleasantness": 7.99,
+    "energy": 8.02,
+    "common": 6.58,
+    "raters": 6
+  },
+  "Pumped": {
+    "pleasantness": 8.12,
+    "energy": 8.35,
+    "common": 7.43,
+    "raters": 6
+  },
+  "Quiet": {
+    "pleasantness": 6.01,
+    "energy": 2.33,
+    "common": 2.78,
+    "raters": 6
+  },
+  "Ready": {
+    "pleasantness": 6.76,
+    "energy": 6.21,
+    "common": 7.63,
+    "raters": 6
+  },
+  "Reassured": {
+    "pleasantness": 7.35,
+    "energy": 3.35,
+    "common": 4.67,
+    "raters": 6
+  },
+  "Recharged": {
+    "pleasantness": 7.91,
+    "energy": 6.79,
+    "common": 4.58,
+    "raters": 6
+  },
+  "Reflective": {
+    "pleasantness": 5.85,
+    "energy": 3.28,
+    "common": 3.35,
+    "raters": 6
+  },
+  "Refreshed": {
+    "pleasantness": 7.84,
+    "energy": 5.81,
+    "common": 6.39,
+    "raters": 6
+  },
+  "Regretful": {
+    "pleasantness": 2.61,
+    "energy": 3.47,
+    "common": 2.83,
+    "raters": 6
+  },
+  "Rejected": {
+    "pleasantness": 1.83,
+    "energy": 4.16,
+    "common": 6.4,
+    "raters": 6
+  },
+  "Relaxed": {
+    "pleasantness": 7.78,
+    "energy": 2.46,
+    "common": 8.33,
+    "raters": 6
+  },
+  "Relieved": {
+    "pleasantness": 7.62,
+    "energy": 3.43,
+    "common": 8.23,
+    "raters": 6
+  },
+  "Remorseful": {
+    "pleasantness": 2.27,
+    "energy": 3.61,
+    "common": 1.85,
+    "raters": 5
+  },
+  "Repulsed": {
+    "pleasantness": 1.64,
+    "energy": 6.43,
+    "common": 2.4,
+    "raters": 6
+  },
+  "Resentful": {
+    "pleasantness": 2.26,
+    "energy": 5.54,
+    "common": 4.32,
+    "raters": 6
+  },
+  "Resigned": {
+    "pleasantness": 3.26,
+    "energy": 2.6,
+    "common": 2.41,
+    "raters": 6
+  },
+  "Respected": {
+    "pleasantness": 7.73,
+    "energy": 4.57,
+    "common": 4.34,
+    "raters": 6
+  },
+  "Rested": {
+    "pleasantness": 7.65,
+    "energy": 4.02,
+    "common": 6.42,
+    "raters": 6
+  },
+  "Restful": {
+    "pleasantness": 7.67,
+    "energy": 2.04,
+    "common": 1.27,
+    "raters": 6
+  },
+  "Restless": {
+    "pleasantness": 3.23,
+    "energy": 6.84,
+    "common": 7.1,
+    "raters": 6
+  },
+  "Restored": {
+    "pleasantness": 7.69,
+    "energy": 4.84,
+    "common": 1.86,
+    "raters": 6
+  },
+  "Revived": {
+    "pleasantness": 7.74,
+    "energy": 6.59,
+    "common": 1.96,
+    "raters": 5
+  },
+  "Romantic": {
+    "pleasantness": 7.78,
+    "energy": 5.34,
+    "common": 2.95,
+    "raters": 6
+  },
+  "Run down": {
+    "pleasantness": 2.58,
+    "energy": 1.97,
+    "common": 6.3,
+    "raters": 6
+  },
+  "Rushed": {
+    "pleasantness": 3.02,
+    "energy": 7.26,
+    "common": 6.61,
+    "raters": 6
+  },
+  "Sad": {
+    "pleasantness": 2.31,
+    "energy": 2.89,
+    "common": 8.91,
+    "raters": 6
+  },
+  "Safe": {
+    "pleasantness": 7.51,
+    "energy": 2.98,
+    "common": 7.18,
+    "raters": 6
+  },
+  "Salty": {
+    "pleasantness": 3.25,
+    "energy": 5.67,
+    "common": 4.09,
+    "raters": 6
+  },
+  "Sarcastic": {
+    "pleasantness": 4.17,
+    "energy": 5.38,
+    "common": 1.83,
+    "raters": 5
+  },
+  "Satisfied": {
+    "pleasantness": 7.61,
+    "energy": 3.58,
+    "common": 6.4,
+    "raters": 6
+  },
+  "Scared": {
+    "pleasantness": 2.08,
+    "energy": 7.36,
+    "common": 8.59,
+    "raters": 6
+  },
+  "Secure": {
+    "pleasantness": 7.62,
+    "energy": 3.33,
+    "common": 4.55,
+    "raters": 6
+  },
+  "Self-conscious": {
+    "pleasantness": 3.15,
+    "energy": 5.44,
+    "common": 7.08,
+    "raters": 6
+  },
+  "Selfish": {
+    "pleasantness": 3.09,
+    "energy": 4.64,
+    "common": 2.83,
+    "raters": 5
+  },
+  "Sensitive": {
+    "pleasantness": 4.05,
+    "energy": 4.7,
+    "common": 5.85,
+    "raters": 5
+  },
+  "Sentimental": {
+    "pleasantness": 6.4,
+    "energy": 3.7,
+    "common": 4.42,
+    "raters": 6
+  },
+  "Serene": {
+    "pleasantness": 8.14,
+    "energy": 2.12,
+    "common": 2.46,
+    "raters": 6
+  },
+  "Settled": {
+    "pleasantness": 6.96,
+    "energy": 2.9,
+    "common": 3.59,
+    "raters": 6
+  },
+  "Shaken": {
+    "pleasantness": 2.49,
+    "energy": 6.73,
+    "common": 4.6,
+    "raters": 6
+  },
+  "Shocked": {
+    "pleasantness": 2.97,
+    "energy": 7.9,
+    "common": 7.25,
+    "raters": 6
+  },
+  "Sick": {
+    "pleasantness": 2.05,
+    "energy": 2.84,
+    "common": 7.9,
+    "raters": 6
+  },
+  "Silly": {
+    "pleasantness": 7.08,
+    "energy": 6.39,
+    "common": 6.16,
+    "raters": 6
+  },
+  "Skeptical": {
+    "pleasantness": 4.19,
+    "energy": 4.81,
+    "common": 5.52,
+    "raters": 5
+  },
+  "Sleepy": {
+    "pleasantness": 5.06,
+    "energy": 1.58,
+    "common": 8.52,
+    "raters": 6
+  },
+  "Sluggish": {
+    "pleasantness": 3.14,
+    "energy": 2,
+    "common": 5.83,
+    "raters": 6
+  },
+  "Snug": {
+    "pleasantness": 7.67,
+    "energy": 2.58,
+    "common": 2.22,
+    "raters": 6
+  },
+  "Soothed": {
+    "pleasantness": 7.64,
+    "energy": 2.52,
+    "common": 2.25,
+    "raters": 6
+  },
+  "Sorry": {
+    "pleasantness": 3.08,
+    "energy": 3.53,
+    "common": 7.04,
+    "raters": 6
+  },
+  "Spent": {
+    "pleasantness": 2.76,
+    "energy": 1.47,
+    "common": 4.04,
+    "raters": 6
+  },
+  "Spooked": {
+    "pleasantness": 2.7,
+    "energy": 7.04,
+    "common": 3.8,
+    "raters": 6
+  },
+  "Startled": {
+    "pleasantness": 3.5,
+    "energy": 7.73,
+    "common": 3.79,
+    "raters": 6
+  },
+  "Steady": {
+    "pleasantness": 6.61,
+    "energy": 3.82,
+    "common": 2.97,
+    "raters": 6
+  },
+  "Still": {
+    "pleasantness": 6.1,
+    "energy": 1.86,
+    "common": 1.09,
+    "raters": 6
+  },
+  "Stoked": {
+    "pleasantness": 8.38,
+    "energy": 7.86,
+    "common": 6.53,
+    "raters": 6
+  },
+  "Stressed": {
+    "pleasantness": 2.32,
+    "energy": 7.29,
+    "common": 8.88,
+    "raters": 6
+  },
+  "Strong": {
+    "pleasantness": 7.34,
+    "energy": 6.54,
+    "common": 5.26,
+    "raters": 6
+  },
+  "Stuck": {
+    "pleasantness": 2.68,
+    "energy": 3.54,
+    "common": 8.04,
+    "raters": 6
+  },
+  "Stunned": {
+    "pleasantness": 3.64,
+    "energy": 5.58,
+    "common": 5.18,
+    "raters": 6
+  },
+  "Stupid": {
+    "pleasantness": 2.24,
+    "energy": 4.11,
+    "common": 7.49,
+    "raters": 5
+  },
+  "Submissive": {
+    "pleasantness": 3.88,
+    "energy": 3.08,
+    "common": 1.12,
+    "raters": 5
+  },
+  "Successful": {
+    "pleasantness": 7.97,
+    "energy": 6,
+    "common": 2.94,
+    "raters": 5
+  },
+  "Sullen": {
+    "pleasantness": 2.61,
+    "energy": 3.04,
+    "common": 1.4,
+    "raters": 6
+  },
+  "Supported": {
+    "pleasantness": 7.7,
+    "energy": 4.02,
+    "common": 6.01,
+    "raters": 6
+  },
+  "Surprised": {
+    "pleasantness": 5.58,
+    "energy": 7.06,
+    "common": 8.08,
+    "raters": 6
+  },
+  "Suspicious": {
+    "pleasantness": 3.19,
+    "energy": 5.91,
+    "common": 4.29,
+    "raters": 6
+  },
+  "Swamped": {
+    "pleasantness": 2.52,
+    "energy": 6.53,
+    "common": 7.43,
+    "raters": 6
+  },
+  "Sympathetic": {
+    "pleasantness": 6.07,
+    "energy": 3.89,
+    "common": 2.52,
+    "raters": 5
+  },
+  "Talkative": {
+    "pleasantness": 6.43,
+    "energy": 6.59,
+    "common": 2.99,
+    "raters": 6
+  },
+  "Tender": {
+    "pleasantness": 6.47,
+    "energy": 3.31,
+    "common": 2.05,
+    "raters": 6
+  },
+  "Tense": {
+    "pleasantness": 2.83,
+    "energy": 6.96,
+    "common": 7.16,
+    "raters": 6
+  },
+  "Terrified": {
+    "pleasantness": 1.21,
+    "energy": 8.71,
+    "common": 6.77,
+    "raters": 6
+  },
+  "Thankful": {
+    "pleasantness": 8,
+    "energy": 4.24,
+    "common": 7.91,
+    "raters": 6
+  },
+  "Thoughtful": {
+    "pleasantness": 6.34,
+    "energy": 3.7,
+    "common": 2.47,
+    "raters": 6
+  },
+  "Threatened": {
+    "pleasantness": 2.02,
+    "energy": 7.21,
+    "common": 4.06,
+    "raters": 6
+  },
+  "Thrilled": {
+    "pleasantness": 8.69,
+    "energy": 8.04,
+    "common": 7.47,
+    "raters": 6
+  },
+  "Ticked off": {
+    "pleasantness": 2.5,
+    "energy": 6.82,
+    "common": 6.05,
+    "raters": 6
+  },
+  "Tired": {
+    "pleasantness": 3.32,
+    "energy": 1.94,
+    "common": 8.97,
+    "raters": 6
+  },
+  "Touched": {
+    "pleasantness": 7.49,
+    "energy": 4.31,
+    "common": 5.01,
+    "raters": 6
+  },
+  "Tranquil": {
+    "pleasantness": 7.95,
+    "energy": 1.99,
+    "common": 1.58,
+    "raters": 6
+  },
+  "Trapped": {
+    "pleasantness": 1.89,
+    "energy": 6.32,
+    "common": 6.58,
+    "raters": 6
+  },
+  "Triumphant": {
+    "pleasantness": 8.59,
+    "energy": 7.67,
+    "common": 1.76,
+    "raters": 6
+  },
+  "Troubled": {
+    "pleasantness": 2.7,
+    "energy": 5.01,
+    "common": 3.9,
+    "raters": 6
+  },
+  "Trusting": {
+    "pleasantness": 7.34,
+    "energy": 3.71,
+    "common": 1.87,
+    "raters": 5
+  },
+  "Unbothered": {
+    "pleasantness": 6.93,
+    "energy": 3.01,
+    "common": 5.43,
+    "raters": 6
+  },
+  "Uncomfortable": {
+    "pleasantness": 2.94,
+    "energy": 5.02,
+    "common": 8.11,
+    "raters": 6
+  },
+  "Understood": {
+    "pleasantness": 7.23,
+    "energy": 3.75,
+    "common": 4.1,
+    "raters": 6
+  },
+  "Uneasy": {
+    "pleasantness": 3.14,
+    "energy": 5.44,
+    "common": 6.28,
+    "raters": 6
+  },
+  "Unhappy": {
+    "pleasantness": 2.45,
+    "energy": 3.43,
+    "common": 7.17,
+    "raters": 5
+  },
+  "Unhurried": {
+    "pleasantness": 7.01,
+    "energy": 2.78,
+    "common": 1.26,
+    "raters": 6
+  },
+  "Uninspired": {
+    "pleasantness": 3.39,
+    "energy": 2.82,
+    "common": 3.84,
+    "raters": 6
+  },
+  "Uninterested": {
+    "pleasantness": 3.73,
+    "energy": 2.8,
+    "common": 4.45,
+    "raters": 5
+  },
+  "Unloved": {
+    "pleasantness": 1.77,
+    "energy": 2.98,
+    "common": 3.86,
+    "raters": 6
+  },
+  "Unmotivated": {
+    "pleasantness": 3.14,
+    "energy": 2.49,
+    "common": 7.37,
+    "raters": 6
+  },
+  "Unsettled": {
+    "pleasantness": 3.11,
+    "energy": 5.68,
+    "common": 5.33,
+    "raters": 6
+  },
+  "Unwanted": {
+    "pleasantness": 1.96,
+    "energy": 3.53,
+    "common": 4.87,
+    "raters": 6
+  },
+  "Unwell": {
+    "pleasantness": 2.52,
+    "energy": 2.86,
+    "common": 3.87,
+    "raters": 6
+  },
+  "Upbeat": {
+    "pleasantness": 7.8,
+    "energy": 6.65,
+    "common": 4.84,
+    "raters": 6
+  },
+  "Uplifted": {
+    "pleasantness": 7.98,
+    "energy": 6.12,
+    "common": 3.53,
+    "raters": 6
+  },
+  "Upset": {
+    "pleasantness": 2.39,
+    "energy": 6.18,
+    "common": 8.6,
+    "raters": 6
+  },
+  "Validated": {
+    "pleasantness": 7.6,
+    "energy": 4.67,
+    "common": 5.28,
+    "raters": 6
+  },
+  "Valued": {
+    "pleasantness": 7.84,
+    "energy": 4.48,
+    "common": 5.47,
+    "raters": 6
+  },
+  "Vibing": {
+    "pleasantness": 7.61,
+    "energy": 4.94,
+    "common": 4.79,
+    "raters": 6
+  },
+  "Vulnerable": {
+    "pleasantness": 3.25,
+    "energy": 4.39,
+    "common": 6.12,
+    "raters": 6
+  },
+  "Warm": {
+    "pleasantness": 7.42,
+    "energy": 3.84,
+    "common": 3.4,
+    "raters": 6
+  },
+  "Weary": {
+    "pleasantness": 2.86,
+    "energy": 2.1,
+    "common": 3.04,
+    "raters": 6
+  },
+  "Whole": {
+    "pleasantness": 7.67,
+    "energy": 4.11,
+    "common": 1.58,
+    "raters": 6
+  },
+  "Wired": {
+    "pleasantness": 4.35,
+    "energy": 8.26,
+    "common": 5.65,
+    "raters": 6
+  },
+  "Wistful": {
+    "pleasantness": 4.3,
+    "energy": 3.11,
+    "common": 2.02,
+    "raters": 6
+  },
+  "Withdrawn": {
+    "pleasantness": 3.16,
+    "energy": 2.51,
+    "common": 2.81,
+    "raters": 6
+  },
+  "Worked up": {
+    "pleasantness": 2.8,
+    "energy": 7.77,
+    "common": 5.82,
+    "raters": 6
+  },
+  "Worn out": {
+    "pleasantness": 2.53,
+    "energy": 1.62,
+    "common": 8.01,
+    "raters": 6
+  },
+  "Worried": {
+    "pleasantness": 2.72,
+    "energy": 6.16,
+    "common": 8.76,
+    "raters": 6
+  },
+  "Worthless": {
+    "pleasantness": 1.31,
+    "energy": 2.63,
+    "common": 4.53,
+    "raters": 6
+  },
+  "Zen": {
+    "pleasantness": 7.75,
+    "energy": 2.2,
+    "common": 2.89,
+    "raters": 6
+  }
+}

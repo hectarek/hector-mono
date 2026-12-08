@@ -4,7 +4,9 @@
 
 ## Overview
 
-Shared shadcn/ui component library consumed by every app. **Always check here before creating a new component in an app.**
+Shared shadcn/ui component library consumed by every web app except `mood-check-in`, which has its own small style system. **Always check here before creating a new component in an app.**
+
+A change anywhere in this package, a theme or this file included, rebuilds every app that uses it on Vercel, so batch theme and component work into one push ([docs/monorepo-guide.md](../../docs/monorepo-guide.md#building-only-the-apps-that-changed)).
 
 ## Structure
 

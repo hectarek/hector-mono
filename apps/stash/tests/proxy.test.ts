@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, mock } from "bun:test";
 import { NextRequest } from "next/server";
-import proxy from "@/proxy";
+import { proxy } from "@/proxy";
 
 const SESSION_COOKIE = "__Secure-neon-auth.session_token";
 const SESSION_DATA_COOKIE = "__Secure-neon-auth.local.session_data";

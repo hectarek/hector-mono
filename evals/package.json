@@ -9,6 +9,7 @@
   },
   "devDependencies": {
     "@repo/biome-config": "workspace:*",
-    "promptfoo": "0.126.0"
+    "promptfoo": "0.126.0",
+    "unpdf": "2.2.1"
   }
 }

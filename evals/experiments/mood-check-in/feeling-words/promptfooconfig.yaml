@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Which of the meter's words name a feeling? The feel/be test of Clore, Ortony and Foss (1987):
+# five raters say how confident they are that "feeling ___" and "being ___" each refer to an
+# emotion or mood. A word that does both ways names a state; one that does only as "feeling ___"
+# (feeling ignored) names something else the person has feelings about. feel-be.mjs scores it and
+# checks it against the paper's own classes. It replaces prompt kind-v1 (commit f6fa934), whose
+# definitions and examples steered the answers. README.md has the question, the bars and the runs.
+description: Whether "feeling ___" and "being ___" refer to an emotion or mood, for each of the meter's words
+
+prompts:
+  - id: file://prompts/feel-be-v1.json
+    label: feel-be-v1
+
+# The same raters and labels as the word-placement experiment, whose README keeps the key. G is
+# Jev, which scores the same two questions on the same four levels instead of the prompt.
+providers:
+  - id: openai:chat:claude-haiku-5-5
+    label: B
+    config: &zen
+      apiBaseUrl: https://opencode.ai/inference/openai/v1
+      apiKeyEnvar: OPENCODE_API_KEY
+      max_tokens: 4096
+  - id: openai:chat:gpt-6-luna
+    label: C
+    config: *zen
+  - id: openai:chat:claude-sonnet-5-5
+    label: E
+    config: *zen
+  - id: openai:chat:gpt-6.1-sol
+    label: F
+    config: *zen
+  - id: https://opencode.ai/inference/systemone/v1/systemone
+    label: G
+    config:
+      method: POST
+      headers:
+        Authorization: "Bearer {{ env.OPENCODE_API_KEY }}"
+        Content-Type: application/json
+      body:
+        model: jev-1.14
+        state: "{{ word }}"
+        questions:
+          feeling:
+            type: score
+            instructions: Consider the phrase "feeling ___" about a person, with this word in the blank, the way most adult English speakers in the United States mean it today. How confident are you that the phrase refers to an emotion or a mood, an inner state the person is in, whether pleasant or unpleasant, strong or mild, lively or quiet?
+            criteria:
+              - Certain it isn't
+              - Suspect it isn't
+              - Suspect it is
+              - Certain it is
+          being:
+            type: score
+            instructions: Consider the phrase "being ___" about a person, with this word in the blank, the way most adult English speakers in the United States mean it today, as the plain fact of being so, whether or not the person feels anything about it. How confident are you that the phrase refers to an emotion or a mood, an inner state the person is in, whether pleasant or unpleasant, strong or mild, lively or quiet?
+            criteria:
+              - Certain it isn't
+              - Suspect it isn't
+              - Suspect it is
+              - Certain it is
+      transformResponse: file://../../../providers/jev.mjs:jevOutput
+
+# The meter's words, the same cases as the word-placement experiment's
+tests: file://../word-placement/tests/load-words.mjs:loadWords
+
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://checks.mjs:feelBeShape
+      metric: feel-be shape
+
+evaluateOptions:
+  maxConcurrency: 4
+  # Once per word: on 2026-12-08 a rater's three repeats came back nearly identical, so they
+  # weren't three samples.
+
+sharing: false

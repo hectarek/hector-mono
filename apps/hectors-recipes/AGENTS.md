@@ -17,95 +17,7 @@ The meal planner is built (MVP): shared recipe books, weekly meal plan, grocery 
 
 ## Architecture
 
-```
-app/
-  (api)/api/           # Route handlers: auth/[...path] (Neon Auth's endpoints) and realtime/token (the live-updates pass)
-  (auth)/              # Signed out: welcome/ (logo, produce row, Create account / Sign in; names the
-                       # space when arriving from an invite) and auth/[path]/ (Neon's forms, full-screen)
-  (main)/              # Signed-in app: header + bottom tab bar (layout.tsx)
-    (library)/page.tsx # Library: ?book= (default: your default book, else All recipes when in 2+ books; `all` = every book, cards name their book), ?q= search (narrows as you type, P10.4), ?sort= and ?group= (one Sort and group control: Recently viewed by default, per person (D106), Saved first, A to Z; or by meal, cuisine or diet; D57, D80), ?saved=1 and ?tag= chips, book switcher.
-                       # In a route group only so its card-grid loading.tsx doesn't cover every page under (main)
-    recipes/[id]       # A recipe (reading surface); new and edit live in (form)
-    books/             # Your recipe books, the Default book picker (All recipes or a book), create; books/[id]/copy = bulk copy ("merge")
-    spaces/[id]/settings  # Any space type: rename, invite links, members/roles, leave, delete
-    join/[token]       # Invite preview + explicit Join button
-    plan/              # Week view: ?week= (any date → its Monday), ?plan=, ?show= (cook or eat days, D93); cook and eat rows (PlanWeek), then the grocery box (D50); Clear meal plan in the ⋯ sheet (D91)
-    groceries/         # A plan's grocery list: ?plan=, ?group=recipe (By recipe, D60), add box, "Got it" section, clear checked, Copy groceries and Clear groceries in the ⋯ sheet (D94, D52); live (LiveList), refresh every 60s as a safety net
-    account/[path]/    # Neon Auth account views; settings adds our Appearance card (light/dark/system)
-  shared/[token]/      # A recipe's view-only public link (docs/ux-plan.md D98, D99): signed out, the recipe to read and scale with
-                       # Create account and Sign in; signed in, a redirect to the recipe. The proxy lets it through signed out
-  (cook)/recipes/[id]/cook/  # Cook mode: own layout (no header/tab bar), one screen at a time (Gather, then each step, the last one finishing; D63, D95), large type, wake lock
-  (form)/recipes/new    # How to add one (docs/ux-plan.md D34): by link or text (new/link, D73), by photo or file (new/photo, D53, D74), or manually (new/manual, the form)
-  (form)/recipes/new/manual, (form)/recipes/[id]/edit  # Add/edit a recipe: full-screen, with `TopBar` (Cancel, title, Save)
-  _components/         # header, bottom-nav, recipe-card, recipe-form (+ ingredient-rows, step-rows, row-sheet),
-                       # scaled-ingredients, markdown, delete-recipe-button, library-filters + library-results, appearance-card,
-                       # logo (generated), produce-tile
-  _lib/                # auth client, current-user, load-recipe (404 on unknown ids), load-books, load-plans (Plan and Groceries),
-                       # use-wake-lock, use-swipe (a sideways swipe, for the week and cook mode), go-back (whether there's a page to go back to, D105),
-                       # space-href, app-icon (drawing for all generated icons)
-  manifest.ts, apple-icon.tsx, pwa-icon/[size]/  # install to home screen; paths bypass auth in proxy.ts
-  error.tsx, not-found.tsx; loading.tsx per page shape: (main)/ is the general one, (library)/, plan/, groceries/, recipes/[id]/ have their own; (form)/ and cook mode have theirs
-  _providers/          # Providers: @repo/ui ThemeProvider. AuthProvider (Neon's sign-in kit) wraps only the
-                       # sign-in and account pages, in their own layouts (docs/ux-plan.md D102)
-  actions/             # Server actions per domain: grocery, import, plan, recipes, spaces; shared.ts holds their helpers (not "use server")
-
-src/
-  entities/
-    errors/common.ts   # includes RecipeReadError (reason: no-recipe-found | budget-paused | daily-limit | service-unavailable) and PageFetchError
-    models/            # space, recipe, recipe-ingredient, recipe-step, recipe-draft, plan-entry, grocery-item, user, session, transaction, logger
-    ingredient-line.ts # best-effort parser: raw line -> { quantity, unit, name }
-    ingredient-item.ts # itemizeLine: typed line -> { quantity, unit, name, note, optional, catalogName }
-    step-text.ts       # stepsFromMarkdown: markdown steps (pasted, or an Obsidian note) -> step texts;
-                       # withSections (a heading step -> the section of the steps after it), stepGroups (for display)
-    step-ingredients.ts # the lines a step uses, by their names in its text (cook mode)
-    itemizing-check.ts # holds AI line fields and timers to the line's own words (D30)
-    aisles.ts          # the fixed aisle list (D25), groupByAisle, stackLikeItems (like items together, D61)
-    aisle-guess.ts     # guessAisle: the aisle an item's words say when the catalog has none (D112)
-    ingredient-text.ts # pasted ingredient text -> lines ("Section:" lines, pasted Obsidian lists)
-    editor-rows.ts     # the recipe editor's rows: from stored lines or pasted text, to what's saved
-    library.ts         # library search (searchRecipes), tag list, order (orderRecipes), grouping (groupRecipes)
-    week.ts            # date-only helpers ("YYYY-MM-DD", UTC math), PLAN_TIME_ZONE = America/New_York
-    meal-days.ts       # a meal's cook and eat days: moveCookDay, toggleEatDay, mealsOnDay, mealDaysText
-    scaling.ts         # servings scaling + kitchen-friendly fractions
-    grocery-merge.ts   # merge/skip/insert rule, planGroceryBatch (merges within a batch too), merged-line text
-    grocery-by-recipe.ts # the list by recipe (groupByRecipe), a recipe's share of an item as text (shareText)
-    grocery-cleanup.ts # Clean up's rules (D107-D111): the AI's answer schema, learnedFacts, itemParts, planCleanUp, canCleanUp, canUndo
-    units.ts           # the one place units convert and add up (D108): volume and weight by fixed factors, the rest by an ingredient's conversions
-    realtime.ts        # planChannel: a plan's live-updates channel
-    recipe-page.ts     # recipeFromPage: a page's schema.org Recipe data -> draft, without AI
-  application/
-    repositories/      # interfaces: spaces, recipes, plan-entries, grocery-items, recipe-reads, bookmarks
-    services/          # interfaces: authentication, logger, transaction-manager, realtime, recipe-reader, recipe-page-fetcher
-    use-cases/         # by domain: spaces/ (with the access helpers require-space-role, require-owner), recipes/, plan/, grocery/, realtime/
-  interface-adapters/
-    controllers/       # same domains as use-cases/
-  infrastructure/
-    repositories/      # base, then one per interface (+ mock each); neon-auth-users (member names, read-only)
-    services/          # neon-auth, transaction-manager, console-logger, ably-realtime, ai-gateway-recipe-reader + ai-gateway-grocery-cleaner + ai-gateway-models,
-                       # http-recipe-page-fetcher + public-address (+ mocks)
-
-di/
-  container.ts, types.ts
-  modules/             # authentication, logger, transaction, realtime, recipe-reader, spaces, recipes, plan, grocery
-
-db/
-  schema.ts, index.ts
-  migrations/          # drizzle-kit generated SQL (+ custom 0000 dropping pre-spaces tables)
-
-lib/
-  auth/server.ts, logger.ts
-
-service-worker/        # rules.ts, handlers.ts, worker.ts: the phone's saved copies (see Saved copies below)
-
-scripts/
-  build-service-worker.ts       # builds public/sw.js before next build
-  seed-from-obsidian.ts         # one-off vault import; dry run by default, --commit --email=<account>
-  lib/parse-obsidian-note.ts    # note -> recipe (frontmatter, sections, NYT clippings)
-
-tests/                 # bun:test; mirrors the source tree (see Testing)
-
-proxy.ts
-```
+[docs/code-map.md](docs/code-map.md) maps every folder and file and what each holds. Read it before adding a file, and add the new file to it.
 
 ## Data Model
 
@@ -248,34 +160,12 @@ How each feature works, and what to keep true when changing it, is in [docs/feat
 
 ## Testing
 
-- `tests/` mirrors the source tree: the test for `src/entities/scaling.ts` is `tests/src/entities/scaling.test.ts`, for `app/_lib/safe-redirect.ts` it's `tests/app/_lib/safe-redirect.test.ts`. New source file with logic → matching test file.
-- Shared setup lives in `tests/_support/` (it mirrors nothing): `makeApp()` wires every use case to one set of repositories (in-memory mocks by default) with fixtures (`newSpace`, `newRecipe`, `join`), plus `OWNER` / `PARTNER` / `STRANGER` user ids. `groceryFixture()` adds a plan (whose grocery list the tests fill) and two recipes that share ingredients.
-- Tests add members through `repos.spaces.addMember` (via `app.join`), never a mock-only shortcut, so the same test can run against the real repositories.
-- `tests/_support/preload.ts` runs before every test (`bunfig.toml`). It deletes `DATABASE_URL`, the auth env vars, `ABLY_API_KEY`, `AI_GATEWAY_API_KEY` and `VERCEL_OIDC_TOKEN` that Bun loads from `.env`, so no test can reach the live database, auth, Ably or the AI Gateway, and it stubs `next/cache`, `next/navigation` and `getCurrentUserId`. Its `useRouter` returns one object, as Next's does: a new one each call re-runs every effect that depends on it, and the page never settles. Action and page-helper tests read `nextState` (who's signed in, what was revalidated) and catch `Redirected` / `NotFoundPage` from `tests/_support/next.ts`.
-- Actions and page helpers run through the real DI container, whose mock repositories live for the whole test run: call `signInAsNewUser()` in `beforeEach` so each test starts with empty data.
-- Database: `@/db` is swapped for PGlite (an in-memory Postgres, `tests/_support/database.ts`) in the preload, with the real migrations applied. Nothing in tests can reach Neon.
-- PGlite's clock ticks in whole milliseconds (Neon's in microseconds), so rows stamped by `now()` in back-to-back transactions can share a time, and an order by `created_at` alone comes back either way on `[postgres]` now and then. A list kept in the order its rows were added steps each stamp past the newest row's, as grocery items (`nextCreatedAt`) and bookmarks do.
-- Use-case tests use `describeEachBackend(...)` instead of `describe(...)`: each runs twice, on the mock repositories and on the real ones over PGlite (`[mock]` / `[postgres]` in the output). A test that fails only on `[postgres]` means a mock has drifted from the real SQL; fix the mock.
-- Things only a database can show (constraints, cascades, advisory lock, member names from `neon_auth.user`, transaction rollback) are in `tests/src/infrastructure/**`, Postgres only. Call `resetDatabase()` in `beforeEach`; `sql()` runs raw queries for assertions. `resetDatabase` empties the tables it names, and in `tags` keeps only the migrations' rows (`STARTING_TAGS`), deleting any a test added. Don't run `sql()` inside an open transaction: PGlite has one connection, so it waits forever.
-- Adding a migration needs nothing extra: the test database applies `db/migrations/` itself. A migration that moves data gets its own test from the schema before it (`tests/db/migrations/`): apply the earlier migrations' SQL to a PGlite once in `beforeAll`, `clone()` it in `beforeEach`, seed, then run it in a transaction as the migrator does. Replaying the migrations per test ran past bun's 5 s limit on CI, and the timed-out setup then ran into the next test's database.
-- Controllers: `controllerBasics()` (`tests/_support/controller.ts`) covers the three things every controller does (signed-out rejected, bad input rejected before the use case, parsed input passed on). Give it a valid input, the expected use-case arguments, and labelled bad inputs.
+- `tests/` mirrors the source tree: a new source file with logic gets a matching test file.
+- `tests/_support/preload.ts` deletes the env vars Bun loads from `.env`, so no test reaches the live database, auth, Ably or the AI Gateway, and `@/db` is PGlite with the real migrations.
+- Use-case tests use `describeEachBackend(...)`: each runs on the mock repositories and on PGlite. One that fails only on `[postgres]` means a mock has drifted from the real SQL; fix the mock.
 - The goal is a safety net for the basics, not exhaustive specs: cover the rule and its main denial (e.g. viewer can't), skip restating the implementation.
-- Screen tests (docs/ux-plan.md D49, Phase 15) are `*.test.tsx`, beside the other tests in the mirrored tree (`tests/app/_components/plan-entry-sheet.test.tsx`). They render real components with React Testing Library and user-event in happy-dom, against the real server actions and the test container's repositories (`signInAsNewUser()`, then make data through controllers or actions, as the action tests do; `planScreenFixture()` in `tests/_support/plan-screens.ts` does it for the plan's screens). Don't `mock.module` an action or component there: Bun keeps a module mock for the whole run, so it would change other files' tests.
-- Screen tests run in a pass of their own, each file isolated, with `tests/_support/dom.ts` preloaded (the browser, and a clean page after each test): happy-dom replaces fetch, Request, Headers and the timers, and its Headers hide cookies, which the rest of the suite needs as Bun has them. `bunfig.toml` leaves `*.test.tsx` out of a plain `bun test`; `bun run test:screens` runs them (`bun run test:screens tests/app/_components/x.test.tsx` for one file; add `--rerun-each 10` to check a new one isn't flaky); `bun run test` runs both, as CI does.
-- In a screen test, find things as a person would: by role and name (`getByRole("button", { name: "Change days" })`), within a labelled group when a name repeats (`within(getByRole("group", { name: "Eat on" }))`). Use the queries `render` returns rather than `screen`. Bottom sheets (Base UI's Drawer) work in happy-dom. A link-styled `Button` (`nativeButton={false}`) has the button role: check its `href` through `closest("a")`.
-- Check where the cursor is with `focused()` (`tests/_support/focus.ts`: the focused element's label or text, or "the page"), never `expect(document.activeElement).toBe(element)`: over a large page that assertion passed when it shouldn't have (P15.4). Compare strings, not elements, in screen tests.
-- A whole page can be rendered as the server would: `render(await GroceriesPage({ searchParams: Promise.resolve({ plan }) }))`, and `rerender` with a fresh `await GroceriesPage(…)` stands in for the refresh after an action (`revalidatePath` is a stub). Keep the document hidden (`Object.defineProperty(document, "visibilityState", …)`) so live updates don't connect, and stub `window.matchMedia` for reduced motion where a component animates (happy-dom runs Web Animations, and a cancelled one rejects its `finished` promise, so mark it handled as `ReadingWait` does). `navigator.onLine` can be set the same way to test what happens with no signal (`tests/app/(main)/groceries/page.test.tsx`).
-- Return's default (a form's implicit submit) isn't run by happy-dom; check that a handler stopped it with `fireEvent.keyDown(field, { key: "Enter" })`, which returns `false` when it did.
-- A tap that calls an action finishes after `user.click` returns: wait for what it changes (`findByText`, `findByRole`, or `waitFor` around a read of the repositories), never `getBy` straight after, which races and fails now and then. Anything that uses the server's "today" (an action's range) is planned from `todayIn(PLAN_TIME_ZONE)` in the test, not a fixed date.
-- Browser flows (docs/ux-plan.md P15.7) are `tests/flows/*.flow.ts`: Playwright on a phone-sized Chromium against a dev server on the test project, run with `bun run test:flows`, locally only (not part of `bun run test` or CI). `playwright.config.ts` reads `.env.test` and passes it to the dev server; Next uses an env file's value only when the key isn't already set, so it wins over `.env`. The server runs on port 3300, never one of `.claude/launch.json`'s (they use production's `.env`), and is never reused. Before it starts, `scripts/check-test-database.ts` stops the run unless the database carries the test project's comment (`COMMENT ON DATABASE neondb IS 'hectors-recipes-test'`) and auth is on the same Neon endpoint. Each run signs up a new account. A checklist row is tapped by its words (its checkbox is hidden under the drawn box), and Got it starts closed. Playwright's touchscreen only taps: a swipe is sent as touch events through Chromium's DevTools protocol (`swipe` in `tests/flows/touch.ts`, given the element to swipe across).
-  - Next.js keeps the last pages you left in the DOM, hidden (Cache Components, docs/ux-plan.md D88). `getByRole` skips them, but `getByText` finds their text too, so a tap or a swipe by text whose words also appear on an earlier page (a recipe's ingredients on Groceries or in cook mode) adds `.filter({ visible: true })`.
-  - A flow that checks a page after a write reloads inside its poll: in `next dev`, a page whose loader is `'use cache: private'` (the library, Books, a recipe) answers a reload with its previous result once ([lesson](../../docs/solutions/test-failures/next-dev-answers-a-reload-from-the-private-cache-it-kept.md)).
-  - Flows sign up with `signUp` (`tests/flows/sign-up.ts`). Files are chosen through the picker (`page.waitForEvent("filechooser")`), from `tests/_support/files/`. Find a message by its text, not `getByRole("alert")`: Next's route announcer is an alert on every page.
-  - A read with the real AI costs a few cents. So the AI key is left out of the dev server and flows tagged `@ai` are skipped, unless asked for: `FLOWS_AI=1 bun run test:flows`.
-  - Next allows one `next dev` per folder, so a preview server from `.claude/launch.json` running in the same checkout stops the flows' server ("Another next dev server is already running"). Stop it first.
-  - From a Claude Code session, run the flows outside its sandbox (checked 2026-10-31). Inside it, Turbopack's dev server can't start ("unable to start FSEvent stream"), and the sandbox's network filter answers the test database with a 403, "Connection blocked by network allowlist", which reads like Neon's IP allowlist but isn't.
-- Browser-tool testing note: the automation's Enter key doesn't trigger implicit form submission (verified on a plain HTML form), so click submit buttons in automated checks.
-- Browser-tool testing note: at the mobile preset the pane scales the emulated screen, and taps land about 4% off, worse lower on the screen (a tap sent at y 640 arrived at 667), so a bottom sheet's buttons can be missed. Drive them with `element.click()` in `javascript_tool`, confirm where a tap arrived with a `pointerdown` listener, and leave finger taps to the real-phone check.
+- Screen tests are `*.test.tsx`, run with `bun run test:screens`; `bun run test` runs both, as CI does. Browser flows (`tests/flows/*.flow.ts`, `bun run test:flows`) run locally only, outside Claude Code's sandbox.
+- [docs/testing.md](docs/testing.md) has the rest: fixtures, PGlite's limits, migration tests, controllers, the screen tests' and flows' gotchas, and notes for checks in the browser pane. Read it before writing a test.
 
 ## Auth Rules
 

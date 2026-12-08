@@ -417,7 +417,7 @@ Infrastructure-to-infrastructure imports are acceptable for shared utilities (e.
 
 ## 6. Testing
 
-Recipes is the model; its [AGENTS.md](../apps/hectors-recipes/AGENTS.md#testing) has the details.
+Recipes is the model; its [testing doc](../apps/hectors-recipes/docs/testing.md) has the details.
 
 - **Runner:** Bun test. Test files are `*.test.ts` under `tests/`, mirroring the source tree (`src/entities/scaling.ts` → `tests/src/entities/scaling.test.ts`). Run them from the app (`cd apps/<app> && bun test tests/path/to/file.test.ts`, or `bun run test --filter=<app>`), so its `bunfig.toml` preload applies.
 - **The preload** (`tests/_support/preload.ts`) deletes the credentials Bun loads from `.env`, so no test can reach a real service, swaps `@/db` for PGlite (an in-memory Postgres with the real migrations applied), and stubs `next/cache`, `next/navigation` and `getCurrentUserId`.

@@ -124,6 +124,52 @@ describe("the fuller meter", () => {
     }
   });
 
+  // The placement rules the word-placement experiment froze (docs/feeling-words-plan.md, D1)
+  it("keeps every printed feeling where its printed cell scales to, in the printed order", () => {
+    for (const quadrant of fullMeter) {
+      const printed = printedMeter.find(
+        (q) => q.quadrant === quadrant.quadrant,
+      );
+      const cellOf = new Map(
+        quadrant.rows.flatMap((row, r) =>
+          row.map((feeling, c) => [feeling.id, { r, c }] as const),
+        ),
+      );
+      const placed = (printed?.rows ?? []).flatMap((row, r) =>
+        row.map((feeling, c) => ({
+          id: feeling.id,
+          r,
+          c,
+          at: cellOf.get(feeling.id),
+        })),
+      );
+      for (const { id, r, c, at } of placed) {
+        // The printed cell's center, on the 8 x 8, lies in the cell or on its edge
+        const off = Math.max(
+          Math.abs((at?.c ?? 99) + 0.5 - ((c + 0.5) / 5) * 8),
+          Math.abs((at?.r ?? 99) + 0.5 - ((r + 0.5) / 5) * 8),
+        );
+        expect({ id, inPlace: off <= 0.5 + 1e-9 }).toEqual({
+          id,
+          inPlace: true,
+        });
+      }
+      for (const a of placed) {
+        for (const b of placed) {
+          if (a.c < b.c) expect(a.at?.c).toBeLessThan(b.at?.c ?? -1);
+          if (a.r < b.r) expect(a.at?.r).toBeLessThan(b.at?.r ?? -1);
+        }
+      }
+    }
+  });
+
+  it("leaves out the words rated at the meter's center", () => {
+    const words = new Set(full.map((feeling) => feeling.word));
+    for (const word of ["Fine", "Okay", "Alright", "Normal"]) {
+      expect(words.has(word)).toBe(false);
+    }
+  });
+
   it("is strength 5 in its four corners", () => {
     for (const quadrant of fullMeter) {
       const corner =

@@ -133,12 +133,16 @@ export function CheckInDialog({
               aria-label={description}
               className="aspect-3/2 h-auto w-full rounded-tile border border-border bg-muted"
             />
-            <div className="flex flex-wrap gap-2">
+            {/* The ways to send it, together: Share across the top where the browser offers it,
+                then Copy text and Save picture splitting a row. */}
+            <div className="grid grid-cols-2 gap-2">
               {canShare() && (
-                <Button disabled={!image} onClick={onShare}>
-                  <Share aria-hidden className="size-4" />
-                  Share
-                </Button>
+                <div className="col-span-2 grid">
+                  <Button disabled={!image} onClick={onShare}>
+                    <Share aria-hidden className="size-4" />
+                    Share
+                  </Button>
+                </div>
               )}
               <Button look="secondary" onClick={onCopy}>
                 <Copy aria-hidden className="size-4" />
@@ -148,11 +152,16 @@ export function CheckInDialog({
                 <Download aria-hidden className="size-4" />
                 Save picture
               </Button>
-            </div>
-            <div className="flex items-center justify-between gap-2">
-              <p role="status" className="text-sm text-muted-foreground">
+              {/* Always in the page, so a screen reader hears it change; empty, it takes no height. */}
+              <p
+                role="status"
+                className="col-span-2 text-center text-sm text-muted-foreground"
+              >
                 {status}
               </p>
+            </div>
+            {/* Leaving is apart from sending: below a rule, across the panel's width. */}
+            <div className="grid border-t border-border pt-4">
               <Button look="secondary" onClick={onStartOver}>
                 Start over
               </Button>

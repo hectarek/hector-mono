@@ -25,13 +25,11 @@ Context is part of the deliverable — keep it lean, layered, and current. See [
 ## Do
 - use `bun` for everything (never npm/yarn); the exception is `apps/clippy-friday`, a Rust app built with `cargo`
 - use `@repo/ui` components before creating new ones; `apps/mood-check-in` is the exception, with its own small style system (Hector, 2026-12-07)
-- use kebab-case for all file and folder names. Exceptions: `AGENTS.md`, `README.md`, `SECURITY.md`, `LICENSE`, `SKILL.md` (the name Claude Code requires), `.github/pull_request_template.md`, generated Drizzle migrations (`db/migrations/`), Next.js route syntax such as `(main)`, `[id]` and `_components`, and the names Rust requires in `apps/clippy-friday` (`Cargo.toml`, `Cargo.lock`, snake_case module files)
-- use named exports over default exports
+- use kebab-case for all file and folder names (Biome checks code files'). Exceptions: `AGENTS.md`, `README.md`, `SECURITY.md`, `LICENSE`, `SKILL.md` (the name Claude Code requires), `.github/pull_request_template.md`, generated Drizzle migrations (`db/migrations/`), Next.js route syntax such as `(main)`, `[id]` and `_components`, and the names Rust requires in `apps/clippy-friday` (`Cargo.toml`, `Cargo.lock`, snake_case module files)
 - use async/await over `.then()` chains
 - use Server Components first, add `"use client"` only when necessary
 - use `&apos;` for apostrophes in JSX text (only there: not in Markdown, strings or comments)
 - use strict TypeScript mode always
-- use union types over enums
 - use type inference where obvious, explicit return types for exported functions
 - inject interfaces, never concrete implementations (complex apps only)
 - keep diffs small and focused
@@ -40,7 +38,6 @@ Context is part of the deliverable — keep it lean, layered, and current. See [
 - don't use `any` — find the correct type, use `unknown` with type guards if truly needed
 - don't use `_unused` variables — fix the root cause
 - don't use ESLint or Prettier — Biome handles linting and formatting, Oxlint only runs the shadcn design-system and clean-architecture rules (see **Lint and Dead Code**)
-- don't use barrel files (index files solely for re-exporting)
 - don't use class components — functional only
 - don't abstract until 3 duplications exist
 - don't add single-implementation interfaces
@@ -54,7 +51,6 @@ Context is part of the deliverable — keep it lean, layered, and current. See [
 - commit personal information or personal docs: the repo is public. Hector's personal docs live outside this repo, on his machine only (see [docs/public-repo.md](docs/public-repo.md)). Commit messages, PR titles and descriptions, and review comments are public too: nothing from his personal docs in them either
 - open GitHub issues for follow-ups or deferred review findings: the repo is public. They go in Hector's private task tracker (Backlog.md), outside this repo
 - finish without running the checks in **After Changes**
-- run `npm` or `yarn`
 - switch branches, stash, reset or clean in the main checkout: it's Hector's. Branch work happens in your own worktree (see **Working in parallel**)
 - write to a real database (migrations, seeds with `--commit`, bulk updates) without Hector's explicit OK at that moment
 - make speculative changes without confirming the approach
@@ -83,7 +79,7 @@ Then run `bun run dead-code` (Fallow, whole repo, under a second): it fails on a
 If you touched tests, also run them from the app: `cd apps/<app> && bun test tests/path/to/affected.test.ts`.
 Claude Code's `PostToolUse` hook (`.claude/hooks/lint-on-edit.sh`) already runs each edited file through its package's linters, Biome with `--write` and then Oxlint, and reports what's left; fix it before moving on. It runs after every edit, so an import added in one edit and first used in a later one reports as unused in between, with a suggestion to remove it: add an import in the same edit as its first use, and don't remove one the next edit uses. Typecheck and tests aren't in the hook, so the checks above still apply.
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck and tests for every package a PR affects, using Turbo's `--filter='...[origin/main]'`, and the dead-code check on the whole repo. Lint fails if `biome check --write` would change a file, or on any warning (every `lint` script runs `biome check --error-on-warnings` and `oxlint --deny-warnings`), so run `bun check` before pushing. Builds are left to Vercel's per-PR deploys. Each Vercel project skips a push that changes neither its app nor a package the app uses (its Skip deployment setting), but a push that touches a root file outside a workspace package, such as this file, `.claude/` or a root config, deploys every app. `docs/` is a workspace package of its own (`@repo/docs`) that no app uses, so a change there deploys none ([docs/monorepo-guide.md](docs/monorepo-guide.md#building-only-the-apps-that-changed)). An app with tests needs a `test` script in its `package.json` for Turbo to pick it up. `apps/clippy-friday` (Rust) is checked by its own workflow, `.github/workflows/clippy-friday.yml`, on macOS and Windows.
+CI (`.github/workflows/ci.yml`) runs lint, typecheck and tests for every package a PR affects, and the dead-code check on the whole repo. Lint fails on any warning, or if `biome check --write` would change a file, so run `bun check` before pushing. An app with tests needs a `test` script in its `package.json` for Turbo to pick it up. `apps/clippy-friday` (Rust) has its own workflow. Builds are left to Vercel, and a push that changes a root file or a shared package rebuilds many apps at once: [docs/monorepo-guide.md](docs/monorepo-guide.md#building-only-the-apps-that-changed).
 
 ## Lint and Dead Code
 Biome lints and formats; Oxlint runs only the shadcn design-system rules and the complex apps' architecture rules; Fallow finds dead code. Config, rule lists, exemptions and gotchas: [docs/lint-and-dead-code.md](docs/lint-and-dead-code.md).

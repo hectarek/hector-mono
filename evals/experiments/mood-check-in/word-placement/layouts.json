@@ -1,0 +1,752 @@
+{
+  "8x8": {
+    "red": [
+      [
+        "Enraged",
+        "Des·per·ate",
+        "Panicked",
+        "Scared",
+        "Stressed",
+        "Jittery",
+        "Startled",
+        "Shocked"
+      ],
+      [
+        "Ter·ri·fied",
+        "Freaked out",
+        "Mad",
+        "Over·whelmed",
+        "Over·stim·u·lat·ed",
+        "Worked up",
+        "Heated",
+        "Wired"
+      ],
+      [
+        "Livid",
+        "Paranoid",
+        "Furious",
+        "On edge",
+        "Frus·trat·ed",
+        "Tense",
+        "Rushed",
+        "Stunned"
+      ],
+      [
+        "Pet·ri·fied",
+        "Mor·ti·fied",
+        "Afraid",
+        "Frazzled",
+        "Pres·sured",
+        "Im·pa·tient",
+        "Flus·tered",
+        "Antsy"
+      ],
+      [
+        "Fuming",
+        "Trapped",
+        "Fright·ened",
+        "Swamped",
+        "Angry",
+        "Nervous",
+        "Sus·pi·cious",
+        "Restless"
+      ],
+      [
+        "Anxious",
+        "Betrayed",
+        "Ap·pre·hen·sive",
+        "Em·bar·rassed",
+        "Worried",
+        "Ir·ri·tat·ed",
+        "Salty",
+        "Annoyed"
+      ],
+      [
+        "Hu·mil·i·at·ed",
+        "Fed up",
+        "Upset",
+        "Jealous",
+        "Un·com·fort·a·ble",
+        "Self-con·scious",
+        "Awkward",
+        "Sen·si·tive"
+      ],
+      [
+        "Repulsed",
+        "Re·sent·ful",
+        "Troubled",
+        "Con·cerned",
+        "Cranky",
+        "Uneasy",
+        "Con·flict·ed",
+        "Peeved"
+      ]
+    ],
+    "yellow": [
+      [
+        "Sur·prised",
+        "Fired up",
+        "Upbeat",
+        "Amped",
+        "Festive",
+        "Ex·hil·a·rat·ed",
+        "Hyped",
+        "Ecstatic"
+      ],
+      [
+        "As·ton·ished",
+        "Eager",
+        "En·er·get·ic",
+        "Amazed",
+        "Giddy",
+        "Pumped",
+        "Euphoric",
+        "Jubilant"
+      ],
+      [
+        "Hyper",
+        "Aroused",
+        "Cheerful",
+        "Pas·sion·ate",
+        "Mo·ti·vat·ed",
+        "Inspired",
+        "Tri·um·phant",
+        "Elated"
+      ],
+      [
+        "En·er·gized",
+        "Silly",
+        "De·ter·mined",
+        "Fas·ci·nat·ed",
+        "In·vig·or·at·ed",
+        "Psyched",
+        "Stoked",
+        "Over·joyed"
+      ],
+      [
+        "Alert",
+        "In·trigued",
+        "Lively",
+        "En·thu·si·as·tic",
+        "Em·pow·ered",
+        "Op·ti·mis·tic",
+        "De·light·ed",
+        "Excited"
+      ],
+      [
+        "Pleased",
+        "Curious",
+        "Happy",
+        "Con·fi·dent",
+        "Focused",
+        "Proud",
+        "Re·charged",
+        "Thrilled"
+      ],
+      [
+        "En·cour·aged",
+        "Im·pressed",
+        "In·ter·est·ed",
+        "Glad",
+        "Flat·tered",
+        "Re·freshed",
+        "Uplifted",
+        "Glowing"
+      ],
+      [
+        "Pleasant",
+        "Amused",
+        "Joyful",
+        "Friendly",
+        "Hopeful",
+        "Playful",
+        "Light·heart·ed",
+        "Blissful"
+      ]
+    ],
+    "blue": [
+      [
+        "Dis·gust·ed",
+        "Guilty",
+        "Glum",
+        "Dis·ap·point·ed",
+        "Insecure",
+        "Down",
+        "Confused",
+        "Ap·a·thet·ic"
+      ],
+      [
+        "Ashamed",
+        "Hurt",
+        "Bitter",
+        "Left out",
+        "Lost",
+        "Grumpy",
+        "Moody",
+        "Vul·ner·a·ble"
+      ],
+      [
+        "Pes·si·mis·tic",
+        "Re·morse·ful",
+        "Morose",
+        "Dis·cour·aged",
+        "Stuck",
+        "Sad",
+        "Sorry",
+        "Bored"
+      ],
+      [
+        "Heart·bro·ken",
+        "Grieving",
+        "Heavy-heart·ed",
+        "Unhappy",
+        "Homesick",
+        "Dis·con·nect·ed",
+        "Blah",
+        "Meh"
+      ],
+      [
+        "Al·ien·at·ed",
+        "Helpless",
+        "Mis·er·a·ble",
+        "Lonely",
+        "Bummed",
+        "Dis·heart·ened",
+        "Foggy",
+        "Tired"
+      ],
+      [
+        "De·spond·ent",
+        "Hollow",
+        "De·pressed",
+        "Sullen",
+        "Weary",
+        "Ex·haust·ed",
+        "Sluggish",
+        "Fatigued"
+      ],
+      [
+        "Defeated",
+        "Dejected",
+        "Empty",
+        "Low",
+        "Numb",
+        "Le·thar·gic",
+        "Un·mo·ti·vat·ed",
+        "Flat"
+      ],
+      [
+        "Despair",
+        "Burned out",
+        "Hopeless",
+        "Desolate",
+        "Worn out",
+        "Spent",
+        "Groggy",
+        "Drained"
+      ]
+    ],
+    "green": [
+      [
+        "At ease",
+        "Moved",
+        "Easy·go·ing",
+        "Charmed",
+        "Content",
+        "Loving",
+        "Romantic",
+        "Ful·filled"
+      ],
+      [
+        "Re·flec·tive",
+        "Nos·tal·gic",
+        "Steady",
+        "Con·nect·ed",
+        "Com·pas·sion·ate",
+        "Vibing",
+        "Ap·pre·ci·a·tive",
+        "Af·fec·tion·ate"
+      ],
+      [
+        "Calm",
+        "Sym·pa·thet·ic",
+        "Secure",
+        "Grounded",
+        "Sat·is·fied",
+        "Grateful",
+        "Relieved",
+        "Touched"
+      ],
+      [
+        "Pensive",
+        "Humble",
+        "Sen·ti·men·tal",
+        "Centered",
+        "Re·as·sured",
+        "Rested",
+        "Warm",
+        "Thankful"
+      ],
+      [
+        "Relaxed",
+        "Patient",
+        "Chill",
+        "Trusting",
+        "Restful",
+        "Blessed",
+        "Com·fort·ed",
+        "Balanced"
+      ],
+      [
+        "Mellow",
+        "Un·both·ered",
+        "Thought·ful",
+        "Com·fort·a·ble",
+        "Peaceful",
+        "Comfy",
+        "Safe",
+        "Carefree"
+      ],
+      [
+        "In·dif·fer·ent",
+        "Quiet",
+        "Settled",
+        "Un·hur·ried",
+        "Dreamy",
+        "Snug",
+        "Laid-back",
+        "At peace"
+      ],
+      [
+        "Sleepy",
+        "Drowsy",
+        "Com·pla·cent",
+        "Zen",
+        "Tranquil",
+        "Cozy",
+        "Soothed",
+        "Serene"
+      ]
+    ]
+  },
+  "7x7": {
+    "red": [
+      [
+        "Enraged",
+        "Mad",
+        "Panicked",
+        "Stressed",
+        "Jittery",
+        "Worked up",
+        "Shocked"
+      ],
+      [
+        "Ter·ri·fied",
+        "Freaked out",
+        "Scared",
+        "On edge",
+        "Rushed",
+        "Startled",
+        "Wired"
+      ],
+      [
+        "Livid",
+        "Over·whelmed",
+        "Furious",
+        "Frus·trat·ed",
+        "Tense",
+        "Antsy",
+        "Stunned"
+      ],
+      [
+        "Fuming",
+        "Afraid",
+        "Fright·ened",
+        "Angry",
+        "Nervous",
+        "Im·pa·tient",
+        "Restless"
+      ],
+      [
+        "Anxious",
+        "Trapped",
+        "Ap·pre·hen·sive",
+        "Worried",
+        "Ir·ri·tat·ed",
+        "Sus·pi·cious",
+        "Annoyed"
+      ],
+      [
+        "Betrayed",
+        "Fed up",
+        "Upset",
+        "Em·bar·rassed",
+        "Un·com·fort·a·ble",
+        "Awkward",
+        "Con·flict·ed"
+      ],
+      [
+        "Repulsed",
+        "Re·sent·ful",
+        "Troubled",
+        "Con·cerned",
+        "Uneasy",
+        "Self-con·scious",
+        "Peeved"
+      ]
+    ],
+    "yellow": [
+      [
+        "Sur·prised",
+        "Amped",
+        "Upbeat",
+        "Festive",
+        "Ex·hil·a·rat·ed",
+        "Hyped",
+        "Ecstatic"
+      ],
+      [
+        "As·ton·ished",
+        "Fired up",
+        "En·er·get·ic",
+        "Amazed",
+        "Psyched",
+        "Pumped",
+        "Euphoric"
+      ],
+      [
+        "Hyper",
+        "Eager",
+        "Cheerful",
+        "Mo·ti·vat·ed",
+        "Inspired",
+        "Stoked",
+        "Elated"
+      ],
+      [
+        "En·er·gized",
+        "De·ter·mined",
+        "Lively",
+        "En·thu·si·as·tic",
+        "Op·ti·mis·tic",
+        "De·light·ed",
+        "Excited"
+      ],
+      [
+        "Pleased",
+        "Curious",
+        "Happy",
+        "Focused",
+        "Proud",
+        "Uplifted",
+        "Thrilled"
+      ],
+      [
+        "In·ter·est·ed",
+        "Im·pressed",
+        "Glad",
+        "Con·fi·dent",
+        "Re·freshed",
+        "Glowing",
+        "Over·joyed"
+      ],
+      [
+        "Pleasant",
+        "Amused",
+        "Joyful",
+        "Hopeful",
+        "Playful",
+        "Flat·tered",
+        "Blissful"
+      ]
+    ],
+    "blue": [
+      [
+        "Dis·gust·ed",
+        "Guilty",
+        "Glum",
+        "Dis·ap·point·ed",
+        "Down",
+        "Grumpy",
+        "Ap·a·thet·ic"
+      ],
+      ["Ashamed", "Hurt", "Bitter", "Lost", "Stuck", "Sorry", "Confused"],
+      [
+        "Pes·si·mis·tic",
+        "Helpless",
+        "Morose",
+        "Dis·cour·aged",
+        "Sad",
+        "Meh",
+        "Bored"
+      ],
+      [
+        "Al·ien·at·ed",
+        "Heart·bro·ken",
+        "Mis·er·a·ble",
+        "Lonely",
+        "Dis·heart·ened",
+        "Blah",
+        "Tired"
+      ],
+      [
+        "De·spond·ent",
+        "Empty",
+        "De·pressed",
+        "Sullen",
+        "Ex·haust·ed",
+        "Un·mo·ti·vat·ed",
+        "Fatigued"
+      ],
+      [
+        "Defeated",
+        "Dejected",
+        "Hollow",
+        "Worn out",
+        "Numb",
+        "Sluggish",
+        "Groggy"
+      ],
+      [
+        "Despair",
+        "Burned out",
+        "Hopeless",
+        "Desolate",
+        "Spent",
+        "Le·thar·gic",
+        "Drained"
+      ]
+    ],
+    "green": [
+      [
+        "At ease",
+        "Moved",
+        "Easy·go·ing",
+        "Content",
+        "Loving",
+        "Romantic",
+        "Ful·filled"
+      ],
+      [
+        "Pensive",
+        "Nos·tal·gic",
+        "Con·nect·ed",
+        "Vibing",
+        "Rested",
+        "Af·fec·tion·ate",
+        "Thankful"
+      ],
+      [
+        "Calm",
+        "Sen·ti·men·tal",
+        "Secure",
+        "Sat·is·fied",
+        "Grateful",
+        "Ap·pre·ci·a·tive",
+        "Touched"
+      ],
+      [
+        "Relaxed",
+        "Un·both·ered",
+        "Chill",
+        "Restful",
+        "Blessed",
+        "Relieved",
+        "Balanced"
+      ],
+      [
+        "Mellow",
+        "Com·fort·a·ble",
+        "Thought·ful",
+        "Peaceful",
+        "Comfy",
+        "Safe",
+        "Carefree"
+      ],
+      [
+        "In·dif·fer·ent",
+        "Quiet",
+        "Settled",
+        "Laid-back",
+        "Soothed",
+        "Snug",
+        "At peace"
+      ],
+      ["Sleepy", "Drowsy", "Com·pla·cent", "Tranquil", "Cozy", "Zen", "Serene"]
+    ]
+  },
+  "6x6": {
+    "red": [
+      ["Enraged", "Panicked", "Scared", "Stressed", "Jittery", "Shocked"],
+      ["Livid", "Furious", "Mad", "Frus·trat·ed", "Tense", "Stunned"],
+      [
+        "Ter·ri·fied",
+        "Afraid",
+        "Over·whelmed",
+        "Im·pa·tient",
+        "Rushed",
+        "Antsy"
+      ],
+      [
+        "Fuming",
+        "Fright·ened",
+        "Em·bar·rassed",
+        "Angry",
+        "Nervous",
+        "Restless"
+      ],
+      [
+        "Anxious",
+        "Ap·pre·hen·sive",
+        "Upset",
+        "Worried",
+        "Ir·ri·tat·ed",
+        "Annoyed"
+      ],
+      [
+        "Repulsed",
+        "Troubled",
+        "Con·cerned",
+        "Un·com·fort·a·ble",
+        "Uneasy",
+        "Peeved"
+      ]
+    ],
+    "yellow": [
+      [
+        "Sur·prised",
+        "Upbeat",
+        "Amped",
+        "Festive",
+        "Ex·hil·a·rat·ed",
+        "Ecstatic"
+      ],
+      ["Hyper", "Cheerful", "Mo·ti·vat·ed", "Hyped", "Inspired", "Elated"],
+      [
+        "En·er·gized",
+        "Lively",
+        "En·er·get·ic",
+        "Pumped",
+        "Stoked",
+        "Over·joyed"
+      ],
+      [
+        "Curious",
+        "De·ter·mined",
+        "Con·fi·dent",
+        "En·thu·si·as·tic",
+        "Op·ti·mis·tic",
+        "Excited"
+      ],
+      ["Pleased", "Happy", "Glad", "Focused", "Proud", "Thrilled"],
+      ["Pleasant", "Joyful", "Flat·tered", "Hopeful", "Playful", "Blissful"]
+    ],
+    "blue": [
+      [
+        "Dis·gust·ed",
+        "Glum",
+        "Guilty",
+        "Dis·ap·point·ed",
+        "Down",
+        "Ap·a·thet·ic"
+      ],
+      ["Pes·si·mis·tic", "Morose", "Dis·cour·aged", "Lost", "Sad", "Bored"],
+      ["Heart·bro·ken", "Helpless", "Lonely", "Stuck", "Dis·heart·ened", "Meh"],
+      [
+        "Al·ien·at·ed",
+        "Mis·er·a·ble",
+        "Empty",
+        "Numb",
+        "Un·mo·ti·vat·ed",
+        "Tired"
+      ],
+      [
+        "De·spond·ent",
+        "De·pressed",
+        "Burned out",
+        "Sullen",
+        "Ex·haust·ed",
+        "Fatigued"
+      ],
+      ["Despair", "Hopeless", "Desolate", "Worn out", "Spent", "Drained"]
+    ],
+    "green": [
+      ["At ease", "Easy·go·ing", "Vibing", "Content", "Loving", "Ful·filled"],
+      ["Calm", "Secure", "Con·nect·ed", "Sat·is·fied", "Grateful", "Touched"],
+      [
+        "Relaxed",
+        "Nos·tal·gic",
+        "Relieved",
+        "Ap·pre·ci·a·tive",
+        "Thankful",
+        "Balanced"
+      ],
+      [
+        "In·dif·fer·ent",
+        "Chill",
+        "Com·fort·a·ble",
+        "Restful",
+        "Blessed",
+        "At peace"
+      ],
+      ["Mellow", "Thought·ful", "Safe", "Peaceful", "Comfy", "Carefree"],
+      ["Sleepy", "Com·pla·cent", "Zen", "Tranquil", "Cozy", "Serene"]
+    ]
+  },
+  "5x5": {
+    "red": [
+      ["Enraged", "Panicked", "Stressed", "Jittery", "Shocked"],
+      ["Livid", "Furious", "Frus·trat·ed", "Tense", "Stunned"],
+      ["Fuming", "Fright·ened", "Angry", "Nervous", "Restless"],
+      ["Anxious", "Ap·pre·hen·sive", "Worried", "Ir·ri·tat·ed", "Annoyed"],
+      ["Repulsed", "Troubled", "Con·cerned", "Uneasy", "Peeved"]
+    ],
+    "yellow": [
+      ["Sur·prised", "Upbeat", "Festive", "Ex·hil·a·rat·ed", "Ecstatic"],
+      ["Hyper", "Cheerful", "Mo·ti·vat·ed", "Inspired", "Elated"],
+      ["En·er·gized", "Lively", "En·thu·si·as·tic", "Op·ti·mis·tic", "Excited"],
+      ["Pleased", "Happy", "Focused", "Proud", "Thrilled"],
+      ["Pleasant", "Joyful", "Hopeful", "Playful", "Blissful"]
+    ],
+    "blue": [
+      ["Dis·gust·ed", "Glum", "Dis·ap·point·ed", "Down", "Ap·a·thet·ic"],
+      ["Pes·si·mis·tic", "Morose", "Dis·cour·aged", "Sad", "Bored"],
+      ["Al·ien·at·ed", "Mis·er·a·ble", "Lonely", "Dis·heart·ened", "Tired"],
+      ["De·spond·ent", "De·pressed", "Sullen", "Ex·haust·ed", "Fatigued"],
+      ["Despair", "Hopeless", "Desolate", "Spent", "Drained"]
+    ],
+    "green": [
+      ["At ease", "Easy·go·ing", "Content", "Loving", "Ful·filled"],
+      ["Calm", "Secure", "Sat·is·fied", "Grateful", "Touched"],
+      ["Relaxed", "Chill", "Restful", "Blessed", "Balanced"],
+      ["Mellow", "Thought·ful", "Peaceful", "Comfy", "Carefree"],
+      ["Sleepy", "Com·pla·cent", "Tranquil", "Cozy", "Serene"]
+    ]
+  },
+  "4x4": {
+    "red": [
+      ["Enraged", "Panicked", "Jittery", "Shocked"],
+      ["Livid", "Furious", "Tense", "Stunned"],
+      ["Anxious", "Ap·pre·hen·sive", "Ir·ri·tat·ed", "Annoyed"],
+      ["Repulsed", "Troubled", "Uneasy", "Peeved"]
+    ],
+    "yellow": [
+      ["Sur·prised", "Upbeat", "Ex·hil·a·rat·ed", "Ecstatic"],
+      ["Hyper", "Cheerful", "Inspired", "Elated"],
+      ["Pleased", "Happy", "Proud", "Thrilled"],
+      ["Pleasant", "Joyful", "Playful", "Blissful"]
+    ],
+    "blue": [
+      ["Dis·gust·ed", "Glum", "Down", "Ap·a·thet·ic"],
+      ["Pes·si·mis·tic", "Morose", "Sad", "Bored"],
+      ["De·spond·ent", "De·pressed", "Ex·haust·ed", "Fatigued"],
+      ["Despair", "Hopeless", "Spent", "Drained"]
+    ],
+    "green": [
+      ["At ease", "Easy·go·ing", "Loving", "Ful·filled"],
+      ["Calm", "Secure", "Grateful", "Touched"],
+      ["Mellow", "Thought·ful", "Comfy", "Carefree"],
+      ["Sleepy", "Com·pla·cent", "Cozy", "Serene"]
+    ]
+  }
+}

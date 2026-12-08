@@ -96,5 +96,5 @@ The same comparator, compiled on 4.3.5:
 
 ## Related Issues
 
-- `apps/community-game-library/AGENTS.md`, Screens: "One breakpoint for the shell", the app's own line for this rule.
+- `apps/community-game-library/docs/code-patterns.md`: "One breakpoint for the shell", the app's own line for this rule.
 - Tailwind CSS docs, Responsive design: [Customizing your theme](https://tailwindcss.com/docs/responsive-design#customizing-your-theme) (the unit note) and [Using arbitrary values](https://tailwindcss.com/docs/responsive-design#using-arbitrary-values).
