@@ -1266,7 +1266,6 @@
       "on": "candidate",
       "lists": {
         "nvc": "fascinated",
-        "feeling-wheel": "~fascinating",
         "clore-ortony-foss": "fascinated"
       }
     },
@@ -1348,7 +1347,6 @@
       "word": "Appreciated",
       "on": "candidate",
       "lists": {
-        "nvc": "~appreciative",
         "feeling-wheel": "appreciated",
         "clore-ortony-foss": "~appreciate"
       }
@@ -1803,8 +1801,6 @@
       "word": "Loved",
       "on": "candidate",
       "lists": {
-        "nvc": "~loving",
-        "feeling-wheel": "~loving",
         "shaver-parrott": "~love",
         "clore-ortony-foss": "~love"
       }
@@ -2229,9 +2225,7 @@
     {
       "word": "Unloved",
       "on": "candidate",
-      "lists": {
-        "clore-ortony-foss": "~unlovable"
-      }
+      "lists": {}
     },
     {
       "word": "Unwanted",
@@ -2340,24 +2334,17 @@
     {
       "word": "Comforted",
       "on": "candidate",
-      "lists": {
-        "nvc": "~comfortable",
-        "clore-ortony-foss": "~comfortable (physically)"
-      }
+      "lists": {}
     },
     {
       "word": "Nurtured",
       "on": "candidate",
-      "lists": {
-        "feeling-wheel": "~nurturing"
-      }
+      "lists": {}
     },
     {
       "word": "Protected",
       "on": "candidate",
-      "lists": {
-        "clore-ortony-foss": "~protective"
-      }
+      "lists": {}
     },
     {
       "word": "Humble",
@@ -2465,6 +2452,377 @@
       "lists": {
         "feeling-wheel": "respected",
         "clore-ortony-foss": "~respect"
+      }
+    },
+    {
+      "word": "Aggravated",
+      "on": "candidate",
+      "lists": {
+        "nvc": "aggravated",
+        "shaver-parrott": "~aggravation",
+        "clore-ortony-foss": "aggravated"
+      }
+    },
+    {
+      "word": "Alert",
+      "on": "candidate",
+      "lists": {
+        "nvc": "alert",
+        "clore-ortony-foss": "alert"
+      }
+    },
+    {
+      "word": "Aloof",
+      "on": "candidate",
+      "lists": {
+        "nvc": "aloof",
+        "clore-ortony-foss": "aloof"
+      }
+    },
+    {
+      "word": "Anguished",
+      "on": "candidate",
+      "lists": {
+        "nvc": "anguished",
+        "shaver-parrott": "~anguish",
+        "clore-ortony-foss": "anguished"
+      }
+    },
+    {
+      "word": "Aroused",
+      "on": "candidate",
+      "lists": {
+        "nvc": "aroused",
+        "clore-ortony-foss": "aroused"
+      }
+    },
+    {
+      "word": "Astonished",
+      "on": "candidate",
+      "lists": {
+        "nvc": "astonished",
+        "shaver-parrott": "~astonishment",
+        "clore-ortony-foss": "astonished"
+      }
+    },
+    {
+      "word": "Aware",
+      "on": "candidate",
+      "lists": {
+        "feeling-wheel": "aware",
+        "clore-ortony-foss": "aware"
+      }
+    },
+    {
+      "word": "Baffled",
+      "on": "candidate",
+      "lists": {
+        "nvc": "baffled",
+        "clore-ortony-foss": "baffled"
+      }
+    },
+    {
+      "word": "Bewildered",
+      "on": "candidate",
+      "lists": {
+        "nvc": "bewildered",
+        "feeling-wheel": "bewildered",
+        "clore-ortony-foss": "bewildered"
+      }
+    },
+    {
+      "word": "Compassionate",
+      "on": "candidate",
+      "lists": {
+        "nvc": "compassionate",
+        "clore-ortony-foss": "compassionate"
+      }
+    },
+    {
+      "word": "Critical",
+      "on": "candidate",
+      "lists": {
+        "feeling-wheel": "critical",
+        "clore-ortony-foss": "critical"
+      }
+    },
+    {
+      "word": "Daring",
+      "on": "candidate",
+      "lists": {
+        "feeling-wheel": "daring",
+        "clore-ortony-foss": "daring"
+      }
+    },
+    {
+      "word": "Dazed",
+      "on": "candidate",
+      "lists": {
+        "nvc": "dazed",
+        "clore-ortony-foss": "dazed"
+      }
+    },
+    {
+      "word": "Dejected",
+      "on": "candidate",
+      "lists": {
+        "nvc": "dejected",
+        "shaver-parrott": "~dejection",
+        "clore-ortony-foss": "dejected"
+      }
+    },
+    {
+      "word": "Dismayed",
+      "on": "candidate",
+      "lists": {
+        "nvc": "dismayed",
+        "shaver-parrott": "~dismay",
+        "clore-ortony-foss": "dismayed"
+      }
+    },
+    {
+      "word": "Displeased",
+      "on": "candidate",
+      "lists": {
+        "nvc": "displeased",
+        "clore-ortony-foss": "displeased"
+      }
+    },
+    {
+      "word": "Distant",
+      "on": "candidate",
+      "lists": {
+        "nvc": "distant",
+        "feeling-wheel": "distant"
+      }
+    },
+    {
+      "word": "Disturbed",
+      "on": "candidate",
+      "lists": {
+        "nvc": "disturbed",
+        "clore-ortony-foss": "disturbed"
+      }
+    },
+    {
+      "word": "Faithful",
+      "on": "candidate",
+      "lists": {
+        "feeling-wheel": "faithful",
+        "clore-ortony-foss": "faithful"
+      }
+    },
+    {
+      "word": "Friendly",
+      "on": "candidate",
+      "lists": {
+        "nvc": "friendly",
+        "clore-ortony-foss": "friendly"
+      }
+    },
+    {
+      "word": "Grouchy",
+      "on": "candidate",
+      "lists": {
+        "shaver-parrott": "grouchy",
+        "clore-ortony-foss": "grouchy"
+      }
+    },
+    {
+      "word": "Hateful",
+      "on": "candidate",
+      "lists": {
+        "nvc": "~hate",
+        "feeling-wheel": "hateful",
+        "clore-ortony-foss": "hateful"
+      }
+    },
+    {
+      "word": "Heavy-hearted",
+      "on": "candidate",
+      "lists": {
+        "nvc": "heavy hearted",
+        "clore-ortony-foss": "heavy-hearted"
+      }
+    },
+    {
+      "word": "Hesitant",
+      "on": "candidate",
+      "lists": {
+        "nvc": "hesitant",
+        "clore-ortony-foss": "hesitant"
+      }
+    },
+    {
+      "word": "Incensed",
+      "on": "candidate",
+      "lists": {
+        "nvc": "incensed",
+        "clore-ortony-foss": "incensed"
+      }
+    },
+    {
+      "word": "Indignant",
+      "on": "candidate",
+      "lists": {
+        "nvc": "indignant",
+        "clore-ortony-foss": "indignant"
+      }
+    },
+    {
+      "word": "Inferior",
+      "on": "candidate",
+      "lists": {
+        "feeling-wheel": "inferior",
+        "clore-ortony-foss": "inferior"
+      }
+    },
+    {
+      "word": "Intimate",
+      "on": "candidate",
+      "lists": {
+        "feeling-wheel": "intimate",
+        "clore-ortony-foss": "intimate"
+      }
+    },
+    {
+      "word": "Irate",
+      "on": "candidate",
+      "lists": {
+        "nvc": "irate",
+        "clore-ortony-foss": "irate"
+      }
+    },
+    {
+      "word": "Moved",
+      "on": "candidate",
+      "lists": {
+        "nvc": "moved",
+        "clore-ortony-foss": "moved"
+      }
+    },
+    {
+      "word": "Perplexed",
+      "on": "candidate",
+      "lists": {
+        "nvc": "perplexed",
+        "clore-ortony-foss": "perplexed"
+      }
+    },
+    {
+      "word": "Petrified",
+      "on": "candidate",
+      "lists": {
+        "nvc": "petrified",
+        "clore-ortony-foss": "petrified"
+      }
+    },
+    {
+      "word": "Remorseful",
+      "on": "candidate",
+      "lists": {
+        "nvc": "remorseful",
+        "feeling-wheel": "remorseful",
+        "shaver-parrott": "~remorse",
+        "clore-ortony-foss": "~remorse"
+      }
+    },
+    {
+      "word": "Revived",
+      "on": "candidate",
+      "lists": {
+        "nvc": "revived",
+        "clore-ortony-foss": "revived"
+      }
+    },
+    {
+      "word": "Sarcastic",
+      "on": "candidate",
+      "lists": {
+        "feeling-wheel": "sarcastic",
+        "clore-ortony-foss": "sarcastic"
+      }
+    },
+    {
+      "word": "Selfish",
+      "on": "candidate",
+      "lists": {
+        "feeling-wheel": "selfish",
+        "clore-ortony-foss": "selfish"
+      }
+    },
+    {
+      "word": "Sensitive",
+      "on": "candidate",
+      "lists": {
+        "nvc": "sensitive",
+        "clore-ortony-foss": "sensitive (considerate)"
+      }
+    },
+    {
+      "word": "Skeptical",
+      "on": "candidate",
+      "lists": {
+        "feeling-wheel": "skeptical",
+        "clore-ortony-foss": "skeptical"
+      }
+    },
+    {
+      "word": "Stupid",
+      "on": "candidate",
+      "lists": {
+        "feeling-wheel": "stupid",
+        "clore-ortony-foss": "stupid"
+      }
+    },
+    {
+      "word": "Submissive",
+      "on": "candidate",
+      "lists": {
+        "feeling-wheel": "submissive",
+        "clore-ortony-foss": "submissive"
+      }
+    },
+    {
+      "word": "Successful",
+      "on": "candidate",
+      "lists": {
+        "feeling-wheel": "successful",
+        "clore-ortony-foss": "successful"
+      }
+    },
+    {
+      "word": "Sympathetic",
+      "on": "candidate",
+      "lists": {
+        "nvc": "sympathetic",
+        "clore-ortony-foss": "sympathetic"
+      }
+    },
+    {
+      "word": "Trusting",
+      "on": "candidate",
+      "lists": {
+        "nvc": "trusting",
+        "feeling-wheel": "trusting",
+        "clore-ortony-foss": "~trust"
+      }
+    },
+    {
+      "word": "Unhappy",
+      "on": "candidate",
+      "lists": {
+        "nvc": "unhappy",
+        "shaver-parrott": "~unhappiness",
+        "clore-ortony-foss": "unhappy"
+      }
+    },
+    {
+      "word": "Uninterested",
+      "on": "candidate",
+      "lists": {
+        "nvc": "uninterested",
+        "clore-ortony-foss": "uninterested"
       }
     }
   ]

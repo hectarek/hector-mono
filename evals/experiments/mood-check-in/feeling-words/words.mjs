@@ -156,6 +156,16 @@ export function stem(word) {
 const core = (word) => stem(word).replace(/ (out|up|off|down)$/, "");
 
 /**
+ * A passive word against an active form: "loved" isn't a form of "loving", nor "protected" of
+ * "protective" or "comforted" of "comfortable". What someone feels toward others and what others
+ * do for them are different words here.
+ * @param {string} word
+ * @param {string} entry
+ */
+const activeForPassive = (word, entry) =>
+  /ed$/.test(normalize(word)) && /(ing|ive|able|ible)$/.test(normalize(entry));
+
+/**
  * Where a list has the word: the list's own spelling when it has the same word or a form of
  * it, the same word first, or null.
  * @param {string} word
@@ -165,6 +175,8 @@ const core = (word) => stem(word).replace(/ (out|up|off|down)$/, "");
 export function findIn(word, list) {
   const same = list.find((entry) => normalize(entry) === normalize(word));
   if (same) return { form: same, same: true };
-  const related = list.find((entry) => core(entry) === core(word));
+  const related = list.find(
+    (entry) => core(entry) === core(word) && !activeForPassive(word, entry),
+  );
   return related ? { form: related, same: false } : null;
 }

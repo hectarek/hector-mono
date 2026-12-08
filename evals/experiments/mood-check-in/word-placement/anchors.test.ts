@@ -1,10 +1,12 @@
 import { describe, expect, it } from "bun:test";
 import {
+  averageRatings,
   between,
   interpolate,
   isotonic,
   placeAllSizes,
   pointsFor,
+  quadrantsNear,
   raterSwap,
   SIZES,
   scoreSizes,
@@ -80,22 +82,23 @@ describe("isotonic and interpolate", () => {
   });
 });
 
-describe("within", () => {
-  const point = {
-    word: "w",
-    quadrant: "red" as const,
-    printed: null,
-    x: 0.5,
-    y: 0.1,
-    common: 5,
-  };
-
+describe("within and quadrantsNear", () => {
   it("takes both cells a point on a line between them touches", () => {
     // At 8 x 8, x = 0.5 is the line between columns 3 and 4
+    const point = { x: 0.5, y: 0.1 };
     expect(within(point, 8, 0, 3, 0)).toBe(true);
     expect(within(point, 8, 0, 4, 0)).toBe(true);
     expect(within(point, 8, 0, 5, 0)).toBe(false);
     expect(within(point, 8, 0, 5, 1)).toBe(true);
+  });
+
+  it("lets a rating near a quadrant line go either side of it", () => {
+    expect(quadrantsNear({ pleasantness: 7, energy: 7 })).toEqual(["yellow"]);
+    expect(quadrantsNear({ pleasantness: 5.2, energy: 7 }).sort()).toEqual([
+      "red",
+      "yellow",
+    ]);
+    expect(quadrantsNear({ pleasantness: 4.8, energy: 5.3 }).length).toBe(4);
   });
 });
 
@@ -106,33 +109,51 @@ describe("placeAllSizes", () => {
 
   it("puts a printed word's point at its printed cell, and a candidate's in its rated quadrant", () => {
     const printed = points.find((point) => point.word === "blue-p13");
-    expect(printed).toMatchObject({ quadrant: "blue", x: 0.7, y: 0.3 });
+    expect(printed).toMatchObject({
+      home: "blue",
+      at: { blue: { x: 0.7, y: 0.3 } },
+    });
     expect(
       points
         .filter((point) => !point.printed)
-        .every((point) => point.word.startsWith(point.quadrant)),
+        .every((point) => point.word.startsWith(point.home)),
     ).toBe(true);
   });
 
   it("fills every size, keeps the printed meter as 5 x 5 and nests each size in the next", () => {
-    const score = scoreSizes(layouts, points);
-    expect(
-      score.fill.map(({ words: placed, cells }) => placed === cells),
-    ).toEqual(SIZES.map(() => true));
-    expect(
-      score.anchors.every(
-        ({ printed, exact }) => printed === 100 && exact === 100,
-      ),
-    ).toBe(true);
-    expect(score.nesting.every(({ missing }) => missing.length === 0)).toBe(
-      true,
-    );
-    const five = layouts.get(5);
-    expect(five?.get("green-p24")).toEqual({
+    for (const n of SIZES) expect(layouts.get(n)?.size).toBe(4 * n * n);
+    expect(layouts.get(5)?.get("green-p24")).toEqual({
       quadrant: "green",
       row: 2,
       column: 4,
     });
+    for (const n of [5, 6, 7, 8]) {
+      const printed = points.filter((point) => point.printed);
+      expect(
+        printed.every((point) => {
+          const cell = layouts.get(n)?.get(point.word);
+          const at = point.at[point.home];
+          return (
+            cell &&
+            at &&
+            cell.quadrant === point.home &&
+            within(at, n, cell.row, cell.column, 0)
+          );
+        }),
+      ).toBe(true);
+    }
+    for (const [small, large] of [
+      [4, 5],
+      [5, 6],
+      [6, 7],
+      [7, 8],
+    ]) {
+      expect(
+        [...(layouts.get(small)?.keys() ?? [])].every((word) =>
+          layouts.get(large)?.has(word),
+        ),
+      ).toBe(true);
+    }
     expect(
       [...(layouts.get(4)?.keys() ?? [])].every((word) => word.includes("-p")),
     ).toBe(true);
@@ -144,11 +165,85 @@ describe("placeAllSizes", () => {
     expect(between(five, 5, eight, 8).orderKept).toBe(1);
   });
 
+  it("scores how far new words sit from their points and how many sit the wrong way round", () => {
+    const score = scoreSizes(layouts, points, ratings);
+    const eight = score.perSize.find((size) => size.n === 8);
+    expect(eight?.fresh).toBe(156);
+    expect(eight?.medianOff).toBeGreaterThanOrEqual(0);
+    expect(eight?.reversedAmongNew).toBeLessThan(0.2);
+  });
+
+  it("keeps an excluded candidate off every size", () => {
+    const without = pointsFor(words, ratings, new Set(["red-c0"]));
+    expect(without.some((point) => point.word === "red-c0")).toBe(false);
+  });
+
   it("moves nothing when the same rater's layouts are compared", () => {
     expect(
       raterSwap(layouts, layouts).every(
         ({ moved, onlyOne }) => moved === 0 && onlyOne === 0,
       ),
     ).toBe(true);
+  });
+});
+
+describe("averageRatings", () => {
+  it("averages the raters' means, and ranks how common within each rater", () => {
+    const rating = (pleasantness: number, energy: number) => [
+      { pleasantness, energy },
+    ];
+    const raters = new Map([
+      [
+        "B",
+        {
+          answers: 2,
+          values: new Map([
+            ["Calm", rating(7, 2)],
+            ["Mad", rating(2, 8)],
+          ]),
+        },
+      ],
+      [
+        "C",
+        {
+          answers: 2,
+          values: new Map([
+            ["Calm", rating(8, 3)],
+            ["Mad", rating(1, 9)],
+          ]),
+        },
+      ],
+    ]);
+    // C scores everything high; ranked, both raters put Calm above Mad equally
+    const commons = new Map([
+      [
+        "B",
+        {
+          answers: 2,
+          values: new Map([
+            ["Calm", [6]],
+            ["Mad", [3]],
+          ]),
+        },
+      ],
+      [
+        "C",
+        {
+          answers: 2,
+          values: new Map([
+            ["Calm", [9]],
+            ["Mad", [8]],
+          ]),
+        },
+      ],
+    ]);
+    const averaged = averageRatings(raters, commons);
+    expect(averaged.get("Calm")).toEqual({
+      pleasantness: 7.5,
+      energy: 2.5,
+      common: 9,
+      raters: 2,
+    });
+    expect(averaged.get("Mad")?.common).toBe(1);
   });
 });

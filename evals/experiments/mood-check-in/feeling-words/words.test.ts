@@ -73,3 +73,15 @@ describe("findIn", () => {
     expect(findIn("Settled", ["unsettled"])).toBeNull();
   });
 });
+
+describe("findIn, passive against active", () => {
+  it("doesn't take an active form for a passive word", () => {
+    expect(findIn("Loved", ["loving"])).toBeNull();
+    expect(findIn("Protected", ["protective"])).toBeNull();
+    expect(findIn("Comforted", ["comfortable"])).toBeNull();
+    expect(findIn("Excited", ["excitement"])).toEqual({
+      form: "excitement",
+      same: false,
+    });
+  });
+});

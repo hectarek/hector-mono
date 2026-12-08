@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { kindShape, parseKind } from "./checks.mjs";
+import { feelBeShape, kindShape, parseFeelBe, parseKind } from "./checks.mjs";
+import { classOf, confidences, separation } from "./feel-be.mjs";
 import { centerMargin, disputes, judge, settled } from "./score.mjs";
 
 describe("parseKind and kindShape", () => {
@@ -62,5 +63,58 @@ describe("judge and disputes", () => {
     expect(disputes(judge(["feeling", "feeling", "feeling"], 3, 1), 3)).toEqual(
       [],
     );
+  });
+});
+
+describe("the feel/be test", () => {
+  it("reads two confidences on 1 to 4 and refuses anything else", () => {
+    expect(parseFeelBe('{"feeling": 4, "being": 2}')).toEqual({
+      feeling: 4,
+      being: 2,
+    });
+    expect(parseFeelBe('{"feeling": 4.5, "being": 2}')).toBeNull();
+    expect(parseFeelBe('{"feeling": 4}')).toBeNull();
+    expect(feelBeShape('{"feeling": 1, "being": 1}').pass).toBe(true);
+  });
+
+  it("calls a word a state only when both phrases refer to an emotion or mood", () => {
+    expect(classOf({ feeling: 4, being: 3.5 })).toBe("state");
+    expect(classOf({ feeling: 3.6, being: 1.4 })).toBe("feeling-only");
+    expect(classOf({ feeling: 1.5, being: 1.2 })).toBe("neither");
+  });
+
+  it("measures how well a score separates two groups", () => {
+    expect(separation([3, 4], [1, 2])).toBe(1);
+    expect(separation([1, 2], [1, 2])).toBe(0.5);
+    expect(Number.isNaN(separation([], [1]))).toBe(true);
+  });
+
+  it("averages each rater's answers, then the raters", () => {
+    const raters = new Map([
+      [
+        "B",
+        {
+          answers: 2,
+          values: new Map([
+            [
+              "Calm",
+              [
+                { feeling: 4, being: 4 },
+                { feeling: 4, being: 2 },
+              ],
+            ],
+          ]),
+        },
+      ],
+      [
+        "G",
+        { answers: 1, values: new Map([["Calm", [{ feeling: 2, being: 1 }]]]) },
+      ],
+    ]);
+    expect(confidences(raters, ["B", "G"]).get("Calm")).toEqual({
+      feeling: 3,
+      being: 2,
+      raters: 2,
+    });
   });
 });

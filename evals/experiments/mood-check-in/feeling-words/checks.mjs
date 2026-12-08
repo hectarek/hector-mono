@@ -52,3 +52,39 @@ export function kindShape(output) {
       }
     : { pass: true, score: 1, reason: "One of the seven kinds" };
 }
+
+/**
+ * The two confidences in a model's answer to prompt feel-be-v1, each from 1 to 4, or null.
+ * @param {string} output
+ * @returns {{ feeling: number, being: number } | null}
+ */
+export function parseFeelBe(output) {
+  const json = output
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/, "");
+  let value;
+  try {
+    value = JSON.parse(json);
+  } catch {
+    return null;
+  }
+  const { feeling, being } = value ?? {};
+  const onScale = (/** @type {unknown} */ n) =>
+    typeof n === "number" && n >= 1 && n <= 4;
+  return onScale(feeling) && onScale(being) ? { feeling, being } : null;
+}
+
+/**
+ * @param {string} output
+ * @returns {GradingResult}
+ */
+export function feelBeShape(output) {
+  return parseFeelBe(output) === null
+    ? {
+        pass: false,
+        score: 0,
+        reason: `Not a {"feeling", "being"} object on 1 to 4: ${output.slice(0, 80)}`,
+      }
+    : { pass: true, score: 1, reason: "Two confidences on the 1 to 4 scale" };
+}

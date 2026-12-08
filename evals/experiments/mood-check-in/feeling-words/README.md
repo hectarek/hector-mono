@@ -4,38 +4,39 @@
 
 ## What counts as good
 
-Set on 2026-12-08, before the first run. The plan's D2 lets a word onto the meter when both hold: it names the person's own state, and its ratings sit away from the center. This experiment measures both, beside the published lists:
+The plan's D2 lets a word onto the meter when it names the person's own state and its ratings sit away from the center. Two tests have measured the first part.
 
-- **F1 Sources:** how many published lists include the word (the pool, below).
-- **F2 Kind:** each of five raters sorts every word into one of seven kinds, three times: feeling, mood, energy, body-state, verdict, claim-about-others, or trait-or-behavior. The first three name a state (D2's first part). The plan named six kinds; energy and body states are apart here so the counselor's call on body symptoms (the plan's H4) can be applied. A rater's kind for a word is the one it gives most often, and the raters' kind is the one most of them give.
-  - Every answer is one of the seven kinds (`checks.mjs`).
-  - The rater chosen for the kind question matches the answer key on at least 90% of the keyed words. Jev is chosen if it gets there, being the cheapest.
-- **F3 Center margin:** how far the word's averaged ratings sit from the center, 5, on the axis where they sit farthest. The plan's P4.1 sets D2's margin as the one that best separates the answer key's states from the rest.
-- **F4 Answer key:** a word goes to the counselor when the raters split (their kind has under two thirds of them), when they call it something other than a state though a published list has it, when they call it a state though no list has it, or when they call it a body state. The counselor's calls go in `answer-key.json`, word to kind.
+### The feel/be test (since 2026-12-08)
 
-The prompt is `prompts/kind-v1.json`; its examples are words the meter doesn't use. The raters and their labels are the word-placement experiment's (`../word-placement/README.md` has the key), without Opus (A), which has no earlier run of this test to reuse. Jev answers a choice among the same seven kinds.
+Clore, Ortony and Foss's own method (1987): raters say how confident they are, from 1 (certain it isn't) to 4 (certain it is), that "feeling ___" refers to an emotion or mood, and that "being ___" does. A word that does both ways names a state. One that does only as "feeling ___" names something else the person has feelings about (feeling ignored, being ignored). The prompt, `prompts/feel-be-v1.json`, has no example words. `feel-be.mjs` scores it. Set before the first run:
+
+- Every answer is two numbers from 1 to 4 (`checks.mjs`).
+- Against the paper's classes for the words it studied: the "being ___" confidence separates its affective words from its external and bodily ones with an area under the curve of 0.8 or more. Its own subjects' ratings put 76% of affective words and 71% of external ones in their class.
+- The rater used from then on is the cheapest that reaches 0.8 alone.
+- A word counts as a state when both mean confidences are 2.5 or more. Words that aren't, and states within half a point of the line, go to the counselor; nothing leaves the meter on this test until the counselor's answers agree with it on at least 90% of the words they call.
+
+Once per word: a rater's three repeats came back nearly identical on 2026-12-08, so they weren't three samples.
+
+### The kind test (2026-12-08, replaced)
+
+Prompt `kind-v1` asked five raters to sort each word into seven kinds (feeling, mood, energy, body-state, verdict, claim-about-others, trait-or-behavior), three times; `score.mjs` scores it. An independent review found it steered its answers: its definitions said what wasn't a feeling, its verdict example "so-so" sits next to Meh, which every rater then called a verdict against the counselor, and its examples of claims about others were all unpleasant. Its run is below, and its config is at commit f6fa934.
 
 ## Run it
 
-From `evals/`, with `OPENCODE_API_KEY` in `evals/.env`. First three words, three times each:
+From `evals/`, with `OPENCODE_API_KEY` in `evals/.env`. Three words first, then every word:
 
 ```bash
 bun run eval -c experiments/mood-check-in/feeling-words/promptfooconfig.yaml -n 3
+bun run eval -c experiments/mood-check-in/feeling-words/promptfooconfig.yaml -o experiments/mood-check-in/feeling-words/results/$(date +%F)-feel-be.json
+bun experiments/mood-check-in/feeling-words/feel-be.mjs experiments/mood-check-in/feeling-words/results/$(date +%F)-feel-be.json
 ```
 
-Then every word, for the record, and the report, with F3 from the word-placement run's ratings of the same day:
-
-```bash
-bun run eval -c experiments/mood-check-in/feeling-words/promptfooconfig.yaml -o experiments/mood-check-in/feeling-words/results/$(date +%F)-kinds.json
-bun experiments/mood-check-in/feeling-words/score.mjs experiments/mood-check-in/feeling-words/results/$(date +%F)-kinds.json --ratings experiments/mood-check-in/word-placement/results/$(date +%F)-ratings.json
-```
-
-`score.mjs` writes `results/feelings-report.md`: each rater's agreement with the others and with the answer key, the words that fail each part of D2 at the margin (`--margin`, 1 by default), and the table for the counselor, with Clore, Ortony and Foss's classes beside each word. `results/` is git-ignored.
+`feel-be.mjs` writes `results/feel-be-report.md`: the check against the paper's classes, for all raters and each alone, and the words that aren't states. `results/` is git-ignored.
 
 ## Runs
 
-| Date | Commit | Prompt | Result |
-| --- | --- | --- | --- |
+| Date       | Commit  | Prompt                           | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ---------- | ------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-12-08 | f6fa934 | kind-v1, five raters through Zen | 5,187 kinds of 5,190; three calls failed (two "Bad Gateway", one empty answer from Jev), each leaving that rater two of three answers for the word. About $2.80 at Zen's prices. The raters agree on 235 words, 4 of 5 on 61, 3 of 5 on 42; each agrees with the others' kind on 90 to 92% of words, Jev on 84%. The center test at a margin of 1 removes Fine, Okay, Alright and Normal, the same four from 1 to 1.25. Every rater calls Meh a verdict, against the counselor's call, likely because the prompt's verdict example "so-so" is close to it, so the kind test doesn't separate verdicts from moods. They call 5 printed words something other than a state (Focused, Easygoing, Comfy, Cozy, Complacent), and among the candidates 23 claims about others, 16 traits or behaviors, 12 verdicts and 8 body states. |
 
 ## The pool
@@ -55,7 +56,7 @@ The printed meter is a list too, RULER's Mood Meter, so a printed word is in at 
 How words match:
 
 - **The same word:** lower case, no syllable marks, no qualifier in brackets ("relaxed (physically)"), hyphens read as spaces, and one spelling where lists differ ("burnt out" is "burned out").
-- **A form of it:** the same stem by Porter's stemmer (Porter, 1980, "An algorithm for suffix stripping"), so "amused" matches "amusement", and a phrase with a closing particle matches its word ("stressed out" for "stressed"). The stemmer misses some pairs: "romantic" doesn't match "romance", nor "comfy" "comfortable".
+- **A form of it:** the same stem by Porter's stemmer (Porter, 1980, "An algorithm for suffix stripping"), so "amused" matches "amusement", and a phrase with a closing particle matches its word ("stressed out" for "stressed"). The stemmer misses some pairs: "romantic" doesn't match "romance", nor "comfy" "comfortable". A passive word doesn't take an active form: "loved" isn't "loving", nor "protected" "protective".
 
 `words.test.ts` and `sources.test.ts` test the matching and each list's reader.
 

@@ -1,16 +1,18 @@
 # yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
-# Which of the meter's words name a feeling? Five raters sort every word into one of seven kinds
-# (the feeling-words plan's F2); score.mjs puts their answers beside the published lists and the
-# ratings' distance from the meter's center. README.md has the question, the bars and how to run it.
-description: The kind of state each of the meter's words names, sorted by five raters through OpenCode Zen
+# Which of the meter's words name a feeling? The feel/be test of Clore, Ortony and Foss (1987):
+# five raters say how confident they are that "feeling ___" and "being ___" each refer to an
+# emotion or mood. A word that does both ways names a state; one that does only as "feeling ___"
+# (feeling ignored) names something else the person has feelings about. feel-be.mjs scores it and
+# checks it against the paper's own classes. It replaces prompt kind-v1 (commit f6fa934), whose
+# definitions and examples steered the answers. README.md has the question, the bars and the runs.
+description: Whether "feeling ___" and "being ___" refer to an emotion or mood, for each of the meter's words
 
 prompts:
-  - id: file://prompts/kind-v1.json
-    label: kind-v1
+  - id: file://prompts/feel-be-v1.json
+    label: feel-be-v1
 
-# The same raters and labels as the word-placement experiment, whose README keeps the key; A, Opus,
-# sorts no kinds, since it has no earlier run of this test (Hector, 2026-12-08). G is
-# Jev, which answers a choice among the same seven kinds instead of the prompt.
+# The same raters and labels as the word-placement experiment, whose README keeps the key. G is
+# Jev, which scores the same two questions on the same four levels instead of the prompt.
 providers:
   - id: openai:chat:claude-haiku-5-5
     label: B
@@ -38,31 +40,36 @@ providers:
         model: jev-1.14
         state: "{{ word }}"
         questions:
-          kind:
-            type: choice
-            instructions: What does this word mostly say when a person says "I feel ___" or "I'm ___" about themselves right now, the way most adult English speakers in the United States mean it today? If it could be more than one kind, choose the one it most often says about oneself right now.
+          feeling:
+            type: score
+            instructions: Consider the phrase "feeling ___" about a person, with this word in the blank, the way most adult English speakers in the United States mean it today. How confident are you that the phrase refers to an emotion or a mood, an inner state the person is in, whether pleasant or unpleasant, strong or mild, lively or quiet?
             criteria:
-              feeling: An emotion the person is having, usually about something (remorseful, indignant, smitten)
-              mood: A state of mind that colors everything for a while, often without a clear cause (crabby, sulky, out of sorts)
-              energy: How much energy the person has, high or low (zonked, keyed up)
-              body-state: A physical sensation or condition of the body (nauseous, feverish, thirsty)
-              verdict: An overall judgment that things are or aren't all right, without saying what the person feels (so-so, not bad, peachy)
-              claim-about-others: What someone else did to the person or how they were treated (cheated, snubbed, patronized)
-              trait-or-behavior: What the person is like or how they act, not how they feel (stubborn, punctual, chatty)
+              - Certain it isn't
+              - Suspect it isn't
+              - Suspect it is
+              - Certain it is
+          being:
+            type: score
+            instructions: Consider the phrase "being ___" about a person, with this word in the blank, the way most adult English speakers in the United States mean it today, as the plain fact of being so, whether or not the person feels anything about it. How confident are you that the phrase refers to an emotion or a mood, an inner state the person is in, whether pleasant or unpleasant, strong or mild, lively or quiet?
+            criteria:
+              - Certain it isn't
+              - Suspect it isn't
+              - Suspect it is
+              - Certain it is
       transformResponse: file://../../../providers/jev.mjs:jevOutput
 
-# The meter's 346 words, the same cases as the word-placement experiment's
+# The meter's words, the same cases as the word-placement experiment's
 tests: file://../word-placement/tests/load-words.mjs:loadWords
 
 defaultTest:
   assert:
     - type: javascript
-      value: file://checks.mjs:kindShape
-      metric: kind shape
+      value: file://checks.mjs:feelBeShape
+      metric: feel-be shape
 
 evaluateOptions:
   maxConcurrency: 4
-  # Each word three times, so score.mjs can tell a rater's settled answer from a coin toss.
-  repeat: 3
+  # Once per word: on 2026-12-08 a rater's three repeats came back nearly identical, so they
+  # weren't three samples.
 
 sharing: false
