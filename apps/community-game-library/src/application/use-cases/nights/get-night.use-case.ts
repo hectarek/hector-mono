@@ -20,7 +20,7 @@ export type IGetNightUseCase = ReturnType<typeof getNightUseCase>;
 
 // A game on the night's table, who brings it, and who'd play it (D2, D7, D13: "Sam brings it",
 // "3 want to play").
-export type GameOnTable = {
+type GameOnTable = {
   userGameId: string;
   game: Game;
   owner: NameAndPiece;
@@ -29,7 +29,7 @@ export type GameOnTable = {
 };
 
 // Someone on the night's list, with their answer.
-export type NightPerson = NameAndPiece &
+type NightPerson = NameAndPiece &
   Pick<GameNightAttendee, "status" | "guestCount" | "invitedBy">;
 
 // A night's page (D2, D4, D7, D13): its card, with who said maybe, everyone else on its list,

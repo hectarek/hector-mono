@@ -14,7 +14,7 @@ import {
   todayIn,
 } from "@/src/entities/week";
 
-export type NightCardData = Awaited<
+type NightCardData = Awaited<
   ReturnType<DI_RETURN_TYPES["IListNightsController"]>
 >[number];
 type NightRole = NightCardData["you"];

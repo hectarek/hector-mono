@@ -13,7 +13,7 @@ export type ICreateNightUseCase = ReturnType<typeof createNightUseCase>;
 
 // What D5 sends: the night's fields, and the games on the table, picked from the host's own
 // library (D6) in the order they were picked.
-export type NightToCreate = Omit<NewGameNight, "createdBy"> & {
+type NightToCreate = Omit<NewGameNight, "createdBy"> & {
   userGameIds: readonly string[];
 };
 

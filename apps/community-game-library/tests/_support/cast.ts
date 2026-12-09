@@ -1011,7 +1011,7 @@ export function castRows(accounts: Partial<Record<CastName, string>> = {}) {
 type CastRows = ReturnType<typeof castRows>;
 
 // How many of a kind of row the cast has, and how many of them a database already holds.
-export type CastTally = { what: string; toWrite: number; there: number };
+type CastTally = { what: string; toWrite: number; there: number };
 
 async function tally<T>(
   what: string,

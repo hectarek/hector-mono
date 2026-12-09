@@ -11,7 +11,7 @@ export const PLAY_TIMES = [
   { value: "1-hour", minutes: 60, words: "1 hour or less" },
   { value: "2-hours", minutes: 120, words: "2 hours or less" },
 ] as const;
-export type PlayTime = (typeof PLAY_TIMES)[number]["value"];
+type PlayTime = (typeof PLAY_TIMES)[number]["value"];
 
 // The player count starts on plays with (R11's audit line). B2's dice run to six, then 7+.
 const PLAYER_FITS = ["plays-with", "plays-best-with"] as const;
@@ -58,7 +58,7 @@ export const SORT_WORDS: Record<
   },
 };
 
-export type GameComplexity = (typeof GAME_COMPLEXITIES)[number];
+type GameComplexity = (typeof GAME_COMPLEXITIES)[number];
 
 export type LibraryView = {
   available: boolean;
@@ -86,7 +86,7 @@ export const EMPTY_VIEW: LibraryView = {
 
 // What a filter reads of a game, small enough to hand the filter sheet for its live count, and its
 // id, so a game with two copies counts once.
-export type GameFacts = Pick<
+type GameFacts = Pick<
   Game,
   | "id"
   | "minPlayers"
@@ -197,7 +197,7 @@ export function libraryViewSearch(view: LibraryView): string {
 // The filters a view has on, each on its own (B3's chips), in the chips' order: players,
 // complexity, play time and available now as B3 and B4 draw them, then owners, categories and age.
 // Taking one off keeps the rest.
-export type ActiveFilter =
+type ActiveFilter =
   | { kind: "players"; fit: PlayerFit; count: number }
   | { kind: "complexity"; complexity: GameComplexity }
   | { kind: "time"; time: PlayTime }

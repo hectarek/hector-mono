@@ -8,7 +8,7 @@ import { readLeadingQuantity, readUnit } from "./ingredient-line";
 type Groupable = Pick<GroceryListItem, "text" | "quantity" | "recipes">;
 
 // One heading of the list by recipe (ux-plan D60): `recipeId` is null for items added by hand.
-export type RecipeGroup<T> = {
+type RecipeGroup<T> = {
   recipeId: string | null;
   label: string;
   rows: { item: T; text: string }[];

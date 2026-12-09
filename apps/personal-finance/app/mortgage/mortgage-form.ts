@@ -131,7 +131,7 @@ export const EXAMPLE_FORM: MortgageForm = {
   start: MORTGAGE_EXAMPLE.start,
 };
 
-export type Reading =
+type Reading =
   | { ok: true; input: MortgageInput }
   | { ok: false; problem: string; field: FieldName };
 

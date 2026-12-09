@@ -126,6 +126,29 @@
   --sidebar-border: oklch(0.905 0.016 80);
 }
 
+/* Cook surface */
+[data-theme="recipes"]:has([data-surface="cook"]) {
+  --background: oklch(0.988 0.008 85);
+  --foreground: oklch(0.18 0.015 60);
+  --card-foreground: oklch(0.18 0.015 60);
+  --popover-foreground: oklch(0.18 0.015 60);
+  --secondary: oklch(0.94 0.03 140);
+  --secondary-foreground: oklch(0.3 0.07 145);
+  --muted: oklch(0.955 0.012 85);
+  --muted-foreground: oklch(0.42 0.02 60);
+  --accent: oklch(0.93 0.035 140);
+  --accent-foreground: oklch(0.28 0.07 145);
+  --border: oklch(0.87 0.015 80);
+  --input: oklch(0.6 0.02 75);
+  --sidebar: oklch(0.955 0.012 85);
+  --sidebar-foreground: oklch(0.18 0.015 60);
+  --sidebar-accent: oklch(0.93 0.035 140);
+  --sidebar-accent-foreground: oklch(0.28 0.07 145);
+  --sidebar-border: oklch(0.87 0.015 80);
+}
+
+/* Both surfaces' dark blocks come after both light ones: Biome's noDescendingSpecificity refuses a
+   lighter selector after a heavier one. */
 [data-theme="recipes"].dark:has([data-surface="reading"]),
 .dark [data-theme="recipes"]:has([data-surface="reading"]) {
   --background: oklch(0.19 0.01 60);
@@ -147,27 +170,6 @@
   --sidebar-accent: oklch(0.31 0.04 140);
   --sidebar-accent-foreground: oklch(0.95 0.03 140);
   --sidebar-border: oklch(0.32 0.012 60);
-}
-
-/* Cook surface */
-[data-theme="recipes"]:has([data-surface="cook"]) {
-  --background: oklch(0.988 0.008 85);
-  --foreground: oklch(0.18 0.015 60);
-  --card-foreground: oklch(0.18 0.015 60);
-  --popover-foreground: oklch(0.18 0.015 60);
-  --secondary: oklch(0.94 0.03 140);
-  --secondary-foreground: oklch(0.3 0.07 145);
-  --muted: oklch(0.955 0.012 85);
-  --muted-foreground: oklch(0.42 0.02 60);
-  --accent: oklch(0.93 0.035 140);
-  --accent-foreground: oklch(0.28 0.07 145);
-  --border: oklch(0.87 0.015 80);
-  --input: oklch(0.6 0.02 75);
-  --sidebar: oklch(0.955 0.012 85);
-  --sidebar-foreground: oklch(0.18 0.015 60);
-  --sidebar-accent: oklch(0.93 0.035 140);
-  --sidebar-accent-foreground: oklch(0.28 0.07 145);
-  --sidebar-border: oklch(0.87 0.015 80);
 }
 
 [data-theme="recipes"].dark:has([data-surface="cook"]),

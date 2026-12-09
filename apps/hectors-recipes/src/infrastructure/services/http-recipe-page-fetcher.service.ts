@@ -18,7 +18,7 @@ const USER_AGENT = "HectorsRecipes/1.0 (+https://recipes.hectorfgonzalez.com)";
 
 type Resolve = (hostname: string) => Promise<LookupAddress[]>;
 
-export type PageFetcherOptions = {
+type PageFetcherOptions = {
   // Tests point names at a local server and say which addresses and ports count as allowed.
   resolve?: Resolve;
   isAllowedAddress?: (address: string) => boolean;

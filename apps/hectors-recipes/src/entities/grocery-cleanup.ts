@@ -62,7 +62,7 @@ export type IngredientFacts = {
 };
 
 // The recipe an item is for, as the AI needs it to judge an amount the recipe didn't give.
-export type RecipeServings = { title: string; servings: number | null };
+type RecipeServings = { title: string; servings: number | null };
 
 // What's sent to the AI: each ingredient on the list with what's already known, and the units
 // its items use, so it answers only what's missing. Then the items it's asked about one by one
@@ -231,7 +231,7 @@ export function learnedFacts(
 // What the answer says each item asked about one by one is (D111), as far as it holds together:
 // parts that name ingredients sent, each once, with a positive amount. An item's first answer
 // counts; one with nothing usable is left out, and that item stays as it is.
-export type ItemParts = Map<string, { ingredientId: string; amount: Amount }[]>;
+type ItemParts = Map<string, { ingredientId: string; amount: Amount }[]>;
 
 export function itemParts(
   request: CleanUpRequest,
@@ -279,7 +279,7 @@ export type CleanUpOutcome = (typeof CLEAN_UP_OUTCOMES)[number];
 // What a clean-up did, as Groceries says it (D107).
 export type CleanUpResult = { combined: number; sorted: number };
 
-export type CleanUpPlan = {
+type CleanUpPlan = {
   // The list still to buy after the clean-up, in its order.
   items: CleanUpItem[];
   // Items gone into another row.
@@ -549,7 +549,7 @@ function amountUnit(unit: string | null): AmountUnit {
 }
 
 // The latest clean-up of a list, as the rules below need it.
-export type LastCleanUp = {
+type LastCleanUp = {
   after: CleanUpItem[];
   undoneAt: Date | null;
 } | null;

@@ -11,7 +11,7 @@ import type { LineReading, RecipeDraft } from "./models/recipe-draft.model";
 
 // A line as it would be stored after the re-read (ux-plan D30): the reader's fields if every
 // one of them checks out against the line's own words, otherwise the instant text split.
-export type CheckedLine = ItemizedLine & {
+type CheckedLine = ItemizedLine & {
   aisle: Aisle | null;
   itemizedBy: "reader" | "text-split";
   problems: string[];

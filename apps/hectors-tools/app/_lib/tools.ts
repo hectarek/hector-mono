@@ -1,6 +1,6 @@
 import { FileText, type LucideIcon } from "lucide-react";
 
-export type ToolStatus = "available" | "coming-soon";
+type ToolStatus = "available" | "coming-soon";
 
 export type Tool = {
   id: string;

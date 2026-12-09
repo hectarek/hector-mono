@@ -13,7 +13,7 @@ import { mealsOnDay } from "@/src/entities/meal-days";
 import type { PlanEntry } from "@/src/entities/models/plan-entry.model";
 import { shortDay } from "@/src/entities/week";
 
-export type PlanDay = {
+type PlanDay = {
   date: string;
   weekday: string;
   label: string;

@@ -18,7 +18,7 @@ import { PLAN_TIME_ZONE, todayIn } from "@/src/entities/week";
 export type IListWhatEndsUseCase = ReturnType<typeof listWhatEndsUseCase>;
 
 // A loan to settle first (E8): its copy's game, and who has the game now.
-export type LoanToSettle = {
+type LoanToSettle = {
   loan: Loan;
   copy: UserGame;
   game: Game;

@@ -203,7 +203,7 @@ export async function giveBack(
 
 // What Is it back? answers with: its message, and the next request in the copy's line, which the
 // owner is asked to answer.
-export type ConfirmReturnState =
+type ConfirmReturnState =
   | { message: string; nextInLine: string | null; error?: undefined }
   | { error: string; message?: undefined; nextInLine?: undefined };
 
@@ -388,7 +388,7 @@ export async function takeBackPassAlong(
 }
 
 // What C9 records.
-export type RecordLoanInput = {
+type RecordLoanInput = {
   userGameId: string;
   borrowerUserId: string;
   pickedUpOn: string;

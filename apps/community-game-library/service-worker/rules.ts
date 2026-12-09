@@ -5,7 +5,7 @@
 // stop registering it. One change and a deploy, if saved copies ever misbehave.
 export const SAVED_COPIES = true;
 
-export type Route = "page" | "static" | "sign-out" | "network";
+type Route = "page" | "static" | "sign-out" | "network";
 
 // The pages saved on the phone (KTD19): the ones you read, the Library and My library, a game
 // and a copy, Loans and a loan, Nights and a night, Friends and a friend, the inbox and You. Not

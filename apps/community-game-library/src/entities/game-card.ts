@@ -5,7 +5,7 @@ import { formatMonthDay } from "@/src/entities/week";
 
 // One copy behind a game's card: whose it is, whether it's lent, and its state for the person
 // looking (loan.ts's copyState).
-export type CardCopy = {
+type CardCopy = {
   copy: { userId: string; lendable: boolean };
   state: CopyState<Loan>;
 };

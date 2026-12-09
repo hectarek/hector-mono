@@ -29,7 +29,7 @@ function revalidateRequests(): void {
 
 // Your friend link as E2's sheet shows it: its code, which the sheet puts after the address the
 // page was opened at, and the day it stops working, from the server's today (KTD9).
-export type FriendLinkState =
+type FriendLinkState =
   | { token: string; worksUntil: string; message?: string; error?: undefined }
   | {
       error: string;
@@ -80,7 +80,7 @@ export async function makeFriendLink(): Promise<FriendLinkState> {
 }
 
 // What opening a friend link gives back: the new friend, whose page comes next.
-export type OpenFriendLinkState =
+type OpenFriendLinkState =
   | { friendId: string; name: string; error?: undefined }
   | { error: string; friendId?: undefined; name?: undefined };
 

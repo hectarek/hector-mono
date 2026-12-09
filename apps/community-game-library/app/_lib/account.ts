@@ -5,7 +5,7 @@ import { getInjection } from "@/di/container";
 import type { AccountState } from "@/src/entities/account-state";
 import type { User } from "@/src/entities/models/user.model";
 
-export type Account = { user: User } & AccountState;
+type Account = { user: User } & AccountState;
 
 // The signed-in account and what it's allowed (KTD3), read once a request however many places
 // ask (the shell's gate, the header's piece, the page). Undefined when signed out.
@@ -22,7 +22,7 @@ export const getAccount = cache(async (): Promise<Account | undefined> => {
 
 // Where an account belongs after it signs in: with no profile, setting it up (A4); removed, on
 // the page that says so; everyone else in the app.
-export type Landing = "app" | "start" | "removed";
+type Landing = "app" | "start" | "removed";
 
 const LANDINGS: Record<Landing, string> = {
   app: "/",

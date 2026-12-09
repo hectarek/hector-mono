@@ -13,7 +13,7 @@ import {
 import { TabCount } from "@/app/_components/tab-count";
 import { confirmLeave } from "@/app/_lib/leave-guard";
 
-export type TabCounts = Partial<Record<Tab, number>>;
+type TabCounts = Partial<Record<Tab, number>>;
 
 type Tab = "library" | "nights" | "loans" | "friends";
 

@@ -14,7 +14,7 @@ import { type PlayTime, startingTime } from "@/src/entities/what-to-play";
 
 export type IWhatToPlayUseCase = ReturnType<typeof whatToPlayUseCase>;
 
-export type WhatToPlayChoices = PlayChoices & {
+type WhatToPlayChoices = PlayChoices & {
   night: Pick<GameNight, "id" | "title">;
   // KTD23's starting values: the people going, guests included, and the time the night gives.
   people: number;

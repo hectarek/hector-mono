@@ -36,7 +36,7 @@ function ChartMissing() {
   );
 }
 
-export type Row = {
+type Row = {
   label: string;
   // One amount per series, in the series' order.
   values: readonly number[];

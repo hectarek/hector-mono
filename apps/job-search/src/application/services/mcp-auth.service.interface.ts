@@ -1,5 +1,5 @@
 // What a verified MCP request carries, in the shape the MCP SDK's transport takes as `authInfo`.
-export type McpAuthInfo = {
+type McpAuthInfo = {
   token: string;
   clientId: string;
   scopes: string[];

@@ -7,7 +7,7 @@ import { daysBetween } from "./week";
 // A loan's reminders: the borrower's two days before and on the day, the owner's on the day, and
 // both sides' the day after and every three days after, while it's out (AE3). One given back, or
 // handed on, gets none (D15).
-export type LoanReminder = {
+type LoanReminder = {
   userId: string;
   type: "due-soon" | "due-today" | "due-back-today" | "overdue";
 };

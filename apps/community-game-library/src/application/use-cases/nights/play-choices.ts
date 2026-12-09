@@ -8,7 +8,7 @@ import type { PlayGame } from "@/src/entities/what-to-play";
 
 // A game the night's tools choose from (D8, D9): the game, whether it's on the night's table and
 // its votes there, and whose copies they are ("Sam brings it", or whose shelf it's on).
-export type PlayChoice = Game & PlayGame & { owners: NameAndPiece[] };
+type PlayChoice = Game & PlayGame & { owners: NameAndPiece[] };
 
 export type PlayChoices = {
   onTable: PlayChoice[];

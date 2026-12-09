@@ -26,7 +26,7 @@ export type MortgageInput = {
   closingRate: number;
 };
 
-export type MonthRow = {
+type MonthRow = {
   index: number;
   date: MonthYear;
   payment: number;
@@ -36,7 +36,7 @@ export type MonthRow = {
   pmi: number;
 };
 
-export type YearRow = {
+type YearRow = {
   year: number;
   payment: number;
   principal: number;

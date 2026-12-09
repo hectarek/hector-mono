@@ -14,7 +14,7 @@ const AI_USED = [
 ];
 
 // A try's fields as typed (R11): how it went, the day, the minutes, whether AI was used, and notes.
-export type TryValues = {
+type TryValues = {
   result: string;
   // Null until changed, which dates the try on the day it's saved.
   practicedOn: string | null;

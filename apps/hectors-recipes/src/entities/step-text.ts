@@ -82,7 +82,7 @@ export function sectionTitle(step: string): string | null {
   return title && !/[.!?]$/.test(title) ? title : null;
 }
 
-export type MethodStep = { text: string; section: string | null };
+type MethodStep = { text: string; section: string | null };
 
 // Steps with their sections: a heading followed by a step becomes the section of the steps
 // after it. A heading with no step of its own (the last, or one before another heading) stays
@@ -102,7 +102,7 @@ export function withSections(steps: string[]): MethodStep[] {
   return method;
 }
 
-export type StepGroup<T> = {
+type StepGroup<T> = {
   section: string | null;
   first: number;
   steps: T[];

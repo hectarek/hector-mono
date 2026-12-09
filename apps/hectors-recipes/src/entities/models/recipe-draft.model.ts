@@ -5,7 +5,7 @@ import { UNITS } from "../ingredient-line";
 // What a recipe is read from: pasted text, photos or screenshots (ux-plan D29), or a PDF (D53).
 // A photo is one image, or a long screenshot cut into pieces, top to bottom (P14.11), and a
 // read takes up to MAX_PHOTOS photos of one recipe, in order (D53).
-export type RecipeImage = { data: Uint8Array; mediaType: string };
+type RecipeImage = { data: Uint8Array; mediaType: string };
 export type RecipePhoto = RecipeImage[];
 export type RecipeSource =
   | { kind: "text"; text: string }

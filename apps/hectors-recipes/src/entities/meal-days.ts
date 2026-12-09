@@ -53,7 +53,7 @@ export function mealShowFrom(value: string | null | undefined): MealShow {
 
 // What a day on the plan shows (D38, D39): each meal cooked or eaten that day, once, and
 // which of the two it is there; with `show`, only the meals cooked, or only those eaten.
-export type DayMeal<T extends MealDays> = {
+type DayMeal<T extends MealDays> = {
   meal: T;
   cooks: boolean;
   eats: boolean;

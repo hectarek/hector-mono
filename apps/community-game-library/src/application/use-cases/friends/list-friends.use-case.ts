@@ -11,14 +11,14 @@ import type { NameAndPiece } from "@/src/entities/models/user-profile.model";
 
 export type IListFriendsUseCase = ReturnType<typeof listFriendsUseCase>;
 
-export type FriendRequestRow = {
+type FriendRequestRow = {
   requestId: string;
   person: NameAndPiece;
   // A friend you share, when there's one: "Friend of Alice".
   via: NameAndPiece | null;
 };
 
-export type FriendsList = {
+type FriendsList = {
   // Waiting for your answer: Accept or Decline.
   requestsToYou: FriendRequestRow[];
   // Yours, waiting or declined: a declined one still reads "You asked", so its sender isn't told

@@ -20,7 +20,7 @@ import { ordinal } from "@/src/entities/loan";
 type Answer = "going" | "waitlisted" | "maybe" | "cant-go";
 
 // What the answer parts need of the night and the member.
-export type AnswerContext = {
+type AnswerContext = {
   gameNightId: string;
   // "Saturday game night · Sat, Nov 14 · 7 PM", D3's line.
   line: string;

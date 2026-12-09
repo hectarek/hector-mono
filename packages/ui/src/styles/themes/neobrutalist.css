@@ -2125,6 +2125,12 @@
   border-right-width: 0;
 }
 
+[data-theme="neobrutalist"] [data-slot="toggle-group-item"]:hover {
+  background-color: var(--muted);
+  transform: none;
+  box-shadow: none;
+}
+
 /* Vertical orientation */
 [data-theme="neobrutalist"]
   [data-slot="toggle-group"][data-orientation="vertical"]
@@ -2137,12 +2143,6 @@
   [data-slot="toggle-group"][data-orientation="vertical"]
   [data-slot="toggle-group-item"]:last-child {
   border-bottom-width: 0;
-}
-
-[data-theme="neobrutalist"] [data-slot="toggle-group-item"]:hover {
-  background-color: var(--muted);
-  transform: none;
-  box-shadow: none;
 }
 
 [data-theme="neobrutalist"]

@@ -22,7 +22,7 @@ function revalidateCopy(gameId: string, userGameId?: string): void {
 }
 
 // What I own it gives back: the message, and the new copy for its Undo and Edit copy.
-export type AddCopyState =
+type AddCopyState =
   | { message: string; userGameId: string; error?: undefined }
   | { error: string; message?: undefined; userGameId?: undefined };
 

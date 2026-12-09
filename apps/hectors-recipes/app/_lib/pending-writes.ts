@@ -14,7 +14,7 @@ const pendingWriteSchema = z.discriminatedUnion("kind", [
 ]);
 export type PendingWrite = z.infer<typeof pendingWriteSchema>;
 
-export type WriteOutcome = "saved" | "offline" | { error: string };
+type WriteOutcome = "saved" | "offline" | { error: string };
 
 // Only the latest tap on an item matters.
 export function enqueue(

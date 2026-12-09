@@ -13,7 +13,7 @@ import type {
  * User-facing relationship type labels.
  * These map to the research-based RelationshipCategory for decay calculations.
  */
-export type RelationshipType =
+type RelationshipType =
   | "family" // → kin
   | "significant_other" // → kin (treated as closest bond)
   | "friend" // → nonKin

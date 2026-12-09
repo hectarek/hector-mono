@@ -11,7 +11,7 @@
 const SOURCE =
   "https://github.com/faisalman/ua-parser-js/blob/master/src/main/ua-parser.js";
 
-export type InAppBrowser = {
+type InAppBrowser = {
   name: string;
   pattern: RegExp;
   // Where the pattern is published.

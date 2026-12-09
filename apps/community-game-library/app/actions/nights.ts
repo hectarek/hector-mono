@@ -31,7 +31,7 @@ export type NightDetails = {
 };
 
 // What a night's form gets back: what went wrong, or what happened and where to go next.
-export type NightFormState = ActionState | { message: string; href: string };
+type NightFormState = ActionState | { message: string; href: string };
 
 // Create and invite people, or Create game night (D5). A night only invited people see goes on to
 // Invite people (D10), any other to its page (D7).
