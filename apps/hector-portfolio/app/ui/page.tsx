@@ -290,6 +290,13 @@ function CalendarDemo() {
   return <Calendar mode="single" selected={date} onSelect={setDate} />;
 }
 
+// A chart makes its Redux store while it renders, and Redux's setup calls Math.random(), which
+// a prerendered page can't use either: the charts render in the browser only, like the calendar.
+function InBrowser({ children }: { children: React.ReactNode }) {
+  use(browser());
+  return children;
+}
+
 export default function UIPage() {
   const [theme, setTheme] = useState<Theme>("default");
   const [neoColor, setNeoColor] = useState<NeoColor>("blue");
@@ -694,35 +701,49 @@ export default function UIPage() {
               <CardDescription>January - June 2024</CardDescription>
             </CardHeader>
             <CardContent>
-              <ChartContainer
-                config={{
-                  desktop: { label: "Desktop", color: "var(--primary)" },
-                  mobile: { label: "Mobile", color: "var(--chart-2)" },
-                }}
-                className="min-h-[200px] w-full"
+              <Suspense
+                fallback={<Skeleton className="min-h-[200px] w-full" />}
               >
-                <BarChart
-                  data={[
-                    { month: "Jan", desktop: 186, mobile: 80 },
-                    { month: "Feb", desktop: 305, mobile: 200 },
-                    { month: "Mar", desktop: 237, mobile: 120 },
-                    { month: "Apr", desktop: 73, mobile: 190 },
-                    { month: "May", desktop: 209, mobile: 130 },
-                    { month: "Jun", desktop: 214, mobile: 140 },
-                  ]}
-                >
-                  <CartesianGrid vertical={false} />
-                  <XAxis dataKey="month" tickLine={false} axisLine={false} />
-                  <ChartTooltip content={<ChartTooltipContent />} />
-                  <ChartLegend content={<ChartLegendContent />} />
-                  <Bar
-                    dataKey="desktop"
-                    fill="var(--color-desktop)"
-                    radius={4}
-                  />
-                  <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
-                </BarChart>
-              </ChartContainer>
+                <InBrowser>
+                  <ChartContainer
+                    config={{
+                      desktop: { label: "Desktop", color: "var(--primary)" },
+                      mobile: { label: "Mobile", color: "var(--chart-2)" },
+                    }}
+                    className="min-h-[200px] w-full"
+                  >
+                    <BarChart
+                      data={[
+                        { month: "Jan", desktop: 186, mobile: 80 },
+                        { month: "Feb", desktop: 305, mobile: 200 },
+                        { month: "Mar", desktop: 237, mobile: 120 },
+                        { month: "Apr", desktop: 73, mobile: 190 },
+                        { month: "May", desktop: 209, mobile: 130 },
+                        { month: "Jun", desktop: 214, mobile: 140 },
+                      ]}
+                    >
+                      <CartesianGrid vertical={false} />
+                      <XAxis
+                        dataKey="month"
+                        tickLine={false}
+                        axisLine={false}
+                      />
+                      <ChartTooltip content={<ChartTooltipContent />} />
+                      <ChartLegend content={<ChartLegendContent />} />
+                      <Bar
+                        dataKey="desktop"
+                        fill="var(--color-desktop)"
+                        radius={4}
+                      />
+                      <Bar
+                        dataKey="mobile"
+                        fill="var(--color-mobile)"
+                        radius={4}
+                      />
+                    </BarChart>
+                  </ChartContainer>
+                </InBrowser>
+              </Suspense>
             </CardContent>
           </Card>
         </Subsection>
@@ -734,34 +755,40 @@ export default function UIPage() {
               <CardDescription>Weekly active users</CardDescription>
             </CardHeader>
             <CardContent>
-              <ChartContainer
-                config={{
-                  users: { label: "Users", color: "var(--primary)" },
-                }}
-                className="min-h-[200px] w-full"
+              <Suspense
+                fallback={<Skeleton className="min-h-[200px] w-full" />}
               >
-                <LineChart
-                  data={[
-                    { week: "W1", users: 400 },
-                    { week: "W2", users: 300 },
-                    { week: "W3", users: 520 },
-                    { week: "W4", users: 480 },
-                    { week: "W5", users: 600 },
-                    { week: "W6", users: 750 },
-                  ]}
-                >
-                  <CartesianGrid vertical={false} />
-                  <XAxis dataKey="week" tickLine={false} axisLine={false} />
-                  <ChartTooltip content={<ChartTooltipContent />} />
-                  <Line
-                    type="monotone"
-                    dataKey="users"
-                    stroke="var(--color-users)"
-                    strokeWidth={2}
-                    dot={false}
-                  />
-                </LineChart>
-              </ChartContainer>
+                <InBrowser>
+                  <ChartContainer
+                    config={{
+                      users: { label: "Users", color: "var(--primary)" },
+                    }}
+                    className="min-h-[200px] w-full"
+                  >
+                    <LineChart
+                      data={[
+                        { week: "W1", users: 400 },
+                        { week: "W2", users: 300 },
+                        { week: "W3", users: 520 },
+                        { week: "W4", users: 480 },
+                        { week: "W5", users: 600 },
+                        { week: "W6", users: 750 },
+                      ]}
+                    >
+                      <CartesianGrid vertical={false} />
+                      <XAxis dataKey="week" tickLine={false} axisLine={false} />
+                      <ChartTooltip content={<ChartTooltipContent />} />
+                      <Line
+                        type="monotone"
+                        dataKey="users"
+                        stroke="var(--color-users)"
+                        strokeWidth={2}
+                        dot={false}
+                      />
+                    </LineChart>
+                  </ChartContainer>
+                </InBrowser>
+              </Suspense>
             </CardContent>
           </Card>
         </Subsection>
@@ -773,36 +800,42 @@ export default function UIPage() {
               <CardDescription>Daily traffic overview</CardDescription>
             </CardHeader>
             <CardContent>
-              <ChartContainer
-                config={{
-                  views: { label: "Views", color: "var(--primary)" },
-                }}
-                className="min-h-[200px] w-full"
+              <Suspense
+                fallback={<Skeleton className="min-h-[200px] w-full" />}
               >
-                <AreaChart
-                  data={[
-                    { day: "Mon", views: 1200 },
-                    { day: "Tue", views: 1800 },
-                    { day: "Wed", views: 1400 },
-                    { day: "Thu", views: 2200 },
-                    { day: "Fri", views: 1900 },
-                    { day: "Sat", views: 800 },
-                    { day: "Sun", views: 600 },
-                  ]}
-                >
-                  <CartesianGrid vertical={false} />
-                  <XAxis dataKey="day" tickLine={false} axisLine={false} />
-                  <ChartTooltip content={<ChartTooltipContent />} />
-                  <Area
-                    type="monotone"
-                    dataKey="views"
-                    fill="var(--color-views)"
-                    fillOpacity={0.3}
-                    stroke="var(--color-views)"
-                    strokeWidth={2}
-                  />
-                </AreaChart>
-              </ChartContainer>
+                <InBrowser>
+                  <ChartContainer
+                    config={{
+                      views: { label: "Views", color: "var(--primary)" },
+                    }}
+                    className="min-h-[200px] w-full"
+                  >
+                    <AreaChart
+                      data={[
+                        { day: "Mon", views: 1200 },
+                        { day: "Tue", views: 1800 },
+                        { day: "Wed", views: 1400 },
+                        { day: "Thu", views: 2200 },
+                        { day: "Fri", views: 1900 },
+                        { day: "Sat", views: 800 },
+                        { day: "Sun", views: 600 },
+                      ]}
+                    >
+                      <CartesianGrid vertical={false} />
+                      <XAxis dataKey="day" tickLine={false} axisLine={false} />
+                      <ChartTooltip content={<ChartTooltipContent />} />
+                      <Area
+                        type="monotone"
+                        dataKey="views"
+                        fill="var(--color-views)"
+                        fillOpacity={0.3}
+                        stroke="var(--color-views)"
+                        strokeWidth={2}
+                      />
+                    </AreaChart>
+                  </ChartContainer>
+                </InBrowser>
+              </Suspense>
             </CardContent>
           </Card>
         </Subsection>
@@ -814,58 +847,64 @@ export default function UIPage() {
               <CardDescription>Visitor browser distribution</CardDescription>
             </CardHeader>
             <CardContent>
-              <ChartContainer
-                config={{
-                  chrome: { label: "Chrome", color: "var(--chart-1)" },
-                  firefox: { label: "Firefox", color: "var(--chart-2)" },
-                  safari: { label: "Safari", color: "var(--chart-3)" },
-                  edge: { label: "Edge", color: "var(--chart-4)" },
-                  other: { label: "Other", color: "var(--chart-5)" },
-                }}
-                className="min-h-[200px] w-full"
+              <Suspense
+                fallback={<Skeleton className="min-h-[200px] w-full" />}
               >
-                <PieChart>
-                  <ChartTooltip content={<ChartTooltipContent />} />
-                  <Pie
-                    data={[
-                      {
-                        browser: "chrome",
-                        visitors: 275,
-                        fill: "var(--color-chrome)",
-                      },
-                      {
-                        browser: "firefox",
-                        visitors: 150,
-                        fill: "var(--color-firefox)",
-                      },
-                      {
-                        browser: "safari",
-                        visitors: 200,
-                        fill: "var(--color-safari)",
-                      },
-                      {
-                        browser: "edge",
-                        visitors: 100,
-                        fill: "var(--color-edge)",
-                      },
-                      {
-                        browser: "other",
-                        visitors: 75,
-                        fill: "var(--color-other)",
-                      },
-                    ]}
-                    dataKey="visitors"
-                    nameKey="browser"
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={60}
-                    outerRadius={80}
-                  />
-                  <ChartLegend
-                    content={<ChartLegendContent nameKey="browser" />}
-                  />
-                </PieChart>
-              </ChartContainer>
+                <InBrowser>
+                  <ChartContainer
+                    config={{
+                      chrome: { label: "Chrome", color: "var(--chart-1)" },
+                      firefox: { label: "Firefox", color: "var(--chart-2)" },
+                      safari: { label: "Safari", color: "var(--chart-3)" },
+                      edge: { label: "Edge", color: "var(--chart-4)" },
+                      other: { label: "Other", color: "var(--chart-5)" },
+                    }}
+                    className="min-h-[200px] w-full"
+                  >
+                    <PieChart>
+                      <ChartTooltip content={<ChartTooltipContent />} />
+                      <Pie
+                        data={[
+                          {
+                            browser: "chrome",
+                            visitors: 275,
+                            fill: "var(--color-chrome)",
+                          },
+                          {
+                            browser: "firefox",
+                            visitors: 150,
+                            fill: "var(--color-firefox)",
+                          },
+                          {
+                            browser: "safari",
+                            visitors: 200,
+                            fill: "var(--color-safari)",
+                          },
+                          {
+                            browser: "edge",
+                            visitors: 100,
+                            fill: "var(--color-edge)",
+                          },
+                          {
+                            browser: "other",
+                            visitors: 75,
+                            fill: "var(--color-other)",
+                          },
+                        ]}
+                        dataKey="visitors"
+                        nameKey="browser"
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={60}
+                        outerRadius={80}
+                      />
+                      <ChartLegend
+                        content={<ChartLegendContent nameKey="browser" />}
+                      />
+                    </PieChart>
+                  </ChartContainer>
+                </InBrowser>
+              </Suspense>
             </CardContent>
           </Card>
         </Subsection>
