@@ -27,13 +27,13 @@ type ActivityRule = {
 };
 
 export type ActivityType = keyof typeof ACTIVITY_TYPES;
-export type ActivityDetails<T extends ActivityType> = z.infer<
+type ActivityDetails<T extends ActivityType> = z.infer<
   (typeof ACTIVITY_TYPES)[T]["details"]
 >;
 
 // What an activity is about. Books and meal plans are both spaces; each is gone, with its
 // activity, when it's deleted.
-export type ActivitySubject = { recipeId?: string; spaceId?: string };
+type ActivitySubject = { recipeId?: string; spaceId?: string };
 
 export type NewActivity = {
   type: ActivityType;

@@ -2,7 +2,7 @@ import { cn } from "@repo/ui/lib/utils";
 import { OpenSeat, Piece } from "@/app/_components/piece";
 import type { PieceColor, PieceShape } from "@/src/entities/piece";
 
-export type SeatedPerson = {
+type SeatedPerson = {
   id: string;
   shape: PieceShape;
   color: PieceColor;

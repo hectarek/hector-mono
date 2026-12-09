@@ -14,7 +14,7 @@ export type IConfirmReturnUseCase = ReturnType<typeof confirmReturnUseCase>;
 
 // The owner's answer to Is it back? (C8): yes, on a day, with anything new missing or damaged, or
 // not yet.
-export type ReturnAnswer =
+type ReturnAnswer =
   | { answer: "back"; returnedOn: string; note: string | null }
   | { answer: "not-yet" };
 

@@ -15,7 +15,7 @@ export type PersonYouMayKnow = {
   yourRequestId: string | null;
 };
 
-export type FriendsOfFriends = {
+type FriendsOfFriends = {
   people: PersonYouMayKnow[];
   // The friend you share with anyone you or they have asked, for their request's row.
   viaOf: Map<string, NameAndPiece>;

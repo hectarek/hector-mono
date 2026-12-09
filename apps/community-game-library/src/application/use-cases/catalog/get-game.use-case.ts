@@ -13,7 +13,7 @@ export type IGetGameUseCase = ReturnType<typeof getGameUseCase>;
 
 // One copy on a game's page (B5, B13): the copy, its state for the person looking, and the
 // titles of the expansions in its box.
-export type GameCopy = {
+type GameCopy = {
   copy: UserGame;
   state: CopyState<Loan>;
   boxedExpansions: string[];

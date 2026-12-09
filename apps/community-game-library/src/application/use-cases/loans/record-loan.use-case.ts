@@ -25,7 +25,7 @@ export type IRecordLoanUseCase = ReturnType<typeof recordLoanUseCase>;
 
 // What C9 records: the copy, the friend taking it, the day they picked it up, and a week, two
 // weeks, a month or a date.
-export type LoanToRecord = {
+type LoanToRecord = {
   userGameId: string;
   borrowerUserId: string;
   pickedUpOn: string;

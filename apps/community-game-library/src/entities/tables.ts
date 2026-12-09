@@ -15,13 +15,13 @@ import {
 // A member going and the guests they bring, who sit together.
 export type TableParty<P> = { member: P; guests: number };
 
-export type Table<P, G extends PlayGame> = {
+type Table<P, G extends PlayGame> = {
   fit: PlayFit<G>;
   parties: TableParty<P>[];
   size: number;
 };
 
-export type TableSplits<P, G extends PlayGame> = {
+type TableSplits<P, G extends PlayGame> = {
   // The splits that work, the fewest tables first: Try another split moves to the next.
   splits: Table<P, G>[][];
   // A game that seats everyone, best first, or none.

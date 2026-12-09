@@ -147,7 +147,7 @@ export const listBlocksSchema = z.object({ week: dateSchema.optional() });
 
 // One effort's blocks in a week (R26): those done, those partly done, and all those planned. A
 // moved block counts in none of them, since its outcome went to another.
-export type EffortCount = {
+type EffortCount = {
   effort: Effort;
   done: number;
   partial: number;

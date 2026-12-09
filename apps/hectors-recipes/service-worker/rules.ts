@@ -5,7 +5,7 @@
 // stop registering it. One change and a deploy, if saved copies ever misbehave.
 export const SAVED_COPIES = true;
 
-export type Route = "page" | "static" | "sign-out" | "network";
+type Route = "page" | "static" | "sign-out" | "network";
 
 // The pages saved on the phone: the ones you read. Not the forms, which read fresh so a save
 // can't undo someone's newer edit (D87), nor sign-in, Account, a space's settings or an invite.

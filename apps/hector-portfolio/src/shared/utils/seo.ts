@@ -10,7 +10,7 @@ import { SITE_URL } from "@/src/shared/config/site";
 /** The share card every page uses unless it passes its own `image`. */
 export const DEFAULT_SHARE_IMAGE = "/og-image.png";
 
-export interface SEOConfig {
+interface SEOConfig {
   title: string;
   description: string;
   /** The page's own path, e.g. "/about": its canonical URL and og:url. */

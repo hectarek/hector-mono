@@ -22,7 +22,7 @@ export type CopyLine =
   | { kind: "fact"; text: string }
   | { kind: "person"; text: string; person: NameAndPiece };
 
-export type CopyWordsInput = {
+type CopyWordsInput = {
   copy: UserGame;
   state: CopyState<Loan>;
   owner: NameAndPiece;

@@ -8,7 +8,7 @@
 // - `{ humanOnly }`: no tool calls it, and why.
 // - `{ agentEndpoint }`: it serves the tools themselves, and how (KTD22).
 // - `{ scheduled }`: Vercel calls it on a schedule, as the system, and what it does (KTD24).
-export type Reach =
+type Reach =
   | { tool: string; via?: string }
   | { humanOnly: string }
   | { agentEndpoint: string }

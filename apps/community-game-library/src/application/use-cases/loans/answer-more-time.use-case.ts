@@ -16,7 +16,7 @@ export type IAnswerMoreTimeUseCase = ReturnType<typeof answerMoreTimeUseCase>;
 // The owner's answer to a request for more time (C13): yes until the date asked, yes until a date
 // of their own after today, or no, which keeps the due date. Either way the note travels on the
 // borrower's notice (rule 10).
-export type MoreTimeAnswer = { note: string | null } & (
+type MoreTimeAnswer = { note: string | null } & (
   | { answer: "yes" }
   | { answer: "yes"; dueOn: string }
   | { answer: "no" }

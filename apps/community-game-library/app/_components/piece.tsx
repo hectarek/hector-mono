@@ -27,7 +27,7 @@ const SIZES = {
   36: { box: "h-13 w-9", outline: 1.5 },
 } as const;
 
-export type PieceSize = keyof typeof SIZES;
+type PieceSize = keyof typeof SIZES;
 
 // Pieces stand for people the text beside them names, so they're hidden from screen readers.
 // A dashed piece is someone's place still to come, such as your own place in a line you're

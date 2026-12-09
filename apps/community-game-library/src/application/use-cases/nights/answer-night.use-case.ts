@@ -26,9 +26,9 @@ export const NIGHT_ANSWERS = [
   "maybe",
   "cant-go",
 ] as const;
-export type NightAnswer = (typeof NIGHT_ANSWERS)[number];
+type NightAnswer = (typeof NIGHT_ANSWERS)[number];
 
-export type AnsweredNight = {
+type AnsweredNight = {
   status: GameNightAttendee["status"];
   guestCount: number;
   // Their place on the waitlist, 1st, 2nd, while they're on it.

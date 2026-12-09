@@ -29,7 +29,7 @@ export type PlayGame = Pick<
   | "popularity"
 > & { onTable: boolean; votes: number };
 
-export type LookingFor = {
+type LookingFor = {
   people: number;
   minutes: PlayTime;
   // None picked means any.
@@ -45,7 +45,7 @@ export type PlayFit<T extends PlayGame> = {
   facts: string;
 };
 
-export type LeftOut<T extends PlayGame> = { game: T; reason: string };
+type LeftOut<T extends PlayGame> = { game: T; reason: string };
 
 // The time a night gives, to start (KTD23): the longest choice that fits its length, or 2 hours
 // when it has no end.

@@ -12,7 +12,7 @@ export type IListLoansUseCase = ReturnType<typeof listLoansUseCase>;
 
 // A loan in one of Loans' lists: its copy's game, the other person, and who's first in the copy's
 // line ("Jo is 1st in line").
-export type LoanItem = {
+type LoanItem = {
   loan: Loan;
   copy: UserGame;
   game: Game;

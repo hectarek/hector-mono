@@ -369,6 +369,6 @@ export function createPlanStore() {
   };
 }
 
-export type PlanStore = ReturnType<typeof createPlanStore>;
+type PlanStore = ReturnType<typeof createPlanStore>;
 
 export const PlanContext = createContext<PlanStore>();

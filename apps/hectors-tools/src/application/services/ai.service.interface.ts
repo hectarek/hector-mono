@@ -10,7 +10,7 @@ import type { z } from "zod";
  * can be added later without reshaping callers.
  */
 
-export interface AiFilePart {
+interface AiFilePart {
   /** Raw file bytes (e.g. a PDF) passed straight to a multimodal model. */
   data: Uint8Array;
   /** MIME type, e.g. "application/pdf". */

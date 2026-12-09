@@ -5,7 +5,7 @@ import { UNITS, type Unit } from "./ingredient-line";
 // about an ingredient (how a clove or a bunch compares with a spoon or a weight), kept on the
 // catalog as its `conversions`.
 
-export type Dimension = "volume" | "weight";
+type Dimension = "volume" | "weight";
 
 // Each measure in its dimension's base unit: millilitres for volume, grams for weight. US
 // customary measures, exact by definition (NIST Handbook 44, Appendix C).

@@ -2,7 +2,7 @@ import { formatDollars } from "@/src/finance/format";
 
 // A chart's colours are the theme's five (R22: every part also has its name). The classes are
 // written out so Tailwind sees them.
-export type ChartTone = 1 | 2 | 3 | 4 | 5;
+type ChartTone = 1 | 2 | 3 | 4 | 5;
 
 const FILL: Record<ChartTone, string> = {
   1: "bg-chart-1",
@@ -27,7 +27,7 @@ export type Series = {
   right?: boolean;
 };
 
-export type ReadoutLine = {
+type ReadoutLine = {
   label: string;
   amount: number;
   // The series it stands for, whose swatch it shows.

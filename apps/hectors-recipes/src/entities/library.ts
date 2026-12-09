@@ -119,7 +119,7 @@ export function orderRecipes(
 }
 
 // One heading's recipes when the library is grouped; `tag` is null for Other.
-export type RecipeGroup = { tag: string | null; recipes: ListedRecipe[] };
+type RecipeGroup = { tag: string | null; recipes: ListedRecipe[] };
 
 // The library grouped by one tag group (D57). A recipe is under each of its tags in the group,
 // in the order given, and recipes with none are last, under Other. Headings follow the group:

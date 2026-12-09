@@ -1,7 +1,7 @@
 import { singularize, type Unit } from "./ingredient-line";
 import { formatQuantity, unitLabel } from "./scaling";
 
-export type GroceryLineCandidate = {
+type GroceryLineCandidate = {
   quantity: number | null;
   unit: Unit | null;
   ingredientId: string | null;
@@ -15,7 +15,7 @@ export type ExistingGroceryItem = {
   ingredientId: string | null;
 };
 
-export type GroceryAddPlan =
+type GroceryAddPlan =
   | { kind: "insert" }
   | { kind: "merge"; itemId: string; quantity: number }
   | { kind: "skip"; itemId: string };
@@ -264,7 +264,7 @@ export function recipeTitles(
     : null;
 }
 
-export type NewGroceryItem = Omit<GroceryListItem, "id" | "checked">;
+type NewGroceryItem = Omit<GroceryListItem, "id" | "checked">;
 
 export type GroceryChanges = {
   inserts: NewGroceryItem[];

@@ -3,7 +3,7 @@ import { GROCERY_LIST_CHANGED, planChannel } from "@/src/entities/realtime";
 // The browser side of live updates (ux-plan D21). It's the only browser file that knows the
 // provider (Ably): the browser has no DI container, so this module is the adapter and keeps
 // a neutral name, and components only see `listenToPlan` (D28).
-export type PlanListener = {
+type PlanListener = {
   // Drop the connection (the page is hidden) and pick it up again (shown).
   pause(): void;
   resume(): void;

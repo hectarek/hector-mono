@@ -14,10 +14,10 @@
 
 import { moreWords } from "./more-feelings";
 
-export type Quadrant = "red" | "yellow" | "blue" | "green";
+type Quadrant = "red" | "yellow" | "blue" | "green";
 
 /** 1 sits next to the meter's center, 5 in its far corner: how strong the feeling is. */
-export type Strength = 1 | 2 | 3 | 4 | 5;
+type Strength = 1 | 2 | 3 | 4 | 5;
 
 export type Feeling = {
   id: string;
@@ -28,7 +28,7 @@ export type Feeling = {
   strength: Strength;
 };
 
-export type MeterQuadrant = {
+type MeterQuadrant = {
   quadrant: Quadrant;
   /** "High energy" or "Low energy". */
   energy: string;

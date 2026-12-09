@@ -7,7 +7,7 @@ import { stepsFromMarkdown } from "./step-text";
 // (ux-plan P10.3). Most recipe sites publish it for search engines. The shapes handled here
 // are the ones on the sites Hector's recipes come from: the recipe on its own, in a list, in
 // an @graph or as a page's mainEntity; steps as text, HowToSteps or HowToSections.
-export type PageRecipe = { draft: CheckedDraft; imageUrl: string | null };
+type PageRecipe = { draft: CheckedDraft; imageUrl: string | null };
 
 // How much of a page without recipe data the AI reader is given.
 const PAGE_TEXT_LIMIT = 30_000;

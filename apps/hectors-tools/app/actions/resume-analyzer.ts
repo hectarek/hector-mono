@@ -11,7 +11,7 @@ import type {
   ResumeAnalysis,
 } from "@/src/entities/models/resume-analysis.model";
 
-export type AnalyzeResumeState = {
+type AnalyzeResumeState = {
   error?: string;
   result?: ResumeAnalysis;
 } | null;

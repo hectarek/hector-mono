@@ -17,7 +17,7 @@ import { type PlayTime, startingTime } from "@/src/entities/what-to-play";
 
 export type ISplitTablesUseCase = ReturnType<typeof splitTablesUseCase>;
 
-export type TablesChoices = PlayChoices & {
+type TablesChoices = PlayChoices & {
   night: Pick<GameNight, "id" | "title">;
   // Everyone going with their guests: the host first, the rest in the order they answered.
   parties: TableParty<NameAndPiece>[];

@@ -102,7 +102,7 @@ const DECAY_PROFILES = {
   },
 } as const;
 
-export type DecayProfile = keyof typeof DECAY_PROFILES;
+type DecayProfile = keyof typeof DECAY_PROFILES;
 
 // =============================================================================
 // 5. Interaction Quality
@@ -198,7 +198,7 @@ export const HEALTH_STATUS = {
 
 export type HealthStatusKey = keyof typeof HEALTH_STATUS;
 
-export interface HealthStatusInfo {
+interface HealthStatusInfo {
   key: HealthStatusKey;
   label: string;
   action: string;
@@ -327,7 +327,7 @@ const INERTIA_THRESHOLDS = {
   veryWeak: { minStrength: 0, decayMultiplier: 1.5 }, // Accelerating decay
 } as const;
 
-export type InertiaLevel = keyof typeof INERTIA_THRESHOLDS;
+type InertiaLevel = keyof typeof INERTIA_THRESHOLDS;
 
 // =============================================================================
 // 13. IOS Scale (Inclusion of Other in Self)
@@ -592,7 +592,7 @@ export interface DecayInput {
 /**
  * Result of the unified decay calculation.
  */
-export interface DecayResult {
+interface DecayResult {
   newStrength: number;
   strengthLost: number;
   decayProfile: DecayProfile;
@@ -724,7 +724,7 @@ export interface InteractionInput {
 /**
  * Result of applying an interaction.
  */
-export interface InteractionResult {
+interface InteractionResult {
   newStrength: number;
   strengthChange: number;
   newActivityDiversity: ActivityDiversityLevel;

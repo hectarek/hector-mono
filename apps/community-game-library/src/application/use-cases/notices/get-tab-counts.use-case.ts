@@ -14,7 +14,7 @@ export type IGetTabCountsUseCase = ReturnType<typeof getTabCountsUseCase>;
 // The shell's counts (D14, KTD7): what waits on the member behind each tab, read from the rows,
 // not from notices, so switching a group of notices off changes none of them; and the bell's
 // unread notices, which does leave those groups out. Each read waits for the one before (KTD2).
-export type TabCounts = {
+type TabCounts = {
   // Requests to answer (the first in line on a copy that's home), pick-ups to confirm in a
   // pass-along, returns to confirm, and more-time requests to answer.
   loans: number;

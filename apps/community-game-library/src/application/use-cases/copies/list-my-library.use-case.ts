@@ -20,7 +20,7 @@ export type IListMyLibraryUseCase = ReturnType<typeof listMyLibraryUseCase>;
 
 // My library (B6): every copy the member owns, each with its card, in the same list as All
 // friends with its filters and sort (U8), then the Lending panel's numbers.
-export type MyLibrary = LibraryList<
+type MyLibrary = LibraryList<
   LibraryItem & { copy: UserGame; card: GameCard }
 > & {
   // How many pass along, of how many copies: B6's "On for N of M copies".

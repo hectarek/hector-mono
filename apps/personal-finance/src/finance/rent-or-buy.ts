@@ -68,7 +68,7 @@ export type PathCost = {
   total: number;
 };
 
-export type Stay = {
+type Stay = {
   years: number;
   // Dividing by this turns dollars as they'll be into today's dollars: (1 + inflation)^(years − 1).
   todayFactor: number;
@@ -77,7 +77,7 @@ export type Stay = {
 };
 
 // A run of stays, in years, such as 7 to 20.
-export type StayRange = { from: number; to: number };
+type StayRange = { from: number; to: number };
 
 export type RentOrBuy = {
   // Every stay from 1 to 30 years, for the chart.

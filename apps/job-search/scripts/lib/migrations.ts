@@ -11,7 +11,7 @@ export const MIGRATIONS_FOLDER = `${import.meta.dir}/../../db/migrations`;
 export type Migration = { tag: string; hash: string; folderMillis: number };
 
 // A row of drizzle's migrations table.
-export type Recorded = { hash: string; createdAt: number };
+type Recorded = { hash: string; createdAt: number };
 
 // The one drizzle method these reads use, so a test can hand them PGlite. Its rows come back
 // untyped, and each read checks the fields it uses.

@@ -11,7 +11,7 @@ import { seatsOpen } from "@/src/entities/night";
 // What D1's cards, E3's rows and a night's page share: each night with its host, the people going
 // and the member's own place on it.
 // The member's own place on a night, which its stamp says (screens.md rule 7).
-export type NightRole = "host" | GameNightAttendee["status"] | null;
+type NightRole = "host" | GameNightAttendee["status"] | null;
 
 // Someone going, with the guests they bring (R47).
 export type NightGoer = NameAndPiece & { guestCount: number };

@@ -27,7 +27,7 @@ const PIECE_SHAPE = 1.5;
 const OVERLAP = 0.1;
 
 // Each piece's rows in the photo (`top`, `height`) and its size once shrunk.
-export type PhotoPiece = {
+type PhotoPiece = {
   top: number;
   height: number;
   width: number;

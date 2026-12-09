@@ -7,7 +7,7 @@ import {
 // What Neon's sign-in kit says back (its toast, which the provider hands to us instead of
 // showing): a wrong password, an email that already has an account, a code sent. The kit's page
 // draws it under its form as a line (AuthNotice), in the app's words.
-export type AuthMessage = { variant: "error" | "status"; message: string };
+type AuthMessage = { variant: "error" | "status"; message: string };
 
 // Neon's messages for an email that already has an account, and for a wrong password. The kit's
 // toast for the first carries only the message (its thrown error has no `error.code` for

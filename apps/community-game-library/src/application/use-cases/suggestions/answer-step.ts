@@ -10,7 +10,7 @@ import type {
 } from "@/src/entities/models/game-suggestion.model";
 import type { ITransaction } from "@/src/entities/models/transaction.model";
 
-export type AnswerRepositories = {
+type AnswerRepositories = {
   gameSuggestions: IGameSuggestionsRepository;
   games: IGamesRepository;
   userGames: IUserGamesRepository;

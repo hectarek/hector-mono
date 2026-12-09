@@ -15,7 +15,7 @@ import {
 
 export type IGetUserGameUseCase = ReturnType<typeof getUserGameUseCase>;
 
-export type CopyView = {
+type CopyView = {
   copy: UserGame;
   game: Game;
   // The game's expansions, any of which can be ticked in the box, and the ids of those that are.

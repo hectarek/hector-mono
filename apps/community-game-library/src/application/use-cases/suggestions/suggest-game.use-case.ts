@@ -15,7 +15,7 @@ import { PHOTO_EXTENSIONS, type Photo } from "@/src/entities/profile-photo";
 export type ISuggestGameUseCase = ReturnType<typeof suggestGameUseCase>;
 
 // What B9 asks: the title, and what else the member knows.
-export type SuggestionForm = Omit<NewGameSuggestion, "createdBy" | "imageUrl">;
+type SuggestionForm = Omit<NewGameSuggestion, "createdBy" | "imageUrl">;
 
 // B9 (R4): a member suggests a game search didn't find, with a photo of the box if they have
 // one, which goes to the public catalog bucket (KTD11). The admin is told (suggestion-arrived) in

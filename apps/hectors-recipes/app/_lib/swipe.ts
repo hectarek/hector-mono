@@ -1,5 +1,5 @@
 export type Point = { x: number; y: number };
-export type SwipeDirection = "next" | "previous";
+type SwipeDirection = "next" | "previous";
 
 // How far a finger must travel sideways, how much more sideways than up or down, and how far
 // from the screen's sides it must start (Safari's back and forward start at the edges, D22).

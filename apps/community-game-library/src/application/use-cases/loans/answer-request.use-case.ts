@@ -24,7 +24,7 @@ export type IAnswerRequestUseCase = ReturnType<typeof answerRequestUseCase>;
 
 // The owner's answer (C2): yes for a period or until a picked date, or no, with an optional note.
 // The note goes on the borrower's notice either way (rule 10).
-export type RequestAnswer = { note: string | null } & (
+type RequestAnswer = { note: string | null } & (
   | { answer: "yes"; periodDays: (typeof LOAN_PERIOD_DAYS)[number] }
   | { answer: "yes"; dueOn: string }
   | { answer: "no" }

@@ -14,7 +14,7 @@ import {
 export type IListPastLoansUseCase = ReturnType<typeof listPastLoansUseCase>;
 
 // A loan on Past loans (C12): its game, the other person, and how many days late it came back.
-export type PastLoan = {
+type PastLoan = {
   loan: Loan;
   game: Game;
   other: NameAndPiece;

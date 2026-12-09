@@ -13,7 +13,7 @@ export type ObsidianRecipe = {
   externalRef: string;
 };
 
-export type ParsedNote =
+type ParsedNote =
   | { ok: true; recipe: ObsidianRecipe }
   | { ok: false; title: string; reason: string };
 

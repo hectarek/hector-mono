@@ -14,7 +14,7 @@ function range(min: number | null, max: number | null): string | null {
 }
 
 // The facts panel, in B5's order: players with the best counts, play time, age, complexity.
-export type GameFact =
+type GameFact =
   | { kind: "players"; text: string }
   | { kind: "minutes"; text: string }
   | { kind: "age"; text: string }

@@ -30,7 +30,7 @@ export type IGetFriendUseCase = ReturnType<typeof getFriendUseCase>;
 
 // A loan between the two, named for E4's lines: "Moss & Mortar stays on your Loans until it's
 // back with Sam".
-export type LoanBetween = {
+type LoanBetween = {
   title: string;
   // Whose copy it is: yours, or your friend's.
   yours: boolean;

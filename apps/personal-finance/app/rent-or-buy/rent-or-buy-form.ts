@@ -20,7 +20,7 @@ import {
 // What the rent-or-buy calculator's fields hold, how they're read, and how they go into a shared
 // link and come back out of one. Pure, so it's tested without a page (tests/finance).
 
-export type LoanTerm = 15 | 30;
+type LoanTerm = 15 | 30;
 
 export const LOAN_TERMS: readonly LoanTerm[] = [30, 15];
 
@@ -137,7 +137,7 @@ export const EXAMPLE_FORM: RentOrBuyForm = {
   filing: "single",
 };
 
-export type Reading =
+type Reading =
   | { ok: true; input: RentOrBuyInput }
   | { ok: false; problem: string; field: FieldName };
 

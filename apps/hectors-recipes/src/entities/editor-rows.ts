@@ -164,7 +164,7 @@ function emptySection(
 }
 
 // A problem to fix before saving, in the words the form shows, and the row it's on.
-export type RowProblem = { problem: string; key: string | null };
+type RowProblem = { problem: string; key: string | null };
 
 // What the server is sent, or the first problem to fix. Blank rows are left out; a section
 // applies to the lines below it until the next one.
@@ -308,7 +308,7 @@ export function stepInputs(
 // The rows as the editor lays them out: each section row, then a list of the rows under it,
 // so a screen reader's "item 3 of 5" counts only lines or steps. Rows before the first
 // section have none.
-export type RowRun<T> = { section: SectionRow | null; rows: T[] };
+type RowRun<T> = { section: SectionRow | null; rows: T[] };
 
 export function rowRuns<T extends IngredientRow | MethodRow>(
   rows: T[],

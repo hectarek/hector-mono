@@ -13,23 +13,23 @@ export interface Profile {
   };
 }
 
-export interface ProjectMetric {
+interface ProjectMetric {
   label: string;
   value: string;
 }
 
-export interface ProjectLink {
+interface ProjectLink {
   label: string;
   url: string;
 }
 
-export interface ProjectDemo {
+interface ProjectDemo {
   title: string;
   description: string;
   url: string;
 }
 
-export interface ProjectScreenshot {
+interface ProjectScreenshot {
   src: string;
   width: number;
   height: number;
@@ -66,7 +66,7 @@ export interface ProjectsData {
   projects: Project[];
 }
 
-export interface ExperienceMetric {
+interface ExperienceMetric {
   label: string;
   value: string;
 }
@@ -93,7 +93,7 @@ export interface ReadingResource {
   cadence?: string;
 }
 
-export interface ReadingCategory {
+interface ReadingCategory {
   id: string;
   name: string;
   description?: string;

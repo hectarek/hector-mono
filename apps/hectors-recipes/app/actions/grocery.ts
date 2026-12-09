@@ -136,7 +136,7 @@ export async function clearCheckedItems(spaceId: string): Promise<ActionState> {
   return null;
 }
 
-export type CleanUpState =
+type CleanUpState =
   | { ok: true; result: CleanUpResult }
   | { ok: false; error: string }
   | null;
