@@ -1,4 +1,4 @@
-import { describe, expect, it, spyOn } from "bun:test";
+import { describe, expect, it } from "bun:test";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { GrowthCalculator } from "@/app/compound-growth/growth-calculator";
@@ -184,13 +184,26 @@ describe("the growth calculator", () => {
 
   it("keeps every focus stop out of the chart", () => {
     // happy-dom lays nothing out, so recharts would measure 0 by 0 and draw nothing: give the
-    // chart a phone's width.
-    const size = spyOn(
-      HTMLElement.prototype,
-      "getBoundingClientRect",
-    ).mockReturnValue(new DOMRect(0, 0, 320, 256));
+    // chart a phone's width. recharts measures its container's clientWidth and clientHeight,
+    // which happy-dom defines as getters on HTMLElement, and spyOn can't stub a getter.
+    const layout = { clientWidth: 320, clientHeight: 256 };
+    const originals = Object.entries(layout).map(([name, value]) => {
+      const original = Object.getOwnPropertyDescriptor(
+        HTMLElement.prototype,
+        name,
+      );
+      Object.defineProperty(HTMLElement.prototype, name, {
+        configurable: true,
+        get: () => value,
+      });
+      return [name, original] as const;
+    });
     render(<GrowthCalculator />);
-    size.mockRestore();
+    for (const [name, original] of originals) {
+      if (original)
+        Object.defineProperty(HTMLElement.prototype, name, original);
+      else Reflect.deleteProperty(HTMLElement.prototype, name);
+    }
     const chart = document
       .querySelector<HTMLElement>('[data-slot="chart"]')
       ?.closest<HTMLElement>('[aria-hidden="true"]');
