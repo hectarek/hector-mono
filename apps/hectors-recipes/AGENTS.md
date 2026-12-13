@@ -164,7 +164,7 @@ How each feature works, and what to keep true when changing it, is in [docs/feat
 - `tests/_support/preload.ts` deletes the env vars Bun loads from `.env`, so no test reaches the live database, auth, Ably or the AI Gateway, and `@/db` is PGlite with the real migrations.
 - Use-case tests use `describeEachBackend(...)`: each runs on the mock repositories and on PGlite. One that fails only on `[postgres]` means a mock has drifted from the real SQL; fix the mock.
 - The goal is a safety net for the basics, not exhaustive specs: cover the rule and its main denial (e.g. viewer can't), skip restating the implementation.
-- Screen tests are `*.test.tsx`, run with `bun run test:screens`; `bun run test` runs both, as CI does. Browser flows (`tests/flows/*.flow.ts`, `bun run test:flows`) run locally only, outside Claude Code's sandbox.
+- Screen tests are `*.test.tsx`, run with `bun run test:screens`; `bun run test` runs both, as CI does. Browser flows (`tests/flows/*.flow.ts`, `bun run test:flows`) run locally only, outside Claude Code's sandbox. They run in Chrome's engine (a Pixel 7), and the photo flow (`recipe-photo.flow.ts`) in Firefox at phone width too, since engines load a lazy photo differently: `bunx playwright install firefox` once. WebKit can't sign in to the dev server, as it keeps the `__Secure-` session cookie only over HTTPS. A flow about lazy images gives each its own address: one the browser has already loaded shows at once, lazy or not.
 - [docs/testing.md](docs/testing.md) has the rest: fixtures, PGlite's limits, migration tests, controllers, the screen tests' and flows' gotchas, and notes for checks in the browser pane. Read it before writing a test.
 
 ## Auth Rules
@@ -232,3 +232,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
