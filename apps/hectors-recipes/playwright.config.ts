@@ -51,7 +51,20 @@ export default defineConfig({
     // themselves are checked by hand (docs/ux-plan.md P28.5).
     reducedMotion: "reduce",
   },
-  projects: [{ name: "phone", use: { ...devices["Pixel 7"] } }],
+  projects: [
+    { name: "phone", use: { ...devices["Pixel 7"] } },
+    // A recipe's photo depends on how each engine loads a lazy image (D118), so its flow also
+    // runs in Firefox, which loads them as Safari does: `bunx playwright install firefox` once.
+    // WebKit can't sign in to the dev server (its session cookie needs HTTPS).
+    {
+      name: "firefox",
+      use: {
+        ...devices["Desktop Firefox"],
+        viewport: { width: 375, height: 812 },
+      },
+      testMatch: "**/recipe-photo.flow.ts",
+    },
+  ],
   webServer: {
     // The check runs without Bun's own .env loading, so it sees only what's passed here; Next
     // runs on Node, which loads no env files of its own.
