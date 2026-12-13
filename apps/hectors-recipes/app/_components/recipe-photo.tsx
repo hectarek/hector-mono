@@ -22,10 +22,13 @@ export function RecipePhoto({
   fallback: ReactNode;
 }) {
   const [failed, setFailed] = useState(false);
-  // onError misses an error that fired before the page's code loaded; decode() rejects for a
-  // photo that failed whenever it did, and waits for one still loading.
+  // onError misses an error that fired before the page's code loaded: a photo the browser has
+  // finished with and that has no size is one that failed. A photo not loaded yet (a lazy one
+  // below the fold) isn't complete, so it's left alone until it loads or fails. Not decode():
+  // Firefox rejects it at once for a photo that hasn't started loading, which turned every
+  // photo past the first screen into its tile (2026-12-13).
   const watch = useCallback((image: HTMLImageElement | null) => {
-    image?.decode?.().catch(() => setFailed(true));
+    if (image?.complete && image.naturalWidth === 0) setFailed(true);
   }, []);
   if (failed) return fallback;
   return (
