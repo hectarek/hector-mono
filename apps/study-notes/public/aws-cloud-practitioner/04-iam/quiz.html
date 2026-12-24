@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IAM quiz</title>
+<meta name="claude:search" content="A 15-question practice quiz on AWS IAM for the Cloud Practitioner exam: users, groups, roles, policies, MFA, access keys and audit tools. Pick an answer to see whether it is right and why, then get a score by topic. Multiple choice, practice test, self-test.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+--bg:oklch(0.976 0.012 80);
+--card:oklch(0.992 0.006 80);
+--muted:oklch(0.948 0.015 80);
+--border:oklch(0.905 0.016 80);
+--fg:oklch(0.25 0.02 60);
+--fg-muted:oklch(0.48 0.025 60);
+--primary:oklch(0.5 0.13 150);
+--primary-fg:oklch(0.99 0.01 150);
+--secondary:oklch(0.94 0.03 140);
+--secondary-fg:oklch(0.32 0.07 145);
+--ring:oklch(0.56 0.13 150);
+--risk:oklch(0.7 0.17 32);
+--front:oklch(0.72 0.11 330);
+--back:oklch(0.48 0.025 60);
+--quiet:oklch(0.8 0.02 70);
+--lemon:oklch(0.88 0.15 98);
+--on-fill:oklch(0.22 0.03 60);
+--halo:var(--bg);
+--shadow:0 12px 32px -14px oklch(0.25 0.02 60 / 0.35);
+--font-sans:ui-sans-serif,system-ui,sans-serif;
+--font-serif:ui-serif,Georgia,serif;
+--font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){
+--bg:oklch(0.19 0.01 60);--card:oklch(0.225 0.012 60);--muted:oklch(0.26 0.012 60);--border:oklch(0.32 0.012 60);
+--fg:oklch(0.95 0.012 80);--fg-muted:oklch(0.75 0.02 75);--primary:oklch(0.76 0.14 150);--primary-fg:oklch(0.2 0.04 150);
+--secondary:oklch(0.29 0.03 140);--secondary-fg:oklch(0.92 0.03 140);--ring:oklch(0.66 0.13 150);
+--risk:oklch(0.66 0.17 32);--front:oklch(0.67 0.12 330);--back:oklch(0.75 0.02 75);--quiet:oklch(0.42 0.015 70);
+--shadow:0 12px 32px -14px oklch(0 0 0 / 0.7);color-scheme:dark;
+}
+}
+:root[data-theme="dark"]{
+--bg:oklch(0.19 0.01 60);--card:oklch(0.225 0.012 60);--muted:oklch(0.26 0.012 60);--border:oklch(0.32 0.012 60);
+--fg:oklch(0.95 0.012 80);--fg-muted:oklch(0.75 0.02 75);--primary:oklch(0.76 0.14 150);--primary-fg:oklch(0.2 0.04 150);
+--secondary:oklch(0.29 0.03 140);--secondary-fg:oklch(0.92 0.03 140);--ring:oklch(0.66 0.13 150);
+--risk:oklch(0.66 0.17 32);--front:oklch(0.67 0.12 330);--back:oklch(0.75 0.02 75);--quiet:oklch(0.42 0.015 70);
+--shadow:0 12px 32px -14px oklch(0 0 0 / 0.7);color-scheme:dark;
+}
+*{box-sizing:border-box}[hidden]{display:none}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--font-sans);overflow-x:clip}
+main{max-width:46rem;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+h1,h2{font-family:var(--font-serif);font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,2.8rem);margin:6px 0 14px}h2{font-size:clamp(1.5rem,4vw,1.95rem);margin:0 0 10px}
+h3{font-size:17px;line-height:1.35;margin:24px 0 4px}p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:5px}
+section{padding-block:34px 14px;border-top:1px solid var(--border)}a{color:var(--primary);text-underline-offset:3px}
+.small{font-size:14.5px;color:var(--fg-muted)}.lede{font-size:18.5px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}.links a{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:9px 15px;font-size:14.5px;font-weight:600;text-decoration:none}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 16px}
+th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--border)}th{font-size:13.5px;color:var(--fg-muted)}
+article{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin:0 0 16px}article>.small{margin:0 0 4px}article h2{font:600 17px/1.45 var(--font-sans);text-wrap:pretty}
+.opts{list-style:none;padding:0;display:grid;gap:8px;margin:0 0 10px}.opts li{margin:0}
+button{font:inherit;font-size:15.5px;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}button:disabled{cursor:default}a:focus-visible,button:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:6px}
+.opts button{width:100%;text-align:left;line-height:1.4;display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:6px}.opts button:hover:enabled{border-color:var(--ring)}
+.opts button[aria-pressed=true]{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.opts button.right{background:var(--secondary);color:var(--secondary-fg);border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}.opts button.wrong{border-color:var(--risk);box-shadow:inset 0 0 0 1px var(--risk)}
+.check:enabled,#again{background:var(--primary);color:var(--primary-fg);font-weight:600}.check:disabled{opacity:.6}
+.verdict{font-weight:700;margin:8px 0}.verdict:empty{display:none}summary{cursor:pointer;color:var(--primary);font-weight:600;font-size:15px;padding-block:8px}details p{font-size:16px;margin:4px 0 8px}code{font-family:var(--font-mono);font-size:.9em}summary:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:6px}
+pre{margin:6px 0 14px;padding:12px 14px;overflow-x:auto;background:var(--muted);border:1px solid var(--border);border-radius:12px;font:14px/1.55 var(--font-mono)}
+</style>
+</head>
+<body>
+<main>
+<p class="small">AWS Cloud Practitioner · Section 4 · December 23, 2026</p>
+<h1>IAM quiz</h1>
+<p class="lede">Fifteen questions in the style of the exam. Two of them ask for two answers. They follow the lectures in order, from 14 to 32, and each one names its lecture, so if you haven't watched it yet, stop there. Take it without the guide open.</p>
+<p class="links"><a href="guide.html">Open the guide</a></p>
+<article id="q1" data-a="B" data-sec="who"><p class="small">From lecture 14</p><h2>1. A founder has just opened an AWS account and signs in as the root user every day. What should they do instead?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Share the root password with the team, so nobody is blocked</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Create an IAM user for themselves and use that</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Add the root user to a group</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Keep using root, and change its password every month</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>B.</strong> The root user can do everything, so it is for setting up the account. Daily work belongs to an IAM user.</p><p class="small">Taught in lecture 14, slide 42. Reread: <a href="guide.html#who">User, group, role or policy</a></p></details></article>
+<article id="q2" data-a="D" data-sec="who"><p class="small">From lecture 14</p><h2>2. Which statement about IAM groups is true?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>A group can contain other groups</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Every user must belong to a group</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>A user can belong to only one group</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>A group can contain only users</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>D.</strong> Groups hold users and nothing else. A user can be in several groups, or in none.</p><p class="small">Taught in lecture 14, slide 42. Reread: <a href="guide.html#who">User, group, role or policy</a></p></details></article>
+<article id="q3" data-a="A" data-sec="policy"><p class="small">From lecture 14</p><h2>3. An intern only needs to look at a list of servers. To save time, an admin gives them full access to everything. Which principle does this break?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Least privilege</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Pay-as-you-go</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>High availability</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Elasticity</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>A.</strong> Least privilege means giving only the permissions the job needs.</p><p class="small">Taught in lecture 14, slide 43. Reread: <a href="guide.html#policy">Reading a policy</a></p></details></article>
+<article id="q4" data-a="C" data-sec="who"><p class="small">From lecture 17</p><h2>4. Priya is in the Developers group and the Audit group. Each group has its own policy, and both policies only allow things. Which permissions does Priya get?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Those of the group she joined first</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>None, until a policy is attached to her directly</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Those of both groups</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Those of the group with fewer permissions</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>C.</strong> A user gets the permissions of every group they are in.</p><p class="small">Taught in lecture 17, slide 44. Reread: <a href="guide.html#who">User, group, role or policy</a></p></details></article>
+<article id="q5" data-a="B" data-sec="policy"><p class="small">From lecture 17</p><h2>5. A user's only policy contains this statement. What can the user do?</h2><pre>{
+  "Effect": "Allow",
+  "Action": "ec2:Describe*",
+  "Resource": "*"
+}</pre><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Start and stop any EC2 server</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>See the details of any EC2 server, without changing it</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>See the details of one EC2 server</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Do anything in the account</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>B.</strong> The action covers EC2 operations that start with Describe, which only look things up. The star under Resource means all of them, so it isn't limited to one server.</p><p class="small">Taught in lecture 17, slides 43 and 45. Reread: <a href="guide.html#policy">Reading a policy</a></p></details></article>
+<article id="q6" data-a="BD" data-sec="policy"><p class="small">From lecture 17</p><h2>6. In a policy statement, which TWO parts say which operations are covered and which things they apply to?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Sid</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Action</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Version</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Resource</span></button></li><li><button type="button" data-l="E" aria-pressed="false"><b>E</b><span>Effect</span></button></li></ul><button type="button" class="check" disabled>Check my two answers</button><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>B and D.</strong> Action lists the operations and Resource lists the things. Effect says whether they are allowed or denied. Sid is a label, and Version belongs to the policy as a whole.</p><p class="small">Taught in lecture 17, slide 45. Reread: <a href="guide.html#policy">Reading a policy</a></p></details></article>
+<article id="q7" data-a="D" data-sec="ways"><p class="small">From lecture 19</p><h2>7. A manager wants every IAM user to choose a new password every 90 days and never reuse an old one. What should they set up?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>An MFA device for each user</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>An IAM role</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>A new group</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>An IAM password policy</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>D.</strong> Expiry and reuse are both password policy settings. MFA adds a second check, but it doesn't change the rules for passwords.</p><p class="small">Taught in lecture 19, slide 46. Reread: <a href="guide.html#ways">Ways in and what protects them</a></p></details></article>
+<article id="q8" data-a="A" data-sec="ways"><p class="small">From lecture 19</p><h2>8. Someone steals an IAM user's password. The user has MFA turned on. What happens when the thief tries to sign in to the console?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>They can't get in without the user's MFA device</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>They get in, but can only view things</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>They get in, and AWS emails the user a warning</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>They get in, until the password expires</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>A.</strong> MFA needs the password and a device the user owns. The thief has only one of the two.</p><p class="small">Taught in lecture 19, slide 47. Reread: <a href="guide.html#ways">Ways in and what protects them</a></p></details></article>
+<article id="q9" data-a="C" data-sec="ways"><p class="small">From lecture 21</p><h2>9. A developer wants to run AWS CLI commands from their laptop. Which credentials does the course say protect the CLI?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Their console password and an MFA code</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>The root user's email and password</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>An access key ID and a secret access key</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>A policy's Id and Sid</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>C.</strong> The CLI and the SDK use access keys. A password with MFA protects the Management Console.</p><p class="small">Taught in lecture 21, slide 50. Reread: <a href="guide.html#ways">Ways in and what protects them</a></p></details></article>
+<article id="q10" data-a="D" data-sec="ways"><p class="small">From lecture 21</p><h2>10. A team is writing a Python application that has to call AWS services from inside its own code. What should it use?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>The AWS Management Console</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>A password policy</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>The credentials report</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>The AWS SDK</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>D.</strong> The SDK is a set of libraries for programming languages, built into your application. The console is for a person in a browser.</p><p class="small">Taught in lecture 21, slide 53. Reread: <a href="guide.html#ways">Ways in and what protects them</a></p></details></article>
+<article id="q11" data-a="B" data-sec="who"><p class="small">From lecture 27</p><h2>11. An application on an EC2 server needs to use another AWS service. What is the recommended way to give it permission?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Save a developer's access keys on the server</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Give the server an IAM role</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Add the server to an IAM group</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Sign in on the server as the root user</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>B.</strong> Roles give AWS services their permissions, with no keys to store or leak. Groups can contain only users, so a server can't join one.</p><p class="small">Taught in lecture 27, slide 54. Reread: <a href="guide.html#who">User, group, role or policy</a></p></details></article>
+<article id="q12" data-a="A" data-sec="audit"><p class="small">From lecture 29</p><h2>12. An auditor asks for one list of every IAM user in the account, showing who has MFA turned on. What provides it?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>The IAM credentials report</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>IAM Access Advisor</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>The password policy</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>The policy on each group</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>A.</strong> The credentials report covers the whole account and shows the state of each user's credentials. Access Advisor shows which services a user has used.</p><p class="small">Taught in lecture 29, slide 55. Reread: <a href="guide.html#audit">The two audit tools</a></p></details></article>
+<article id="q13" data-a="C" data-sec="audit"><p class="small">From lecture 29</p><h2>13. You think one user has permissions for services they never use. What shows when each service was last accessed?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>The IAM credentials report</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>The user's access key ID</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>IAM Access Advisor</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>The user's MFA device</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>C.</strong> Access Advisor lists the services a user is allowed to use and when they last used each one. In the console, the tab is now called Last Accessed.</p><p class="small">Taught in lecture 29, slide 55. Reread: <a href="guide.html#audit">The two audit tools</a></p></details></article>
+<article id="q14" data-a="A" data-sec="who"><p class="small">From lecture 31</p><h2>14. Ten new developers start on Monday, and all need the same permissions. What is the best practice?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Put them in a group and attach the policy to the group</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Attach the policy to each of the ten users</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Create one IAM user and let all ten share it</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Give all ten the root password</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>A.</strong> With a group, you change permissions in one place. Each person still gets their own user, because users are never shared.</p><p class="small">Taught in lecture 31, slide 56. Reread: <a href="guide.html#who">User, group, role or policy</a></p></details></article>
+<article id="q15" data-a="CE" data-sec="rest"><p class="small">From lecture 32</p><h2>15. Under the shared responsibility model, which TWO are the customer's job in IAM?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Protecting AWS's global network</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Checking AWS's infrastructure for weaknesses</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Turning on MFA for users</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Validating the compliance of AWS's infrastructure</span></button></li><li><button type="button" data-l="E" aria-pressed="false"><b>E</b><span>Reviewing who has which permissions</span></button></li></ul><button type="button" class="check" disabled>Check my two answers</button><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>C and E.</strong> AWS looks after its own infrastructure. You look after who has access, how they sign in and what they can do.</p><p class="small">Taught in lecture 32, slide 57. Reread: <a href="guide.html#rest">Best practices and who does what</a></p></details></article>
+<section id="score" aria-live="polite"><h2 id="total">0 of 15 answered</h2>
+<table><thead><tr><th>Topic</th><th>Right</th></tr></thead><tbody><tr data-sec="who"><td><a href="guide.html#who">User, group, role or policy</a></td><td>0 of 5</td></tr><tr data-sec="policy"><td><a href="guide.html#policy">Reading a policy</a></td><td>0 of 3</td></tr><tr data-sec="ways"><td><a href="guide.html#ways">Ways in and what protects them</a></td><td>0 of 4</td></tr><tr data-sec="audit"><td><a href="guide.html#audit">The two audit tools</a></td><td>0 of 2</td></tr><tr data-sec="rest"><td><a href="guide.html#rest">Best practices and who does what</a></td><td>0 of 1</td></tr></tbody></table>
+<p id="next"></p><p class="small" id="last"></p><button type="button" id="again">Start again</button></section>
+<p class="small">The exam passes at 700 on a scale of 100 to 1,000, which isn't a percentage, so a quiz score doesn't convert to it. The questions were written for this page, not taken from the exam or the course.</p>
+</main>
+<script>
+{
+const KEY='aws-cert-s04-quiz', arts=[...document.querySelectorAll('article')], score={}, $=id=>document.getElementById(id);
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})};
+const draw=()=>{
+  const done=Object.keys(score).length, got=Object.values(score).filter(Boolean).length;
+  $('total').textContent=done===arts.length?`${got} of ${arts.length} right`:`${done} of ${arts.length} answered, ${got} right`;
+  document.querySelectorAll('#score tr[data-sec]').forEach(r=>{const a=arts.filter(x=>x.dataset.sec===r.dataset.sec);r.lastElementChild.textContent=`${a.filter(x=>score[x.id]).length} of ${a.length}`});
+  $('next').textContent=done===arts.length?`Take it again on ${day(1)}, ${day(3)} and ${day(7)}.`:'';
+  if(done===arts.length)try{localStorage.setItem(KEY,JSON.stringify({on:day(0),got}))}catch{}
+};
+const grade=(art,picks)=>{
+  const ok=picks.join('')===art.dataset.a;
+  art.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;if(art.dataset.a.includes(b.dataset.l))b.classList.add('right');else if(picks.includes(b.dataset.l))b.classList.add('wrong')});
+  const c=art.querySelector('.check');if(c)c.hidden=true;
+  art.querySelector('.verdict').textContent=ok?'Right.':`Not quite. The answer is ${[...art.dataset.a].join(' and ')}.`;
+  art.querySelector('details').open=true;score[art.id]=ok;draw();
+};
+arts.forEach(art=>{
+  const bs=[...art.querySelectorAll('.opts button')], check=art.querySelector('.check');
+  const picked=()=>bs.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.l);
+  bs.forEach(b=>{b.addEventListener('click',()=>{
+    if(!check){b.setAttribute('aria-pressed','true');grade(art,[b.dataset.l]);return}
+    if(b.getAttribute('aria-pressed')==='true')b.setAttribute('aria-pressed','false');else if(picked().length<2)b.setAttribute('aria-pressed','true');
+    check.disabled=picked().length!==2;
+  })});
+  if(check)check.addEventListener('click',()=>grade(art,picked()));
+});
+$('again').addEventListener('click',()=>{
+  for(const k in score)delete score[k];
+  arts.forEach(a=>{a.querySelectorAll('.opts button').forEach(b=>{b.disabled=false;b.className='';b.setAttribute('aria-pressed','false')});a.querySelector('.verdict').textContent='';a.querySelector('details').open=false;const c=a.querySelector('.check');if(c){c.hidden=false;c.disabled=true}});
+  draw();scrollTo(0,0);
+});
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v)$('last').textContent=`Last finished on this device: ${v.on}, ${v.got} of ${arts.length}.`}catch{}
+}
+</script>
+</body>
+</html>
