@@ -37,6 +37,12 @@ export const courses: readonly Course[] = [
         folder: "03-what-is-cloud-computing",
         materials: ["guide", "quiz"],
       },
+      {
+        number: 4,
+        title: "Users, permissions and sign-in (IAM)",
+        folder: "04-iam",
+        materials: ["guide", "quiz"],
+      },
     ],
   },
 ];
