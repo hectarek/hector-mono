@@ -127,6 +127,7 @@ apps/
   seating-chart/       # Wedding seating chart: tables on a grid, guests, saved in localStorage (Solid 2.0 + Vite, no backend)
   personal-finance/    # Personal finance explainers and calculators to text to anyone, all in the browser (Next.js, fully static, no backend)
   mood-check-in/       # Public, anonymous mood check-in: pick up to three feelings on the meter, share them with the time (React + Vite, static, nothing saved; its own styles, not @repo/ui)
+  study-notes/         # Course study guides and practice quizzes, by course: static pages served as written, listed on a home page (React + Vite + @repo/ui, no backend)
   clippy-friday/       # Friday, a desktop helper for Windows and macOS (Rust + eframe, built with cargo) — its own CI workflow, no Vercel project
 
 packages/
@@ -141,7 +142,7 @@ evals/                 # promptfoo experiments comparing models and prompts, one
 
 Choose the simplest pattern that solves the problem.
 
-**Simple apps (portfolio, relationship-meter, seating-chart, personal-finance, mood-check-in)**:
+**Simple apps (portfolio, relationship-meter, seating-chart, personal-finance, mood-check-in, study-notes)**:
 - Direct data imports or client state
 - No DI containers, no domain error classes
 - Server Components for static data

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cloud concepts quiz</title>
+<meta name="claude:search" content="A 15-question practice quiz on cloud basics for the AWS Cloud Practitioner exam. Pick an answer to see whether it is right and why, then get a score by topic and dates to retake it. Multiple choice, practice test, self-test.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+--bg:oklch(0.976 0.012 80);
+--card:oklch(0.992 0.006 80);
+--muted:oklch(0.948 0.015 80);
+--border:oklch(0.905 0.016 80);
+--fg:oklch(0.25 0.02 60);
+--fg-muted:oklch(0.48 0.025 60);
+--primary:oklch(0.5 0.13 150);
+--primary-fg:oklch(0.99 0.01 150);
+--secondary:oklch(0.94 0.03 140);
+--secondary-fg:oklch(0.32 0.07 145);
+--ring:oklch(0.56 0.13 150);
+--risk:oklch(0.7 0.17 32);
+--front:oklch(0.72 0.11 330);
+--back:oklch(0.48 0.025 60);
+--quiet:oklch(0.8 0.02 70);
+--lemon:oklch(0.88 0.15 98);
+--on-fill:oklch(0.22 0.03 60);
+--halo:var(--bg);
+--shadow:0 12px 32px -14px oklch(0.25 0.02 60 / 0.35);
+--font-sans:ui-sans-serif,system-ui,sans-serif;
+--font-serif:ui-serif,Georgia,serif;
+--font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){
+--bg:oklch(0.19 0.01 60);--card:oklch(0.225 0.012 60);--muted:oklch(0.26 0.012 60);--border:oklch(0.32 0.012 60);
+--fg:oklch(0.95 0.012 80);--fg-muted:oklch(0.75 0.02 75);--primary:oklch(0.76 0.14 150);--primary-fg:oklch(0.2 0.04 150);
+--secondary:oklch(0.29 0.03 140);--secondary-fg:oklch(0.92 0.03 140);--ring:oklch(0.66 0.13 150);
+--risk:oklch(0.66 0.17 32);--front:oklch(0.67 0.12 330);--back:oklch(0.75 0.02 75);--quiet:oklch(0.42 0.015 70);
+--shadow:0 12px 32px -14px oklch(0 0 0 / 0.7);color-scheme:dark;
+}
+}
+:root[data-theme="dark"]{
+--bg:oklch(0.19 0.01 60);--card:oklch(0.225 0.012 60);--muted:oklch(0.26 0.012 60);--border:oklch(0.32 0.012 60);
+--fg:oklch(0.95 0.012 80);--fg-muted:oklch(0.75 0.02 75);--primary:oklch(0.76 0.14 150);--primary-fg:oklch(0.2 0.04 150);
+--secondary:oklch(0.29 0.03 140);--secondary-fg:oklch(0.92 0.03 140);--ring:oklch(0.66 0.13 150);
+--risk:oklch(0.66 0.17 32);--front:oklch(0.67 0.12 330);--back:oklch(0.75 0.02 75);--quiet:oklch(0.42 0.015 70);
+--shadow:0 12px 32px -14px oklch(0 0 0 / 0.7);color-scheme:dark;
+}
+*{box-sizing:border-box}[hidden]{display:none}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--font-sans);overflow-x:clip}
+main{max-width:46rem;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+h1,h2{font-family:var(--font-serif);font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,2.8rem);margin:6px 0 14px}h2{font-size:clamp(1.5rem,4vw,1.95rem);margin:0 0 10px}
+h3{font-size:17px;line-height:1.35;margin:24px 0 4px}p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:5px}
+section{padding-block:34px 14px;border-top:1px solid var(--border)}a{color:var(--primary);text-underline-offset:3px}
+.small{font-size:14.5px;color:var(--fg-muted)}.lede{font-size:18.5px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}.links a{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:9px 15px;font-size:14.5px;font-weight:600;text-decoration:none}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 16px}
+th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--border)}th{font-size:13.5px;color:var(--fg-muted)}
+article{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin:0 0 16px}article>.small{margin:0 0 4px}article h2{font:600 17px/1.45 var(--font-sans);text-wrap:pretty}
+.opts{list-style:none;padding:0;display:grid;gap:8px;margin:0 0 10px}.opts li{margin:0}
+button{font:inherit;font-size:15.5px;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}button:disabled{cursor:default}a:focus-visible,button:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:6px}
+.opts button{width:100%;text-align:left;line-height:1.4;display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:6px}.opts button:hover:enabled{border-color:var(--ring)}
+.opts button[aria-pressed=true]{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.opts button.right{background:var(--secondary);color:var(--secondary-fg);border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}.opts button.wrong{border-color:var(--risk);box-shadow:inset 0 0 0 1px var(--risk)}
+.check:enabled,#again{background:var(--primary);color:var(--primary-fg);font-weight:600}.check:disabled{opacity:.6}
+.verdict{font-weight:700;margin:8px 0}.verdict:empty{display:none}summary{cursor:pointer;color:var(--primary);font-weight:600;font-size:15px;padding-block:8px}details p{font-size:16px;margin:4px 0 8px}code{font-family:var(--font-mono);font-size:.9em}summary:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+<main>
+<p class="small">AWS Cloud Practitioner · Section 3 · December 20, 2026</p>
+<h1>Cloud concepts quiz</h1>
+<p class="lede">Fifteen questions in the style of the exam. Two of them ask for two answers. Every question comes from lectures 8 to 10, in order, so if you haven't watched one yet, stop there. Take it without the guide open.</p>
+<p class="links"><a href="guide.html">Open the guide</a></p>
+<article id="q1" data-a="A" data-sec="rest"><p class="small">From lecture 8</p><h2>1. A bank keeps customer records on servers in its own building. Its website runs on AWS and reads those records over a private connection. Which deployment model is this?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Hybrid</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Public cloud</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Private cloud</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Software as a Service</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>A.</strong> Its own servers are connected to the cloud, which makes it hybrid. SaaS is a service model: it says who runs the layers, and nothing about where they are deployed.</p><p class="small">Taught in lecture 8, slide 22. Reread: <a href="guide.html#rest">The rest of section 3</a></p></details></article>
+<article id="q2" data-a="C" data-sec="lists"><p class="small">From lecture 8</p><h2>2. A finance director likes that the company no longer buys servers up front, and instead pays each month for what it used. Which advantage of cloud computing is this?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Benefit from massive economies of scale</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Stop guessing capacity</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Trade fixed expense for variable expense</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Go global in minutes</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>C.</strong> Paying up front is a fixed (capital) expense. Paying for use is a variable (operational) one. Economies of scale is about the price itself being lower.</p><p class="small">Taught in lecture 8, slide 24. Reread: <a href="guide.html#lists">Five characteristics, six advantages</a></p></details></article>
+<article id="q3" data-a="A" data-sec="lists"><p class="small">From lecture 8</p><h2>3. Because so many customers share AWS, it can lower its prices for all of them. Which advantage is this?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Benefit from massive economies of scale</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Trade fixed expense for variable expense</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Increase speed and agility</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Stop spending money running and maintaining data centers</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>A.</strong> AWS's size lowers its cost per unit, and prices follow. B is about when and how you pay, whatever the price.</p><p class="small">Taught in lecture 8, slide 24. Reread: <a href="guide.html#lists">Five characteristics, six advantages</a></p></details></article>
+<article id="q4" data-a="D" data-sec="lists"><p class="small">From lecture 8</p><h2>4. Which of these is one of the five characteristics of cloud computing, and not one of the six advantages?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Go global in minutes</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Stop guessing capacity</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Increase speed and agility</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Measured service</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>D.</strong> Measured service says how a cloud works: usage is metered. The other three say what a business gains.</p><p class="small">Taught in lecture 8, slides 23 and 24. Reread: <a href="guide.html#lists">Five characteristics, six advantages</a></p></details></article>
+<article id="q5" data-a="B" data-sec="lists"><p class="small">From lecture 8</p><h2>5. A shop's site adds servers by itself before a holiday rush and removes them afterward. Which word describes this best?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>High availability</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Elasticity</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Agility</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Resource pooling</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>B.</strong> Elasticity is adding and removing capacity as demand changes. High availability is about surviving failures. Agility is how fast a team can build and try things.</p><p class="small">Taught in lecture 8, slide 25. Reread: <a href="guide.html#lists">Five characteristics, six advantages</a></p></details></article>
+<article id="q6" data-a="B" data-sec="models"><p class="small">From lecture 9</p><h2>6. A team wants to upload its web app's code and have it run. They don't want to install or patch an operating system. Which model fits best?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Infrastructure as a Service (IaaS)</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Platform as a Service (PaaS)</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Software as a Service (SaaS)</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>On-premises hosting</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>B.</strong> The lowest layer they touch is their own code, so it is PaaS. With IaaS they would patch the operating system. SaaS is a finished product, with no place to run their app.</p><p class="small">Taught in lecture 9, slides 26 and 27. Reread: <a href="guide.html#models">IaaS, PaaS and SaaS</a></p></details></article>
+<article id="q7" data-a="C" data-sec="models"><p class="small">From lecture 9</p><h2>7. A company rents virtual servers from a cloud provider under Infrastructure as a Service (IaaS). Who looks after the operating system on them?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>The provider, because it owns the physical servers</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>The provider, as part of the price</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>The company</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Nobody, because IaaS has no operating system</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>C.</strong> In IaaS the provider runs the networking, storage, servers and virtualization. The operating system and everything above it belong to the customer.</p><p class="small">Taught in lecture 9, slide 27. Reread: <a href="guide.html#models">IaaS, PaaS and SaaS</a></p></details></article>
+<article id="q8" data-a="D" data-sec="models"><p class="small">From lecture 9</p><h2>8. A company shuts down its own mail servers, and its staff now sign in to Gmail. Which model is Gmail?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Infrastructure as a Service (IaaS)</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Platform as a Service (PaaS)</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Private cloud</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Software as a Service (SaaS)</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>D.</strong> Gmail is a finished product that the provider runs. The company only uses it and manages its users.</p><p class="small">Taught in lecture 9, slides 26 and 28. Reread: <a href="guide.html#models">IaaS, PaaS and SaaS</a></p></details></article>
+<article id="q9" data-a="CE" data-sec="rest"><p class="small">From lecture 9</p><h2>9. Under AWS's pay-as-you-go pricing, which TWO does a customer pay for?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Data transferred into AWS</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>A share of the data center's rent</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>The compute time it uses</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>A separate bill for power and cooling</span></button></li><li><button type="button" data-l="E" aria-pressed="false"><b>E</b><span>The data it stores</span></button></li></ul><button type="button" class="check" disabled>Check my two answers</button><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>C and E.</strong> The three basics are compute time, stored data and data transferred out. Data coming in is free. Rent, power and cooling are AWS's costs to run, and you get no bill for them.</p><p class="small">Taught in lecture 9, slide 29. Reread: <a href="guide.html#rest">The rest of section 3</a></p></details></article>
+<article id="q10" data-a="A" data-sec="places"><p class="small">From lecture 10</p><h2>10. Which statement describes an Availability Zone?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>One or more data centers with their own power, networking and connectivity</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>A geographic area with at least three separate groups of data centers</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>A small site near users that keeps copies of content</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>A group of Regions on the same continent</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>A.</strong> B describes a Region and C describes an edge location. A zone always belongs to a single Region, so D is wrong too.</p><p class="small">Taught in lecture 10, slide 36. Reread: <a href="guide.html#places">Region, Availability Zone and edge location</a></p></details></article>
+<article id="q11" data-a="D" data-sec="places"><p class="small">From lecture 10</p><h2>11. What does <code>us-east-1c</code> name?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>A Region</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>An edge location</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>A data center</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>An Availability Zone</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>D.</strong> The Region is us-east-1, and the letter names a zone inside it. A zone can hold more than one data center.</p><p class="small">Taught in lecture 10, slide 36. Reread: <a href="guide.html#places">Region, Availability Zone and edge location</a></p></details></article>
+<article id="q12" data-a="C" data-sec="places"><p class="small">From lecture 10</p><h2>12. An app runs in one data center. It must keep working if that data center loses power, and its users are all in one city. What is the simplest fix?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Run it in two Regions</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Serve it from edge locations</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Run it in two Availability Zones</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Move it to a larger server</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>C.</strong> Zones don't share power or cooling, so a failure in one leaves the other running. A second Region also works, but it does more than the question needs. A larger server is still one server.</p><p class="small">Taught in lecture 10, slide 36. Reread: <a href="guide.html#places">Region, Availability Zone and edge location</a></p></details></article>
+<article id="q13" data-a="B" data-sec="places"><p class="small">From lecture 10</p><h2>13. A health company must, by law, keep patient data in Germany. It also wants low prices and the newest services. What should it look at first when choosing a Region?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Which Region has the lowest price</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Which Regions meet the legal requirement</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Which Region has the newest services</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Which Region has the most Availability Zones</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>B.</strong> The law removes every Region that doesn't qualify. Price and services only matter among the Regions that are left.</p><p class="small">Taught in lecture 10, slide 35. Reread: <a href="guide.html#places">Region, Availability Zone and edge location</a></p></details></article>
+<article id="q14" data-a="AD" data-sec="places"><p class="small">From lecture 10</p><h2>14. A company is choosing an AWS Region for a new app. Which TWO should it weigh?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>How close the Region is to its customers</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>How many other companies use the Region</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Whether the Region's name is easy to remember</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Which AWS services the Region offers</span></button></li><li><button type="button" data-l="E" aria-pressed="false"><b>E</b><span>How many office staff the company has</span></button></li></ul><button type="button" class="check" disabled>Check my two answers</button><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>A and D.</strong> The four factors are legal rules about data, distance to customers, available services and price. The other three options don't change how the app runs or what it costs.</p><p class="small">Taught in lecture 10, slide 35. Reread: <a href="guide.html#places">Region, Availability Zone and edge location</a></p></details></article>
+<article id="q15" data-a="B" data-sec="places"><p class="small">From lecture 10</p><h2>15. A news site runs in one Region. Readers on other continents say its images load slowly. Which part of the AWS global infrastructure helps most directly?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>A second Availability Zone</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Edge locations</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>A larger Region</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>A private cloud</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>B.</strong> Edge locations deliver content from sites near the readers. A second zone is in the same Region, so it is no closer to them.</p><p class="small">Taught in lecture 10, slide 37. Reread: <a href="guide.html#places">Region, Availability Zone and edge location</a></p></details></article>
+<section id="score" aria-live="polite"><h2 id="total">0 of 15 answered</h2>
+<table><thead><tr><th>Topic</th><th>Right</th></tr></thead><tbody><tr data-sec="models"><td><a href="guide.html#models">IaaS, PaaS and SaaS</a></td><td>0 of 3</td></tr><tr data-sec="places"><td><a href="guide.html#places">Region, Availability Zone and edge location</a></td><td>0 of 6</td></tr><tr data-sec="lists"><td><a href="guide.html#lists">Five characteristics, six advantages</a></td><td>0 of 4</td></tr><tr data-sec="rest"><td><a href="guide.html#rest">The rest of section 3</a></td><td>0 of 2</td></tr></tbody></table>
+<p id="next"></p><p class="small" id="last"></p><button type="button" id="again">Start again</button></section>
+<p class="small">The exam passes at 700 on a scale of 100 to 1,000, which isn't a percentage, so a quiz score doesn't convert to it. The questions were written for this page, not taken from the exam or the course.</p>
+</main>
+<script>
+{
+const KEY='aws-cert-s03-quiz', arts=[...document.querySelectorAll('article')], score={}, $=id=>document.getElementById(id);
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})};
+const draw=()=>{
+  const done=Object.keys(score).length, got=Object.values(score).filter(Boolean).length;
+  $('total').textContent=done===arts.length?`${got} of ${arts.length} right`:`${done} of ${arts.length} answered, ${got} right`;
+  document.querySelectorAll('#score tr[data-sec]').forEach(r=>{const a=arts.filter(x=>x.dataset.sec===r.dataset.sec);r.lastElementChild.textContent=`${a.filter(x=>score[x.id]).length} of ${a.length}`});
+  $('next').textContent=done===arts.length?`Take it again on ${day(1)}, ${day(3)} and ${day(7)}.`:'';
+  if(done===arts.length)try{localStorage.setItem(KEY,JSON.stringify({on:day(0),got}))}catch{}
+};
+const grade=(art,picks)=>{
+  const ok=picks.join('')===art.dataset.a;
+  art.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;if(art.dataset.a.includes(b.dataset.l))b.classList.add('right');else if(picks.includes(b.dataset.l))b.classList.add('wrong')});
+  const c=art.querySelector('.check');if(c)c.hidden=true;
+  art.querySelector('.verdict').textContent=ok?'Right.':`Not quite. The answer is ${[...art.dataset.a].join(' and ')}.`;
+  art.querySelector('details').open=true;score[art.id]=ok;draw();
+};
+arts.forEach(art=>{
+  const bs=[...art.querySelectorAll('.opts button')], check=art.querySelector('.check');
+  const picked=()=>bs.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.l);
+  bs.forEach(b=>{b.addEventListener('click',()=>{
+    if(!check){b.setAttribute('aria-pressed','true');grade(art,[b.dataset.l]);return}
+    if(b.getAttribute('aria-pressed')==='true')b.setAttribute('aria-pressed','false');else if(picked().length<2)b.setAttribute('aria-pressed','true');
+    check.disabled=picked().length!==2;
+  })});
+  if(check)check.addEventListener('click',()=>grade(art,picked()));
+});
+$('again').addEventListener('click',()=>{
+  for(const k in score)delete score[k];
+  arts.forEach(a=>{a.querySelectorAll('.opts button').forEach(b=>{b.disabled=false;b.className='';b.setAttribute('aria-pressed','false')});a.querySelector('.verdict').textContent='';a.querySelector('details').open=false;const c=a.querySelector('.check');if(c){c.hidden=false;c.disabled=true}});
+  draw();scrollTo(0,0);
+});
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v)$('last').textContent=`Last finished on this device: ${v.on}, ${v.got} of ${arts.length}.`}catch{}
+}
+</script>
+</body>
+</html>

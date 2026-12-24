@@ -225,7 +225,7 @@ Follow the `new-app` skill ([.claude/skills/new-app/SKILL.md](../.claude/skills/
 
 ### How Vercel builds an app
 
-Each deployed app is its own Vercel project whose **root directory is the app's folder**. Seven projects are linked to the repo: `main-portfolio` (`apps/hector-portfolio`), `hectors-recipes`, `relationship-meter`, `community-game-library` and `personal-finance` use the Next.js framework preset, and `seating-chart` and `mood-check-in` use Vite's. `stash` and `hectors-tools` have no Vercel project, and `job-search`'s project was disconnected from the repo on 2026-12-07, after the app closed. For each deploy, Vercel:
+Each deployed app is its own Vercel project whose **root directory is the app's folder**. Seven projects are linked to the repo: `main-portfolio` (`apps/hector-portfolio`), `hectors-recipes`, `relationship-meter`, `community-game-library` and `personal-finance` use the Next.js framework preset, and `seating-chart` and `mood-check-in` use Vite's. `stash`, `hectors-tools` and `study-notes` have no Vercel project, and `job-search`'s project was disconnected from the repo on 2026-12-07, after the app closed. For each deploy, Vercel:
 
 1. Clones the whole monorepo and runs `bun install` (it detects Bun from the root `bun.lock`)
 2. Detects Turborepo and runs `turbo run build` from the app's folder, which Turborepo scopes to that app and its dependencies
