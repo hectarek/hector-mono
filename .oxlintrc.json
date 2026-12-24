@@ -55,7 +55,8 @@
         "apps/personal-finance/**",
         "apps/relationship-meter/**",
         "apps/seating-chart/**",
-        "apps/stash/**"
+        "apps/stash/**",
+        "apps/study-notes/**"
       ],
       "rules": {
         "shadcn/no-restyle": [

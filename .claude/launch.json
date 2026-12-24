@@ -66,6 +66,12 @@
       "port": 3105
     },
     {
+      "name": "study-notes",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["run", "--cwd", "apps/study-notes", "dev"],
+      "port": 3106
+    },
+    {
       "name": "hector-portfolio-prod",
       "runtimeExecutable": "bun",
       "runtimeArgs": [

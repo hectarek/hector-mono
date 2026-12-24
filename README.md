@@ -18,6 +18,7 @@ Personal monorepo for Hector Gonzalez's apps and shared packages. Turborepo + Bu
 | [`seating-chart`](./apps/seating-chart) | Wedding seating chart: a room to scale, tables and guests | — | Solid 2.0, Vite, Tailwind — saved in localStorage, no backend |
 | [`personal-finance`](./apps/personal-finance) | Personal finance explainers and calculators, readable with no money background | — | Next.js 16, React 19 — fully static, nothing saved, no backend |
 | [`mood-check-in`](./apps/mood-check-in) | Anonymous mood check-in: pick up to three feelings, share them with the time | — | React 19, Vite, Tailwind — static, nothing asked or saved, no backend |
+| [`study-notes`](./apps/study-notes) | Study guides and practice quizzes for online courses, by course | — | React 19, Vite, `@repo/ui` — static pages, no backend |
 
 ## Packages
 
