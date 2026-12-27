@@ -1,11 +1,12 @@
-// Every course and its sections, in course order. A section with materials names its folder
+// Every course and its sections, in course order. A test on several sections sits after the last
+// one it covers, and has no number. An entry with materials names its folder
 // under public/<course slug>/, which holds one HTML file per material.
 // tests/resources.test.ts checks this list against public/.
 
-type Material = "guide" | "quiz";
+type Material = "guide" | "quiz" | "test";
 
 type Section = {
-  number: number;
+  number?: number;
   title: string;
   folder?: string;
   materials: readonly Material[];
@@ -43,6 +44,17 @@ export const courses: readonly Course[] = [
         folder: "04-iam",
         materials: ["guide", "quiz"],
       },
+      {
+        number: 5,
+        title: "Virtual servers (EC2)",
+        folder: "05-ec2",
+        materials: ["guide", "quiz"],
+      },
+      {
+        title: "Test 1: sections 3 to 5",
+        folder: "test-1-foundations",
+        materials: ["test"],
+      },
     ],
   },
 ];
@@ -50,6 +62,7 @@ export const courses: readonly Course[] = [
 export const materialLabels: Record<Material, string> = {
   guide: "Guide",
   quiz: "Quiz",
+  test: "Test",
 };
 
 export function materialPath(

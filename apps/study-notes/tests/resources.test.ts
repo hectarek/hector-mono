@@ -27,7 +27,7 @@ const listed = courses.flatMap((course) =>
 );
 
 describe("the list in src/resources.ts", () => {
-  test("every listed guide or quiz has its file in public/", () => {
+  test("every listed guide, quiz or test has its file in public/", () => {
     const missing = listed.filter(
       (path) => !pages.some((p) => p.path === path),
     );
@@ -41,9 +41,9 @@ describe("the list in src/resources.ts", () => {
     expect(unlisted).toEqual([]);
   });
 
-  test("sections run in order, and only those with materials name a folder", () => {
+  test("numbered sections run in order, and only entries with materials name a folder", () => {
     for (const course of courses) {
-      const numbers = course.sections.map((s) => s.number);
+      const numbers = course.sections.flatMap((s) => s.number ?? []);
       expect(numbers).toEqual([...numbers].sort((a, b) => a - b));
       expect(new Set(numbers).size).toBe(numbers.length);
       for (const section of course.sections) {
@@ -54,6 +54,19 @@ describe("the list in src/resources.ts", () => {
 });
 
 describe("the pages are ready to publish", () => {
+  test("every link between pages goes to a page and a heading that exist", () => {
+    const broken = pages.flatMap(({ path, html }) =>
+      [...html.matchAll(/href="(?!https?:)([^"]+)"/g)].flatMap(([, href]) => {
+        const url = new URL(href ?? "", `https://site.test${path}`);
+        const target = pages.find((p) => p.path === url.pathname);
+        const id = url.hash.slice(1);
+        const found = target && (!id || target.html.includes(`id="${id}"`));
+        return found ? [] : [`${path} -> ${href}`];
+      }),
+    );
+    expect(broken).toEqual([]);
+  });
+
   test("no page links to a claude.ai address or loads files from another site", () => {
     const offenders = pages
       .filter(
@@ -65,7 +78,7 @@ describe("the pages are ready to publish", () => {
     expect(offenders).toEqual([]);
   });
 
-  test("each quiz keeps its score under its own key", () => {
+  test("each quiz or test keeps its score under its own key", () => {
     const keys = pages.flatMap(({ html }) =>
       [...html.matchAll(/KEY\s*=\s*['"]([^'"]+)['"]/g)].map((m) => m[1]),
     );
