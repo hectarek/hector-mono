@@ -47,7 +47,7 @@ export function App() {
                   <ItemActions>
                     {section.materials.length === 0 ? (
                       <span className="text-sm text-muted-foreground">
-                        No guide or quiz
+                        {section.folder ? "Not ready yet" : "No guide or quiz"}
                       </span>
                     ) : (
                       section.materials.map((material) => (
