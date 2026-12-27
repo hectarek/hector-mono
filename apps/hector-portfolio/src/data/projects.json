@@ -264,6 +264,58 @@
       ]
     },
     {
+      "id": "local-voice-assistant",
+      "slug": "local-voice-assistant",
+      "title": "Local Voice Assistant",
+      "description": "It runs entirely on my Mac, hears speech directly, answers in about a second, and stops when I cut in.",
+      "longDescription": "I wanted to learn how voice assistants work, so I built one that runs entirely on my laptop. Three of Fish Audio's models do the work: one tells when I've finished talking, one listens to my voice without turning it into text first, and one speaks the answer. A small Mac app holds the conversation. It sets timers, takes notes and does sums, and it works with Wi-Fi off.",
+      "technologies": [
+        "Rust",
+        "Python",
+        "MLX",
+        "GPUI",
+        "WebSockets",
+        "OpenAI Realtime protocol"
+      ],
+      "image": "/projects/voice.webp",
+      "url": null,
+      "github": null,
+      "featured": false,
+      "date": "2026-12-25",
+      "status": "Mac App",
+      "role": "Sole designer and engineer",
+      "highlights": [
+        "It reads my speech while I'm still talking, so the answer is nearly ready when I stop. Most of the one-second wait is the app making sure I'm done.",
+        "Three models share one GPU. Their work is cut into small steps and the most urgent goes first, so a long answer doesn't keep it from noticing that I've started talking.",
+        "The app and the models talk through OpenAI's Realtime protocol, so each part can be swapped. OpenAI's own client can hold a conversation with it.",
+        "I decided what it does and tested it by talking to it. Claude Code wrote it and reviewed every part against a checklist, then broke the code in 42 places to see if the tests noticed. They missed 13 at first and one now.",
+        "Built with Fish Audio, for personal use. The models take about 40 GB of memory, so it isn't something to download."
+      ],
+      "screenshots": [
+        {
+          "src": "/projects/voice-conversation.webp",
+          "width": 880,
+          "height": 1240,
+          "alt": "The app's window: a timer set for tea, a story about a fox cut off in the middle, and the answer to a sum asked instead, above a blue fish made of sound bars",
+          "caption": "A story, cut off by a question. The fish moves with whoever is talking."
+        },
+        {
+          "src": "/projects/voice-settings.webp",
+          "width": 880,
+          "height": 1240,
+          "alt": "The app's settings: a list of four voices, a box with instructions, and switches for showing and saving the text",
+          "caption": "Four voices, and instructions in plain words."
+        },
+        {
+          "src": "/projects/voice-speed.webp",
+          "width": 880,
+          "height": 1240,
+          "alt": "The app's stats: 1.00 seconds from the last word to the first of the answer, nearly all of it spent making sure the speaker is done, and 40.2 GB of memory at most",
+          "caption": "Where the time goes after I stop talking."
+        }
+      ]
+    },
+    {
       "id": "hectors-recipes",
       "slug": "hectors-recipes",
       "title": "Hector's Recipes",
