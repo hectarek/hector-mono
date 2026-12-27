@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EC2 quiz</title>
+<meta name="claude:search" content="A 20-question practice quiz on Amazon EC2 for the Cloud Practitioner exam: user data, instance types, security groups, ports, connecting, roles and purchasing options. Pick an answer to see whether it is right and why, then get a score by topic. Multiple choice, practice test, self-test.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+--bg:oklch(0.976 0.012 80);
+--card:oklch(0.992 0.006 80);
+--muted:oklch(0.948 0.015 80);
+--border:oklch(0.905 0.016 80);
+--fg:oklch(0.25 0.02 60);
+--fg-muted:oklch(0.48 0.025 60);
+--primary:oklch(0.5 0.13 150);
+--primary-fg:oklch(0.99 0.01 150);
+--secondary:oklch(0.94 0.03 140);
+--secondary-fg:oklch(0.32 0.07 145);
+--ring:oklch(0.56 0.13 150);
+--risk:oklch(0.7 0.17 32);
+--front:oklch(0.72 0.11 330);
+--back:oklch(0.48 0.025 60);
+--quiet:oklch(0.8 0.02 70);
+--lemon:oklch(0.88 0.15 98);
+--on-fill:oklch(0.22 0.03 60);
+--halo:var(--bg);
+--shadow:0 12px 32px -14px oklch(0.25 0.02 60 / 0.35);
+--font-sans:ui-sans-serif,system-ui,sans-serif;
+--font-serif:ui-serif,Georgia,serif;
+--font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){
+--bg:oklch(0.19 0.01 60);--card:oklch(0.225 0.012 60);--muted:oklch(0.26 0.012 60);--border:oklch(0.32 0.012 60);
+--fg:oklch(0.95 0.012 80);--fg-muted:oklch(0.75 0.02 75);--primary:oklch(0.76 0.14 150);--primary-fg:oklch(0.2 0.04 150);
+--secondary:oklch(0.29 0.03 140);--secondary-fg:oklch(0.92 0.03 140);--ring:oklch(0.66 0.13 150);
+--risk:oklch(0.66 0.17 32);--front:oklch(0.67 0.12 330);--back:oklch(0.75 0.02 75);--quiet:oklch(0.42 0.015 70);
+--shadow:0 12px 32px -14px oklch(0 0 0 / 0.7);color-scheme:dark;
+}
+}
+:root[data-theme="dark"]{
+--bg:oklch(0.19 0.01 60);--card:oklch(0.225 0.012 60);--muted:oklch(0.26 0.012 60);--border:oklch(0.32 0.012 60);
+--fg:oklch(0.95 0.012 80);--fg-muted:oklch(0.75 0.02 75);--primary:oklch(0.76 0.14 150);--primary-fg:oklch(0.2 0.04 150);
+--secondary:oklch(0.29 0.03 140);--secondary-fg:oklch(0.92 0.03 140);--ring:oklch(0.66 0.13 150);
+--risk:oklch(0.66 0.17 32);--front:oklch(0.67 0.12 330);--back:oklch(0.75 0.02 75);--quiet:oklch(0.42 0.015 70);
+--shadow:0 12px 32px -14px oklch(0 0 0 / 0.7);color-scheme:dark;
+}
+*{box-sizing:border-box}[hidden]{display:none}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--font-sans);overflow-x:clip}
+main{max-width:46rem;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+h1,h2{font-family:var(--font-serif);font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,2.8rem);margin:6px 0 14px}h2{font-size:clamp(1.5rem,4vw,1.95rem);margin:0 0 10px}
+h3{font-size:17px;line-height:1.35;margin:24px 0 4px}p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:5px}
+section{padding-block:34px 14px;border-top:1px solid var(--border)}a{color:var(--primary);text-underline-offset:3px}
+.small{font-size:14.5px;color:var(--fg-muted)}.lede{font-size:18.5px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}.links a{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:9px 15px;font-size:14.5px;font-weight:600;text-decoration:none}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 16px}
+th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--border)}th{font-size:13.5px;color:var(--fg-muted)}
+article{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin:0 0 16px}article>.small{margin:0 0 4px}article h2{font:600 17px/1.45 var(--font-sans);text-wrap:pretty}
+.opts{list-style:none;padding:0;display:grid;gap:8px;margin:0 0 10px}.opts li{margin:0}
+button{font:inherit;font-size:15.5px;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}button:disabled{cursor:default}a:focus-visible,button:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:6px}
+.opts button{width:100%;text-align:left;line-height:1.4;display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:6px}.opts button:hover:enabled{border-color:var(--ring)}
+.opts button[aria-pressed=true]{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.opts button.right{background:var(--secondary);color:var(--secondary-fg);border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}.opts button.wrong{border-color:var(--risk);box-shadow:inset 0 0 0 1px var(--risk)}
+.check:enabled,#again{background:var(--primary);color:var(--primary-fg);font-weight:600}.check:disabled{opacity:.6}
+.verdict{font-weight:700;margin:8px 0}.verdict:empty{display:none}summary{cursor:pointer;color:var(--primary);font-weight:600;font-size:15px;padding-block:8px}details p{font-size:16px;margin:4px 0 8px}code{font-family:var(--font-mono);font-size:.9em}summary:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:6px}
+pre{margin:6px 0 14px;padding:12px 14px;overflow-x:auto;background:var(--muted);border:1px solid var(--border);border-radius:12px;font:14px/1.55 var(--font-mono)}
+</style>
+</head>
+<body>
+<main>
+<p class="small">AWS Cloud Practitioner · Section 5 · December 27, 2026</p>
+<h1>EC2 quiz</h1>
+<p class="lede">Twenty questions in the style of the exam. Two of them ask for two answers. They follow the lectures in order, from 35 to 48, and each one names its lecture, so if you haven't watched it yet, stop there. Take it without the guide open.</p>
+<p class="links"><a href="guide.html">Open the guide</a></p>
+<article id="q1" data-a="B" data-sec="launch"><p class="small">From lecture 35</p><h2>1. A team wants every new EC2 instance to install updates and a web server by itself when it is launched. What should they use?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>A security group</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>EC2 User Data</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>A Capacity Reservation</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>EC2 Instance Connect</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>B.</strong> User data is a script you give the instance at launch, for setup jobs like these.</p><p class="small">Taught in lecture 35, slide 62. Reread: <a href="guide.html#launch">What you choose at launch</a></p></details></article>
+<article id="q2" data-a="A" data-sec="launch"><p class="small">From lecture 35</p><h2>2. An instance was launched with a user data script. A week later, someone stops the instance and starts it again. By default, what happens to the script?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>It doesn't run again</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>It runs again at every start</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>It runs again, but only the updates</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>It runs once an hour until it is removed</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>A.</strong> User data runs once, the first time the instance starts. It runs as the operating system's root user.</p><p class="small">Taught in lecture 35, slide 62. Reread: <a href="guide.html#launch">What you choose at launch</a></p></details></article>
+<article id="q3" data-a="C" data-sec="types"><p class="small">From lecture 37</p><h2>3. In the instance type m5.2xlarge, what does the 5 stand for?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>The number of CPUs</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>The memory in GiB</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>The generation</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>The size</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>C.</strong> The m is the class, 5 is the generation and 2xlarge is the size within the class. A higher generation is newer.</p><p class="small">Taught in lecture 37, slide 64. Reread: <a href="guide.html#types">Instance types</a></p></details></article>
+<article id="q4" data-a="D" data-sec="types"><p class="small">From lecture 37</p><h2>4. A media company converts uploaded videos to other formats. The work keeps the CPU at 100% and uses little memory or disk. Which instance family fits best?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Memory optimized</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Storage optimized</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>General purpose</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Compute optimized</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>D.</strong> The work runs out of CPU first, so it needs compute optimized. Media transcoding is one of the standard examples.</p><p class="small">Taught in lecture 37, slide 66. Reread: <a href="guide.html#types">Instance types</a></p></details></article>
+<article id="q5" data-a="A" data-sec="types"><p class="small">From lecture 37</p><h2>5. An application analyzes very large data sets and has to keep them in memory while it works. Which instance family fits best?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Memory optimized</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Compute optimized</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Storage optimized</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>General purpose</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>A.</strong> The clue is "in memory". Memory optimized instances are built for large data sets held there.</p><p class="small">Taught in lecture 37, slide 67. Reread: <a href="guide.html#types">Instance types</a></p></details></article>
+<article id="q6" data-a="B" data-sec="types"><p class="small">From lecture 37</p><h2>6. A data warehouse constantly reads and writes large amounts of data, in sequence, on the instance's local storage. Which instance family fits best?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>General purpose</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Storage optimized</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Memory optimized</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Compute optimized</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>B.</strong> The clue is high, sequential reads and writes on local storage. That is what storage optimized instances are for.</p><p class="small">Taught in lecture 37, slide 68. Reread: <a href="guide.html#types">Instance types</a></p></details></article>
+<article id="q7" data-a="C" data-sec="firewall"><p class="small">From lecture 38</p><h2>7. You create a new security group and don't change its rules. What does it do?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Allows all traffic in and out</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Blocks all traffic in and out</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Blocks all inbound traffic and allows all outbound traffic</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Allows all inbound traffic and blocks all outbound traffic</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>C.</strong> Nothing gets in until you add a rule that allows it. The instance can still reach out.</p><p class="small">Taught in lecture 38, slide 73. Reread: <a href="guide.html#firewall">Security groups and ports</a></p></details></article>
+<article id="q8" data-a="D" data-sec="firewall"><p class="small">From lecture 38</p><h2>8. You launch a web server, but the browser waits and then says the connection timed out. What should you check first?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>The instance's generation</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>The purchasing option</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Whether the application crashed</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>The security group's inbound rules</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>D.</strong> A timeout usually means the traffic never got through, which points to the security group. If the application had crashed, you would see "connection refused" instead.</p><p class="small">Taught in lecture 38, slide 73. Reread: <a href="guide.html#firewall">Security groups and ports</a></p></details></article>
+<article id="q9" data-a="B" data-sec="firewall"><p class="small">From lecture 38</p><h2>9. A database should accept connections only from your web servers. Their IP addresses keep changing, because servers are added and removed. How should you write the database's inbound rule?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Allow every IP address</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Allow the web servers' security group</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Allow the web servers' IAM role</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Allow today's IP addresses, and edit the rule after each change</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>B.</strong> A rule can name another security group as its source. Any server in that group can then connect, whatever its IP address. A role controls what a server may do in AWS, not its network traffic.</p><p class="small">Taught in lecture 38, slide 74. Reread: <a href="guide.html#firewall">Security groups and ports</a></p></details></article>
+<article id="q10" data-a="BE" data-sec="firewall"><p class="small">From lecture 38</p><h2>10. Administrators need to log in to a Linux instance with SSH and to a Windows instance with Remote Desktop. Which TWO ports do they need?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>21</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>22</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>80</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>443</span></button></li><li><button type="button" data-l="E" aria-pressed="false"><b>E</b><span>3389</span></button></li></ul><button type="button" class="check" disabled>Check my two answers</button><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>B and E.</strong> SSH uses 22 and Remote Desktop (RDP) uses 3389. Port 21 is FTP, 80 is HTTP and 443 is HTTPS.</p><p class="small">Taught in lecture 38, slide 75. Reread: <a href="guide.html#firewall">Security groups and ports</a></p></details></article>
+<article id="q11" data-a="C" data-sec="connect"><p class="small">From lecture 45</p><h2>11. A developer is on a borrowed laptop without their key file. They need a terminal on an Amazon Linux instance, straight from the browser. What should they use?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>PuTTY</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>EC2 User Data</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>EC2 Instance Connect</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>The credentials report</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>C.</strong> EC2 Instance Connect opens a terminal in the browser and uses a temporary key, so no key file is needed. Port 22 still has to be open.</p><p class="small">Taught in lecture 45, slide 81. Reread: <a href="guide.html#connect">Getting in, and giving it permissions</a></p></details></article>
+<article id="q12" data-a="A" data-sec="connect"><p class="small">From lecture 46</p><h2>12. You connect to an instance and run an AWS CLI command. It fails because the instance has no credentials. What is the recommended fix?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Attach an IAM role to the instance</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Run aws configure with your own access keys</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Open port 443 in the security group</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Add the instance to an IAM group</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>A.</strong> A role gives the instance permissions without storing keys on it. Your own keys would work, but anyone who gets onto the server could read them.</p><p class="small">Taught in lecture 46, slide 93. Reread: <a href="guide.html#connect">Getting in, and giving it permissions</a></p></details></article>
+<article id="q13" data-a="D" data-sec="buy"><p class="small">From lecture 47</p><h2>13. A team is testing a new application for a few days. They can't predict how it will behave, and it must not be interrupted. Which option fits best?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Spot Instances</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Reserved Instances</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Dedicated Hosts</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>On-Demand Instances</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>D.</strong> On-Demand has no commitment and isn't interrupted. Spot costs less, but AWS can take the instance back. Reserved Instances mean committing for at least a year.</p><p class="small">Taught in lecture 47, slide 83. Reread: <a href="guide.html#buy">Ways to pay</a></p></details></article>
+<article id="q14" data-a="A" data-sec="buy"><p class="small">From lecture 47</p><h2>14. A database will run all day, every day, on the same type of instance for the next three years. Which option costs the least and is still suitable?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Reserved Instances</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>On-Demand Instances</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Spot Instances</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Capacity Reservations</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>A.</strong> Steady use for years is what Reserved Instances are for. Spot could be cheaper, but it isn't suitable for a database, because the instance can be taken away.</p><p class="small">Taught in lecture 47, slide 84. Reread: <a href="guide.html#buy">Ways to pay</a></p></details></article>
+<article id="q15" data-a="C" data-sec="buy"><p class="small">From lecture 47</p><h2>15. A company will commit to three years, but expects to move to a different instance family during that time. Which kind of Reserved Instance should it buy?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Standard</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Zonal</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Convertible</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Regional</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>C.</strong> Only a Convertible Reserved Instance can be exchanged for another instance family. Its discount is a little smaller. Zonal and regional describe where the reservation applies.</p><p class="small">Taught in lecture 47, slide 84. Reread: <a href="guide.html#buy">Ways to pay</a></p></details></article>
+<article id="q16" data-a="B" data-sec="buy"><p class="small">From lecture 47</p><h2>16. A company agrees to spend $10 an hour on EC2 for one year in return for a lower price. It wants to keep changing instance sizes. What is this called?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>A Capacity Reservation</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>A Savings Plan</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>A Spot Instance</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>A Dedicated Instance</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>B.</strong> A Savings Plan is a commitment to an amount of spending per hour, for 1 or 3 years. Use above that amount is billed at the On-Demand price.</p><p class="small">Taught in lecture 47, slide 85. Reread: <a href="guide.html#buy">Ways to pay</a></p></details></article>
+<article id="q17" data-a="D" data-sec="buy"><p class="small">From lecture 47</p><h2>17. A nightly job processes thousands of images. It can stop at any moment and carry on later. The company wants the lowest price. Which option fits best?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>On-Demand Instances</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Dedicated Instances</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Reserved Instances</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Spot Instances</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>D.</strong> Spot has the biggest discount, up to 90%. The price of that is losing the instance at any time, which this job can handle.</p><p class="small">Taught in lecture 47, slide 86. Reread: <a href="guide.html#buy">Ways to pay</a></p></details></article>
+<article id="q18" data-a="A" data-sec="buy"><p class="small">From lecture 47</p><h2>18. A company has software licensed per CPU socket and wants to bring those licenses to AWS. Which option does it need?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Dedicated Hosts</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Dedicated Instances</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Spot Instances</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Savings Plans</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>A.</strong> A Dedicated Host is a particular physical server, so you can count its sockets and cores. Dedicated Instances also keep other customers off the hardware, but don't show you the server or let you control where instances run.</p><p class="small">Taught in lecture 47, slides 87 and 88. Reread: <a href="guide.html#buy">Ways to pay</a></p></details></article>
+<article id="q19" data-a="C" data-sec="buy"><p class="small">From lecture 47</p><h2>19. For a three-day event, a company must be sure it can launch instances in one Availability Zone. It doesn't want a long commitment, and accepts paying full price even for unused room. What should it use?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Spot Instances</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>A Savings Plan</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Capacity Reservations</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Convertible Reserved Instances</span></button></li></ul><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>C.</strong> Capacity Reservations hold room in one Availability Zone for as long as you want. You pay the On-Demand price whether you use the room or not.</p><p class="small">Taught in lecture 47, slide 89. Reread: <a href="guide.html#buy">Ways to pay</a></p></details></article>
+<article id="q20" data-a="AD" data-sec="rest"><p class="small">From lecture 48</p><h2>20. Under the shared responsibility model for EC2, which TWO are the customer's job?</h2><ul class="opts"><li><button type="button" data-l="A" aria-pressed="false"><b>A</b><span>Installing security updates on the operating system</span></button></li><li><button type="button" data-l="B" aria-pressed="false"><b>B</b><span>Replacing a failed physical server</span></button></li><li><button type="button" data-l="C" aria-pressed="false"><b>C</b><span>Keeping different customers on one physical server apart</span></button></li><li><button type="button" data-l="D" aria-pressed="false"><b>D</b><span>Setting the security group rules</span></button></li><li><button type="button" data-l="E" aria-pressed="false"><b>E</b><span>Securing AWS's global network</span></button></li></ul><button type="button" class="check" disabled>Check my two answers</button><p class="verdict" role="status"></p>
+<details><summary>Show the answer</summary><p><strong>A and D.</strong> From the operating system up, the server is yours, and so are its firewall rules. The physical machines and the network belong to AWS.</p><p class="small">Taught in lecture 48, slide 92. Reread: <a href="guide.html#rest">Who does what</a></p></details></article>
+<section id="score" aria-live="polite"><h2 id="total">0 of 20 answered</h2>
+<table><thead><tr><th>Topic</th><th>Right</th></tr></thead><tbody><tr data-sec="launch"><td><a href="guide.html#launch">What you choose at launch</a></td><td>0 of 2</td></tr><tr data-sec="types"><td><a href="guide.html#types">Instance types</a></td><td>0 of 4</td></tr><tr data-sec="firewall"><td><a href="guide.html#firewall">Security groups and ports</a></td><td>0 of 4</td></tr><tr data-sec="connect"><td><a href="guide.html#connect">Getting in, and giving it permissions</a></td><td>0 of 2</td></tr><tr data-sec="buy"><td><a href="guide.html#buy">Ways to pay</a></td><td>0 of 7</td></tr><tr data-sec="rest"><td><a href="guide.html#rest">Who does what</a></td><td>0 of 1</td></tr></tbody></table>
+<p id="next"></p><p class="small" id="last"></p><button type="button" id="again">Start again</button></section>
+<p class="small">The exam passes at 700 on a scale of 100 to 1,000, which isn't a percentage, so a quiz score doesn't convert to it. The questions were written for this page, not taken from the exam or the course.</p>
+</main>
+<script>
+{
+const KEY='aws-cert-s05-quiz', arts=[...document.querySelectorAll('article')], score={}, $=id=>document.getElementById(id);
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})};
+const draw=()=>{
+  const done=Object.keys(score).length, got=Object.values(score).filter(Boolean).length;
+  $('total').textContent=done===arts.length?`${got} of ${arts.length} right`:`${done} of ${arts.length} answered, ${got} right`;
+  document.querySelectorAll('#score tr[data-sec]').forEach(r=>{const a=arts.filter(x=>x.dataset.sec===r.dataset.sec);r.lastElementChild.textContent=`${a.filter(x=>score[x.id]).length} of ${a.length}`});
+  $('next').textContent=done===arts.length?`Take it again on ${day(1)}, ${day(3)} and ${day(7)}.`:'';
+  if(done===arts.length)try{localStorage.setItem(KEY,JSON.stringify({on:day(0),got}))}catch{}
+};
+const grade=(art,picks)=>{
+  const ok=picks.join('')===art.dataset.a;
+  art.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;if(art.dataset.a.includes(b.dataset.l))b.classList.add('right');else if(picks.includes(b.dataset.l))b.classList.add('wrong')});
+  const c=art.querySelector('.check');if(c)c.hidden=true;
+  art.querySelector('.verdict').textContent=ok?'Right.':`Not quite. The answer is ${[...art.dataset.a].join(' and ')}.`;
+  art.querySelector('details').open=true;score[art.id]=ok;draw();
+};
+arts.forEach(art=>{
+  const bs=[...art.querySelectorAll('.opts button')], check=art.querySelector('.check');
+  const picked=()=>bs.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.l);
+  bs.forEach(b=>{b.addEventListener('click',()=>{
+    if(!check){b.setAttribute('aria-pressed','true');grade(art,[b.dataset.l]);return}
+    if(b.getAttribute('aria-pressed')==='true')b.setAttribute('aria-pressed','false');else if(picked().length<2)b.setAttribute('aria-pressed','true');
+    check.disabled=picked().length!==2;
+  })});
+  if(check)check.addEventListener('click',()=>grade(art,picked()));
+});
+$('again').addEventListener('click',()=>{
+  for(const k in score)delete score[k];
+  arts.forEach(a=>{a.querySelectorAll('.opts button').forEach(b=>{b.disabled=false;b.className='';b.setAttribute('aria-pressed','false')});a.querySelector('.verdict').textContent='';a.querySelector('details').open=false;const c=a.querySelector('.check');if(c){c.hidden=false;c.disabled=true}});
+  draw();scrollTo(0,0);
+});
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v)$('last').textContent=`Last finished on this device: ${v.on}, ${v.got} of ${arts.length}.`}catch{}
+}
+</script>
+</body>
+</html>

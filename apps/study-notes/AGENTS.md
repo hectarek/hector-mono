@@ -14,7 +14,7 @@ Each page is written and reviewed outside this repo, and only the approved page 
 
 Pages are written ready to publish, so the copy is exact:
 
-- Links between a section's pages go to the file next door (`quiz.html`, `guide.html#models`), never to another site's copy.
+- Links between a section's pages go to the file next door (`quiz.html`, `guide.html#models`), never to another site's copy. A test on several sections links to their guides (`../04-iam/guide.html#who`).
 - Nothing personal to the author.
 - System fonts only, no web fonts (the security policy blocks them anyway).
 - A quiz saves its score under a key of its own, such as `aws-cert-s04-quiz`.
@@ -22,13 +22,13 @@ Pages are written ready to publish, so the copy is exact:
 
 ## Adding a section or a course
 
-1. Copy the approved files into `public/<course-slug>/<NN-section-slug>/`, named `guide.html` and `quiz.html`.
-2. Add or update the section's entry in `src/resources.ts`: its `folder` and its `materials`. A section with no materials is listed with no folder.
+1. Copy the approved files into `public/<course-slug>/<NN-section-slug>/`, named `guide.html` and `quiz.html`. A test on several sections is `test.html` in a folder of its own, such as `test-1-foundations/`.
+2. Add or update the section's entry in `src/resources.ts`: its `folder` and its `materials`. A section with no materials is listed with no folder. A test goes after the last section it covers, with no `number`.
 3. A new course is a new folder under `public/` and a new entry in `courses`.
 4. Run `bun test`. If a page has an inline `<script>`, the test prints its `'sha256-…'` hash when `vercel.json`'s `script-src` lacks it: add that value to the policy. Changing a script's text changes its hash, so a re-copied quiz may need it too.
 5. Run the checks below and open a PR.
 
-`tests/resources.test.ts` fails when a listed page has no file, a file in `public/` isn't listed, sections are out of order, a page links to claude.ai or loads a file from another site, two quizzes share a score key, or an inline script's hash is missing from the policy.
+`tests/resources.test.ts` fails when a listed page has no file, a file in `public/` isn't listed, sections are out of order, a page links to claude.ai or loads a file from another site, a link between pages leads nowhere, two quizzes share a score key, or an inline script's hash is missing from the policy.
 
 ## Stack
 

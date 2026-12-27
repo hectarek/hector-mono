@@ -37,10 +37,11 @@ export function App() {
           <CardContent>
             <ItemGroup>
               {course.sections.map((section) => (
-                <Item key={section.number} variant="outline" role="listitem">
+                <Item key={section.title} variant="outline" role="listitem">
                   <ItemContent>
                     <ItemTitle>
-                      {section.number}. {section.title}
+                      {section.number ? `${section.number}. ` : ""}
+                      {section.title}
                     </ItemTitle>
                   </ItemContent>
                   <ItemActions>
