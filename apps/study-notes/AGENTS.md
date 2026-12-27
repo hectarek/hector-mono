@@ -6,7 +6,7 @@
 
 Study guides and practice quizzes written while taking online courses, shared with others taking the same course. The home page lists each course and its sections; each guide or quiz is a self-contained HTML page served exactly as written. No accounts, database, search or analytics. A quiz keeps its last score in the browser's `localStorage`, nothing more.
 
-The first course is the AWS Certified Cloud Practitioner course. Lecture and slide numbers in its pages refer to that course, which is fine; its slides, code and course outline are the instructor's and never go in, and neither does text copied from them.
+The courses are AWS Certified Cloud Practitioner and AWS Certified AI Practitioner. Lecture and slide numbers in the pages refer to those courses, which is fine; their slides, code and course outlines are the instructor's and never go in, and neither does text copied from them. Section titles in `src/resources.ts` are our own words too.
 
 ## Where the pages come from
 
@@ -23,12 +23,12 @@ Pages are written ready to publish, so the copy is exact:
 ## Adding a section or a course
 
 1. Copy the approved files into `public/<course-slug>/<NN-section-slug>/`, named `guide.html` and `quiz.html`. A test on several sections is `test.html` in a folder of its own, such as `test-1-foundations/`.
-2. Add or update the section's entry in `src/resources.ts`: its `folder` and its `materials`. A section with no materials is listed with no folder. A test goes after the last section it covers, with no `number`.
-3. A new course is a new folder under `public/` and a new entry in `courses`.
+2. In `src/resources.ts`, fill in the entry's `materials`: `["guide", "quiz"]`, or `["test"]`. Every section and test already has an entry. One with a `folder` and no `materials` is a placeholder, shown as "Not ready yet"; one with no `folder` will never have a page. Use the folder name the entry gives.
+3. A new course is a new entry in `courses`, with a placeholder for every section and test from the start. A test goes after the last section it covers, with no `number`.
 4. Run `bun test`. If a page has an inline `<script>`, the test prints its `'sha256-…'` hash when `vercel.json`'s `script-src` lacks it: add that value to the policy. Changing a script's text changes its hash, so a re-copied quiz may need it too.
 5. Run the checks below and open a PR.
 
-`tests/resources.test.ts` fails when a listed page has no file, a file in `public/` isn't listed, sections are out of order, a page links to claude.ai or loads a file from another site, a link between pages leads nowhere, two quizzes share a score key, or an inline script's hash is missing from the policy.
+`tests/resources.test.ts` fails when a listed page has no file, a file in `public/` isn't listed, sections are out of order, a folder is used twice or doesn't start with its section's number, a page links to claude.ai or loads a file from another site, a link between pages leads nowhere, two quizzes share a score key, or an inline script's hash is missing from the policy.
 
 ## Stack
 

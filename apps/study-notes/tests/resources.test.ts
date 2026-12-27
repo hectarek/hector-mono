@@ -41,13 +41,18 @@ describe("the list in src/resources.ts", () => {
     expect(unlisted).toEqual([]);
   });
 
-  test("numbered sections run in order, and only entries with materials name a folder", () => {
+  test("sections run in order, and each folder is its own and carries its section's number", () => {
     for (const course of courses) {
       const numbers = course.sections.flatMap((s) => s.number ?? []);
       expect(numbers).toEqual([...numbers].sort((a, b) => a - b));
       expect(new Set(numbers).size).toBe(numbers.length);
-      for (const section of course.sections) {
-        expect(Boolean(section.folder)).toBe(section.materials.length > 0);
+      const folders = course.sections.flatMap((s) => s.folder ?? []);
+      expect(new Set(folders).size).toBe(folders.length);
+      for (const { number, folder, materials } of course.sections) {
+        if (materials.length > 0) expect(folder).toBeDefined();
+        if (number && folder) {
+          expect(folder).toStartWith(`${String(number).padStart(2, "0")}-`);
+        }
       }
     }
   });
