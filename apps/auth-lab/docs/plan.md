@@ -2,13 +2,13 @@
 
 ## Status
 
-| Phase                | Next                       | Waiting on Hector                    | Updated    |
-| -------------------- | -------------------------- | ------------------------------------ | ---------- |
-| 0. Agree on the plan | P1.1, once D1 to D6 are OK | H1: the plan; H2: installing OpenFGA | 2026-12-28 |
+| Phase             | Next                        | Waiting on Hector        | Updated    |
+| ----------------- | --------------------------- | ------------------------ | ---------- |
+| 1. Lessons 1 to 3 | P2.1, once P1.3 is answered | P1.3: try lessons 1 to 3 | 2026-12-28 |
 
 ## How to resume
 
-Read Status, then `grep -n '^- \[[ ~]\]' apps/auth-lab/docs/plan.md` for the first open task. Read the root `AGENTS.md`, then the app's once it exists. Nothing is built until H1 is answered.
+Read Status, then `grep -n '^- \[[ ~]\]' apps/auth-lab/docs/plan.md` for the first open task. Read the root `AGENTS.md`, then the app's. Lessons 4 on wait for Hector's feedback on the first three (P1.3).
 
 ## Goal
 
@@ -44,7 +44,7 @@ Each lesson has the same shape: the problem, the flow one step at a time, a pred
 
 ## Decisions
 
-Proposed until H1 is answered.
+Approved by Hector on 2026-12-28.
 
 - **D1: name and stack.** `apps/auth-lab`: React and Vite with `@repo/ui`, as in `study-notes`, on port 3107. The servers are plain `Bun.serve` handlers in TypeScript. No database: state is in memory, shown on screen, and reset with a button. Next.js would add its own layer over the cookies, redirects and headers the lessons are about.
 - **D2: hand-written servers, checked by real libraries.** The authorization server, client and API are written by hand and kept small enough to read. Cryptography is never hand-written: Web Crypto signs and verifies, and Bun hashes passwords. Then `jose` verifies the same tokens, and `openid-client`, a certified client library, signs in against the hand-written server, so the example is held to what a real client expects. Alternatives: only hand-written code (nothing outside the app checks it), or only a provider such as `oidc-provider` or Keycloak (professional practice, but the mechanics stay inside it, and `oidc-provider` leaves token exchange as a handler to write).
@@ -66,13 +66,13 @@ Left out on purpose, with a paragraph and a link where a lesson touches them: SA
 
 ## Tasks
 
-- [ ] **P1.1** App shell, step runner and "who holds what" view, with lesson 1 — C · D1, D4 · needs H1
-- [ ] **P1.2** Lessons 2 and 3 — C · D5
+- [x] **P1.1** App shell, step runner and "who holds what" view, with lesson 1 — C · D1, D4
+- [x] **P1.2** Lessons 2 and 3 — C · D5
 - [ ] **P1.3** Try lessons 1 to 3 and say what to change before the rest are built — H
 - [ ] **P2.1** Lessons 4 and 5 — C · D2
 - [ ] **P2.2** Lessons 6 and 7 — C
 - [ ] **P2.3** Lesson 8 — C
-- [ ] **P3.1** Lessons 9 and 10 — C · D3 · needs H2
+- [ ] **P3.1** Lessons 9 and 10 — C · D3
 - [ ] **P3.2** Lesson 11 — C · D2
 - [ ] **P3.3** README, every lesson walked in the browser, checks, pull request — C
 
@@ -80,9 +80,11 @@ Each lesson's flow and each of its breaks gets a test that calls the server hand
 
 ## Needs from Hector
 
-- **H1**: OK on the lessons and D1 to D6, or changes.
-- **H2**: OK to install OpenFGA with Homebrew (`brew install openfga`).
+- **H1** (done 2026-12-28): OK on the lessons and D1 to D6.
+- **H2** (done 2026-12-28): OK to install OpenFGA with Homebrew. Version 1.23.1 is installed.
+- **P1.3**: lessons 1 to 3 tried, with what to change.
 
 ## Session log
 
-- 2026-12-28: plan written; nothing built. **Next:** H1.
+- 2026-12-28: plan written; nothing built.
+- 2026-12-28: plan approved, OpenFGA installed, lessons 1 to 3 built with tests and walked in the browser, including the forged request in a real one. Two changes from the outline: ending a session on the server is the last step of the copied-cookie break, and lesson 1 also breaks by leaving out the permission check. Lesson 3 adds forging with the shared secret. **Next:** P1.3.

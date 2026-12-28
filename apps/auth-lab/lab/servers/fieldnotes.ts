@@ -1,0 +1,211 @@
+import { sha256 } from "../auth/crypto";
+import { findUserByPassword } from "../auth/passwords";
+import {
+  clearedSessionCookie,
+  endSession,
+  findSession,
+  readSessionCookie,
+  sessionCookie,
+  startSession,
+} from "../auth/sessions";
+import { origins } from "../origins";
+import { check, createNotebooks, type World } from "../world";
+import { answerNotebookRequest } from "./notebooks";
+import { homePage, resultPage } from "./pages";
+import { readForm, reply } from "./replies";
+
+// Fieldnotes, the web app. In lessons 1 and 2 it's the only server, and keeps
+// its own passwords.
+export async function fieldnotes(
+  world: World,
+  request: Request,
+): Promise<Response> {
+  const { pathname } = new URL(request.url);
+  if (pathname === "/")
+    return homePage(world, await whoHasSession(world, request));
+
+  const eventsBefore = world.events.length;
+  const response = await answer(world, request, pathname);
+  // Lesson 2 also runs in your own browser, which asks for a page, not JSON.
+  return request.headers.get("accept")?.includes("text/html")
+    ? resultPage(response, world.events.slice(eventsBefore))
+    : response;
+}
+
+function answer(
+  world: World,
+  request: Request,
+  pathname: string,
+): Response | Promise<Response> {
+  if (!cameFromOurOwnPage(world, request)) {
+    return reply(403, { error: "This request came from another site" });
+  }
+  if (pathname === "/sign-in") {
+    return request.method === "POST"
+      ? signIn(world, request)
+      : showSignIn(world);
+  }
+  if (pathname === "/sign-out") return signOut(world, request);
+  if (pathname.startsWith("/notebooks/")) return notebooks(world, request);
+  return reply(404, { error: "Not found" });
+}
+
+async function notebooks(world: World, request: Request): Promise<Response> {
+  // First: who is this?
+  const authorization = request.headers.get("authorization");
+  const userId = authorization
+    ? await whoHasPassword(world, authorization)
+    : await whoHasSession(world, request);
+
+  if (!userId) {
+    // 401: I don't know who you are. The name says "unauthorized", but it's
+    // about authentication. HTTP requires a 401 to name a way to sign in, and
+    // Basic is the only one here with a registered name. In your own browser
+    // it would open a password box, so page requests go without it.
+    const isPage = request.headers.get("accept")?.includes("text/html");
+    return reply(
+      401,
+      { error: "Not signed in" },
+      isPage ? {} : { "WWW-Authenticate": 'Basic realm="Fieldnotes"' },
+    );
+  }
+  // Second: may they do it?
+  return answerNotebookRequest(world, "Fieldnotes", request, userId);
+}
+
+// Lesson 1: HTTP's built-in scheme. The username and password come with every
+// request, base64-encoded, which hides them from nobody.
+async function whoHasPassword(
+  world: World,
+  authorization: string,
+): Promise<string | null> {
+  const [username = "", ...rest] = atob(
+    authorization.replace("Basic ", ""),
+  ).split(":");
+  const user = await findUserByPassword(world.users, username, rest.join(":"));
+  check(
+    world,
+    "Fieldnotes",
+    user !== null,
+    `Does this password match the hash stored for “${username}”?`,
+  );
+  return user?.id ?? null;
+}
+
+// Lesson 2: the cookie carries an ID, and the session table says whose it is.
+async function whoHasSession(
+  world: World,
+  request: Request,
+): Promise<string | null> {
+  const id = readSessionCookie(request);
+  if (
+    !check(
+      world,
+      "Fieldnotes",
+      id !== null,
+      "Did the request bring a password or a session cookie?",
+    )
+  ) {
+    return null;
+  }
+  const session = await findSession(world, id ?? "");
+  const userId = session?.userId ?? null;
+  check(
+    world,
+    "Fieldnotes",
+    userId !== null,
+    "Is there a live, signed-in session for this ID?",
+  );
+  return userId;
+}
+
+// Cookies arrive whichever site caused the request, so a cookie alone doesn't
+// say the person meant it. The Origin header says which site's page sent it.
+function cameFromOurOwnPage(world: World, request: Request): boolean {
+  // Reading is safe to allow: another site can cause the request but can't see
+  // the answer. That only holds while no GET changes anything.
+  if (request.method === "GET" || !world.sessionSettings.checkOrigin) {
+    return true;
+  }
+  const origin = request.headers.get("origin");
+  return check(
+    world,
+    "Fieldnotes",
+    origin === origins.fieldnotes,
+    `Did our own page send this? Origin is ${origin ?? "missing"}`,
+  );
+}
+
+async function showSignIn(world: World): Promise<Response> {
+  // Many apps start a session before anyone signs in, to hold a cart or a form.
+  const id = await startSession(world, null);
+  return reply(
+    200,
+    { page: "Sign-in form" },
+    { "Set-Cookie": sessionCookie(world, id) },
+  );
+}
+
+async function signIn(world: World, request: Request): Promise<Response> {
+  const form = await readForm(request);
+  applyDemoSettings(world, form);
+  const username = form.get("username") ?? "";
+  const user = await findUserByPassword(
+    world.users,
+    username,
+    form.get("password") ?? "",
+  );
+  check(
+    world,
+    "Fieldnotes",
+    user !== null,
+    `Does this password match the hash stored for “${username}”?`,
+  );
+  // One message for both cases: saying which part was wrong would tell a
+  // stranger which usernames exist.
+  if (!user) return reply(401, { error: "Wrong username or password" });
+
+  const oldId = readSessionCookie(request);
+  if (oldId && world.mistakes.has("keep-session-id")) {
+    // The mistake: sign the existing session in. If someone else chose that
+    // ID, they are now signed in too.
+    const session = world.sessions.get(await sha256(oldId));
+    if (session) {
+      session.userId = user.id;
+      return reply(200, { signedInAs: user.id });
+    }
+  }
+  // Correct: whatever ID the browser came with, throw it away and make a new
+  // one. OWASP says to do this at every change of privilege.
+  if (oldId) await endSession(world, oldId);
+  const id = await startSession(world, user.id);
+  return reply(
+    200,
+    { signedInAs: user.id },
+    { "Set-Cookie": sessionCookie(world, id) },
+  );
+}
+
+async function signOut(world: World, request: Request): Promise<Response> {
+  const id = readSessionCookie(request);
+  // Deleting the row is what signs you out. Clearing the cookie only tidies up
+  // this browser, and does nothing about a copy.
+  if (id) await endSession(world, id);
+  return reply(
+    200,
+    { signedOut: true },
+    { "Set-Cookie": clearedSessionCookie },
+  );
+}
+
+// Only for this demo: the sign-in form on Fieldnotes' home page lets you pick
+// the protections, so you can try the forged request with and without them.
+function applyDemoSettings(world: World, form: URLSearchParams): void {
+  const sameSite = form.get("demo-same-site");
+  if (sameSite !== "Lax" && sameSite !== "None") return;
+  world.sessionSettings = {
+    sameSite,
+    checkOrigin: form.get("demo-check-origin") === "on",
+  };
+  world.notebooks = createNotebooks();
+}
