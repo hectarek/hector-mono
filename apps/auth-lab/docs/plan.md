@@ -1,0 +1,88 @@
+# Auth lab: plan
+
+## Status
+
+| Phase                | Next                       | Waiting on Hector                    | Updated    |
+| -------------------- | -------------------------- | ------------------------------------ | ---------- |
+| 0. Agree on the plan | P1.1, once D1 to D6 are OK | H1: the plan; H2: installing OpenFGA | 2026-12-28 |
+
+## How to resume
+
+Read Status, then `grep -n '^- \[[ ~]\]' apps/auth-lab/docs/plan.md` for the first open task. Read the root `AGENTS.md`, then the app's once it exists. Nothing is built until H1 is answered.
+
+## Goal
+
+A local app for learning auth by stepping through real flows. Each step sends a real HTTP request, then shows the request, the response, the tokens decoded, what each server stored, and who holds what. Every lesson has ways to break the flow and see which check catches it. It is not a product and is not deployed.
+
+## The running example
+
+Fieldnotes, a fictional shared notebook app. The same people and servers appear in every lesson.
+
+| Part             | Role in the specs                                       |
+| ---------------- | ------------------------------------------------------- |
+| Accounts         | Authorization server and OpenID provider                |
+| Fieldnotes web   | Client, with a server side that holds the tokens        |
+| Notes API        | Resource server: notes in notebooks, notebooks in teams |
+| Summary service  | A second service that has to read notes for a user      |
+| Maya, Leo, Priya | A notebook's owner, a teammate, and an outsider         |
+
+## Lessons
+
+Each lesson has the same shape: the problem, the flow one step at a time, a prediction before each break, the breaks, when to choose this over the alternative, what production does differently, and links to the spec sections.
+
+1. **Who you are, and what you may do.** Password sign-in against a stored salted hash; one request refused with 401 and one with 403. Breaks: read the leaked user table; hash without a salt.
+2. **Sessions and cookies.** Session created, cookie set, session looked up, signed out. Breaks: copy the cookie; forge a request from another site; keep the session ID across sign-in; delete the session on the server.
+3. **Signed tokens (JWTs).** A token signed with a shared secret and then a key pair, checked claim by claim, and keys rotated. Breaks: edit a claim; set `alg` to `none`; swap RS256 for HS256; use the wrong audience; let it expire.
+4. **OAuth 2.0: access without the password.** Authorization code flow with PKCE and `state`; scopes next to the user's own permissions. Breaks: replay the code; use a stolen code without the verifier; change the redirect address; drop `state`.
+5. **OpenID Connect: signing in.** Discovery, the ID token and its checks, `nonce`, UserInfo. Breaks: send the ID token to the API; replay an ID token; sign in with an access token alone.
+6. **Staying signed in.** Refresh tokens, rotation, and tokens kept server-side rather than in the browser. Break: reuse an old refresh token and watch the whole family get revoked.
+7. **Taking access back.** Revocation and introspection, with a JWT and an opaque token side by side. Breaks: revoke both and call the API with each; cache the introspection answer.
+8. **Acting for someone else.** A service's own token (client credentials), then passing the user's token along, then token exchange, comparing delegation (`act`) with impersonation. Breaks: reuse a passed-along token elsewhere; ask for more scope; exchange as a service that isn't allowed to.
+9. **Authorization models.** The same six questions answered with roles, attributes and relationships. Breaks: add a requirement that makes roles multiply; add one that relationships express badly.
+10. **OpenFGA.** The model, tuples and check path in a small readable checker, then the same checks on a real OpenFGA server. Breaks: remove a tuple; ask with a stale cache; forget to write a tuple after the app's own data changed.
+11. **The whole request.** Sign-in, to a delegated call, to a relationship check; then the same flow in a real browser and through real libraries. Break: remove access at each layer and see how long the old access lasts.
+
+## Decisions
+
+Proposed until H1 is answered.
+
+- **D1: name and stack.** `apps/auth-lab`: React and Vite with `@repo/ui`, as in `study-notes`, on port 3107. The servers are plain `Bun.serve` handlers in TypeScript. No database: state is in memory, shown on screen, and reset with a button. Next.js would add its own layer over the cookies, redirects and headers the lessons are about.
+- **D2: hand-written servers, checked by real libraries.** The authorization server, client and API are written by hand and kept small enough to read. Cryptography is never hand-written: Web Crypto signs and verifies, and Bun hashes passwords. Then `jose` verifies the same tokens, and `openid-client`, a certified client library, signs in against the hand-written server, so the example is held to what a real client expects. Alternatives: only hand-written code (nothing outside the app checks it), or only a provider such as `oidc-provider` or Keycloak (professional practice, but the mechanics stay inside it, and `oidc-provider` leaves token exchange as a handler to write).
+- **D3: OpenFGA both ways.** A small checker shows how a check walks the relationships. A real server then answers the same questions from the same model and tuples, and the lesson compares the two. The server is the Homebrew package, a native binary that keeps its data in memory by default. Docker is the documented alternative. Every other lesson works without OpenFGA installed.
+- **D4: the step runner stands in for the browser.** A real browser hides `HttpOnly` cookies from page code and follows redirects by itself, so a page can't show either. The runner sends each request over HTTP, stops at each redirect, and shows its own cookie jar. Lesson 2's cross-site request and lesson 11 use the real browser, because `SameSite` and `HttpOnly` are rules the browser enforces.
+- **D5: one process, separate origins.** `bun run dev --filter=auth-lab` starts the lesson pages, the four servers, and OpenFGA if it's installed. Cookies aren't isolated by port ([RFC 6265 §8.5](https://www.rfc-editor.org/rfc/rfc6265#section-8.5)), so each server's cookie has its own name, and the attacking site uses `127.0.0.1`, which is a different site from `localhost`.
+- **D6: comments are notes.** This app's code explains itself in comments, an exception to the root rule, recorded in the app's `AGENTS.md`.
+
+Left out on purpose, with a paragraph and a link where a lesson touches them: SAML, passkeys, mutual TLS, DPoP, device code, and policy engines such as OPA.
+
+## Sources checked for this plan
+
+- [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700), OAuth security best practice: public clients must use PKCE, redirect addresses match exactly, and public clients' refresh tokens are rotated or sender-constrained.
+- [RFC 8693](https://www.rfc-editor.org/rfc/rfc8693), token exchange: delegation and impersonation (§1.1), `may_act` (§4.4).
+- [RFC 7009](https://www.rfc-editor.org/rfc/rfc7009), revocation, and [RFC 7662](https://www.rfc-editor.org/rfc/rfc7662), introspection, including what caching an answer costs.
+- [RFC 9068](https://www.rfc-editor.org/rfc/rfc9068), JWT access tokens: the `at+jwt` type keeps ID tokens from passing as access tokens.
+- [OAuth 2.1](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/) is still a draft (version 18, 2026-12-11), so lessons cite the published RFCs.
+- [OpenFGA's README](https://github.com/openfga/openfga) for running it. Its [consistency modes](https://openfga.dev/docs/interacting/consistency) are still to be read in full, before lesson 10.
+
+## Tasks
+
+- [ ] **P1.1** App shell, step runner and "who holds what" view, with lesson 1 — C · D1, D4 · needs H1
+- [ ] **P1.2** Lessons 2 and 3 — C · D5
+- [ ] **P1.3** Try lessons 1 to 3 and say what to change before the rest are built — H
+- [ ] **P2.1** Lessons 4 and 5 — C · D2
+- [ ] **P2.2** Lessons 6 and 7 — C
+- [ ] **P2.3** Lesson 8 — C
+- [ ] **P3.1** Lessons 9 and 10 — C · D3 · needs H2
+- [ ] **P3.2** Lesson 11 — C · D2
+- [ ] **P3.3** README, every lesson walked in the browser, checks, pull request — C
+
+Each lesson's flow and each of its breaks gets a test that calls the server handlers directly. Tests against a real OpenFGA server run from their own script, since CI doesn't have one.
+
+## Needs from Hector
+
+- **H1**: OK on the lessons and D1 to D6, or changes.
+- **H2**: OK to install OpenFGA with Homebrew (`brew install openfga`).
+
+## Session log
+
+- 2026-12-28: plan written; nothing built. **Next:** H1.
