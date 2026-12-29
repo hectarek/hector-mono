@@ -128,6 +128,7 @@ apps/
   personal-finance/    # Personal finance explainers and calculators to text to anyone, all in the browser (Next.js, fully static, no backend)
   mood-check-in/       # Public, anonymous mood check-in: pick up to three feelings on the meter, share them with the time (React + Vite, static, nothing saved; its own styles, not @repo/ui)
   study-notes/         # Course study guides and practice quizzes, by course: static pages served as written, listed on a home page (React + Vite + @repo/ui, no backend)
+  auth-lab/            # Learn auth by stepping through real flows and breaking them: hand-written servers, state in memory, local only, never deployed (React + Vite + Bun + @repo/ui)
   clippy-friday/       # Friday, a desktop helper for Windows and macOS (Rust + eframe, built with cargo) — its own CI workflow, no Vercel project
 
 packages/
@@ -142,7 +143,7 @@ evals/                 # promptfoo experiments comparing models and prompts, one
 
 Choose the simplest pattern that solves the problem.
 
-**Simple apps (portfolio, relationship-meter, seating-chart, personal-finance, mood-check-in, study-notes)**:
+**Simple apps (portfolio, relationship-meter, seating-chart, personal-finance, mood-check-in, study-notes, auth-lab)**:
 - Direct data imports or client state
 - No DI containers, no domain error classes
 - Server Components for static data

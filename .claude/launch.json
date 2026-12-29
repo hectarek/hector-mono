@@ -72,6 +72,12 @@
       "port": 3106
     },
     {
+      "name": "auth-lab",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["run", "--cwd", "apps/auth-lab", "dev"],
+      "port": 3107
+    },
+    {
       "name": "hector-portfolio-prod",
       "runtimeExecutable": "bun",
       "runtimeArgs": [

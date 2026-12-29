@@ -46,6 +46,7 @@
     },
     {
       "files": [
+        "apps/auth-lab/**",
         "apps/community-game-library/**",
         "apps/hector-portfolio/**",
         "apps/hectors-recipes/**",
