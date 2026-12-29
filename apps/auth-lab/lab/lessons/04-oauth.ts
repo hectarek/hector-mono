@@ -105,7 +105,7 @@ export const oauth: Lesson = {
             "Fieldnotes has no password box any more. It answers with a redirect to Accounts.",
           after:
             "Everything in that address is public: it's in Maya's browser, her history, and any log on the way. The panel shows what Fieldnotes kept back. It sent the challenge and kept the verifier, and nobody can get from one to the other.",
-          code: { file: "servers/fieldnotes-client.ts", name: "logIn" },
+          code: { file: "servers/fieldnotes-client.ts", name: "beginLogIn" },
           run: async (world) => {
             await startLogIn(world, world.browsers.maya);
           },

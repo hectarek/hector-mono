@@ -2,9 +2,9 @@
 
 ## Status
 
-| Phase             | Next                        | Waiting on Hector        | Updated    |
-| ----------------- | --------------------------- | ------------------------ | ---------- |
-| 3. Lessons 9 to 11 | P3.1 | Nothing | 2026-12-29 |
+| Phase              | Next | Waiting on Hector | Updated    |
+| ------------------ | ---- | ----------------- | ---------- |
+| 3. Lessons 9 to 11 | P3.3 | Nothing           | 2026-12-29 |
 
 ## How to resume
 
@@ -72,8 +72,8 @@ Left out on purpose, with a paragraph and a link where a lesson touches them: SA
 - [x] **P2.1** Lessons 4 and 5 — C · D2
 - [x] **P2.2** Lessons 6 and 7 — C
 - [x] **P2.3** Lesson 8 — C
-- [ ] **P3.1** Lessons 9 and 10 — C · D3
-- [ ] **P3.2** Lesson 11 — C · D2
+- [x] **P3.1** Lessons 9 and 10 — C · D3
+- [x] **P3.2** Lesson 11 — C · D2
 - [ ] **P3.3** README, every lesson walked in the browser, checks, pull request — C
 
 Each lesson's flow and each of its breaks gets a test that calls the server handlers directly. Tests against a real OpenFGA server run from their own script, since CI doesn't have one.

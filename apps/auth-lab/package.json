@@ -4,12 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "bun --watch scripts/dev.ts",
+    "dev": "bun scripts/dev.ts",
     "ts": "tsc --noEmit",
     "check-types": "tsc --noEmit",
     "lint": "biome check --write --error-on-warnings && oxlint --deny-warnings .",
     "format": "biome format --write",
-    "test": "bun test"
+    "test": "bun test",
+    "test:openfga": "bun test ./tests/openfga-server.ts"
   },
   "dependencies": {
     "@openfga/syntax-transformer": "^0.2.3",

@@ -6,7 +6,7 @@ import { discoverAccounts } from "./fieldnotes-client";
 
 // Permissions come from relationships: a real OpenFGA server if there is one,
 // and otherwise the small checker, from the same model and tuples.
-export async function setUpRelationships(world: World): Promise<void> {
+async function setUpRelationships(world: World): Promise<void> {
   world.tuples = tuplesFor(world.notebooks);
   if (await openFgaIsRunning(world)) {
     await createStore(world);

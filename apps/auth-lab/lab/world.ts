@@ -61,7 +61,7 @@ export type Grant = {
   revoked: boolean;
 };
 
-export type RefreshToken = {
+type RefreshToken = {
   grantId: string;
   resource: string;
   expiresAt: number;

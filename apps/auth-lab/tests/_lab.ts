@@ -10,8 +10,16 @@ export async function createTestWorld(): Promise<World> {
   return world;
 }
 
+// Tests that need a real OpenFGA server let requests to it out.
+const realServers = new Set<string>();
+export function allowRequestsTo(origin: string): void {
+  realServers.add(origin);
+}
+
 async function answer(world: World, request: Request): Promise<Response> {
-  const server = servers[new URL(request.url).origin];
+  const { origin } = new URL(request.url);
+  if (realServers.has(origin)) return fetch(request);
+  const server = servers[origin];
   if (!server) throw new Error(`No server for ${request.url}`);
   return server(world, request);
 }

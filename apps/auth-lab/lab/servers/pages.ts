@@ -86,8 +86,8 @@ ${wholeRequestLinks}`,
 
 const wholeRequestLinks = `<ul>
 <li><a href="/login">Sign in through Accounts</a></li>
-<li><a href="/my-notes">Read my notes</a></li>
-<li><a href="/my-summary">Get a summary</a></li></ul>
+<li><a href="/my-summary">Get a summary</a></li>
+<li><a href="/my-notes">Read my notes directly</a> (refused: the token is for the Summary service)</li></ul>
 <form method="post" action="/sign-out"><button>Sign out</button></form>`;
 
 export async function resultPage(

@@ -88,16 +88,50 @@ function Message({ label, firstLine, status, headers, body }: MessageProps) {
       </p>
       <div className="mt-1 font-mono text-xs break-all">
         {firstLine && <p className="font-semibold">{firstLine}</p>}
+        <Parameters pairs={queryOf(firstLine)} />
         {headers.map(([name, value]) => (
           <p key={`${name}: ${value}`}>
             <span className="text-muted-foreground">{name}:</span> {value}
           </p>
         ))}
-        {body && (
-          <pre className="mt-2 whitespace-pre-wrap">{prettyBody(body)}</pre>
-        )}
+        <Body body={body} headers={headers} />
       </div>
       <DecodedTokens text={text} />
+    </div>
+  );
+}
+
+// Percent-encoded addresses and forms are hard to read, so each parameter gets
+// its own line, decoded.
+function Parameters({ pairs }: { pairs: Header[] }) {
+  return (
+    <ul className="pl-3">
+      {pairs.map(([name, value]) => (
+        <li key={`${name}=${value}`}>
+          <span className="text-muted-foreground">{name} =</span> {value}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function queryOf(firstLine = ""): Header[] {
+  const [, query = ""] = firstLine.split("?", 2);
+  return [...new URLSearchParams(query)];
+}
+
+function Body({ body, headers }: { body: string; headers: Header[] }) {
+  if (!body) return null;
+  const isForm = headers.some(([, value]) =>
+    value.startsWith("application/x-www-form-urlencoded"),
+  );
+  return (
+    <div className="mt-2">
+      {isForm ? (
+        <Parameters pairs={[...new URLSearchParams(body)]} />
+      ) : (
+        <pre className="whitespace-pre-wrap">{prettyBody(body)}</pre>
+      )}
     </div>
   );
 }

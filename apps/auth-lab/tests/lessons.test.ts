@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { viewLesson } from "../lab/api";
+import { rolesNeededFor } from "../lab/auth/three-models";
 import { lessons } from "../lab/lessons/all";
 import { createTestLab, runFlow } from "./_lab";
 
@@ -294,6 +295,62 @@ describeFlows("lesson 8: delegation", "delegation", [
     "wrong-service",
     [[400], [400]],
     ["May Notes API use", "Was that token meant for Summary service?"],
+  ],
+]);
+
+describe("lesson 9: models", () => {
+  test("only one role per person, relationships by the clock, and attributes for nested teams go wrong", async () => {
+    const wrong: Record<string, number[]> = {};
+    for (const flowId of ["flow", "time-of-day", "nested-team"]) {
+      const ran = await runFlow(lab, "models", flowId);
+      wrong[flowId] = ran.map(
+        ({ events }) =>
+          events.filter(
+            (event) => event.type === "check" && event.text.includes("Wrong:"),
+          ).length,
+      );
+    }
+    expect(wrong).toEqual({
+      flow: [2, 0, 0, 0],
+      "time-of-day": [0, 1, 0],
+      "nested-team": [1, 0, 0],
+    });
+  });
+
+  test("three conditions turn two roles into sixteen", () => {
+    const names = rolesNeededFor(["archived", "confidential", "trial"]);
+    expect(new Set(names).size).toBe(16);
+  });
+});
+
+describeFlows("lesson 10: OpenFGA", "openfga", [
+  [
+    "flow",
+    [[], [], [], [], [], [200, 403]],
+    ["user:leo can_delete notebook:tide-pools?", "May leo delete notes"],
+  ],
+  ["removed-tuple", [[200], [403]], ["May leo read notes"]],
+  ["forgotten-write", [[], [200], [403]], ["May leo read notes"]],
+]);
+
+describeFlows("lesson 11: the whole request", "whole-request", [
+  ["flow", [signInStatuses, [200], [401]], ["Is it meant for this API?"]],
+  ["libraries", [[200, 303], []], ["Does jose accept it? unexpected"]],
+  [
+    "take-it-away",
+    [
+      [403],
+      [200, 401],
+      [...signInStatuses, 401],
+      [...signInStatuses, 200, 401],
+    ],
+    [
+      "May leo read notes",
+      noAccessToken,
+      "Does the grant behind it still stand?",
+      "Is there a live session with tokens",
+      "Did Accounts sign exactly this text?",
+    ],
   ],
 ]);
 

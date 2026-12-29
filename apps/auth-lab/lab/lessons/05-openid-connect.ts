@@ -97,7 +97,7 @@ export const openIdConnect: Lesson = {
           before: "The same redirect as lesson 4, with two additions.",
           after:
             "The scope includes `openid`, and there's a `nonce`. State, nonce and verifier look alike and protect different things; the table below puts them side by side.",
-          code: { file: "servers/fieldnotes-client.ts", name: "logIn" },
+          code: { file: "servers/fieldnotes-client.ts", name: "beginLogIn" },
           run: async (world) => {
             await startLogIn(world, world.browsers.maya);
           },
@@ -220,7 +220,7 @@ export const openIdConnect: Lesson = {
           title: "Maya's code leaks before it's used",
           before: "As in lesson 4.",
           after: "The code stands for Maya's sign-in, with Maya's nonce.",
-          code: { file: "servers/fieldnotes-client.ts", name: "logIn" },
+          code: { file: "servers/fieldnotes-client.ts", name: "beginLogIn" },
           run: async (world) => {
             world.attacker.tokens[copiedCode] = await stopBeforeCallback(
               world,

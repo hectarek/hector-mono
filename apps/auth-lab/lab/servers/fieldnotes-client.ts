@@ -33,7 +33,7 @@ const redirectUri = `${origins.fieldnotes}/callback`;
 // Sends the browser to Accounts. Three random values go into the session first,
 // each to be recognized later: state when the browser comes back, the verifier
 // when the code is redeemed, and the nonce inside the ID token.
-export async function logIn(world: World): Promise<Response> {
+export async function beginLogIn(world: World): Promise<Response> {
   const pending: PendingSignIn = {
     state: randomText(),
     nonce: randomText(),

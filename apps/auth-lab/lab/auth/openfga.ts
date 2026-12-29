@@ -2,7 +2,7 @@ import type { Party } from "../events";
 import { origins } from "../origins";
 import { check, send, type World } from "../world";
 import { modelJson } from "./notebook-model";
-import type { Question, Tuple } from "./relationships";
+import { type Question, type Tuple, writeTuple } from "./relationships";
 
 // Talking to a real OpenFGA server over its HTTP API. Apps usually go through
 // its SDK, which sends these same requests.
@@ -53,11 +53,13 @@ export async function changeTuples(
   world: World,
   change: { write?: Tuple[]; remove?: Tuple[] },
 ): Promise<void> {
-  await post(world, "Fieldnotes", `/stores/${storeOf(world).storeId}/write`, {
+  const { storeId, modelId } = storeOf(world);
+  const response = await post(world, "Fieldnotes", `/stores/${storeId}/write`, {
     ...(change.write && { writes: { tuple_keys: change.write } }),
     ...(change.remove && { deletes: { tuple_keys: change.remove } }),
-    authorization_model_id: storeOf(world).modelId,
+    authorization_model_id: modelId,
   });
+  if (!response.ok) throw new Error(`OpenFGA answered ${response.status}`);
 }
 
 // MINIMIZE_LATENCY is the default and may answer from a cache.
@@ -89,4 +91,36 @@ export async function askOpenFga(
 function storeOf(world: World) {
   if (!world.openfga) throw new Error("No OpenFGA store in this flow");
   return world.openfga;
+}
+
+// The question every list page asks: which of these may this person see?
+export async function listFromOpenFga(
+  world: World,
+  by: Party,
+  { user, relation, type }: { user: string; relation: string; type: string },
+): Promise<string[]> {
+  const { storeId, modelId } = storeOf(world);
+  const response = await post(world, by, `/stores/${storeId}/list-objects`, {
+    user,
+    relation,
+    type,
+    authorization_model_id: modelId,
+    consistency: "HIGHER_CONSISTENCY",
+  });
+  const { objects }: { objects: string[] } = await response.json();
+  return objects;
+}
+
+// Changes the facts wherever this flow keeps them: always in the app's memory,
+// and on the server too when there is one.
+export async function changeFacts(
+  world: World,
+  change: { write?: Tuple[]; remove?: Tuple[] },
+): Promise<void> {
+  const removed = new Set(change.remove?.map(writeTuple));
+  world.tuples = [
+    ...world.tuples.filter((tuple) => !removed.has(writeTuple(tuple))),
+    ...(change.write ?? []),
+  ];
+  if (world.openfga) await changeTuples(world, change);
 }

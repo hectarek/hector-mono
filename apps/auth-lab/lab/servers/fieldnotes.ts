@@ -11,10 +11,10 @@ import {
 import { origins } from "../origins";
 import { check, createNotebooks, type World } from "../world";
 import {
+  beginLogIn,
   callWithSession,
   finishLogIn,
   giveUpTokens,
-  logIn,
   signInWithToken,
 } from "./fieldnotes-client";
 import { answerNotebookRequest } from "./notebooks";
@@ -61,7 +61,7 @@ function answer(
   if (pathname.startsWith("/notebooks/")) return notebooks(world, request);
 
   // Lesson 4 on: Fieldnotes as an OAuth client.
-  if (pathname === "/login") return logIn(world);
+  if (pathname === "/login") return beginLogIn(world);
   if (pathname === "/callback") return finishLogIn(world, request);
   if (pathname === "/sign-in-with-token")
     return signInWithToken(world, request);

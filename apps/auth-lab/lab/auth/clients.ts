@@ -106,9 +106,12 @@ export async function authenticateClient(
     const client = findClient(form.get("client_id"));
     return client?.confidential ? null : client;
   }
-  const [id = "", secret = ""] = atob(
-    authorization.replace("Basic ", ""),
-  ).split(":");
+  // OAuth has both halves URL-encoded before they're joined, which plain Basic
+  // doesn't. A certified library sends "fieldnotes%2Dweb", so skipping this
+  // works with your own client and fails with everyone else's.
+  const [id = "", secret = ""] = atob(authorization.replace("Basic ", ""))
+    .split(":")
+    .map((part) => decodeURIComponent(part.replaceAll("+", " ")));
   const stored = world.clientSecrets[id];
   // Comparing hashes takes the same time wherever the first difference is, so
   // the timing says nothing about how much of a guess was right. Production
