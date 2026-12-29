@@ -48,7 +48,7 @@ export async function runFlow(
     ran.push({
       events,
       statuses: events.flatMap((event) =>
-        event.type === "response" && event.to !== "Notes API"
+        event.type === "response" && /browser$|Attacker/.test(event.to)
           ? [event.status]
           : [],
       ),

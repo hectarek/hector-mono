@@ -1,6 +1,8 @@
+import type { Client } from "../auth/clients";
 import type { LabEvent } from "../events";
 import { origins } from "../origins";
 import { demoPasswords, type World } from "../world";
+import { reply } from "./replies";
 
 // The few plain pages you open in your own browser, in lesson 2.
 
@@ -46,13 +48,58 @@ export function homePage(world: World, userId: string | null): Response {
   );
 }
 
+// Accounts' page: who is asking, for what, and a form that posts back every
+// parameter it was opened with.
+export function consentPage(
+  client: Client,
+  scopes: string[],
+  params: URLSearchParams,
+): Response {
+  const hidden = [...params].map(
+    ([name, value]) =>
+      `<input type="hidden" name="${escapeHtml(name)}" value="${escapeHtml(value)}">`,
+  );
+  return page(
+    "Accounts",
+    `<p><strong>${escapeHtml(client.name)}</strong> asks for:</p>
+<ul>${scopes.map((scope) => `<li><code>${escapeHtml(scope)}</code></li>`).join("")}</ul>
+<p>Look at the address bar: this is another origin, and Fieldnotes can't see what you type here.</p>
+<form method="post" action="/authorize">${hidden.join("")}
+<input type="hidden" name="username" value="maya">
+<input type="hidden" name="password" value="${demoPasswords.maya}">
+<button>Sign in as Maya and allow</button></form>`,
+  );
+}
+
+// The start of lesson 11's trip in a real browser.
+export function wholeRequestPage(world: World): Response {
+  const checker =
+    world.settings.permissionsFrom === "openfga"
+      ? "the OpenFGA server"
+      : "the small checker in this app, since OpenFGA isn't running";
+  return page(
+    "Fieldnotes, with everything on",
+    `<p>Everyone is signed out, and permissions come from ${checker}.</p>
+${wholeRequestLinks}`,
+  );
+}
+
+const wholeRequestLinks = `<ul>
+<li><a href="/login">Sign in through Accounts</a></li>
+<li><a href="/my-notes">Read my notes</a></li>
+<li><a href="/my-summary">Get a summary</a></li></ul>
+<form method="post" action="/sign-out"><button>Sign out</button></form>`;
+
 export async function resultPage(
+  world: World,
   response: Response,
   events: LabEvent[],
 ): Promise<Response> {
   const checks = events.flatMap((event) =>
     event.type === "check"
-      ? [`<li>${event.passed ? "Yes" : "No"}: ${escapeHtml(event.text)}</li>`]
+      ? [
+          `<li>${event.by}: ${escapeHtml(event.text)} <strong>${event.passed ? "Yes" : "No"}</strong></li>`,
+        ]
       : [],
   );
   return page(
@@ -60,15 +107,21 @@ export async function resultPage(
       ? "Fieldnotes did it"
       : `Fieldnotes refused (${response.status})`,
     `<p>Answer: <code>${escapeHtml(await response.clone().text())}</code></p>
-<h2>What Fieldnotes checked</h2><ul>${checks.join("")}</ul>
-<p><a href="${origins.fieldnotes}">Back to Fieldnotes</a></p>`,
+<h2>What was checked</h2><ul>${checks.join("")}</ul>
+${world.provider ? wholeRequestLinks : `<p><a href="${origins.fieldnotes}">Back to Fieldnotes</a></p>`}`,
     response,
   );
 }
 
 // The attacker's site. The form needs nothing from Fieldnotes: any page can
 // point a form at any address, and the visitor's browser sends it.
-export function attackerSite(): Response {
+export function attackerSite(world: World, request: Request): Response {
+  // Lesson 4 and 5: people get sent here with a code in the address.
+  const code = new URL(request.url).searchParams.get("code");
+  if (code) {
+    world.attacker.tokens["Code that arrived"] = code;
+    return reply(200, { thanks: "for the code" });
+  }
   return page(
     "Free tide tables!",
     `<p>This page is on another site. Its button is a form aimed at Fieldnotes. A real one would send itself as soon as the page loads.</p>

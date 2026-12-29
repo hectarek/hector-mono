@@ -152,11 +152,156 @@ describe("lesson 3: signed tokens", () => {
   });
 });
 
+// Lessons 4 to 8. Statuses are the answers a person or the attacker got, step
+// by step, and the refusals are every question a server answered with a no.
+type Expected = [flowId: string, statuses: number[][], refusals: string[]];
+
+function describeFlows(title: string, lessonId: string, flows: Expected[]) {
+  describe(title, () => {
+    test.each(flows)("%s", async (flowId, expected, refusals) => {
+      const ran = await runFlow(lab, lessonId, flowId);
+      expect(ran.map((step) => step.statuses)).toEqual(expected);
+      const actual = ran.flatMap((step) => step.refusals);
+      expect(actual).toHaveLength(refusals.length);
+      for (const [index, refusal] of refusals.entries()) {
+        expect(actual[index]).toStartWith(refusal);
+      }
+    });
+  });
+}
+
+const signInStatuses = [303, 200, 303, 200];
+const usedBefore = "Is this the first time it's used?";
+const noAccessToken = "Is the access token I have still valid?";
+
+describeFlows("lesson 4: OAuth", "oauth", [
+  [
+    "flow",
+    [[303], [200], [303], [200], [200], [403], [...signInStatuses, 403]],
+    ["Was the app given notes:write?", "May leo delete notes"],
+  ],
+  ["replayed-code", [[303, 400], [200]], [usedBefore]],
+  [
+    "stolen-code",
+    [
+      [303, 200, 303],
+      [303, 200, 200],
+      [303, 200, 303, 303, 400],
+    ],
+    ["Does the verifier hash to the challenge"],
+  ],
+  [
+    "changed-redirect",
+    [[], [200, 303, 200], [200, 200], [400]],
+    ["Did Fieldnotes app register this redirect address?"],
+  ],
+  [
+    "dropped-state",
+    [
+      [303, 200, 303],
+      [200, 403],
+      [303, 200, 303, 403],
+    ],
+    ["May priya read notes", "Does the state match"],
+  ],
+]);
+
+describeFlows("lesson 5: OpenID Connect", "openid-connect", [
+  ["flow", [[], [303], [200, 303], [200], [200]], []],
+  [
+    "wrong-token",
+    [[401], [401]],
+    ["Is it an access token? typ is JWT", "Is it meant for this API?"],
+  ],
+  [
+    "replayed-sign-in",
+    [
+      [303, 200, 303],
+      [303, 200],
+      [303, 200, 303, 303, 403],
+    ],
+    ["Does it carry the nonce"],
+  ],
+  [
+    "access-token-sign-in",
+    [[200, 303, 200], [200], [401, 401]],
+    ["Did it send an ID token?", "Was it issued to this app? aud is tide-quiz"],
+  ],
+]);
+
+describeFlows("lesson 6: refresh tokens", "refresh-tokens", [
+  [
+    "flow",
+    [signInStatuses, [200], [200], [401]],
+    [noAccessToken, noAccessToken, "Is there a live session with tokens"],
+  ],
+  [
+    "reused-token",
+    [[200, 200], [400], [400, 200]],
+    [usedBefore, "Does the grant behind it still stand?"],
+  ],
+  [
+    "no-rotation",
+    [
+      [200, 200],
+      [200, 200],
+      [200, 400],
+    ],
+    [usedBefore],
+  ],
+  [
+    "injected-script",
+    [[200, 200], [200], [401]],
+    [noAccessToken, "Is there a live session with tokens"],
+  ],
+]);
+
+describeFlows("lesson 7: revocation", "revocation", [
+  [
+    "flow",
+    [[200], [200], [200, 200], [200, 401], [401]],
+    ["Does Accounts say it's active?", "Is it still valid?"],
+  ],
+  [
+    "cached-answer",
+    [[200], [200, 200], [401]],
+    [
+      "Do I have a recent answer",
+      "Do I have a recent answer",
+      "Does Accounts say it's active?",
+    ],
+  ],
+  [
+    "local-sign-out",
+    [[], [200, 200], [200, 303, 200, 200, 400]],
+    ["Does the grant behind it still stand?"],
+  ],
+]);
+
+describeFlows("lesson 8: delegation", "delegation", [
+  ["flow", [[403], [200], [200]], ["May summary-service read notes"]],
+  [
+    "passed-along",
+    [[200], [200], [200, 303, 200, 401, 200, 403]],
+    ["Is it meant for this API?", "Was the app given notes:write?"],
+  ],
+  [
+    "more-scope",
+    [[400], [400], [200, 200]],
+    ["Did the person and the policy both allow", "May Summary service get"],
+  ],
+  [
+    "wrong-service",
+    [[400], [400]],
+    ["May Notes API use", "Was that token meant for Summary service?"],
+  ],
+]);
+
 test("every step's code can be shown, whole", async () => {
   for (const lesson of lessons) {
     const { flows } = await viewLesson(lesson);
     for (const { code } of flows.flatMap(({ steps }) => steps)) {
-      if (code) expect(code.text.trimEnd()).toEndWith("}");
+      if (code) expect(code.text).toMatch(/\n[}\]];?$/);
     }
   }
 });

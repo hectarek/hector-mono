@@ -12,7 +12,10 @@
     "test": "bun test"
   },
   "dependencies": {
+    "@openfga/syntax-transformer": "^0.2.3",
     "@repo/ui": "workspace:*",
+    "jose": "^6.3.1",
+    "openid-client": "^6.9.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -24,7 +27,6 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "jose": "^6.3.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"

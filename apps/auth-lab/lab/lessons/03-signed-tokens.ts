@@ -13,6 +13,7 @@ import { origins } from "../origins";
 import {
   type Browser,
   demoPasswords,
+  giveAccountsAKey,
   recordWork,
   type UserId,
   type World,
@@ -22,8 +23,6 @@ import { browserHoldings, noteHoldings } from "./holdings";
 const notesUrl = `${origins.notesApi}/notebooks/tide-pools/notes`;
 const tokenName = "Access token";
 const forgedName = "Forged token";
-// Another service that trusts Accounts. It joins the lessons properly later.
-const summaryService = "http://localhost:4104";
 
 async function getToken(
   world: World,
@@ -51,14 +50,9 @@ async function readNotes(
   });
 }
 
-async function switchToKeyPair(world: World): Promise<void> {
-  world.sharedSecret = null;
-  world.signingKeys = [await createSigningKey("key-1")];
-}
-
 // Most breaks start here: Leo, a teammate, with a real token of his own.
 async function giveLeoAToken(world: World): Promise<void> {
-  await switchToKeyPair(world);
+  await giveAccountsAKey(world);
   await getToken(world, "leo");
 }
 
@@ -129,8 +123,11 @@ export const signedTokens: Lesson = {
           title: "The Notes API checks it",
           before: "The API has never heard of Maya and holds no password.",
           after:
-            "Six questions about the token, then the permission check from lesson 1. No request to Accounts. But look at who holds the secret: the Notes API has it too, so it could sign tokens itself.",
-          code: { file: "servers/notes-api.ts", name: "whoIsThisTokenAbout" },
+            "Six questions about the token, then what it's allowed to be used for (its scope, in lesson 4), then the permission check from lesson 1. No request to Accounts. But look at who holds the secret: the Notes API has it too, so it could sign tokens itself.",
+          code: {
+            file: "auth/check-access-token.ts",
+            name: "checkAccessToken",
+          },
           run: (world) =>
             readNotes(
               world,
@@ -146,7 +143,7 @@ export const signedTokens: Lesson = {
             "The private key can't even be exported by Accounts' own code. The panel shows that no other server holds anything secret now.",
           code: { file: "auth/keys.ts", name: "createSigningKey" },
           run: async (world) => {
-            await switchToKeyPair(world);
+            await giveAccountsAKey(world);
             recordWork(
               world,
               "Accounts",
@@ -159,7 +156,7 @@ export const signedTokens: Lesson = {
           before: "The same request as before.",
           after:
             "In the header, `alg` is `RS256` and `kid` names the key. The claims look the same. The signature is longer: an RSA signature is as big as its key.",
-          code: { file: "servers/accounts.ts", name: "issueAccessToken" },
+          code: { file: "auth/issue-tokens.ts", name: "issueAccessToken" },
           run: async (world) => {
             await getToken(world, "maya");
           },
@@ -169,7 +166,7 @@ export const signedTokens: Lesson = {
           before: "The API sees a `kid` it doesn't know.",
           after:
             "It asked Accounts for its public keys, a request that needs no credentials, and kept them. The question it asked was about keys, not about Maya.",
-          code: { file: "servers/notes-api.ts", name: "findAccountsKey" },
+          code: { file: "auth/check-access-token.ts", name: "findAccountsKey" },
           run: (world) =>
             readNotes(
               world,
@@ -182,7 +179,10 @@ export const signedTokens: Lesson = {
           before: "Same token.",
           after:
             "No call to Accounts at all. If Accounts went down now, this would keep working. It also means Accounts can't stop it, which is lesson 7's problem.",
-          code: { file: "servers/notes-api.ts", name: "isSignedByAccounts" },
+          code: {
+            file: "auth/check-access-token.ts",
+            name: "isSignedByAccounts",
+          },
           run: (world) =>
             readNotes(
               world,
@@ -196,7 +196,7 @@ export const signedTokens: Lesson = {
             "Accounts adds key-2 and signs new tokens with it. Leo signs in and calls the API.",
           after:
             "The API met an unknown `kid`, fetched the keys again and found it. Nobody had to deploy or restart anything.",
-          code: { file: "servers/notes-api.ts", name: "findAccountsKey" },
+          code: { file: "auth/check-access-token.ts", name: "findAccountsKey" },
           run: async (world) => {
             world.signingKeys.unshift(await createSigningKey("key-2"));
             recordWork(
@@ -213,7 +213,7 @@ export const signedTokens: Lesson = {
           before: "It was signed with key-1.",
           after:
             "It works because key-1 is still published. Accounts can remove it once the last token it signed has expired. If a private key leaks, you remove it at once and accept that everyone signs in again.",
-          code: { file: "servers/accounts.ts", name: "accounts" },
+          code: { file: "servers/accounts.ts", name: "publicKeys" },
           run: (world) =>
             readNotes(
               world,
@@ -321,7 +321,10 @@ export const signedTokens: Lesson = {
           before: "The same token. This API accepts RS256 and nothing else.",
           after:
             "Refused. The header can still say anything, and no longer decides anything.",
-          code: { file: "servers/notes-api.ts", name: "isSignedByAccounts" },
+          code: {
+            file: "auth/check-access-token.ts",
+            name: "isSignedByAccounts",
+          },
           run: async (world) => {
             world.mistakes.clear();
             await readNotes(
@@ -396,7 +399,10 @@ export const signedTokens: Lesson = {
           before: "The same token.",
           after:
             "Refused, by the same one-line rule that stopped `none`: this key goes with RS256 and nothing else.",
-          code: { file: "servers/notes-api.ts", name: "isSignedByAccounts" },
+          code: {
+            file: "auth/check-access-token.ts",
+            name: "isSignedByAccounts",
+          },
           run: async (world) => {
             world.mistakes.clear();
             await readNotes(
@@ -464,19 +470,19 @@ export const signedTokens: Lesson = {
         options: ["The signature", "The `aud` claim", "The `sub` claim"],
         answer: 1,
       },
-      prepare: switchToKeyPair,
+      prepare: giveAccountsAKey,
       steps: [
         {
           title: "Maya gets a token for the Summary service",
           before: "An honest request. The attacker ends up with the result.",
           after:
             "Look at `aud`: it names the Summary service's address, not the Notes API's.",
-          code: { file: "servers/accounts.ts", name: "issueAccessToken" },
+          code: { file: "auth/issue-tokens.ts", name: "issueAccessToken" },
           run: async (world) => {
             world.attacker.tokens["Maya's Summary token"] = await getToken(
               world,
               "maya",
-              summaryService,
+              origins.summary,
             );
           },
         },
@@ -485,7 +491,10 @@ export const signedTokens: Lesson = {
           before: "The signature is valid, because the token is real.",
           after:
             "Maya's notes, to a service she never gave them to. Forgetting this check is easy, since everything works without it.",
-          code: { file: "servers/notes-api.ts", name: "whoIsThisTokenAbout" },
+          code: {
+            file: "auth/check-access-token.ts",
+            name: "checkAccessToken",
+          },
           run: async (world) => {
             world.mistakes.add("skip-audience-check");
             await readNotes(
@@ -500,7 +509,10 @@ export const signedTokens: Lesson = {
           before: "The same token.",
           after:
             "Refused. Without this check, every service that receives a token can use it on every other one. Lesson 8 shows how a service gets a token of its own instead.",
-          code: { file: "servers/notes-api.ts", name: "whoIsThisTokenAbout" },
+          code: {
+            file: "auth/check-access-token.ts",
+            name: "checkAccessToken",
+          },
           run: async (world) => {
             world.mistakes.clear();
             await readNotes(
@@ -529,7 +541,7 @@ export const signedTokens: Lesson = {
         answer: 2,
       },
       prepare: async (world) => {
-        await switchToKeyPair(world);
+        await giveAccountsAKey(world);
         world.attacker.tokens["Copy of Maya's token"] = await getToken(
           world,
           "maya",
@@ -541,7 +553,10 @@ export const signedTokens: Lesson = {
           before: "Within its five minutes.",
           after:
             "It works, as the copied cookie did in lesson 2. There, deleting a row stopped it. Here there's no row.",
-          code: { file: "servers/notes-api.ts", name: "whoIsThisTokenAbout" },
+          code: {
+            file: "auth/check-access-token.ts",
+            name: "checkAccessToken",
+          },
           run: (world) =>
             readNotes(
               world,
@@ -554,7 +569,10 @@ export const signedTokens: Lesson = {
           before: "The lab moves the servers' clock forward for you.",
           after:
             "The signature is as good as ever, and `exp` has passed. The token's lifetime is how long a leak lasts, which is why access tokens live for minutes. Staying signed in longer than that takes a refresh token, in lesson 6.",
-          code: { file: "servers/notes-api.ts", name: "whoIsThisTokenAbout" },
+          code: {
+            file: "auth/check-access-token.ts",
+            name: "checkAccessToken",
+          },
           run: async (world) => {
             world.minutesPassed += 6;
             recordWork(world, "Notes API", "Six minutes went by");
@@ -675,7 +693,7 @@ export const signedTokens: Lesson = {
       name: `Private key ${id}`,
       value: "Can sign. Can't be read out, even by Accounts' own code",
     })),
-    ...world.cachedKeys.map(({ kid, n }) => ({
+    ...(world.cachedKeys["Notes API"] ?? []).map(({ kid, n }) => ({
       party: "Notes API" as const,
       name: `Public key ${kid}`,
       value: n,

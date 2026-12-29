@@ -62,14 +62,14 @@ export function LessonPage({
           Run it, then break it
         </h2>
         <div className="flex flex-wrap gap-2">
-          {lesson.flows.map(({ id, title }, index) => (
+          {lesson.flows.map(({ id, title, question }) => (
             <Button
               key={id}
               variant={id === flowId ? "default" : "outline"}
               aria-pressed={id === flowId}
               onClick={() => setFlowId(id)}
             >
-              {index === 0 ? title : `Break: ${title}`}
+              {question ? `Break: ${title}` : title}
               {isDone(id) && <Badge variant="secondary">Done</Badge>}
             </Button>
           ))}

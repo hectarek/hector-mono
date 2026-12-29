@@ -1,5 +1,5 @@
 import type { Holding } from "../events";
-import type { World } from "../world";
+import { nowInSeconds, type World } from "../world";
 
 // Shared pieces of the "who holds what" panel. Each lesson picks the ones that
 // matter to it.
@@ -29,5 +29,66 @@ export function noteHoldings(
     party,
     name: `Notes in “${name}”`,
     value: notes.map(({ id, text }) => `${id}. ${text}`).join("\n"),
+  }));
+}
+
+// What Fieldnotes keeps for each browser once Accounts does the signing in.
+export function clientSessionHoldings(world: World): Holding[] {
+  return [...world.sessions.values()].flatMap((session, index) => {
+    const label = `Session ${index + 1}`;
+    const { pending, tokens, userId } = session;
+    if (!pending && !tokens) {
+      return [
+        {
+          party: "Fieldnotes" as const,
+          name: label,
+          value: `Signed in as ${userId ?? "nobody"}`,
+        },
+      ];
+    }
+    return [
+      {
+        party: "Fieldnotes" as const,
+        name: `${label} (${userId ?? "nobody signed in"})`,
+        value: pending
+          ? `Waiting for the browser to come back\nstate ${pending.state}\nverifier ${pending.verifier}\nnonce ${pending.nonce}`
+          : [
+              `access token ${tokens?.accessToken}`,
+              `refresh token ${tokens?.refreshToken ?? "none"}`,
+            ].join("\n"),
+      },
+    ];
+  });
+}
+
+// Accounts' tables. Codes and tokens are filed under hashes, so what shows
+// here is what each one stands for.
+export function accountsHoldings(world: World): Holding[] {
+  const party = "Accounts" as const;
+  const inUse = (used: boolean) => (used ? "used" : "not used yet");
+  return [
+    ...[...world.grants.values()].map((grant) => ({
+      party,
+      name: `Grant ${grant.id}`,
+      value: `${grant.userId} allowed ${grant.clientId}: ${grant.scopes.join(" ")}\n${grant.revoked ? "REVOKED" : "stands"}`,
+    })),
+    ...[...world.codes].map(([hash, code]) => ({
+      party,
+      name: `Code ${hash.slice(0, 6)}`,
+      value: `for grant ${code.grantId}, ${inUse(code.used)}\nchallenge ${code.challenge ?? "none"}`,
+    })),
+    ...[...world.refreshTokens].map(([hash, token]) => ({
+      party,
+      name: `Refresh token ${hash.slice(0, 6)}`,
+      value: `for grant ${token.grantId}, ${inUse(token.used)}`,
+    })),
+  ];
+}
+
+export function accessTokenHoldings(world: World): Holding[] {
+  return [...world.accessTokens].map(([hash, { claims, revoked }]) => ({
+    party: "Accounts" as const,
+    name: `Access token ${hash.slice(0, 6)}`,
+    value: `${claims.sub}, for ${claims.aud}\n${revoked ? "REVOKED" : claims.exp > nowInSeconds(world) ? "live" : "expired"}`,
   }));
 }

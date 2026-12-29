@@ -1,31 +1,100 @@
-import { randomText } from "../auth/crypto";
-import { type Claims, signToken } from "../auth/jwt";
-import { importSharedSecret, toPublicJwk } from "../auth/keys";
+import { sha256 } from "../auth/crypto";
+import { issueAccessToken } from "../auth/issue-tokens";
+import { toPublicJwk } from "../auth/keys";
 import { findUserByPassword } from "../auth/passwords";
 import { origins } from "../origins";
-import { check, now, type World } from "../world";
+import { check, type World } from "../world";
+import { authorize } from "./accounts-authorize";
+import {
+  answerTokenRequest,
+  introspect,
+  isStillGood,
+  revoke,
+} from "./accounts-tokens";
 import { readForm, reply } from "./replies";
 
-const tokenMinutes = 5;
-
 // Accounts, the server that knows people's passwords and signs tokens that
-// other servers trust.
+// other servers trust. OAuth calls it the authorization server, and OpenID
+// Connect calls it the provider.
 export async function accounts(
   world: World,
   request: Request,
 ): Promise<Response> {
   const { pathname } = new URL(request.url);
-  if (pathname === "/.well-known/jwks.json") {
-    // Public on purpose. These keys check signatures and can't make them. An
-    // old key stays listed until the last token it signed has expired.
-    return reply(200, {
-      keys: await Promise.all(world.signingKeys.map(toPublicJwk)),
-    });
-  }
-  if (pathname === "/token-for-password" && request.method === "POST") {
+  const isPost = request.method === "POST";
+  if (pathname === "/.well-known/jwks.json") return publicKeys(world);
+  if (pathname === "/.well-known/openid-configuration") return discovery();
+  if (pathname === "/authorize") return authorize(world, request);
+  if (pathname === "/token" && isPost)
+    return answerTokenRequest(world, request);
+  if (pathname === "/userinfo") return userInfo(world, request);
+  if (pathname === "/introspect" && isPost) return introspect(world, request);
+  if (pathname === "/revoke" && isPost) return revoke(world, request);
+  if (pathname === "/token-for-password" && isPost) {
     return tokenForPassword(world, request);
   }
   return reply(404, { error: "Not found" });
+}
+
+// Public on purpose. These keys check signatures and can't make them. An old
+// key stays listed until the last token it signed has expired.
+async function publicKeys(world: World): Promise<Response> {
+  return reply(200, {
+    keys: await Promise.all(world.signingKeys.map(toPublicJwk)),
+  });
+}
+
+// Everything an app needs to know about Accounts, at an address it can work out
+// from the issuer alone. A library reads this instead of asking you to copy
+// five addresses into its settings.
+function discovery(): Response {
+  const at = (path: string) => `${origins.accounts}${path}`;
+  return reply(200, {
+    issuer: origins.accounts,
+    authorization_endpoint: at("/authorize"),
+    token_endpoint: at("/token"),
+    userinfo_endpoint: at("/userinfo"),
+    jwks_uri: at("/.well-known/jwks.json"),
+    introspection_endpoint: at("/introspect"),
+    revocation_endpoint: at("/revoke"),
+    response_types_supported: ["code"],
+    subject_types_supported: ["public"],
+    id_token_signing_alg_values_supported: ["RS256"],
+    code_challenge_methods_supported: ["S256"],
+    token_endpoint_auth_methods_supported: ["client_secret_basic", "none"],
+    scopes_supported: [
+      "openid",
+      "profile",
+      "offline_access",
+      "notes:read",
+      "notes:write",
+    ],
+  });
+}
+
+// Facts about the person, for an app that was allowed to have them. It answers
+// "who is this token about", and not "who is sending it": lesson 5 shows what
+// happens to an app that mixes those up.
+async function userInfo(world: World, request: Request): Promise<Response> {
+  const token = request.headers.get("authorization")?.replace("Bearer ", "");
+  const record = world.accessTokens.get(await sha256(token ?? ""));
+  const grant = world.grants.get(record?.grantId ?? "");
+  // Accounts issued this token, so it looks it up and doesn't need to check a
+  // signature or an audience.
+  const allowed = check(
+    world,
+    "Accounts",
+    Boolean(
+      record && isStillGood(world, record) && grant?.scopes.includes("openid"),
+    ),
+    "Is this one of my live tokens, with the openid scope?",
+  );
+  if (!allowed || !grant) return reply(401, { error: "invalid_token" });
+  const user = world.users.find(({ id }) => id === grant.userId);
+  return reply(200, {
+    sub: grant.userId,
+    ...(grant.scopes.includes("profile") && { name: user?.name }),
+  });
 }
 
 // A shortcut for lesson 3, which is about the token and not how you get one.
@@ -50,46 +119,16 @@ async function tokenForPassword(
   );
   if (!user) return reply(401, { error: "Wrong username or password" });
 
-  return reply(200, {
-    access_token: await issueAccessToken(
-      world,
-      user.id,
-      form.get("audience") ?? origins.notesApi,
-    ),
-    token_type: "Bearer",
-    expires_in: tokenMinutes * 60,
+  const { token, expiresIn } = await issueAccessToken(world, {
+    subject: user.id,
+    clientId: "fieldnotes-web",
+    audience: form.get("audience") ?? origins.notesApi,
+    scopes: ["notes:read", "notes:write"],
+    grantId: null,
   });
-}
-
-async function issueAccessToken(
-  world: World,
-  userId: string,
-  audience: string,
-): Promise<string> {
-  const issuedAt = Math.floor(now(world) / 1000);
-  const claims: Claims = {
-    iss: origins.accounts,
-    sub: userId,
-    aud: audience,
-    client_id: "fieldnotes-web",
-    iat: issuedAt,
-    exp: issuedAt + tokenMinutes * 60,
-    jti: randomText().slice(0, 12),
-  };
-  // `typ` says this is an access token, so nothing else signed by Accounts can
-  // be passed off as one (RFC 9068).
-  if (world.sharedSecret) {
-    return signToken(
-      { alg: "HS256", typ: "at+jwt" },
-      claims,
-      await importSharedSecret(world.sharedSecret),
-    );
-  }
-  const [newest] = world.signingKeys;
-  if (!newest) throw new Error("Accounts has no signing key");
-  return signToken(
-    { alg: "RS256", typ: "at+jwt", kid: newest.id },
-    claims,
-    newest.privateKey,
-  );
+  return reply(200, {
+    access_token: token,
+    token_type: "Bearer",
+    expires_in: expiresIn,
+  });
 }

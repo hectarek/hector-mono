@@ -1,6 +1,10 @@
-import type { PublicJwk, SigningKey } from "./auth/keys";
+import { randomText } from "./auth/crypto";
+import type { Claims } from "./auth/jwt";
+import { createSigningKey, type PublicJwk, type SigningKey } from "./auth/keys";
 import { hashPassword } from "./auth/passwords";
+import type { Tuple } from "./auth/relationships";
 import type { LabEvent, NewEvent, Party } from "./events";
+import { origins } from "./origins";
 
 // Everything the demo servers know, in memory. There's no database: starting a
 // flow builds a new world, so nothing you break carries over.
@@ -22,6 +26,59 @@ export type Session = {
   // null until someone signs in: the sign-in page starts a session too.
   userId: UserId | null;
   expiresAt: number;
+  // Lesson 4 on: a trip to Accounts this browser started and hasn't finished.
+  pending?: PendingSignIn;
+  // Lesson 4 on: what Fieldnotes got from Accounts. The browser never sees it.
+  tokens?: ClientTokens;
+};
+
+export type PendingSignIn = { state: string; nonce: string; verifier: string };
+
+export type ClientTokens = {
+  accessToken: string;
+  accessTokenExpiresAt: number;
+  refreshToken: string | null;
+};
+
+// An authorization code: a claim ticket, good once and for one minute.
+type AuthorizationCode = {
+  grantId: string;
+  redirectUri: string;
+  resource: string;
+  challenge: string | null;
+  nonce: string | null;
+  expiresAt: number;
+  used: boolean;
+};
+
+// The record that someone allowed an app something. Codes and tokens all point
+// back to one, so ending the grant can end everything that came from it.
+export type Grant = {
+  id: string;
+  userId: string;
+  clientId: string;
+  scopes: string[];
+  revoked: boolean;
+};
+
+export type RefreshToken = {
+  grantId: string;
+  resource: string;
+  expiresAt: number;
+  used: boolean;
+};
+
+// What Accounts remembers about an access token it issued.
+export type AccessTokenRecord = {
+  claims: Claims;
+  grantId: string | null;
+  revoked: boolean;
+};
+
+type Provider = {
+  issuer: string;
+  authorization_endpoint: string;
+  token_endpoint: string;
 };
 
 type Cookie = {
@@ -36,10 +93,14 @@ export type Browser = {
   cookies: Cookie[];
   // Tokens the person's app was handed, by name. Used from lesson 3 on.
   tokens: Record<string, string>;
+  // The last page opened, as in an address bar.
+  address: string;
+  // Where the last answer said to go next, if it did.
+  redirectedTo: string | null;
 };
 
 function createBrowser(party: Party): Browser {
-  return { party, cookies: [], tokens: {} };
+  return { party, cookies: [], tokens: {}, address: "", redirectedTo: null };
 }
 
 // Mistakes a lesson turns on so you can watch what they let through. The code
@@ -48,7 +109,29 @@ type Mistake =
   | "skip-permission-check"
   | "keep-session-id"
   | "trust-token-header"
-  | "skip-audience-check";
+  | "skip-audience-check"
+  | "skip-type-check"
+  | "skip-pkce"
+  | "skip-state-check"
+  | "skip-nonce-check"
+  | "match-redirect-by-prefix"
+  | "believe-any-access-token"
+  | "never-rotate-refresh-tokens";
+
+// Choices that are all legitimate, which lessons switch between to compare.
+type Settings = {
+  // What Fieldnotes asks for, and which server it wants the token to work at.
+  scope: string;
+  resource: string;
+  accessTokens: "jwt" | "opaque";
+  introspectionCacheMinutes: number;
+  summaryCallsNotesWith:
+    | "its-own-token"
+    | "the-users-token"
+    | "an-exchanged-token";
+  exchangeNamesTheActor: boolean;
+  permissionsFrom: "code" | "relationships" | "openfga";
+};
 
 export type World = {
   users: User[];
@@ -61,12 +144,30 @@ export type World = {
   // Accounts' signing keys, newest first, and the secret it shares in lesson 3.
   signingKeys: SigningKey[];
   sharedSecret: string | null;
-  // The Notes API's copy of Accounts' public keys.
-  cachedKeys: PublicJwk[];
+  // Each server's own copy of Accounts' public keys.
+  cachedKeys: Partial<Record<Party, PublicJwk[]>>;
+
+  // Accounts' addresses, once Fieldnotes has read them (lesson 5).
+  provider: Provider | null;
+
+  // What Accounts keeps for OAuth. Codes and tokens are filed under their
+  // SHA-256, like session IDs, so the tables are useless to a thief.
+  clientSecrets: Record<string, string>;
+  codes: Map<string, AuthorizationCode>;
+  grants: Map<string, Grant>;
+  refreshTokens: Map<string, RefreshToken>;
+  accessTokens: Map<string, AccessTokenRecord>;
+  // The Notes API's remembered introspection answers, by token hash.
+  introspectionCache: Map<string, { claims: Claims; keepUntil: number }>;
+
+  // Lesson 10: who is related to what, and the store on the OpenFGA server.
+  tuples: Tuple[];
+  openfga: { storeId: string; modelId: string } | null;
 
   browsers: Record<UserId, Browser>;
   attacker: Browser;
 
+  settings: Settings;
   mistakes: Set<Mistake>;
   events: LabEvent[];
   // Moves the servers' clock, so you can see an expiry without waiting for it.
@@ -102,13 +203,36 @@ export async function createWorld(network: World["network"]): Promise<World> {
     sessionSettings: { sameSite: "Lax", checkOrigin: true },
     signingKeys: [],
     sharedSecret: null,
-    cachedKeys: [],
+    cachedKeys: {},
+    // One secret for each server that calls Accounts as itself, made fresh.
+    clientSecrets: {
+      "fieldnotes-web": randomText(),
+      "notes-api": randomText(),
+      "summary-service": randomText(),
+    },
+    codes: new Map(),
+    grants: new Map(),
+    refreshTokens: new Map(),
+    accessTokens: new Map(),
+    introspectionCache: new Map(),
+    tuples: [],
+    openfga: null,
+    provider: null,
     browsers: {
       maya: createBrowser("Maya's browser"),
       leo: createBrowser("Leo's browser"),
       priya: createBrowser("Priya's browser"),
     },
     attacker: createBrowser("Attacker"),
+    settings: {
+      scope: "notes:read",
+      resource: origins.notesApi,
+      accessTokens: "jwt",
+      introspectionCacheMinutes: 0,
+      summaryCallsNotesWith: "an-exchanged-token",
+      exchangeNamesTheActor: true,
+      permissionsFrom: "code",
+    },
     mistakes: new Set(),
     events: [],
     minutesPassed: 0,
@@ -131,8 +255,18 @@ export function createNotebooks(): Notebook[] {
   ];
 }
 
+// Lessons after the third start here: one key pair, ready to sign.
+export async function giveAccountsAKey(world: World): Promise<void> {
+  world.sharedSecret = null;
+  world.signingKeys = [await createSigningKey("key-1")];
+}
+
 export function now(world: World): number {
   return Date.now() + world.minutesPassed * 60_000;
+}
+
+export function nowInSeconds(world: World): number {
+  return Math.floor(now(world) / 1000);
 }
 
 function record(world: World, event: NewEvent): void {

@@ -4,7 +4,7 @@
 
 | Phase             | Next                        | Waiting on Hector        | Updated    |
 | ----------------- | --------------------------- | ------------------------ | ---------- |
-| 1. Lessons 1 to 3 | P2.1, once P1.3 is answered | P1.3: try lessons 1 to 3 | 2026-12-28 |
+| 3. Lessons 9 to 11 | P3.1 | Nothing | 2026-12-29 |
 
 ## How to resume
 
@@ -68,10 +68,10 @@ Left out on purpose, with a paragraph and a link where a lesson touches them: SA
 
 - [x] **P1.1** App shell, step runner and "who holds what" view, with lesson 1 — C · D1, D4
 - [x] **P1.2** Lessons 2 and 3 — C · D5
-- [ ] **P1.3** Try lessons 1 to 3 and say what to change before the rest are built — H
-- [ ] **P2.1** Lessons 4 and 5 — C · D2
-- [ ] **P2.2** Lessons 6 and 7 — C
-- [ ] **P2.3** Lesson 8 — C
+- [x] **P1.3** Try lessons 1 to 3 and say what to change before the rest are built — H
+- [x] **P2.1** Lessons 4 and 5 — C · D2
+- [x] **P2.2** Lessons 6 and 7 — C
+- [x] **P2.3** Lesson 8 — C
 - [ ] **P3.1** Lessons 9 and 10 — C · D3
 - [ ] **P3.2** Lesson 11 — C · D2
 - [ ] **P3.3** README, every lesson walked in the browser, checks, pull request — C

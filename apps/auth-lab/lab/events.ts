@@ -8,7 +8,9 @@ export type Party =
   | "Attacker"
   | "Fieldnotes"
   | "Accounts"
-  | "Notes API";
+  | "Notes API"
+  | "Summary service"
+  | "OpenFGA";
 
 export type Header = [name: string, value: string];
 

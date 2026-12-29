@@ -10,9 +10,17 @@ import {
 } from "../auth/sessions";
 import { origins } from "../origins";
 import { check, createNotebooks, type World } from "../world";
+import {
+  callWithSession,
+  finishLogIn,
+  giveUpTokens,
+  logIn,
+  signInWithToken,
+} from "./fieldnotes-client";
 import { answerNotebookRequest } from "./notebooks";
-import { homePage, resultPage } from "./pages";
+import { homePage, resultPage, wholeRequestPage } from "./pages";
 import { readForm, reply } from "./replies";
+import { setUpWholeRequest } from "./whole-request";
 
 // Fieldnotes, the web app. In lessons 1 and 2 it's the only server, and keeps
 // its own passwords.
@@ -23,12 +31,16 @@ export async function fieldnotes(
   const { pathname } = new URL(request.url);
   if (pathname === "/")
     return homePage(world, await whoHasSession(world, request));
+  if (pathname === "/whole-request") {
+    await setUpWholeRequest(world);
+    return wholeRequestPage(world);
+  }
 
   const eventsBefore = world.events.length;
   const response = await answer(world, request, pathname);
   // Lesson 2 also runs in your own browser, which asks for a page, not JSON.
   return request.headers.get("accept")?.includes("text/html")
-    ? resultPage(response, world.events.slice(eventsBefore))
+    ? resultPage(world, response, world.events.slice(eventsBefore))
     : response;
 }
 
@@ -47,6 +59,25 @@ function answer(
   }
   if (pathname === "/sign-out") return signOut(world, request);
   if (pathname.startsWith("/notebooks/")) return notebooks(world, request);
+
+  // Lesson 4 on: Fieldnotes as an OAuth client.
+  if (pathname === "/login") return logIn(world);
+  if (pathname === "/callback") return finishLogIn(world, request);
+  if (pathname === "/sign-in-with-token")
+    return signInWithToken(world, request);
+  if (pathname.startsWith("/my-notes")) {
+    const rest = pathname.slice("/my-notes".length);
+    const url = `${origins.notesApi}/notebooks/tide-pools/notes${rest}`;
+    return callWithSession(world, request, "Notes API", url);
+  }
+  if (pathname === "/my-profile") {
+    const url = `${origins.accounts}/userinfo`;
+    return callWithSession(world, request, "Accounts", url);
+  }
+  if (pathname === "/my-summary") {
+    const url = `${origins.summary}/summaries/tide-pools`;
+    return callWithSession(world, request, "Summary service", url);
+  }
   return reply(404, { error: "Not found" });
 }
 
@@ -138,7 +169,7 @@ function cameFromOurOwnPage(world: World, request: Request): boolean {
 
 async function showSignIn(world: World): Promise<Response> {
   // Many apps start a session before anyone signs in, to hold a cart or a form.
-  const id = await startSession(world, null);
+  const { id } = await startSession(world, null);
   return reply(
     200,
     { page: "Sign-in form" },
@@ -178,7 +209,7 @@ async function signIn(world: World, request: Request): Promise<Response> {
   // Correct: whatever ID the browser came with, throw it away and make a new
   // one. OWASP says to do this at every change of privilege.
   if (oldId) await endSession(world, oldId);
-  const id = await startSession(world, user.id);
+  const { id } = await startSession(world, user.id);
   return reply(
     200,
     { signedInAs: user.id },
@@ -190,7 +221,9 @@ async function signOut(world: World, request: Request): Promise<Response> {
   const id = readSessionCookie(request);
   // Deleting the row is what signs you out. Clearing the cookie only tidies up
   // this browser, and does nothing about a copy.
+  const session = id ? await findSession(world, id) : null;
   if (id) await endSession(world, id);
+  if (session) await giveUpTokens(world, session);
   return reply(
     200,
     { signedOut: true },

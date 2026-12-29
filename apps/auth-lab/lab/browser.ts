@@ -21,8 +21,12 @@ export async function browse(
 ): Promise<Response> {
   const verb = method ?? (form ? "POST" : "GET");
   const target = new URL(url);
+  // Anything before an @ in an address is a username, and the site is what
+  // comes after it. Browsers drop it before sending. Lesson 4 abuses it.
+  target.username = "";
+  target.password = "";
   const pageOrigin = fromPage ?? origins.fieldnotes;
-  const request = new Request(url, {
+  const request = new Request(target, {
     method: verb,
     headers,
     body: form ? new URLSearchParams(form) : undefined,
@@ -49,11 +53,29 @@ export async function browse(
     );
   }
 
-  const response = await send(world, browser.party, partyAt(url), request);
+  const response = await send(
+    world,
+    browser.party,
+    partyAt(target.href),
+    request,
+  );
   for (const header of response.headers.getSetCookie()) {
     keepCookie(browser, target.hostname, header);
   }
+  if (verb === "GET") browser.address = target.href;
+  browser.redirectedTo = response.headers.get("location");
   return response;
+}
+
+// A redirect is only an answer that says "go here next". The browser carries
+// everything in that address from one server to the other, which is how two
+// servers that never talk to each other can pass a code along.
+export async function followRedirect(
+  world: World,
+  browser: Browser,
+): Promise<Response> {
+  if (!browser.redirectedTo) throw new Error("Expected a redirect here");
+  return browse(world, browser, { url: browser.redirectedTo });
 }
 
 function keepCookie(browser: Browser, host: string, header: string): void {

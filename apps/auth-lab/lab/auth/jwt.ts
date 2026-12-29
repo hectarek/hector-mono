@@ -14,9 +14,16 @@ export type Claims = {
   aud: string; // who it's for: the one server that should accept it
   exp: number; // when it stops working, in seconds since 1970
   iat: number; // when it was issued
-  jti: string; // this token's own ID
-  client_id: string; // the app it was issued to
+  jti?: string; // this token's own ID
+  client_id?: string; // the app it was issued to
+  scope?: string; // what that app may do with it, separated by spaces
+  act?: Actor; // who is using it on the subject's behalf (lesson 8)
+  nonce?: string; // ID tokens: the sign-in it answers (lesson 5)
+  name?: string; // ID tokens: something to show on the screen
 };
+
+// The latest actor, with whoever acted before it nested inside.
+export type Actor = { sub: string; act?: Actor };
 
 export type DecodedToken = {
   header: TokenHeader;

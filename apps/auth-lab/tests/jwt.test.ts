@@ -61,7 +61,7 @@ test("the Notes API accepts jose's token, and refuses one of another type", asyn
   const key = await createSigningKey("key-1");
   world.signingKeys = [key];
   const sign = (typ: string) =>
-    new SignJWT({ client_id: "test" })
+    new SignJWT({ client_id: "test", scope: "notes:read" })
       .setProtectedHeader({ alg: "RS256", typ, kid: "key-1" })
       .setIssuer(origins.accounts)
       .setAudience(origins.notesApi)

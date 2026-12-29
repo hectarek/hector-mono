@@ -10,17 +10,18 @@ const cookieName = "fieldnotes_session";
 export async function startSession(
   world: World,
   userId: UserId | null,
-): Promise<string> {
+): Promise<{ id: string; session: Session }> {
   // 256 random bits. OWASP asks for at least 128 when you make your own.
   const id = randomText();
   // The table keeps a hash of the ID, so reading a leaked table doesn't let
   // anyone in. A fast hash is right here, unlike for passwords: nobody can
   // guess 256 random bits however many tries they get.
-  world.sessions.set(await sha256(id), {
+  const session: Session = {
     userId,
     expiresAt: now(world) + sessionMinutes * 60_000,
-  });
-  return id;
+  };
+  world.sessions.set(await sha256(id), session);
+  return { id, session };
 }
 
 export async function findSession(

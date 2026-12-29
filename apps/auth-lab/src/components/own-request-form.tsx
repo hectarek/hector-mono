@@ -12,7 +12,10 @@ import { EventList } from "./event-list";
 // Starts from the last request a person sent, so there's something to change.
 function lastRequest(events: LabEvent[]): OwnRequest {
   const last = events
-    .filter((event) => event.type === "request" && event.from !== "Notes API")
+    .filter(
+      (event) =>
+        event.type === "request" && /browser$|Attacker/.test(event.from),
+    )
     .at(-1);
   if (last?.type !== "request") {
     return {
