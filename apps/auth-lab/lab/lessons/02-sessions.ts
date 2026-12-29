@@ -60,6 +60,11 @@ export const sessions: Lesson = {
       meaning:
         "An origin is scheme, host and port. A site is wider: `app.example.com` and `www.example.com` are two origins on one site. `SameSite` cookies go by site.",
     },
+    {
+      term: "Same-origin policy and CORS",
+      meaning:
+        "A page's script can't read an answer from another origin, unless that server says it may, with CORS headers. CORS lets more through. It never blocks a request that a plain form could send, so it's no defense against CSRF.",
+    },
   ],
   flows: [
     {
@@ -215,7 +220,7 @@ export const sessions: Lesson = {
           title: "The attacker's page submits its form",
           before: "Maya only opened a page. Her browser does the rest.",
           after:
-            "The note is gone. Maya's browser sent it, with Maya's cookie, so to Fieldnotes it is Maya. The attacker never learned the cookie and never saw the answer, and needed neither. Look at `Origin`: the evidence was there.",
+            "The note is gone. Maya's browser sent it, with Maya's cookie, so to Fieldnotes it is Maya. The attacker never learned the cookie and never saw the answer, and needed neither. The same-origin policy only hides the answer. Look at `Origin`: the evidence was there.",
           code: { file: "lessons/02-sessions.ts", name: "sendForgedDelete" },
           run: sendForgedDelete,
         },
@@ -382,6 +387,11 @@ export const sessions: Lesson = {
       label: "OWASP: CSRF Prevention",
       url: "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
       about: "Why SameSite is one layer and not the whole defense",
+    },
+    {
+      label: "MDN: CORS",
+      url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+      about: "What needs permission across origins, and what is sent anyway",
     },
   ],
   holdings: (world) => [

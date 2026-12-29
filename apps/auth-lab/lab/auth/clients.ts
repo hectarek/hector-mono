@@ -1,6 +1,7 @@
 import { origins } from "../origins";
 import type { World } from "../world";
 import { sha256 } from "./crypto";
+import type { Claims } from "./jwt";
 
 // The apps and services Accounts knows. "Client" is OAuth's word for any
 // program that asks it for a token. Someone registers each one in advance, and
@@ -14,6 +15,8 @@ export type Client = {
   confidential: boolean;
   // Where Accounts may send people back to, spelled out in full.
   redirectUris: string[];
+  // The same, for coming back after signing out.
+  postLogoutRedirectUris?: string[];
   scopes: string[];
   grantTypes: string[];
   // Services only: its own address, which is the `aud` of tokens meant for it.
@@ -32,6 +35,7 @@ const clients: Client[] = [
     name: "Fieldnotes",
     confidential: true,
     redirectUris: [`${origins.fieldnotes}/callback`],
+    postLogoutRedirectUris: [`${origins.fieldnotes}/signed-out`],
     scopes: [
       "openid",
       "profile",
@@ -91,6 +95,15 @@ const clients: Client[] = [
 
 export function findClient(id: string | null): Client | null {
   return clients.find((client) => client.id === id) ?? null;
+}
+
+// The app an ID token was issued to.
+export const clientOf = ({ aud }: Claims) => findClient(aud);
+
+// Accounts makes tokens only for servers it knows. A token for any address an
+// app cares to name would carry Accounts' signature to a server nobody vetted.
+export function isRegisteredServer(address: string): boolean {
+  return clients.some((client) => client.address === address);
 }
 
 // How a server says which client it is: its ID and secret, in the same Basic

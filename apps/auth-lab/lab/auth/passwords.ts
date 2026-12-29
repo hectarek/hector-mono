@@ -19,11 +19,11 @@ export function hashPassword(password: string): Promise<string> {
 // wrong password. Otherwise the timing tells a stranger who has an account.
 const nobodysHash = hashPassword(crypto.randomUUID());
 
-export async function findUserByPassword(
-  users: User[],
+export async function findUserByPassword<Person extends User>(
+  users: Person[],
   username: string,
   password: string,
-): Promise<User | null> {
+): Promise<Person | null> {
   const user = users.find(({ id }) => id === username);
   const matches = await Bun.password.verify(
     password,

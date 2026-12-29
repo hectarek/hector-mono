@@ -133,8 +133,6 @@ describe("lesson 3: signed tokens", () => {
   const signature = "Did Accounts sign exactly this text?";
   test.each([
     ["edited-claim", [[], [401]], signature],
-    ["alg-none", [[200], [401]], signature],
-    ["swapped-algorithm", [[200], [200], [401]], signature],
     [
       "wrong-audience",
       [[200], [200], [401]],
@@ -146,6 +144,17 @@ describe("lesson 3: signed tokens", () => {
     expect(ran.map((step) => step.statuses)).toEqual(expected);
     expect(ran.at(-1)?.refusals).toHaveLength(1);
     expect(ran.at(-1)?.refusals[0]).toStartWith(refusal);
+  });
+
+  test("the header's algorithm gets a token in twice, and then not at all", async () => {
+    const ran = await runFlow(lab, "signed-tokens", "chosen-algorithm");
+    expect(ran.map((step) => step.statuses)).toEqual([
+      [200],
+      [200],
+      [200],
+      [401, 401],
+    ]);
+    expect(ran.at(-1)?.refusals).toEqual([signature, signature]);
   });
 
   test("the shared secret lets whoever checks tokens sign them", async () => {
@@ -172,13 +181,24 @@ function describeFlows(title: string, lessonId: string, flows: Expected[]) {
 }
 
 const signInStatuses = [303, 200, 303, 200];
+// Accounts knows the browser, and answers with a code and no page.
+const skippedPage = [303, 303, 200];
 const usedBefore = "Is this the first time it's used?";
 const noAccessToken = "Is the access token I have still valid?";
 
 describeFlows("lesson 4: OAuth", "oauth", [
   [
     "flow",
-    [[303], [200], [303], [200], [200], [403], [...signInStatuses, 403]],
+    [
+      [303],
+      [200],
+      [303],
+      [200],
+      [200],
+      [403],
+      [...signInStatuses, 403],
+      [303, 200, 303, 403],
+    ],
     ["Was the app given notes:write?", "May leo delete notes"],
   ],
   ["replayed-code", [[303, 400], [200]], [usedBefore]],
@@ -210,6 +230,16 @@ describeFlows("lesson 4: OAuth", "oauth", [
 describeFlows("lesson 5: OpenID Connect", "openid-connect", [
   ["flow", [[], [303], [200, 303], [200], [200]], []],
   [
+    "single-sign-on",
+    [
+      signInStatuses,
+      [200, 303, 200],
+      [200, 303, 303, 200],
+      [303, 303, 200, 303, 200],
+    ],
+    ["Maya is signed in here. May I skip the page for Tide Quiz?"],
+  ],
+  [
     "wrong-token",
     [[401], [401]],
     ["Is it an access token? typ is JWT", "Is it meant for this API?"],
@@ -237,18 +267,9 @@ describeFlows("lesson 6: refresh tokens", "refresh-tokens", [
     [noAccessToken, noAccessToken, "Is there a live session with tokens"],
   ],
   [
-    "reused-token",
-    [[200, 200], [400], [400, 200]],
+    "stolen-token",
+    [[200, 200], [200, 200], [400], [400, 200]],
     [usedBefore, "Does the grant behind it still stand?"],
-  ],
-  [
-    "no-rotation",
-    [
-      [200, 200],
-      [200, 200],
-      [200, 400],
-    ],
-    [usedBefore],
   ],
   [
     "injected-script",
@@ -287,14 +308,14 @@ describeFlows("lesson 8: delegation", "delegation", [
     ["Is it meant for this API?", "Was the app given notes:write?"],
   ],
   [
-    "more-scope",
-    [[400], [400], [200, 200]],
-    ["Did the person and the policy both allow", "May Summary service get"],
-  ],
-  [
-    "wrong-service",
-    [[400], [400]],
-    ["May Notes API use", "Was that token meant for Summary service?"],
+    "refused-exchanges",
+    [[400], [400], [400], [400], [200, 200]],
+    [
+      "Did the person and the policy both allow",
+      "May Summary service get",
+      "Was that token meant for Summary service?",
+      "May Notes API use",
+    ],
   ],
 ]);
 
@@ -326,10 +347,13 @@ describe("lesson 9: models", () => {
 describeFlows("lesson 10: OpenFGA", "openfga", [
   [
     "flow",
-    [[], [], [], [], [], [200, 403]],
-    ["user:leo can_delete notebook:tide-pools?", "May leo delete notes"],
+    [[], [], [], [], [], [200, 403], [403]],
+    [
+      "user:leo can_delete notebook:tide-pools?",
+      "May leo delete notes",
+      "May leo read notes",
+    ],
   ],
-  ["removed-tuple", [[200], [403]], ["May leo read notes"]],
   ["forgotten-write", [[], [200], [403]], ["May leo read notes"]],
 ]);
 
@@ -340,9 +364,10 @@ describeFlows("lesson 11: the whole request", "whole-request", [
     "take-it-away",
     [
       [403],
-      [200, 401],
-      [...signInStatuses, 401],
-      [...signInStatuses, 200, 401],
+      [200, 401, ...skippedPage, 200],
+      [401],
+      [...skippedPage, 200, 401, 200],
+      [200, 401, 303, 200, 401],
     ],
     [
       "May leo read notes",
@@ -350,6 +375,10 @@ describeFlows("lesson 11: the whole request", "whole-request", [
       "Does the grant behind it still stand?",
       "Is there a live session with tokens",
       "Did Accounts sign exactly this text?",
+      noAccessToken,
+      noAccessToken,
+      "Does the grant behind it still stand?",
+      "Is Leo's account still open?",
     ],
   ],
 ]);

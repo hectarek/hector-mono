@@ -11,7 +11,7 @@ type TokenHeader = { alg: string; typ?: string; kid?: string };
 export type Claims = {
   iss: string; // who issued it
   sub: string; // who it's about
-  aud: string; // who it's for: the one server that should accept it
+  aud: string; // who it's for. The spec allows a list; this lab names one
   exp: number; // when it stops working, in seconds since 1970
   iat: number; // when it was issued
   jti?: string; // this token's own ID

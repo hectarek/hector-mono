@@ -54,6 +54,8 @@ export function consentPage(
   client: Client,
   scopes: string[],
   params: URLSearchParams,
+  // Who is signed in to Accounts in this browser, if anyone.
+  signedInAs: string | null,
 ): Response {
   const hidden = [...params].map(
     ([name, value]) =>
@@ -63,11 +65,20 @@ export function consentPage(
     "Accounts",
     `<p><strong>${escapeHtml(client.name)}</strong> asks for:</p>
 <ul>${scopes.map((scope) => `<li><code>${escapeHtml(scope)}</code></li>`).join("")}</ul>
-<p>Look at the address bar: this is another origin, and Fieldnotes never sees a password typed here. The lab fills it in for you.</p>
-<form method="post" action="/authorize">${hidden.join("")}
+<p>${
+      signedInAs
+        ? `You're signed in to Accounts as ${escapeHtml(signedInAs)}, so it doesn't ask for a password.`
+        : "Look at the address bar: this is another origin, and Fieldnotes never sees a password typed here. The lab fills it in for you."
+    }</p>
+<form method="post" action="/authorize">${hidden.join("")}${
+      signedInAs
+        ? ""
+        : `
 <input type="hidden" name="username" value="maya">
-<input type="hidden" name="password" value="${demoPasswords.maya}">
-<button>Sign in as Maya and allow</button></form>`,
+<input type="hidden" name="password" value="${demoPasswords.maya}">`
+    }
+<button name="decision" value="allow">${signedInAs ? "Allow" : "Sign in as Maya and allow"}</button>
+<button name="decision" value="refuse">Refuse</button></form>`,
   );
 }
 
@@ -88,7 +99,8 @@ const wholeRequestLinks = `<ul>
 <li><a href="/login">Sign in through Accounts</a></li>
 <li><a href="/my-summary">Get a summary</a></li>
 <li><a href="/my-notes">Read my notes directly</a> (refused: the token is for the Summary service)</li></ul>
-<form method="post" action="/sign-out"><button>Sign out</button></form>`;
+<form method="post" action="/sign-out"><button>Sign out of Fieldnotes</button></form>
+<form method="post" action="/sign-out-everywhere"><button>Sign out of Accounts too</button></form>`;
 
 export async function resultPage(
   world: World,

@@ -1,20 +1,23 @@
-import { type Client, findClient } from "../auth/clients";
+import { type Client, findClient, isRegisteredServer } from "../auth/clients";
 import { randomText, sha256 } from "../auth/crypto";
-import { findUserByPassword } from "../auth/passwords";
 import { origins } from "../origins";
-import { check, nowInSeconds, type World } from "../world";
+import { type Account, check, nowInSeconds, type World } from "../world";
+import {
+  findAccountsSession,
+  signInWithPassword,
+  startAccountsSession,
+} from "./accounts-session";
 import { consentPage } from "./pages";
 import { readForm, reply } from "./replies";
 
 const codeSeconds = 60;
 
 // The page an app sends people to. GET shows who is asking for what, and POST
-// is the person signing in and pressing Allow. The password goes from the
-// person to Accounts, and the app never sees it.
+// is the person pressing Allow or Refuse, with their password if Accounts
+// doesn't know this browser yet. The app never sees that password.
 //
-// Production splits this in two. Accounts would keep its own session, so that
-// someone already signed in only presses Allow or skips the page: that is what
-// single sign-on is. It would also protect this form against CSRF and framing.
+// Production usually has a page for each question, and forbids other sites to
+// show this one in a frame, where they could trick someone into pressing Allow.
 export async function authorize(
   world: World,
   request: Request,
@@ -52,6 +55,23 @@ export async function authorize(
   ) {
     return redirectBack(redirectUri, params, { error: "invalid_scope" });
   }
+  // Which server the token should work at (RFC 8707). A token for signing in
+  // and nothing else is for Accounts itself, at its UserInfo address.
+  const wantsNotes = scopes.some((scope) => scope.startsWith("notes:"));
+  const resource = wantsNotes
+    ? (params.get("resource") ?? origins.notesApi)
+    : origins.accounts;
+  if (
+    wantsNotes &&
+    !check(
+      world,
+      "Accounts",
+      isRegisteredServer(resource),
+      `Do I make tokens for this server? ${resource}`,
+    )
+  ) {
+    return redirectBack(redirectUri, params, { error: "invalid_target" });
+  }
   const challenge = params.get("code_challenge");
   if (
     !world.mistakes.has("skip-pkce") &&
@@ -65,42 +85,108 @@ export async function authorize(
     return redirectBack(redirectUri, params, { error: "invalid_request" });
   }
 
+  const asked: Asked = { client, scopes, resource, params };
+  const signedIn = world.settings.singleSignOn
+    ? await findAccountsSession(world, request)
+    : null;
+
   if (request.method !== "POST") {
+    if (signedIn && maySkipThePage(world, signedIn, asked)) {
+      return sendCode(world, signedIn, asked);
+    }
     return request.headers.get("accept")?.includes("text/html")
-      ? consentPage(client, scopes, params)
+      ? consentPage(client, scopes, params, signedIn?.name ?? null)
       : reply(200, {
-          page: "Sign in, and allow or refuse",
+          page: signedIn
+            ? `Hello ${signedIn.name}. Allow or refuse`
+            : "Sign in, and allow or refuse",
           app: client.name,
           asksFor: scopes,
         });
   }
-  return approve(world, client, scopes, params);
+
+  // With a session, pressing Allow takes nothing but a cookie, and the browser
+  // sends that by itself. So this form needs lesson 2's check as well.
+  const origin = request.headers.get("origin");
+  if (
+    !check(
+      world,
+      "Accounts",
+      origin === origins.accounts,
+      `Did my own page send this? Origin is ${origin ?? "missing"}`,
+    )
+  ) {
+    return reply(403, { error: "This request came from another site" });
+  }
+  if (params.get("decision") === "refuse") {
+    return redirectBack(redirectUri, params, { error: "access_denied" });
+  }
+  return approve(world, signedIn, asked);
+}
+
+type Asked = {
+  client: Client;
+  scopes: string[];
+  resource: string;
+  params: URLSearchParams;
+};
+
+const consentKey = (account: Account, client: Client) =>
+  `${account.id} ${client.id}`;
+
+// Someone who is signed in and allowed this before has nothing left to answer.
+// Only for a client with a secret: anyone can use a public client's name, so
+// the person should see the page each time (RFC 6749 §10.2).
+function maySkipThePage(
+  world: World,
+  account: Account,
+  { client, scopes }: Asked,
+): boolean {
+  const allowed = world.consents.get(consentKey(account, client)) ?? [];
+  return check(
+    world,
+    "Accounts",
+    client.confidential && scopes.every((scope) => allowed.includes(scope)),
+    `${account.name} is signed in here. May I skip the page for ${client.name}?`,
+  );
 }
 
 async function approve(
   world: World,
-  client: Client,
-  scopes: string[],
-  params: URLSearchParams,
+  signedIn: Account | null,
+  asked: Asked,
 ): Promise<Response> {
-  const username = params.get("username") ?? "";
-  const user = await findUserByPassword(
-    world.users,
-    username,
-    params.get("password") ?? "",
-  );
-  check(
-    world,
-    "Accounts",
-    user !== null,
-    `Does this password match the hash stored for “${username}”?`,
-  );
-  if (!user) return reply(401, { error: "Wrong username or password" });
+  const { client, scopes, params } = asked;
+  const account =
+    signedIn ??
+    (await signInWithPassword(
+      world,
+      params.get("username") ?? "",
+      params.get("password") ?? "",
+    ));
+  if (!account) return reply(401, { error: "Wrong username or password" });
 
+  world.consents.set(consentKey(account, client), scopes);
+  const response = await sendCode(world, account, asked);
+  if (world.settings.singleSignOn && !signedIn) {
+    response.headers.append(
+      "set-cookie",
+      await startAccountsSession(world, account),
+    );
+  }
+  return response;
+}
+
+async function sendCode(
+  world: World,
+  account: Account,
+  { client, scopes, resource, params }: Asked,
+): Promise<Response> {
+  const redirectUri = params.get("redirect_uri") ?? "";
   const grantId = randomText().slice(0, 8);
   world.grants.set(grantId, {
     id: grantId,
-    userId: user.id,
+    userId: account.id,
     clientId: client.id,
     scopes,
     revoked: false,
@@ -112,14 +198,14 @@ async function approve(
   const code = randomText();
   world.codes.set(await sha256(code), {
     grantId,
-    redirectUri: params.get("redirect_uri") ?? "",
-    resource: resourceFor(scopes, params),
+    redirectUri,
+    resource,
     challenge: params.get("code_challenge"),
     nonce: params.get("nonce"),
     expiresAt: nowInSeconds(world) + codeSeconds,
     used: false,
   });
-  return redirectBack(params.get("redirect_uri") ?? "", params, { code });
+  return redirectBack(redirectUri, params, { code });
 }
 
 function isRegisteredRedirect(
@@ -137,14 +223,6 @@ function isRegisteredRedirect(
   }
   // Correct: the same string, character for character (RFC 9700 §2.1).
   return client.redirectUris.includes(redirectUri);
-}
-
-// Which server the token should work at (RFC 8707). A token for signing in and
-// nothing else is for Accounts itself, at its UserInfo address.
-function resourceFor(scopes: string[], params: URLSearchParams): string {
-  return scopes.some((scope) => scope.startsWith("notes:"))
-    ? (params.get("resource") ?? origins.notesApi)
-    : origins.accounts;
 }
 
 function redirectBack(

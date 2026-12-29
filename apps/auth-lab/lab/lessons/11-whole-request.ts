@@ -2,9 +2,10 @@ import { createSigningKey } from "../auth/keys";
 import { tuplesFor } from "../auth/notebook-model";
 import { changeFacts } from "../auth/openfga";
 import { writeTuple } from "../auth/relationships";
-import { browse } from "../browser";
+import { browse, followRedirect } from "../browser";
 import type { Lesson } from "../lesson";
 import { origins } from "../origins";
+import { disableAccount } from "../servers/accounts-session";
 import { setUpWholeRequest } from "../servers/whole-request";
 import {
   beginSignIn,
@@ -13,25 +14,22 @@ import {
   verifyAccessToken,
 } from "../with-libraries";
 import { check, recordWork, type World } from "../world";
+import { leoIsOnTheTeam } from "./10-openfga";
 import {
   accountsHoldings,
   browserHoldings,
   clientSessionHoldings,
 } from "./holdings";
-import { approve, callFieldnotes, logIn } from "./oauth-steps";
-
-const leosLink = {
-  user: "user:leo",
-  relation: "member",
-  object: "team:tide-pools-team",
-};
+import { approve, callFieldnotes, logIn, startLogIn } from "./oauth-steps";
 
 const readNotes = (world: World) =>
   callFieldnotes(world, world.browsers.leo, "/my-notes");
 
-async function signLeoInAgain(world: World): Promise<void> {
-  world.browsers.leo.cookies = [];
-  await logIn(world, world.browsers.leo, "leo");
+const signLeoIn = (world: World) => logIn(world, world.browsers.leo, "leo");
+
+function wait(world: World): void {
+  world.minutesPassed += 6;
+  recordWork(world, "Accounts", "Six minutes went by");
 }
 
 export const wholeRequest: Lesson = {
@@ -78,7 +76,7 @@ export const wholeRequest: Lesson = {
           before:
             "OpenID Connect, with PKCE, state and nonce. Fieldnotes asks for a token that works at the Summary service.",
           after:
-            "Fieldnotes ends up with three tokens and Leo's browser with one cookie. See if you can say what each check in the list is protecting against.",
+            "Fieldnotes ends up with three tokens, and Leo's browser with two cookies, one from each server that knows him. See if you can say what each check in the list is protecting against.",
           code: { file: "servers/fieldnotes-client.ts", name: "finishLogIn" },
           run: (world) => logIn(world, world.browsers.leo, "leo"),
         },
@@ -193,7 +191,7 @@ export const wholeRequest: Lesson = {
       id: "take-it-away",
       title: "Remove access at each layer",
       intro:
-        "Leo is signed in and reading notes, with a JWT that lasts five minutes. You end his access four times, in four places, and put it back in between.",
+        "Leo is signed in and reading notes, with a JWT that lasts five minutes. You end his access five times, in five places, and put it back in between.",
       question: {
         ask: "Which of these lets him go on reading for a while?",
         options: [
@@ -217,12 +215,12 @@ export const wholeRequest: Lesson = {
             "At once. The Notes API looks this up on every request. It works wherever his token is, and leaves the rest of his access alone.",
           code: { file: "auth/openfga.ts", name: "changeFacts" },
           run: async (world) => {
-            await changeFacts(world, { remove: [leosLink] });
+            await changeFacts(world, { remove: [leoIsOnTheTeam] });
             recordWork(
               world,
               "Fieldnotes",
               "Removed a tuple",
-              writeTuple(leosLink),
+              writeTuple(leoIsOnTheTeam),
             );
             await readNotes(world);
           },
@@ -230,28 +228,28 @@ export const wholeRequest: Lesson = {
         {
           title: "The grant",
           before:
-            "He's back on the team. An administrator revokes his grant at Accounts, and he reads now and again six minutes later.",
+            "He's back on the team. An administrator revokes his grants at Accounts, and he reads now and again six minutes later. Then he presses “Sign in”.",
           after:
-            "It worked, and then it stopped: when the token ran out, Accounts refused to renew it. Up to five minutes, in every app that uses this grant.",
+            "It worked, then it stopped: when the token ran out, Accounts refused to renew it. And then he was back, without even a password, since Accounts still had a session for him. Revoking a grant ends what a sign-in gave out. It doesn't stop the next one.",
           code: { file: "servers/accounts-tokens.ts", name: "refresh" },
           run: async (world) => {
-            await changeFacts(world, { write: [leosLink] });
+            await changeFacts(world, { write: [leoIsOnTheTeam] });
             for (const grant of world.grants.values()) grant.revoked = true;
             recordWork(world, "Accounts", "Revoked every grant Leo has given");
             await readNotes(world);
-            world.minutesPassed += 6;
-            recordWork(world, "Accounts", "Six minutes went by");
+            wait(world);
+            await readNotes(world);
+            await signLeoIn(world);
             await readNotes(world);
           },
         },
         {
           title: "The session",
-          before: "He signs in again, and Fieldnotes deletes his session.",
+          before: "Fieldnotes deletes his session.",
           after:
-            "At once, in this browser at this app. The tokens that were in the session are still good. Nobody else had them, because the browser never did.",
+            "At once, in this browser at this app. The tokens that were in the session are still good. Nobody else had them, because the browser never did. He can sign in again here too.",
           code: { file: "auth/sessions.ts", name: "findSession" },
           run: async (world) => {
-            await signLeoInAgain(world);
             world.sessions.clear();
             recordWork(world, "Fieldnotes", "Deleted his session");
             await readNotes(world);
@@ -260,26 +258,46 @@ export const wholeRequest: Lesson = {
         {
           title: "The signing key",
           before:
-            "The emergency: Accounts' private key has leaked. It throws key-1 away and publishes key-2. Leo reads, then the Notes API drops its stored copy of the old key, and he reads again.",
+            "The emergency: Accounts' private key has leaked. It throws key-1 away and publishes key-2. Leo reads, the Notes API drops its stored copy of the old key, he reads again, and once more six minutes later.",
           after:
-            "The first one worked, since the API still had key-1. Replacing a key takes effect when each API forgets the old one, so know how long yours keep them. Then it stopped, for everyone.",
+            "The first one worked, since the API still had key-1, so know how long yours keep a key. The second was refused. The third worked again: Fieldnotes used its refresh token, which no key signed, and got a token signed with key-2. Replacing a key shuts out forged tokens. It doesn't shut out people.",
           code: {
             file: "auth/check-access-token.ts",
             name: "findAccountsKey",
           },
           run: async (world) => {
-            await signLeoInAgain(world);
+            await signLeoIn(world);
             world.signingKeys = [await createSigningKey("key-2")];
             recordWork(world, "Accounts", "Replaced key-1 with key-2");
             await readNotes(world);
             world.cachedKeys = {};
             recordWork(world, "Notes API", "Dropped its copies of the keys");
             await readNotes(world);
+            wait(world);
+            await readNotes(world);
+          },
+        },
+        {
+          title: "The account",
+          before:
+            "Leo has left for good. Accounts closes his account. He reads now and again six minutes later, and then tries to sign in with his password.",
+          after:
+            "This is the one that lasts. The token he had still ran out its few minutes, and after that there was no way back in. When someone leaves, close the account, and end the sessions and relationships too if those minutes matter.",
+          code: { file: "servers/accounts-session.ts", name: "disableAccount" },
+          run: async (world) => {
+            disableAccount(world, "leo");
+            await readNotes(world);
+            wait(world);
+            await readNotes(world);
+            const { leo } = world.browsers;
+            await startLogIn(world, leo);
+            await followRedirect(world, leo);
+            await approve(world, leo, "leo");
           },
         },
       ],
       takeaway:
-        "Every layer that saves a lookup also remembers the past. Know the age of each copy, and in an emergency start with the layer that's checked on every request.",
+        "Every layer that saves a lookup also remembers the past. Know the age of each copy. In an emergency, start with the layer that's checked on every request, then close the way back in.",
     },
   ],
   inYourBrowser: {
@@ -290,7 +308,8 @@ export const wholeRequest: Lesson = {
       "Allow it. You're back on 4101, with a code in the address. The page lists what was checked while it loaded.",
       "Reload that page. The session it belonged to was replaced when you signed in, so the state no longer matches.",
       "Go back, choose “Get a summary”, and find the exchange and the relationship in the list.",
-      "In the developer tools, look for a token anywhere: cookies, storage, or network responses. There's only the session ID.",
+      "In the developer tools, look for a token anywhere: cookies, storage, or network responses. There are only two session IDs, one for Fieldnotes and one for Accounts.",
+      "Sign out of Fieldnotes and sign in again: no page this time. Then choose “Sign out of Accounts too”, and try once more.",
     ],
     url: `${origins.fieldnotes}/whole-request`,
   },
@@ -335,9 +354,18 @@ export const wholeRequest: Lesson = {
         [
           "The grant",
           "Within five minutes, the access token's lifetime",
-          "One person, one app, everywhere it runs",
+          "One sign-in at one app, until the next sign-in",
         ],
-        ["The signing key", "When each API drops its copy", "Everyone"],
+        [
+          "The signing key",
+          "When each API drops its copy",
+          "Every token it signed, until apps refresh",
+        ],
+        [
+          "The account",
+          "Within five minutes, and for good",
+          "One person, every app",
+        ],
       ],
     },
   ],

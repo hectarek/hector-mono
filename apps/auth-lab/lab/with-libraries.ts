@@ -82,8 +82,10 @@ export function finishSignIn(
   });
 }
 
-// An API's side. Leave out any of these four options and the library skips
-// that check without a word, so this list is the part to review.
+// An API's side, and the list to review. Leave out issuer, audience or typ and
+// the library skips that check without a word. It's safer about algorithms: it
+// never takes an unsigned token, and it won't use a public key as a shared
+// secret. Naming the one you expect keeps the choice yours all the same.
 export async function verifyAccessToken(
   world: World,
   by: Party,

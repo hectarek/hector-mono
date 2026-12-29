@@ -32,7 +32,7 @@ You can also edit the servers in `lab/` while it runs. They restart by themselve
 2. Sessions and cookies
 3. Signed tokens (JWTs)
 4. OAuth 2.0
-5. OpenID Connect
+5. OpenID Connect and single sign-on
 6. Refresh tokens
 7. Revocation and introspection
 8. Delegation and token exchange

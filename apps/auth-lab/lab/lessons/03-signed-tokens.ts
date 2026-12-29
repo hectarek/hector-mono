@@ -23,6 +23,7 @@ import { browserHoldings, noteHoldings } from "./holdings";
 const notesUrl = `${origins.notesApi}/notebooks/tide-pools/notes`;
 const tokenName = "Access token";
 const forgedName = "Forged token";
+const unsignedName = "Unsigned token";
 
 async function getToken(
   world: World,
@@ -80,7 +81,7 @@ export const signedTokens: Lesson = {
     {
       term: "Claim",
       meaning:
-        "One statement in the token. `iss` is who issued it, `sub` who it's about, `aud` who it's for, `exp` when it ends.",
+        "One statement in the token. `iss` is who issued it, `sub` who it's about, `aud` who it's for (one server or a list; this lab always names one), `exp` when it ends.",
     },
     {
       term: "Symmetric key (HS256)",
@@ -212,7 +213,7 @@ export const signedTokens: Lesson = {
           title: "Maya's older token still works",
           before: "It was signed with key-1.",
           after:
-            "It works because key-1 is still published. Accounts can remove it once the last token it signed has expired. If a private key leaks, you remove it at once and accept that everyone signs in again.",
+            "It works because key-1 is still published. Accounts can remove it once the last token it signed has expired. If a private key leaks, you remove it at once. Tokens it signed stop working, and apps fetch new ones with their refresh tokens (lesson 6), so most people notice nothing.",
           code: { file: "servers/accounts.ts", name: "publicKeys" },
           run: (world) =>
             readNotes(
@@ -284,70 +285,15 @@ export const signedTokens: Lesson = {
         "Decoding is not verifying. In a library, make sure you're calling the function that takes a key.",
     },
     {
-      id: "alg-none",
-      title: "Ask not to be checked",
+      id: "chosen-algorithm",
+      title: "Choose how you're checked",
       intro:
-        "The JWT standard includes `alg: none`, for a token that isn't signed. Here the Notes API carelessly checks each token the way its header says to.",
+        "The token's header names an algorithm in `alg`, and the attacker writes the header. Here the Notes API carelessly checks each token the way its header says to. That goes wrong twice.",
       question: {
-        ask: "The attacker has no account and no key. They write a token about Maya with `alg: none` and an empty signature. What does the careless API do?",
+        ask: "Accounts signs with RS256. The attacker has no account and no private key, only the public key that everyone may have. Can they get in as Maya?",
         options: [
-          "Refuses it, since the signature is missing",
-          "Accepts it as Maya's",
-          "Crashes",
-        ],
-        answer: 1,
-      },
-      prepare: giveLeoAToken,
-      steps: [
-        {
-          title: "Send an unsigned token to a careless API",
-          before:
-            "The attacker makes up every claim. All they need is what a real token looks like.",
-          after:
-            "It let them in as Maya. The header said there was nothing to check, and the API took the attacker's word for it. Several real JWT libraries once did this.",
-          code: { file: "auth/careless-check.ts", name: "trustsTheHeader" },
-          run: async (world) => {
-            world.mistakes.add("trust-token-header");
-            const { header, claims } = decodeOrThrow(
-              world.browsers.leo.tokens[tokenName],
-            );
-            const forged = `${joinParts({ ...header, alg: "none" }, { ...claims, sub: "maya" })}.`;
-            world.attacker.tokens[forgedName] = forged;
-            await readNotes(world, world.attacker, forged);
-          },
-        },
-        {
-          title: "Send it to an API that chose the algorithm itself",
-          before: "The same token. This API accepts RS256 and nothing else.",
-          after:
-            "Refused. The header can still say anything, and no longer decides anything.",
-          code: {
-            file: "auth/check-access-token.ts",
-            name: "isSignedByAccounts",
-          },
-          run: async (world) => {
-            world.mistakes.clear();
-            await readNotes(
-              world,
-              world.attacker,
-              world.attacker.tokens[forgedName],
-            );
-          },
-        },
-      ],
-      takeaway:
-        "Until the signature is checked, the header is attacker-written text like the rest. Give your library an explicit list of algorithms.",
-    },
-    {
-      id: "swapped-algorithm",
-      title: "Turn the public key into a secret",
-      intro:
-        "A subtler version of the same mistake. The careless API refuses `none`, say, but still lets the header choose between RS256 and HS256.",
-      question: {
-        ask: "Accounts signs with RS256, and the attacker knows only the public key. Can they make a token the careless API accepts?",
-        options: [
-          "No: a public key can't sign",
-          "Yes: by signing with HS256 and using the public key as the shared secret",
+          "No: a token without a good RS256 signature is refused",
+          "Yes, in more than one way",
           "Only by factoring the RSA key",
         ],
         answer: 1,
@@ -355,8 +301,26 @@ export const signedTokens: Lesson = {
       prepare: giveLeoAToken,
       steps: [
         {
+          title: "Ask not to be checked",
+          before:
+            "The JWT standard includes `alg: none`, for a token that isn't signed. The attacker writes one about Maya, with an empty signature.",
+          after:
+            "In as Maya. The header said there was nothing to check, and the API took the attacker's word for it. Several real JWT libraries once did this.",
+          code: { file: "auth/careless-check.ts", name: "trustsTheHeader" },
+          run: async (world) => {
+            world.mistakes.add("trust-token-header");
+            const { header, claims } = decodeOrThrow(
+              world.browsers.leo.tokens[tokenName],
+            );
+            const forged = `${joinParts({ ...header, alg: "none" }, { ...claims, sub: "maya" })}.`;
+            world.attacker.tokens[unsignedName] = forged;
+            await readNotes(world, world.attacker, forged);
+          },
+        },
+        {
           title: "Fetch the public key",
-          before: "It's published, so this isn't an attack yet.",
+          before:
+            "Say the API now refuses `none`, and still lets the header choose between RS256 and HS256. The key is published, so this isn't an attack yet.",
           after: "Anyone may have this. That's the point of a public key.",
           code: { file: "auth/keys.ts", name: "toPublicJwk" },
           run: async (world) => {
@@ -372,14 +336,13 @@ export const signedTokens: Lesson = {
           },
         },
         {
-          title: "Sign with it, using HS256",
+          title: "Turn it into a shared secret",
           before:
-            "HS256 accepts any bytes as its secret. The attacker uses the text of the public key.",
+            "HS256 accepts any bytes as its secret. The attacker signs with the text of the public key.",
           after:
-            "In as Maya, with a signature that really is valid. The API told its library “check this with the key I have”, the header said HS256, and so a public value was used as a secret.",
+            "In as Maya again, with a signature that really is valid. The API told its library “check this with the key I have”, the header said HS256, and so a public value was used as a secret.",
           code: { file: "auth/careless-check.ts", name: "trustsTheHeader" },
           run: async (world) => {
-            world.mistakes.add("trust-token-header");
             const { header, claims } = decodeOrThrow(
               world.browsers.leo.tokens[tokenName],
             );
@@ -395,26 +358,24 @@ export const signedTokens: Lesson = {
           },
         },
         {
-          title: "Send it to the careful API",
-          before: "The same token.",
+          title: "Send both to an API that chose for itself",
+          before: "The same two tokens. This API takes RS256 and nothing else.",
           after:
-            "Refused, by the same one-line rule that stopped `none`: this key goes with RS256 and nothing else.",
+            "Both refused, by one line. The header can still say anything, and no longer decides anything.",
           code: {
             file: "auth/check-access-token.ts",
             name: "isSignedByAccounts",
           },
           run: async (world) => {
             world.mistakes.clear();
-            await readNotes(
-              world,
-              world.attacker,
-              world.attacker.tokens[forgedName],
-            );
+            const { tokens } = world.attacker;
+            await readNotes(world, world.attacker, tokens[unsignedName]);
+            await readNotes(world, world.attacker, tokens[forgedName]);
           },
         },
       ],
       takeaway:
-        "Tie each key to one algorithm. Nobody broke RSA here; the attacker avoided it.",
+        "Until the signature is checked, the header is attacker-written text like the rest. Tie each key to one algorithm, and tell your library which. Nobody broke RSA here; the attacker avoided it.",
     },
     {
       id: "shared-secret",

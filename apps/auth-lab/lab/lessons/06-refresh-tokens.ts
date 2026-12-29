@@ -68,7 +68,7 @@ export const refreshTokens: Lesson = {
     {
       term: "Token family",
       meaning:
-        "Every token that goes back to one approval. In this lab they share a grant, and end together.",
+        "Every token that goes back to one sign-in. In this lab they share a grant, and end together.",
     },
     {
       term: "Backend for frontend",
@@ -138,12 +138,12 @@ export const refreshTokens: Lesson = {
         "The access token is short so that a leak ends soon. The refresh token is long so that people aren't bothered, and it only ever goes to the one server that can check on it.",
     },
     {
-      id: "reused-token",
+      id: "stolen-token",
       title: "Use a stolen refresh token",
       intro:
-        "Now the app without a server. Its refresh token is on Maya's device, and it has no client secret to go with it. The attacker has copied the token and uses it first.",
+        "Now the app without a server. Its refresh token is on Maya's device, and it has no client secret to go with it. The attacker has a copy. First Accounts never changes a refresh token, and then it rotates them.",
       question: {
-        ask: "The attacker refreshes, and later Maya's app refreshes with the same token. Who ends up cut off?",
+        ask: "With rotation on, the attacker refreshes, and later Maya's app refreshes with the same token. Who ends up cut off?",
         options: [
           "Only the attacker",
           "Only Maya: her token was already used",
@@ -155,15 +155,30 @@ export const refreshTokens: Lesson = {
         await giveAccountsAKey(world);
         await signMayaInToTheApp(world);
         copyRefreshToken(world.browsers.maya, world.attacker);
+        world.mistakes.add("never-rotate-refresh-tokens");
       },
       steps: [
         {
-          title: "The attacker refreshes first",
+          title: "Without rotation, both refresh for a week",
+          before:
+            "The refresh token stays the same until it expires. The attacker uses it, and a week later so does Maya's app.",
+          after:
+            "Both work. To Accounts this is one busy app, and nothing in the protocol gives the attacker away. It can go on for thirty days.",
+          code: { file: "servers/accounts-tokens.ts", name: "refresh" },
+          run: async (world) => {
+            await refreshApp(world, world.attacker);
+            wait(world, 7 * 24 * 60, "A week went by");
+            await refreshApp(world, world.browsers.maya);
+          },
+        },
+        {
+          title: "Turn rotation on. The attacker refreshes first",
           before: "Same token, same client ID. Accounts sees nothing odd.",
           after:
             "The attacker has a fresh pair and reads Maya's notes. So far rotation has stopped nothing.",
           code: { file: "servers/accounts-tokens.ts", name: "refresh" },
           run: async (world) => {
+            world.mistakes.clear();
             await refreshApp(world, world.attacker);
             await callApi(world, world.attacker);
           },
@@ -189,66 +204,7 @@ export const refreshTokens: Lesson = {
         },
       ],
       takeaway:
-        "Rotation doesn't prevent theft. It turns the theft into something Accounts can see, as soon as both sides have refreshed.",
-    },
-    {
-      id: "no-rotation",
-      title: "Never change the refresh token",
-      intro:
-        "The same theft, at an Accounts whose refresh tokens stay the same until they expire.",
-      question: {
-        ask: "The attacker and Maya's app both use the token all week. What gives the attacker away?",
-        options: [
-          "Two refreshes close together",
-          "Nothing in the protocol",
-          "The client ID",
-        ],
-        answer: 1,
-      },
-      prepare: async (world) => {
-        await giveAccountsAKey(world);
-        await signMayaInToTheApp(world);
-        copyRefreshToken(world.browsers.maya, world.attacker);
-        world.mistakes.add("never-rotate-refresh-tokens");
-      },
-      steps: [
-        {
-          title: "Both refresh",
-          before: "One after the other, with the same token.",
-          after: "Both work. To Accounts this is one busy app.",
-          code: { file: "servers/accounts-tokens.ts", name: "refresh" },
-          run: async (world) => {
-            await refreshApp(world, world.attacker);
-            await refreshApp(world, world.browsers.maya);
-          },
-        },
-        {
-          title: "A week later, both refresh again",
-          before: "Nothing has changed.",
-          after:
-            "This goes on for thirty days, unless Maya happens to revoke the app.",
-          code: { file: "servers/accounts-tokens.ts", name: "refresh" },
-          run: async (world) => {
-            wait(world, 7 * 24 * 60, "A week went by");
-            await refreshApp(world, world.attacker);
-            await refreshApp(world, world.browsers.maya);
-          },
-        },
-        {
-          title: "Turn rotation on",
-          before: "Both refresh once more.",
-          after:
-            "The first one through uses the token up, and the second one trips the alarm.",
-          code: { file: "servers/accounts-tokens.ts", name: "refresh" },
-          run: async (world) => {
-            world.mistakes.clear();
-            await refreshApp(world, world.attacker);
-            await refreshApp(world, world.browsers.maya);
-          },
-        },
-      ],
-      takeaway:
-        "RFC 9700 requires one of two things for public clients: rotate, or tie the token to a key on the device so that a copy is useless (DPoP or mutual TLS). A confidential client has its secret as a second lock.",
+        "Rotation doesn't prevent theft. It turns the theft into something Accounts can see, as soon as both sides have refreshed. RFC 9700 requires one of two things for public clients: rotate, or tie the token to a key on the device so that a copy is useless (DPoP or mutual TLS). A confidential client has its secret as a second lock.",
     },
     {
       id: "injected-script",

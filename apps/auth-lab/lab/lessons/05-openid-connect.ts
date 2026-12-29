@@ -15,6 +15,7 @@ import {
   callFieldnotes,
   finishWithCode,
   idTokenName,
+  logIn,
   logInToApp,
   startLogIn,
   stopBeforeCallback,
@@ -63,6 +64,11 @@ export const openIdConnect: Lesson = {
       term: "Nonce",
       meaning:
         "A random value the app sends with the request and finds again inside the ID token. It ties the token to one sign-in in one browser.",
+    },
+    {
+      term: "Single sign-on",
+      meaning:
+        "Signing in once at the provider and then into many apps. The provider has a session of its own, with its own cookie.",
     },
     {
       term: "Discovery",
@@ -117,7 +123,7 @@ export const openIdConnect: Lesson = {
           title: "Fieldnotes checks the ID token",
           before: "The code comes back, and this time it buys two tokens.",
           after:
-            "Open both decoded tokens and compare them. The access token's `aud` is the Notes API and Fieldnotes has no business reading it. The ID token's `aud` is Fieldnotes. After five checks the session says Maya, and she got a new session ID.",
+            "Open both decoded tokens and compare them. The access token's `aud` is the Notes API and Fieldnotes has no business reading it. The ID token's `aud` is Fieldnotes. After five checks Fieldnotes looked for a user of its own that goes with this issuer and `sub`, found none, and made one: a first sign-in is also a sign-up. The session points to that user.",
           code: { file: "auth/check-id-token.ts", name: "checkIdToken" },
           run: async (world) => {
             await followRedirect(world, world.browsers.maya);
@@ -128,7 +134,7 @@ export const openIdConnect: Lesson = {
           before:
             "Fieldnotes calls UserInfo with the access token it already has.",
           after:
-            "`sub` is the ID to store. Names and email addresses change and get reused, so use them for showing and never for finding the account.",
+            "This token's `aud` is the Notes API, and Accounts took it anyway. That's fine, because Accounts issued it and can look it up. Any other server should refuse a token that isn't addressed to it. `sub` is the ID to store, with the issuer. Names and email addresses change and get reused, so use them for showing and never for finding the account.",
           code: { file: "servers/accounts.ts", name: "userInfo" },
           run: async (world) => {
             await callFieldnotes(world, world.browsers.maya, "/my-profile");
@@ -136,7 +142,91 @@ export const openIdConnect: Lesson = {
         },
       ],
       takeaway:
-        "The ID token's job ends here. Fieldnotes read it once, started a session, and has no more use for it. From now on the cookie from lesson 2 says who Maya is.",
+        "The ID token has done its job. Fieldnotes read it once and started a session, and will need it again only to sign Maya out of Accounts. From now on the cookie from lesson 2 says who Maya is.",
+    },
+    {
+      id: "single-sign-on",
+      title: "Sign in once, sign out twice",
+      intro:
+        "Now Accounts keeps a session of its own, as real providers do. That makes two sessions in one browser, and signing out has to end the right ones. The lab switches this on here and in lesson 11.",
+      question: {
+        ask: "Maya signs out of Fieldnotes on a shared computer. The next person presses “Sign in”. What do they see?",
+        options: [
+          "Accounts' page, asking for a password",
+          "Maya's notes, with no page in between",
+          "An error, because Maya's grant was revoked",
+        ],
+        answer: 1,
+      },
+      prepare: async (world) => {
+        await askForSignIn(world);
+        world.settings.scope = "openid profile offline_access notes:read";
+        world.settings.singleSignOn = true;
+      },
+      steps: [
+        {
+          title: "Maya signs in to Fieldnotes",
+          before: "The trip you know, with her password typed at Accounts.",
+          after:
+            "Two cookies in the panel. `accounts_session` came from Accounts, along with the code, and `fieldnotes_session` from Fieldnotes. Both servers are on `localhost`, so the browser sends both cookies to both; in production each would get only its own.",
+          code: {
+            file: "servers/accounts-session.ts",
+            name: "startAccountsSession",
+          },
+          run: (world) => logIn(world, world.browsers.maya, "maya"),
+        },
+        {
+          title: "She opens Tide Quiz",
+          before:
+            "Another app that signs people in through Accounts. The attacker made it, as you'll see in the last break, but nothing goes wrong here.",
+          after:
+            "No password. That's single sign-on: Tide Quiz sent her to Accounts, and Accounts knew her. It still asked whether Tide Quiz may know who she is, since she'd never said so.",
+          code: { file: "servers/accounts-authorize.ts", name: "authorize" },
+          run: (world) =>
+            logInToApp(world, world.browsers.maya, world.attacker, {
+              clientId: "tide-quiz",
+              userId: "maya",
+              scope: "openid profile",
+              signedInAlready: true,
+            }),
+        },
+        {
+          title: "Sign out of Fieldnotes, then press “Sign in”",
+          before:
+            "Fieldnotes deletes its session and revokes its tokens at Accounts. That's everything it has.",
+          after:
+            "Signed in again with two redirects and no page. Fieldnotes did everything right, and the session that mattered was at Accounts. She'd allowed Fieldnotes before, so there was nothing left to ask.",
+          code: {
+            file: "servers/accounts-authorize.ts",
+            name: "maySkipThePage",
+          },
+          run: async (world) => {
+            const { maya } = world.browsers;
+            await callFieldnotes(world, maya, "/sign-out", "POST");
+            await startLogIn(world, maya);
+            await followRedirect(world, maya);
+            await followRedirect(world, maya);
+          },
+        },
+        {
+          title: "Sign out of Accounts too",
+          before:
+            "Fieldnotes ends its own session, then sends the browser to Accounts with Maya's ID token. After that, someone presses “Sign in”.",
+          after:
+            "Now Accounts shows its sign-in page. The ID token told it whose session to end. Without one, any site could sign people out with a link. Tide Quiz still has its own session and wasn't told.",
+          code: { file: "servers/accounts-session.ts", name: "logOut" },
+          run: async (world) => {
+            const { maya } = world.browsers;
+            await callFieldnotes(world, maya, "/sign-out-everywhere", "POST");
+            await followRedirect(world, maya);
+            await followRedirect(world, maya);
+            await startLogIn(world, maya);
+            await followRedirect(world, maya);
+          },
+        },
+      ],
+      takeaway:
+        "Each app has a session, and the provider has one more. Decide what your “Sign out” button ends. Many apps end only their own, which suits your own laptop and not a shared computer.",
     },
     {
       id: "wrong-token",
@@ -195,7 +285,7 @@ export const openIdConnect: Lesson = {
         },
       ],
       takeaway:
-        "ID tokens are for the app, and access tokens are for the API. If your app is reading its access token, or sending its ID token anywhere, something is in the wrong place.",
+        "ID tokens are for the app, and access tokens are for the API. If your app is reading its access token, or calling an API with its ID token, something is in the wrong place.",
     },
     {
       id: "replayed-sign-in",
@@ -233,7 +323,7 @@ export const openIdConnect: Lesson = {
           title: "The attacker finishes with it",
           before: "In a sign-in of their own, with their own state.",
           after:
-            "`signedInAs: maya`. The ID token is real and every check that ran was right to pass. It's an answer to a question that this browser didn't ask.",
+            "`signedInAs: Maya`. The ID token is real and every check that ran was right to pass. It's an answer to a question that this browser didn't ask.",
           code: { file: "auth/check-id-token.ts", name: "checkIdToken" },
           run: (world) =>
             finishWithCode(
@@ -313,7 +403,7 @@ export const openIdConnect: Lesson = {
           before:
             "The attacker tries the access token, and then Tide Quiz's ID token about Maya.",
           after:
-            "The first isn't a sign-in at all. The second is one, addressed to `tide-quiz`. An access token has no place that says “for Fieldnotes to sign people in with”, and an ID token does.",
+            "The first isn't a sign-in at all. The second is one, addressed to `tide-quiz`. An app may hand its ID token to its own server like this, and to nobody else. An access token has no place that says “for Fieldnotes to sign people in with”, and an ID token does.",
           code: { file: "auth/check-id-token.ts", name: "checkIdToken" },
           run: async (world) => {
             world.mistakes.clear();
@@ -362,7 +452,12 @@ export const openIdConnect: Lesson = {
           "What the holder may do, and where",
           "Nothing. It's a name for a grant",
         ],
-        ["Sent to", "Nobody", "One API", "The token address, nowhere else"],
+        [
+          "Sent to",
+          "The app's own server, and back to Accounts to sign out",
+          "One API",
+          "The token address, nowhere else",
+        ],
         ["Lives for", "One reading", "Minutes", "Days or weeks (lesson 6)"],
       ],
     },
@@ -385,10 +480,11 @@ export const openIdConnect: Lesson = {
     },
   ],
   production: [
+    "An app can ask for a fresh sign-in before something serious, with `max_age` or `prompt=login`, and then has to check `auth_time` in the ID token. A single sign-on session may be hours old.",
     "A certified library checks the ID token. It also handles the cases left out here, such as `azp`, `at_hash` and `max_age`.",
     "A sign-in session of your own afterwards, as in lesson 2. Using the ID token as the session means nobody can end it.",
     "Accounts from more than one provider are matched by issuer and `sub` together. Matching by email address lets anyone in who can get a provider to vouch for that address.",
-    "Accounts would tell apps when someone signs out there, with OpenID Connect's logout messages. In this lab each app's session ends on its own.",
+    "Accounts tells the other apps when someone signs out, with OpenID Connect's back-channel logout: a signed message to each app's server. Here, Tide Quiz never hears about it.",
   ],
   sources: [
     {
@@ -405,6 +501,21 @@ export const openIdConnect: Lesson = {
       label: "OpenID Connect Discovery",
       url: "https://openid.net/specs/openid-connect-discovery-1_0.html",
       about: "The configuration document",
+    },
+    {
+      label: "OpenID Connect RP-Initiated Logout",
+      url: "https://openid.net/specs/openid-connect-rpinitiated-1_0.html",
+      about: "Signing out at the provider, and why it takes the ID token",
+    },
+    {
+      label: "OpenID Connect Back-Channel Logout",
+      url: "https://openid.net/specs/openid-connect-backchannel-1_0.html",
+      about: "Telling every other app",
+    },
+    {
+      label: "RFC 6749 §10.2",
+      url: "https://www.rfc-editor.org/rfc/rfc6749#section-10.2",
+      about: "When a server may skip the consent page",
     },
     {
       label: "RFC 9700 §4.5.3.2",

@@ -69,6 +69,10 @@ async function redeemCode(
     check(world, "Accounts", passed, question);
 
   const code = world.codes.get(await sha256(form.get("code") ?? ""));
+  // Worked out before the checks, so that nothing waits between "is it unused?"
+  // and marking it used. With a gap there, two requests at the same moment both
+  // pass. In a database, one UPDATE … WHERE used = false does the same job.
+  const verifierHash = await sha256(form.get("code_verifier") ?? "");
   const grant = world.grants.get(code?.grantId ?? "");
   if (!verify(code !== undefined, "Is this a code I gave out?")) {
     return refuse("invalid_grant");
@@ -97,7 +101,7 @@ async function redeemCode(
   if (
     !world.mistakes.has("skip-pkce") &&
     !verify(
-      code.challenge === (await sha256(form.get("code_verifier") ?? "")),
+      code.challenge === verifierHash,
       "Does the verifier hash to the challenge this sign-in began with?",
     )
   ) {
@@ -178,7 +182,9 @@ async function tokenForTheClientItself(
 }
 
 // Token exchange (RFC 8693). A service trades the token it was called with for
-// one it can use on the next server, still about the same person.
+// one it can use on the next server, still about the same person. The spec
+// defines the request and leaves the policy to you: every rule below is this
+// server's choice, and a careless one could hand out more than came in.
 async function exchangeToken(
   world: World,
   client: Client,

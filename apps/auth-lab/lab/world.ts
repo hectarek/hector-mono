@@ -13,10 +13,19 @@ export type UserId = "maya" | "leo" | "priya";
 
 export type User = { id: UserId; name: string; passwordHash: string };
 
+// Someone at Accounts, from lesson 3 on. `id` is the `sub` in every token.
+export type Account = User & { disabled: boolean };
+
+// Someone at Fieldnotes, from lesson 5 on. Fieldnotes can't see Accounts'
+// table, so it makes a record of its own at the first sign-in and finds it
+// again by issuer and subject.
+export type Member = { id: string; issuer: string; sub: string; name: string };
+
 export type Notebook = {
   id: string;
   name: string;
   owner: string;
+  team: string;
   // Teammates can read and add notes. Only the owner can delete them.
   teammates: string[];
   notes: { id: string; text: string }[];
@@ -24,7 +33,7 @@ export type Notebook = {
 
 export type Session = {
   // null until someone signs in: the sign-in page starts a session too.
-  userId: UserId | null;
+  userId: string | null;
   expiresAt: number;
   // Lesson 4 on: a trip to Accounts this browser started and hasn't finished.
   pending?: PendingSignIn;
@@ -38,6 +47,8 @@ export type ClientTokens = {
   accessToken: string;
   accessTokenExpiresAt: number;
   refreshToken: string | null;
+  // Kept for one thing: showing Accounts who is signing out.
+  idToken: string | null;
 };
 
 // An authorization code: a claim ticket, good once and for one minute.
@@ -51,8 +62,10 @@ type AuthorizationCode = {
   used: boolean;
 };
 
-// The record that someone allowed an app something. Codes and tokens all point
-// back to one, so ending the grant can end everything that came from it.
+// What one sign-in gave one app. Codes and tokens all point back to it, so
+// ending the grant can end everything that came from that sign-in. Signing in
+// again makes a new one, which is why your phone stays signed in when you sign
+// out on your laptop.
 export type Grant = {
   id: string;
   userId: string;
@@ -79,6 +92,7 @@ type Provider = {
   issuer: string;
   authorization_endpoint: string;
   token_endpoint: string;
+  end_session_endpoint: string;
 };
 
 type Cookie = {
@@ -125,6 +139,10 @@ type Settings = {
   resource: string;
   accessTokens: "jwt" | "opaque";
   introspectionCacheMinutes: number;
+  // Whether Accounts remembers a browser it has signed in. On in lesson 5's
+  // single sign-on flow and in lesson 11, and off elsewhere, so that every other
+  // sign-in shows the whole trip.
+  singleSignOn: boolean;
   summaryCallsNotesWith:
     | "its-own-token"
     | "the-users-token"
@@ -134,7 +152,12 @@ type Settings = {
 };
 
 export type World = {
+  // Fieldnotes' own users with passwords, in lessons 1 and 2.
   users: User[];
+  // Accounts' users, who are the same people with the same passwords.
+  accounts: Account[];
+  // Fieldnotes' users once Accounts does the signing in.
+  members: Member[];
   notebooks: Notebook[];
 
   // Fieldnotes' session table. The key is the SHA-256 of the session ID.
@@ -155,6 +178,9 @@ export type World = {
   clientSecrets: Record<string, string>;
   codes: Map<string, AuthorizationCode>;
   grants: Map<string, Grant>;
+  accountsSessions: Map<string, { accountId: UserId; expiresAt: number }>;
+  // The scopes each person has allowed each app, so it asks only once.
+  consents: Map<string, string[]>;
   refreshTokens: Map<string, RefreshToken>;
   accessTokens: Map<string, AccessTokenRecord>;
   // The Notes API's remembered introspection answers, by token hash.
@@ -190,14 +216,17 @@ export async function createWorld(network: World["network"]): Promise<World> {
     ["leo", "Leo"],
     ["priya", "Priya"],
   ];
+  const users = await Promise.all(
+    people.map(async ([id, name]) => ({
+      id,
+      name,
+      passwordHash: await hashPassword(demoPasswords[id]),
+    })),
+  );
   return {
-    users: await Promise.all(
-      people.map(async ([id, name]) => ({
-        id,
-        name,
-        passwordHash: await hashPassword(demoPasswords[id]),
-      })),
-    ),
+    users,
+    accounts: users.map((user) => ({ ...user, disabled: false })),
+    members: [],
     notebooks: createNotebooks(),
     sessions: new Map(),
     sessionSettings: { sameSite: "Lax", checkOrigin: true },
@@ -212,6 +241,8 @@ export async function createWorld(network: World["network"]): Promise<World> {
     },
     codes: new Map(),
     grants: new Map(),
+    accountsSessions: new Map(),
+    consents: new Map(),
     refreshTokens: new Map(),
     accessTokens: new Map(),
     introspectionCache: new Map(),
@@ -229,6 +260,7 @@ export async function createWorld(network: World["network"]): Promise<World> {
       resource: origins.notesApi,
       accessTokens: "jwt",
       introspectionCacheMinutes: 0,
+      singleSignOn: false,
       summaryCallsNotesWith: "an-exchanged-token",
       exchangeNamesTheActor: true,
       permissionsFrom: "code",
@@ -246,6 +278,7 @@ export function createNotebooks(): Notebook[] {
       id: "tide-pools",
       name: "Tide pools",
       owner: "maya",
+      team: "shore",
       teammates: ["leo"],
       notes: [
         { id: "1", text: "Three ochre stars under the north ledge." },

@@ -6,9 +6,12 @@ import type { Party } from "../events";
 import { check, type Notebook, type World } from "../world";
 import { reply } from "./replies";
 
+// A GET only ever reads, whatever the address says. SameSite=Lax sends the
+// cookie along when someone follows a link, so if a GET could delete, a link on
+// any site could too.
 export function readAction(request: Request): Action {
-  if (new URL(request.url).pathname.endsWith("/delete")) return "delete";
-  return request.method === "POST" ? "add" : "read";
+  if (request.method !== "POST") return "read";
+  return new URL(request.url).pathname.endsWith("/delete") ? "delete" : "add";
 }
 
 // The notes themselves. Fieldnotes serves them in lessons 1 and 2, and the

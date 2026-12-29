@@ -62,5 +62,7 @@ test("the whole request works with permissions from OpenFGA", async () => {
 
 test("removing the tuple on the real server ends access at once", async () => {
   const ran = await runFlow(lab, "whole-request", "take-it-away");
-  expect(ran.map((step) => step.statuses.at(-1))).toEqual([403, 401, 401, 401]);
+  expect(ran.map((step) => step.statuses.at(-1))).toEqual([
+    403, 200, 401, 200, 401,
+  ]);
 });

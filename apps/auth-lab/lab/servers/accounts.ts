@@ -1,10 +1,10 @@
 import { sha256 } from "../auth/crypto";
 import { issueAccessToken } from "../auth/issue-tokens";
 import { toPublicJwk } from "../auth/keys";
-import { findUserByPassword } from "../auth/passwords";
 import { origins } from "../origins";
 import { check, type World } from "../world";
 import { authorize } from "./accounts-authorize";
+import { logOut, signInWithPassword } from "./accounts-session";
 import {
   answerTokenRequest,
   introspect,
@@ -27,6 +27,7 @@ export async function accounts(
   if (pathname === "/authorize") return authorize(world, request);
   if (pathname === "/token" && isPost)
     return answerTokenRequest(world, request);
+  if (pathname === "/logout") return logOut(world, request);
   if (pathname === "/userinfo") return userInfo(world, request);
   if (pathname === "/introspect" && isPost) return introspect(world, request);
   if (pathname === "/revoke" && isPost) return revoke(world, request);
@@ -57,6 +58,7 @@ function discovery(): Response {
     jwks_uri: at("/.well-known/jwks.json"),
     introspection_endpoint: at("/introspect"),
     revocation_endpoint: at("/revoke"),
+    end_session_endpoint: at("/logout"),
     response_types_supported: ["code"],
     subject_types_supported: ["public"],
     id_token_signing_alg_values_supported: ["RS256"],
@@ -79,8 +81,9 @@ async function userInfo(world: World, request: Request): Promise<Response> {
   const token = request.headers.get("authorization")?.replace("Bearer ", "");
   const record = world.accessTokens.get(await sha256(token ?? ""));
   const grant = world.grants.get(record?.grantId ?? "");
-  // Accounts issued this token, so it looks it up and doesn't need to check a
-  // signature or an audience.
+  // The token's `aud` names another server, and that's fine here: Accounts is
+  // the issuer, not one more API. It looks the token up in its own table and
+  // asks for the openid scope. Many providers list UserInfo in `aud` as well.
   const allowed = check(
     world,
     "Accounts",
@@ -90,7 +93,7 @@ async function userInfo(world: World, request: Request): Promise<Response> {
     "Is this one of my live tokens, with the openid scope?",
   );
   if (!allowed || !grant) return reply(401, { error: "invalid_token" });
-  const user = world.users.find(({ id }) => id === grant.userId);
+  const user = world.accounts.find(({ id }) => id === grant.userId);
   return reply(200, {
     sub: grant.userId,
     ...(grant.scopes.includes("profile") && { name: user?.name }),
@@ -105,17 +108,10 @@ async function tokenForPassword(
   request: Request,
 ): Promise<Response> {
   const form = await readForm(request);
-  const username = form.get("username") ?? "";
-  const user = await findUserByPassword(
-    world.users,
-    username,
-    form.get("password") ?? "",
-  );
-  check(
+  const user = await signInWithPassword(
     world,
-    "Accounts",
-    user !== null,
-    `Does this password match the hash stored for “${username}”?`,
+    form.get("username") ?? "",
+    form.get("password") ?? "",
   );
   if (!user) return reply(401, { error: "Wrong username or password" });
 

@@ -16,6 +16,7 @@ import {
   finishLogIn,
   giveUpTokens,
   signInWithToken,
+  signOutAddress,
 } from "./fieldnotes-client";
 import { answerNotebookRequest } from "./notebooks";
 import { homePage, resultPage, wholeRequestPage } from "./pages";
@@ -57,7 +58,14 @@ function answer(
       ? signIn(world, request)
       : showSignIn(world);
   }
-  if (pathname === "/sign-out") return signOut(world, request);
+  // Only as a POST. A GET would let a plain link sign people out.
+  if (request.method === "POST" && pathname === "/sign-out") {
+    return signOut(world, request);
+  }
+  if (request.method === "POST" && pathname === "/sign-out-everywhere") {
+    return signOut(world, request, { atAccountsToo: true });
+  }
+  if (pathname === "/signed-out") return reply(200, { signedOut: true });
   if (pathname.startsWith("/notebooks/")) return notebooks(world, request);
 
   // Lesson 4 on: Fieldnotes as an OAuth client.
@@ -217,13 +225,29 @@ async function signIn(world: World, request: Request): Promise<Response> {
   );
 }
 
-async function signOut(world: World, request: Request): Promise<Response> {
+async function signOut(
+  world: World,
+  request: Request,
+  { atAccountsToo = false } = {},
+): Promise<Response> {
   const id = readSessionCookie(request);
   // Deleting the row is what signs you out. Clearing the cookie only tidies up
   // this browser, and does nothing about a copy.
   const session = id ? await findSession(world, id) : null;
   if (id) await endSession(world, id);
   if (session) await giveUpTokens(world, session);
+  // Lesson 5: Accounts has a session of its own, and only the browser can take
+  // its cookie there. So this goes on with a redirect.
+  const idToken = session?.tokens?.idToken;
+  if (atAccountsToo && idToken) {
+    return new Response(null, {
+      status: 303,
+      headers: {
+        location: signOutAddress(world, idToken),
+        "set-cookie": clearedSessionCookie,
+      },
+    });
+  }
   return reply(
     200,
     { signedOut: true },

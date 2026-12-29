@@ -21,6 +21,10 @@ async function setUpRelationships(world: World): Promise<void> {
 export async function setUpWholeRequest(world: World): Promise<void> {
   world.notebooks = createNotebooks();
   world.sessions.clear();
+  world.members = [];
+  world.accountsSessions.clear();
+  world.consents.clear();
+  world.settings.singleSignOn = true;
   world.sessionSettings = { sameSite: "Lax", checkOrigin: true };
   world.mistakes.clear();
   await giveAccountsAKey(world);

@@ -34,7 +34,12 @@ export function noteHoldings(
 
 // What Fieldnotes keeps for each browser once Accounts does the signing in.
 export function clientSessionHoldings(world: World): Holding[] {
-  return [...world.sessions.values()].flatMap((session, index) => {
+  const members = world.members.map(({ id, issuer, sub, name }) => ({
+    party: "Fieldnotes" as const,
+    name: `User ${id}`,
+    value: `${name}, who is “${sub}” at ${issuer}`,
+  }));
+  const sessions = [...world.sessions.values()].flatMap((session, index) => {
     const label = `Session ${index + 1}`;
     const { pending, tokens, userId } = session;
     if (!pending && !tokens) {
@@ -59,6 +64,7 @@ export function clientSessionHoldings(world: World): Holding[] {
       },
     ];
   });
+  return [...members, ...sessions];
 }
 
 // Accounts' tables. Codes and tokens are filed under hashes, so what shows
@@ -67,6 +73,11 @@ export function accountsHoldings(world: World): Holding[] {
   const party = "Accounts" as const;
   const inUse = (used: boolean) => (used ? "used" : "not used yet");
   return [
+    ...[...world.accountsSessions.values()].map(({ accountId }) => ({
+      party,
+      name: "Session at Accounts",
+      value: `Signed in as ${accountId}`,
+    })),
     ...[...world.grants.values()].map((grant) => ({
       party,
       name: `Grant ${grant.id}`,

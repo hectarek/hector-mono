@@ -40,13 +40,13 @@ export const relationFor: Record<Action, string> = {
 // The facts, for the notebooks the app has now. The app has to keep these in
 // step with its own data, which lesson 10 forgets to do on purpose.
 export function tuplesFor(notebooks: Notebook[]): Tuple[] {
-  return notebooks.flatMap(({ id, owner, teammates }) => [
+  return notebooks.flatMap(({ id, owner, team, teammates }) => [
     { user: `user:${owner}`, relation: "owner", object: `notebook:${id}` },
-    { user: `team:${id}-team`, relation: "team", object: `notebook:${id}` },
+    { user: `team:${team}`, relation: "team", object: `notebook:${id}` },
     ...teammates.map((teammate) => ({
       user: `user:${teammate}`,
       relation: "member",
-      object: `team:${id}-team`,
+      object: `team:${team}`,
     })),
   ]);
 }

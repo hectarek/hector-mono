@@ -16,6 +16,7 @@ import {
   callFieldnotes,
   finishWithCode,
   logIn,
+  press,
   startLogIn,
   stopBeforeCallback,
 } from "./oauth-steps";
@@ -188,6 +189,21 @@ export const oauth: Lesson = {
               "/my-notes/1/delete",
               "POST",
             );
+          },
+        },
+        {
+          title: "Priya says no",
+          before:
+            "Priya presses “Connect”, reads what's asked, and presses “Refuse”.",
+          after:
+            "Accounts still sends her back, with `error=access_denied` where the code would be, and with the state. Fieldnotes checks the state first, as always, and then has to handle the error. Apps that only expect a code show a broken page here.",
+          code: { file: "servers/fieldnotes-client.ts", name: "finishLogIn" },
+          run: async (world) => {
+            const { priya } = world.browsers;
+            await startLogIn(world, priya);
+            await followRedirect(world, priya);
+            await press(world, priya, "refuse");
+            await followRedirect(world, priya);
           },
         },
       ],
@@ -522,7 +538,7 @@ export const oauth: Lesson = {
         ["Question", "What may this app do for you?", "What may you do?"],
         [
           "Who decides",
-          "The person, on the consent page",
+          "The person, on the consent page. For a company's own apps, often an administrator in advance",
           "Whoever owns the thing, or an administrator",
         ],
         [
@@ -541,7 +557,7 @@ export const oauth: Lesson = {
   production: [
     "HTTPS everywhere. The code, the token and the cookie would all be readable without it.",
     "A client library that runs this flow, such as `openid-client`, and an authorization server you didn't write. Lesson 11 points that library at this one.",
-    "Accounts would keep its own session, so someone already signed in skips the password. That's single sign-on, and it's left out here so that every request shows its whole reason.",
+    "Accounts would keep its own session, so someone already signed in skips the password. It's switched off here so that you see the whole trip each time, and lesson 5 switches it on.",
     "Accounts would store only hashes of the client secrets, or better, let clients sign with a key so that there's no shared secret at all.",
     "An app that talks to more than one authorization server also has to check which one answered, or an attacker can mix them up. The `iss` parameter in RFC 9207 does that.",
   ],

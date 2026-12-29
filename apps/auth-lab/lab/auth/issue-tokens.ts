@@ -81,7 +81,7 @@ export function issueIdToken(
 ): Promise<string> {
   const issuedAt = nowInSeconds(world);
   const key = newestKey(world);
-  const user = world.users.find(({ id }) => id === grant.userId);
+  const user = world.accounts.find(({ id }) => id === grant.userId);
   return signToken(
     { alg: "RS256", typ: "JWT", kid: key.id },
     {

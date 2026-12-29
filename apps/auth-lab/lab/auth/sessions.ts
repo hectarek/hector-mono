@@ -1,4 +1,4 @@
-import { now, type Session, type UserId, type World } from "../world";
+import { now, type Session, type World } from "../world";
 import { randomText, sha256 } from "./crypto";
 
 // A server-side session. The browser holds a random ID that means nothing by
@@ -9,7 +9,7 @@ const cookieName = "fieldnotes_session";
 
 export async function startSession(
   world: World,
-  userId: UserId | null,
+  userId: string | null,
 ): Promise<{ id: string; session: Session }> {
   // 256 random bits. OWASP asks for at least 128 when you make your own.
   const id = randomText();
@@ -37,9 +37,13 @@ export async function endSession(world: World, id: string): Promise<void> {
 }
 
 export function readSessionCookie(request: Request): string | null {
+  return readCookie(request, cookieName);
+}
+
+export function readCookie(request: Request, name: string): string | null {
   const pairs = request.headers.get("cookie")?.split("; ") ?? [];
-  const pair = pairs.find((item) => item.startsWith(`${cookieName}=`));
-  return pair?.slice(cookieName.length + 1) ?? null;
+  const pair = pairs.find((item) => item.startsWith(`${name}=`));
+  return pair?.slice(name.length + 1) ?? null;
 }
 
 export function sessionCookie(world: World, id: string): string {

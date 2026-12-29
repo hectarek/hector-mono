@@ -285,8 +285,8 @@ export const models: Lesson = {
           before:
             "Relationships decide who is connected. A condition on top decides whether it applies now.",
           after:
-            "Right at both hours. OpenFGA has this built in, as conditions on a tuple. Real products nearly always end up combining models.",
-          code: { file: "auth/three-models.ts", name: "mayByAttributes" },
+            "Right at both hours: the chain says Leo is connected, and a plain comparison says it's survey time. OpenFGA has this built in, as conditions on a tuple. Real products nearly always end up combining models.",
+          code: { file: "auth/relationships.ts", name: "findPath" },
           run: async (world) => {
             const connected = byRelationships(shoreTuples);
             for (const [hour, expected] of [
@@ -439,6 +439,7 @@ export const models: Lesson = {
   ],
   production: [
     "Most products start with roles for each workspace and add relationships when sharing arrives. Moving is much easier if every check already goes through one function.",
+    "If your customers are companies, a check comes before all of these: is this person in the company that owns the thing? Take the company from the signed-in session, never from the address or the request alone, and put it in every query. A missed one shows one customer another's data.",
     "Deny by default. In all four versions here, a question that nothing answers comes out as no.",
     "Tests written as a table of questions and expected answers, like the six above. They stay the same when the model underneath changes.",
     "Refusals logged with the reason. “Why can't I open this?” is the question support gets most.",
@@ -464,6 +465,11 @@ export const models: Lesson = {
       url: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
       about:
         "Deny by default, check every request, and why roles alone fall short",
+    },
+    {
+      label: "OWASP: Multi-Tenant Security",
+      url: "https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html",
+      about: "Keeping one customer's data from another's",
     },
     {
       label: "OpenFGA: conditions",

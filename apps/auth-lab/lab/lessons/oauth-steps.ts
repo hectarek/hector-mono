@@ -28,7 +28,25 @@ export function approve(world: World, browser: Browser, userId: UserId) {
   });
 }
 
-// All four requests, for the lessons that start after sign-in.
+// Allow or Refuse, for someone who doesn't have to type a password: they're
+// already signed in at Accounts, or they're saying no.
+export function press(
+  world: World,
+  browser: Browser,
+  decision: "allow" | "refuse",
+) {
+  return browse(world, browser, {
+    url: `${origins.accounts}/authorize`,
+    fromPage: origins.accounts,
+    form: {
+      ...Object.fromEntries(new URL(browser.address).searchParams),
+      decision,
+    },
+  });
+}
+
+// All four requests, for the lessons that start after sign-in. Three, when
+// Accounts knows the browser and answers without showing its page.
 export async function logIn(
   world: World,
   browser: Browser,
@@ -36,7 +54,7 @@ export async function logIn(
 ): Promise<void> {
   await startLogIn(world, browser);
   await followRedirect(world, browser);
-  await approve(world, browser, userId);
+  if (!browser.redirectedTo) await approve(world, browser, userId);
   await followRedirect(world, browser);
 }
 
@@ -57,6 +75,8 @@ type PublicSignIn = {
   userId: UserId;
   scope: string;
   resource?: string;
+  // Accounts has a session for this browser, so nobody types a password.
+  signedInAlready?: boolean;
 };
 
 // The same trip, made by an app with no server of its own. It keeps the tokens
@@ -66,7 +86,7 @@ export async function logInToApp(
   world: World,
   browser: Browser,
   keeper: Browser,
-  { clientId, userId, scope, resource }: PublicSignIn,
+  { clientId, userId, scope, resource, signedInAlready }: PublicSignIn,
 ): Promise<void> {
   const redirectUri = findClient(clientId)?.redirectUris[0] ?? "";
   const verifier = randomText();
@@ -81,7 +101,9 @@ export async function logInToApp(
     code_challenge_method: "S256",
   }).toString();
   await browse(world, browser, { url: address.href });
-  await approve(world, browser, userId);
+  await (signedInAlready
+    ? press(world, browser, "allow")
+    : approve(world, browser, userId));
   const code = new URL(browser.redirectedTo ?? "").searchParams.get("code");
   await askForTokens(world, keeper, {
     grant_type: "authorization_code",

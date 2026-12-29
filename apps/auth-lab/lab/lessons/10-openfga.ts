@@ -30,10 +30,10 @@ import {
 import { browserHoldings, noteHoldings } from "./holdings";
 import { callApi, logInToApp } from "./oauth-steps";
 
-const leoIsOnTheTeam: Tuple = {
+export const leoIsOnTheTeam: Tuple = {
   user: "user:leo",
   relation: "member",
-  object: "team:tide-pools-team",
+  object: "team:shore",
 };
 
 function mayQuestion(userId: UserId, action: Action): Question {
@@ -91,13 +91,13 @@ export const openFga: Lesson = {
   problem: [
     "Lesson 9 ended with links between people and things. If three services need to know whether Leo may read a notebook, they shouldn't each keep their own copy of the team.",
     "OpenFGA is a server that stores the links and answers the question. It's open source, and follows the design Google published as Zanzibar. You give it a model (which chains count) and tuples (the links), and ask it: may this user do this to that?",
-    "First you'll watch a check happen in a checker small enough to read. Then the same model and tuples go to the real server. After that, the three ways it goes wrong in practice.",
+    "First you'll watch a check happen in a checker small enough to read. Then the same model and tuples go to the real server. After that, two ways it goes wrong in practice.",
   ],
   terms: [
     {
       term: "Tuple",
       meaning:
-        "One stored fact: a user, a relation and an object. `user:leo` is `member` of `team:tide-pools-team`.",
+        "One stored fact: a user, a relation and an object. `user:leo` is `member` of `team:shore`.",
     },
     {
       term: "Model",
@@ -140,7 +140,7 @@ export const openFga: Lesson = {
         },
         {
           title: "The tuples",
-          before: "The facts about Maya's notebook.",
+          before: "The same notebook and the same shore team as in lesson 9.",
           after: "Nothing here says what Leo may do. It says where he belongs.",
           code: { file: "auth/notebook-model.ts", name: "tuplesFor" },
           run: async (world) => {
@@ -188,7 +188,7 @@ export const openFga: Lesson = {
           before:
             "Leo reads and then tries to delete, with a real token. The API asks the checker where it used to call `mayDo`.",
           after:
-            "Same answers as in lesson 4, and the rest of the API didn't change. The token says who and which app. The relationships say what.",
+            "Same answers as `mayDo` gave, and the rest of the API didn't change. The token says who and which app. The relationships say what.",
           code: { file: "servers/notebooks.ts", name: "isAllowed" },
           run: async (world) => {
             const { leo } = world.browsers;
@@ -199,9 +199,27 @@ export const openFga: Lesson = {
             });
           },
         },
+        {
+          title: "Take Leo off the team, and read again",
+          before:
+            "One tuple goes. Leo's token still says `notes:read`, with minutes left.",
+          after:
+            "403 at once. The token is as good as it was, and it never said Leo was on the team. If it had carried `teams: [shore]`, he'd have kept access until it expired. So put who someone is in the token, and look up what they may do.",
+          code: { file: "auth/openfga.ts", name: "changeFacts" },
+          run: async (world) => {
+            await changeFacts(world, { remove: [leoIsOnTheTeam] });
+            recordWork(
+              world,
+              "Fieldnotes",
+              "Removed a tuple",
+              writeTuple(leoIsOnTheTeam),
+            );
+            await callApi(world, world.browsers.leo);
+          },
+        },
       ],
       takeaway:
-        "The model says which chains count, the tuples are the links, and a check looks for a chain.",
+        "The model says which chains count, the tuples are the links, and a check looks for a chain. Remove a link and the next check says no.",
     },
     {
       id: "real-server",
@@ -281,52 +299,6 @@ export const openFga: Lesson = {
       ],
       takeaway:
         "The real server adds storage, history, caching and speed. The idea is the one function you read in the first flow.",
-    },
-    {
-      id: "removed-tuple",
-      title: "Take Leo off the team",
-      intro:
-        "Leo has a good token with minutes left. Someone removes one tuple.",
-      question: {
-        ask: "Leo's token still says `notes:read`, and it's a JWT. When does he lose access to the notebook?",
-        options: [
-          "On his next request",
-          "When his token expires",
-          "When he signs in again",
-        ],
-        answer: 0,
-      },
-      prepare: putLeoInFrontOfTheApi,
-      steps: [
-        {
-          title: "Leo reads",
-          before: "While he's on the team.",
-          after: "Fine.",
-          code: { file: "servers/notebooks.ts", name: "isAllowed" },
-          run: async (world) => {
-            await callApi(world, world.browsers.leo);
-          },
-        },
-        {
-          title: "Remove the tuple, and read again",
-          before: "Same token, a second later.",
-          after:
-            "403 at once. The token is as good as it was, and it never said Leo was on the team. If it had carried `teams: [tide-pools-team]`, he'd have kept access until it expired.",
-          code: { file: "auth/openfga.ts", name: "changeFacts" },
-          run: async (world) => {
-            await changeFacts(world, { remove: [leoIsOnTheTeam] });
-            recordWork(
-              world,
-              "Fieldnotes",
-              "Removed a tuple",
-              writeTuple(leoIsOnTheTeam),
-            );
-            await callApi(world, world.browsers.leo);
-          },
-        },
-      ],
-      takeaway:
-        "Put who someone is in the token, and look up what they may do. What you copy into a token stays true there until it expires.",
     },
     {
       id: "stale-answer",

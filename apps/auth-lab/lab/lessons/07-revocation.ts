@@ -328,7 +328,12 @@ export const revocation: Lesson = {
         [
           "Remove the signing key",
           "Every token it signed, for everyone, once APIs drop their copy of the key",
-          "Opaque tokens and sessions",
+          "Sessions and refresh tokens, so apps fetch new tokens and carry on",
+        ],
+        [
+          "Close the person's account at Accounts",
+          "Signing in, refreshing, and any API that introspects",
+          "JWTs already issued, until `exp`, and sessions at apps that aren't told",
         ],
       ],
     },
@@ -336,7 +341,7 @@ export const revocation: Lesson = {
   production: [
     "Many systems mix the two: JWTs for ordinary calls, and introspection for the few that matter most, such as paying or deleting.",
     "A gateway at the edge can introspect an opaque token once and pass a short JWT inward, so clients never hold anything readable.",
-    "Changing a password, or closing an account, revokes every grant that person has. Here you revoke them one at a time.",
+    "Changing a password usually revokes every grant that person has. Revoking alone doesn't keep anyone out, since they can sign in again; closing the account does, in lesson 11.",
     "An API can also be told: Accounts publishes events such as “session revoked”, and APIs subscribe. OpenID's Shared Signals and CAEP standardize that.",
   ],
   sources: [

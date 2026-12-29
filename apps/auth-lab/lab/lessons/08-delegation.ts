@@ -2,12 +2,7 @@ import { clientHeader } from "../auth/clients";
 import { browse } from "../browser";
 import type { Lesson } from "../lesson";
 import { origins } from "../origins";
-import {
-  type Browser,
-  giveAccountsAKey,
-  recordWork,
-  type World,
-} from "../world";
+import { type Browser, giveAccountsAKey, type World } from "../world";
 import {
   accessTokenHoldings,
   accountsHoldings,
@@ -17,6 +12,7 @@ import {
 import { accessTokenName, callApi, logInToApp } from "./oauth-steps";
 
 const mayasToken = "Maya's token";
+const notesToken = "Maya's token for the Notes API";
 const exchangedToken = "Exchanged token";
 
 // Maya's app gets a token addressed to one server.
@@ -46,7 +42,11 @@ function askForSummary(world: World, browser: Browser) {
 async function exchangeAs(
   world: World,
   clientId: "summary-service" | "notes-api",
-  { scope = "notes:read", resource = origins.notesApi as string } = {},
+  {
+    scope = "notes:read",
+    resource = origins.notesApi as string,
+    subject = mayasToken,
+  } = {},
 ): Promise<void> {
   const { attacker } = world;
   const response = await browse(world, attacker, {
@@ -54,7 +54,7 @@ async function exchangeAs(
     headers: clientHeader(world, clientId),
     form: {
       grant_type: "urn:ietf:params:oauth:grant-type:token-exchange",
-      subject_token: attacker.tokens[mayasToken] ?? "",
+      subject_token: attacker.tokens[subject] ?? "",
       subject_token_type: "urn:ietf:params:oauth:token-type:access_token",
       resource,
       scope,
@@ -65,8 +65,8 @@ async function exchangeAs(
   attacker.tokens[exchangedToken] = access_token;
 }
 
-function keepMayasToken(world: World): void {
-  world.attacker.tokens[mayasToken] =
+function keepMayasToken(world: World, name = mayasToken): void {
+  world.attacker.tokens[name] =
     world.browsers.maya.tokens[accessTokenName] ?? "";
 }
 
@@ -96,7 +96,7 @@ export const delegation: Lesson = {
     {
       term: "Token exchange",
       meaning:
-        "Trading one token for another at the authorization server: a different audience, less scope, the same person.",
+        "Trading one token for another at the authorization server. Here: a different audience, no more scope, the same person.",
     },
     {
       term: "Delegation",
@@ -239,10 +239,10 @@ export const delegation: Lesson = {
         "A token should reach only the server named in it. The MCP specification, which AI agents use to call tools, forbids passing tokens along for this reason.",
     },
     {
-      id: "more-scope",
-      title: "Ask for more",
+      id: "refused-exchanges",
+      title: "Ask for more than you should",
       intro:
-        "The attacker is inside the Summary service again, with its secret and a token Maya sent it. Maya allowed her app `notes:read notes:write`.",
+        "The attacker is inside the Summary service again, with its secret and a token Maya sent it. Maya allowed her app `notes:read notes:write`. Each step tries to get something the service shouldn't have.",
       question: {
         ask: "The service exchanges Maya's token and asks for `notes:write`. Maya did allow it. Does Accounts agree?",
         options: [
@@ -256,6 +256,12 @@ export const delegation: Lesson = {
         await giveAccountsAKey(world);
         await giveMayaATokenFor(
           world,
+          origins.notesApi,
+          "notes:read notes:write",
+        );
+        keepMayasToken(world, notesToken);
+        await giveMayaATokenFor(
+          world,
           origins.summary,
           "notes:read notes:write",
         );
@@ -263,8 +269,8 @@ export const delegation: Lesson = {
       },
       steps: [
         {
-          title: "Ask for notes:write",
-          before: "With the service's real secret.",
+          title: "More scope",
+          before: "`notes:write`, with the service's real secret.",
           after:
             "`invalid_scope`. Two lists have to agree: what Maya allowed, and what this service is trusted with. The second is written down at Accounts, where nobody inside the service can change it.",
           code: { file: "servers/accounts-tokens.ts", name: "exchangeToken" },
@@ -274,7 +280,7 @@ export const delegation: Lesson = {
             }),
         },
         {
-          title: "Ask for another server",
+          title: "Another server",
           before: "A token for Accounts' own address, say.",
           after:
             "`invalid_target`. The service has one place to go, and that's on the list too.",
@@ -285,8 +291,32 @@ export const delegation: Lesson = {
             }),
         },
         {
-          title: "Ask for what it may have",
-          before: "`notes:read`, at the Notes API.",
+          title: "Somebody else's token",
+          before:
+            "The attacker found another token of Maya's, one she sent to the Notes API.",
+          after:
+            "Refused: a service may only trade in tokens that were sent to it. Without that rule, one service allowed to exchange could turn any token it finds into access of its own.",
+          code: { file: "servers/accounts-tokens.ts", name: "exchangeToken" },
+          run: (world) =>
+            exchangeAs(world, "summary-service", { subject: notesToken }),
+        },
+        {
+          title: "As a service that may not exchange",
+          before:
+            "The same token, exchanged by the Notes API it was sent to. That's a real client with a real secret, which it has for introspection.",
+          after:
+            "`unauthorized_client`. Being known to Accounts isn't enough. The Notes API has no reason to act for people elsewhere, so nobody gave it this grant.",
+          code: {
+            file: "servers/accounts-tokens.ts",
+            name: "answerTokenRequest",
+          },
+          run: (world) =>
+            exchangeAs(world, "notes-api", { subject: notesToken }),
+        },
+        {
+          title: "What it may have",
+          before:
+            "The Summary service, the token it was sent, `notes:read`, at the Notes API.",
           after:
             "This works. A broken-into service still has its own powers, which is why the list should be short.",
           code: { file: "servers/accounts-tokens.ts", name: "exchangeToken" },
@@ -301,58 +331,7 @@ export const delegation: Lesson = {
         },
       ],
       takeaway:
-        "An exchange can only narrow. What comes out is the overlap of what the person allowed, what the service is trusted with, and what was asked for.",
-    },
-    {
-      id: "wrong-service",
-      title: "Exchange as the wrong service",
-      intro:
-        "Now the attacker is inside the Notes API. It receives people's tokens all day and has an ID and secret of its own, for introspection.",
-      question: {
-        ask: "It tries to exchange a token that Maya sent it. What does Accounts check first?",
-        options: [
-          "Whether Maya is signed in",
-          "Whether this client may exchange tokens at all",
-          "Whether the token has expired",
-        ],
-        answer: 1,
-      },
-      prepare: async (world) => {
-        await giveAccountsAKey(world);
-        await giveMayaATokenFor(world, origins.notesApi, "notes:read");
-        keepMayasToken(world);
-      },
-      steps: [
-        {
-          title: "As the Notes API",
-          before: "A real client, a real secret and a real token.",
-          after:
-            "`unauthorized_client`. Being known to Accounts isn't enough. The Notes API has no reason to act for people elsewhere, so nobody gave it this grant.",
-          code: {
-            file: "servers/accounts-tokens.ts",
-            name: "answerTokenRequest",
-          },
-          run: (world) => exchangeAs(world, "notes-api"),
-        },
-        {
-          title: "As the Summary service, with that same token",
-          before:
-            "Suppose the attacker has the Summary service's secret as well. That one may exchange.",
-          after:
-            "Refused again: this token was addressed to the Notes API. A service may only trade in tokens that were sent to it. Without that rule, one service allowed to exchange could turn any token it finds into access of its own.",
-          code: { file: "servers/accounts-tokens.ts", name: "exchangeToken" },
-          run: async (world) => {
-            recordWork(
-              world,
-              "Attacker",
-              "Now has the Summary service's secret",
-            );
-            await exchangeAs(world, "summary-service");
-          },
-        },
-      ],
-      takeaway:
-        "Three things to settle for every exchange: who's asking, whether the token was meant for them, and where they may take it.",
+        "Settle four things for every exchange: who's asking, whether the token was meant for them, where they may take it, and how much they may do there. The spec leaves all four to you. Here the result is the overlap of what the person allowed, what the service is trusted with, and what was asked for, so an exchange never adds anything.",
     },
   ],
   compare: [

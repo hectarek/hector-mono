@@ -1,6 +1,7 @@
 import { checkIdToken } from "../auth/check-id-token";
 import { clientHeader } from "../auth/clients";
 import { randomText, sha256 } from "../auth/crypto";
+import type { Claims } from "../auth/jwt";
 import {
   endSession,
   findSession,
@@ -13,12 +14,12 @@ import { origins } from "../origins";
 import {
   type ClientTokens,
   check,
+  type Member,
   now,
   type PendingSignIn,
   recordWork,
   type Session,
   send,
-  type UserId,
   type World,
 } from "../world";
 import { readForm, reply } from "./replies";
@@ -91,6 +92,13 @@ export async function finishLogIn(
     return reply(403, { error: "This sign-in didn't start here" });
   }
 
+  // Not everyone says yes. Accounts then sends an error where the code would be.
+  const error = params.get("error");
+  if (error) {
+    if (session) session.pending = undefined;
+    return reply(403, { error: `Accounts answered ${error}` });
+  }
+
   const response = await askForTokens(world, {
     grant_type: "authorization_code",
     code: params.get("code") ?? "",
@@ -103,7 +111,7 @@ export async function finishLogIn(
 
   // With OAuth alone, Fieldnotes now has access and no idea who gave it. The ID
   // token is what turns this into a sign-in (lesson 5).
-  let userId: UserId | null = null;
+  let member: Member | null = null;
   if (answer.id_token) {
     const claims = await checkIdToken(
       world,
@@ -112,16 +120,21 @@ export async function finishLogIn(
       answer.id_token,
     );
     if (!claims) return reply(403, { error: "That ID token isn't for us" });
-    userId = findUserId(world, claims.sub);
+    member = findOrMakeMember(world, claims);
   }
 
   // A new session ID, as at every sign-in (lesson 2).
   if (cookie) await endSession(world, cookie);
-  const { id, session: signedIn } = await startSession(world, userId);
+  const { id, session: signedIn } = await startSession(
+    world,
+    member?.id ?? null,
+  );
   signedIn.tokens = toClientTokens(world, answer, null);
   return reply(
     200,
-    userId ? { signedInAs: userId } : { connected: true, signedInAs: null },
+    member
+      ? { signedInAs: member.name, userId: member.id }
+      : { connected: true, signedInAs: null },
     { "Set-Cookie": sessionCookie(world, id) },
   );
 }
@@ -192,11 +205,7 @@ async function freshAccessToken(
   // Keep the new refresh token. Losing it signs the person out, and sending
   // the old one again looks like theft. Two requests refreshing at the same
   // moment do exactly that, so production lets only one of them refresh.
-  session.tokens = toClientTokens(
-    world,
-    await response.json(),
-    tokens.refreshToken,
-  );
+  session.tokens = toClientTokens(world, await response.json(), tokens);
   return session.tokens.accessToken;
 }
 
@@ -210,12 +219,14 @@ type TokenAnswer = {
 function toClientTokens(
   world: World,
   answer: TokenAnswer,
-  oldRefreshToken: string | null,
+  // What the session held before. A refresh may not repeat all of it.
+  old: ClientTokens | null,
 ): ClientTokens {
   return {
     accessToken: answer.access_token,
     accessTokenExpiresAt: now(world) + answer.expires_in * 1000,
-    refreshToken: answer.refresh_token ?? oldRefreshToken,
+    refreshToken: answer.refresh_token ?? old?.refreshToken ?? null,
+    idToken: answer.id_token ?? old?.idToken ?? null,
   };
 }
 
@@ -257,7 +268,9 @@ export async function giveUpTokens(
 }
 
 // Lesson 5: the phone app has done its own trip to Accounts, and sends the
-// result here to start a session.
+// result to its own server to start a session. That server didn't start the
+// trip, so it has no nonce to compare, and a copied ID token works here until
+// it expires. Production has the app ask its server for a nonce first.
 export async function signInWithToken(
   world: World,
   request: Request,
@@ -278,7 +291,10 @@ export async function signInWithToken(
     );
     if (!response.ok) return reply(401, { error: "Not signed in" });
     const { sub }: { sub: string } = await response.json();
-    return startSignedInSession(world, sub);
+    return startSignedInSession(world, {
+      iss: origins.accounts,
+      sub,
+    });
   }
   // Correct: only an ID token addressed to our own app counts as a sign-in.
   const idToken = form.get("id_token");
@@ -299,25 +315,54 @@ export async function signInWithToken(
     idToken ?? "",
   );
   return claims
-    ? startSignedInSession(world, claims.sub)
+    ? startSignedInSession(world, claims)
     : reply(401, { error: "Not signed in" });
 }
 
 async function startSignedInSession(
   world: World,
-  subject: string,
+  claims: Subject,
 ): Promise<Response> {
-  const userId = findUserId(world, subject);
-  const { id } = await startSession(world, userId);
+  const member = findOrMakeMember(world, claims);
+  const { id } = await startSession(world, member.id);
   return reply(
     200,
-    { signedInAs: userId },
+    { signedInAs: member.name, userId: member.id },
     { "Set-Cookie": sessionCookie(world, id) },
   );
 }
 
-function findUserId(world: World, subject: string): UserId | null {
-  return world.users.find(({ id }) => id === subject)?.id ?? null;
+type Subject = Pick<Claims, "iss" | "sub" | "name">;
+
+// Fieldnotes' own user, found by issuer and subject together. Two providers may
+// both have a "maya", and an email address can move to someone else. The first
+// sign-in is also the sign-up.
+function findOrMakeMember(world: World, { iss, sub, name }: Subject): Member {
+  const known = world.members.find(
+    (member) => member.issuer === iss && member.sub === sub,
+  );
+  if (known) return known;
+  const id = `user-${world.members.length + 1}`;
+  const member = { id, issuer: iss, sub, name: name ?? sub };
+  world.members.push(member);
+  recordWork(
+    world,
+    "Fieldnotes",
+    `First sign-in: made a user of its own, ${id}, for “${sub}” at Accounts`,
+  );
+  return member;
+}
+
+// Where to send the browser to end its session at Accounts as well.
+export function signOutAddress(world: World, idToken: string): string {
+  const address = new URL(
+    world.provider?.end_session_endpoint ?? `${origins.accounts}/logout`,
+  );
+  address.search = new URLSearchParams({
+    id_token_hint: idToken,
+    post_logout_redirect_uri: `${origins.fieldnotes}/signed-out`,
+  }).toString();
+  return address.href;
 }
 
 // Reads Accounts' addresses from one document, once.
