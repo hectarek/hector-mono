@@ -162,7 +162,7 @@ export const whoYouAre: Lesson = {
     },
     {
       id: "fast-hash",
-      title: "Steal a table of fast, unsalted hashes",
+      title: "Steal fast, unsalted hashes",
       intro:
         "Suppose Fieldnotes had stored a plain SHA-256 of each password, and someone copied the table.",
       question: {

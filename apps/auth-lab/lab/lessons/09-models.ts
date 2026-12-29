@@ -285,7 +285,7 @@ export const models: Lesson = {
           before:
             "Relationships decide who is connected. A condition on top decides whether it applies now.",
           after:
-            "Right at both hours. OpenFGA has this built in, as conditions on a tuple, and so do most systems of its kind. Real products nearly always end up combining models.",
+            "Right at both hours. OpenFGA has this built in, as conditions on a tuple. Real products nearly always end up combining models.",
           code: { file: "auth/three-models.ts", name: "mayByAttributes" },
           run: async (world) => {
             const connected = byRelationships(shoreTuples);

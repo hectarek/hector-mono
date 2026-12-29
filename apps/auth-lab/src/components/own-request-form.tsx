@@ -9,22 +9,16 @@ import { callLab } from "../call-lab";
 import { Disclosure } from "./disclosure";
 import { EventList } from "./event-list";
 
-// Starts from the last request a person sent, so there's something to change.
-function lastRequest(events: LabEvent[]): OwnRequest {
+// The last request a person sent, so there's something to change. Lessons 9 and
+// 10 have flows where nobody sends one.
+function lastRequest(events: LabEvent[]): OwnRequest | null {
   const last = events
     .filter(
       (event) =>
         event.type === "request" && /browser$|Attacker/.test(event.from),
     )
     .at(-1);
-  if (last?.type !== "request") {
-    return {
-      method: "GET",
-      url: "http://localhost:4101/notebooks/tide-pools/notes",
-      headers: "",
-      body: "",
-    };
-  }
+  if (last?.type !== "request") return null;
   return {
     method: last.method,
     url: last.url,
@@ -57,6 +51,7 @@ export function OwnRequestForm({ lastEvents }: { lastEvents: LabEvent[] }) {
     }
   };
 
+  if (!initial) return null;
   return (
     <Disclosure label="Send a request of your own">
       <div className="mt-4 flex flex-col gap-4">

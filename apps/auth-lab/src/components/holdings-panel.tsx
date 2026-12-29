@@ -13,6 +13,7 @@ const sameThing = (a: Holding) => (b: Holding) =>
 export function HoldingsPanel({ now, before }: HoldingsPanelProps) {
   const gone = before.filter((item) => !now.some(sameName(item)));
   const parties = [...new Set([...now, ...gone].map(({ party }) => party))];
+  if (parties.length === 0) return null;
   return (
     <aside aria-label="Who holds what" className="flex flex-col gap-4">
       <h3 className="font-heading font-semibold">Who holds what</h3>

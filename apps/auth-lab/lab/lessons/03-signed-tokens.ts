@@ -462,7 +462,7 @@ export const signedTokens: Lesson = {
     },
     {
       id: "wrong-audience",
-      title: "Use a token meant for someone else",
+      title: "Use another service's token",
       intro:
         "Accounts serves other services too. Maya sends a token to the Summary service, and an attacker who runs or has broken into it keeps the token.",
       question: {

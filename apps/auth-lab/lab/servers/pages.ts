@@ -63,7 +63,7 @@ export function consentPage(
     "Accounts",
     `<p><strong>${escapeHtml(client.name)}</strong> asks for:</p>
 <ul>${scopes.map((scope) => `<li><code>${escapeHtml(scope)}</code></li>`).join("")}</ul>
-<p>Look at the address bar: this is another origin, and Fieldnotes can't see what you type here.</p>
+<p>Look at the address bar: this is another origin, and Fieldnotes never sees a password typed here. The lab fills it in for you.</p>
 <form method="post" action="/authorize">${hidden.join("")}
 <input type="hidden" name="username" value="maya">
 <input type="hidden" name="password" value="${demoPasswords.maya}">

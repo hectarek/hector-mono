@@ -191,7 +191,10 @@ export function FlowRunner({ lessonId, flow, onDone }: FlowRunnerProps) {
 function StepCode({ code }: { code: StepView["code"] }) {
   if (!code) return null;
   return (
-    <Disclosure label={`Read the code: ${code.name} in lab/${code.file}`}>
+    <Disclosure label={`Read the code: ${code.name}`}>
+      <p className="mt-2 font-mono text-xs text-muted-foreground">
+        lab/{code.file}
+      </p>
       <pre className="mt-2 overflow-x-auto rounded-lg bg-muted p-3 font-mono text-xs">
         {code.text}
       </pre>

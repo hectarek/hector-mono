@@ -48,7 +48,9 @@ export function LessonPage({
         <dl className="mt-3 flex flex-col gap-3">
           {lesson.terms.map(({ term, meaning }) => (
             <div key={term}>
-              <dt className="font-medium">{term}</dt>
+              <dt className="font-medium">
+                <Prose text={term} />
+              </dt>
               <dd className="text-muted-foreground">
                 <Prose text={meaning} />
               </dd>
