@@ -2,7 +2,6 @@
 
 ## Important
 - This file is the **canonical agent context** for the monorepo (read by Claude Code, Cursor, Codex, etc.). Claude Code's project settings, hook and skills live in `.claude/`; don't duplicate this file anywhere.
-- MUST fully read this file before writing ANY code
 - Don't add a `CLAUDE.md` or `CLAUDE.local.md` anywhere in the repo: Claude Code reads `AGENTS.md` only when neither exists in the working directory or above it
 - Each app in `apps/` has its own `AGENTS.md` with app-specific context — read it too. Scope work to the relevant app directory.
 - When unsure about pattern complexity, check **Pattern Complexity** section below
@@ -148,7 +147,7 @@ Choose the simplest pattern that solves the problem.
 - No DI containers, no domain error classes
 - Server Components for static data
 
-**Complex apps (stash, hectors-recipes, hectors-tools, future apps with backend/auth/database)**:
+**Complex apps (stash, hectors-recipes, hectors-tools, job-search, community-game-library, future apps with backend/auth/database)**:
 - Typed domain errors, caught at the server-action boundary (see **Complex Apps**)
 - DI containers for dependency injection (`@evyweb/ioctopus`)
 - Repository/Use Case/Controller layers
@@ -170,7 +169,7 @@ Choose the simplest pattern that solves the problem.
 - Providers live in `app/_providers/`
 
 ## Complex Apps
-`stash`, `hectors-recipes` and `hectors-tools` follow [docs/clean-architecture.md](docs/clean-architecture.md). `hectors-recipes` is the reference implementation; `stash` was the first example of the pattern and isn't authoritative where they differ.
+`stash`, `hectors-recipes`, `hectors-tools`, `job-search` and `community-game-library` follow [docs/clean-architecture.md](docs/clean-architecture.md). `hectors-recipes` is the reference implementation; `stash` was the first example of the pattern and isn't authoritative where they differ.
 - Layers: entities (Zod schemas, no dependencies), application (use cases and interfaces), interface adapters (controllers), infrastructure (implements the interfaces with `db/`, `lib/` and vendor SDKs), and `di/`, which wires them. Each imports only inward, and Oxlint enforces it ([§5](docs/clean-architecture.md#5-layer--import-rules)).
 - Reads go page → controller (through `getInjection`) → use case → repository. Writes go through a server action in `app/actions/<domain>.ts`, then `revalidatePath` or `redirect` ([§3](docs/clean-architecture.md#3-layers-in-detail) has the diagram).
 - Errors are typed classes thrown below the server action and caught in it with `toActionError`, never returned as a `Result<T>` ([§3.5](docs/clean-architecture.md#35-app-layer-app-proxyts)). A transaction manager rethrows domain errors unchanged ([§7](docs/clean-architecture.md#transactions)).
